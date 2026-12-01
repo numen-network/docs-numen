@@ -1,0 +1,216 @@
+---
+title: On-chain identity
+description: Verify an on-chain identity automatically or manually, clear your identity to reclaim its deposit, or manage sub-accounts that share your identity.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+An on-chain identity binds a public display name and verified social handle to your Numen account. Opening a governance referendum and joining the validator set both require a qualified identity (a registrar judgement of `Reasonable` or `KnownGood` plus a verified Telegram, Discord or X handle).
+
+## Verify an on-chain identity with the automated bot
+
+First, open the identity dialog from your account card menu on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click the `⋮` menu button in the top right of your Numen account card.
+2. Click **Set an on chain identity** under **Identity** (shown as **Edit the on chain identity** if the account already has a record).
+
+</Steps>
+
+![Open the account card menu and select Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Second, enter a display name, sign in with your social account, and submit on chain.
+
+<Steps>
+
+1. Keep the top-right switch on **Automatic** and enter a public name in **Display name** (such as `Example`). **Avatar** (an `https://` image link) and **Bio** are optional.
+2. On a local browser account, enter **Account password** at the bottom **first**. Clicking a verify button in the next step signs a login request with that password right away (extension accounts omit this box).
+3. Click **Verify with Telegram** or **Verify with Discord** and sign in inside the popup window. After the popup closes on its own, the row displays your verified username and a 60-minute countdown.
+4. Check the three billing lines (**Sign fee**, **Judgement** and refundable **Reserve**) and click **Sign and send** before the countdown ends.
+
+</Steps>
+
+![Fill Display name, enter Account password first, verify Telegram and click Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Within a few blocks the automated registrar writes a `Reasonable` judgement on chain, and a green dot badge lights up beside your account name.
+
+<Aside type="caution">Changing any identity field later clears your existing on-chain judgement and requires fresh verification. If you change only your display name, avatar or bio while leaving an already-verified Telegram or Discord handle untouched, that handle skips the 10 NUMN sign-in fee.</Aside>
+
+## Request manual identity verification
+
+The automated bot checks only Telegram and Discord and accepts no extra contact fields. Use this section if you want to verify an **X** handle, or put your website, email, GitHub or Matrix on chain alongside a manual registrar request.
+
+First, open the identity dialog from your account card menu on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click the `⋮` menu button in the top right of your Numen account card.
+2. Click **Set an on chain identity** under **Identity** (shown as **Edit the on chain identity** if the account already has a record).
+
+</Steps>
+
+![Open the account card menu and select Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Second, switch to **Manual**, fill your profile, keep registrar checking ticked, and submit on chain.
+
+<Steps>
+
+1. Click the **Manual** tab in the top right of the dialog.
+2. Enter a public name in **Display name** (required, up to 32 bytes) and any optional profile fields. To qualify for referenda or validator seats, fill at least one of **X**, **Telegram** or **Discord**.
+3. Pick a manual registrar in **Registrar** under **Checking**. Keep **Ask this registrar to check it in the same signature** ticked so setting the identity and paying the fee land in one tx. If the network has no manual registrar yet, the form notes that none is available and you can use the automated bot above.
+4. Enter your password in **Account password** at the bottom (extension accounts omit this box).
+5. Check the estimated fee and refundable identity deposit in the bottom left, then click **Sign and send**.
+
+</Steps>
+
+![Switch to Manual, fill Display name and social handles, keep registrar checking ticked and click Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Once the block lands, the dialog closes and a pending icon appears beside your account name. Prove ownership of your listed handles off chain following that registrar's instructions, and the icon turns into a green dot once the registrar writes `Reasonable` or `KnownGood` on chain. To cancel a pending request and reclaim the held registrar fee before judgement lands, open your card's `⋮` menu, click **Withdraw the request**, and click **Withdraw it**.
+
+## Set an identity without verification
+
+If you only want a public display name or bio on the wallet and explorer without meeting governance or validator gates, save an identity without asking a registrar. You skip the verification fee and lock only the refundable identity deposit.
+
+First, open the identity dialog from your account card menu on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click the `⋮` menu button in the top right of your Numen account card.
+2. Click **Set an on chain identity** under **Identity** (shown as **Edit the on chain identity** if the account already has a record).
+
+</Steps>
+
+![Open the account card menu and select Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Second, switch to **Manual**, fill your public profile, untick registrar checking, and submit on chain.
+
+<Steps>
+
+1. Click the **Manual** tab in the top right of the dialog.
+2. Enter a public name in **Display name** (required, up to 32 bytes), plus any optional avatar, bio or contact fields.
+3. Untick **Ask this registrar to check it in the same signature** under **Checking**. The note changes to `No request goes on chain`, so only the identity is written (this checkbox is absent if the network has no manual registrar yet).
+4. Enter your password in **Account password** at the bottom (extension accounts omit this box).
+5. Check the estimated fee and refundable identity deposit in the bottom left, then click **Sign and send**.
+
+</Steps>
+
+![Switch to Manual, fill Display name, untick registrar checking and click Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Once the block lands, the dialog closes and your display name appears on your card and the explorer with a gray unverified icon. An unverified identity doesn't qualify for opening referenda or joining the validator set. To request manual verification later without editing your fields, open your card's `⋮` menu and click **Ask a registrar**. To verify with the automated bot instead, click **Edit the on chain identity**, switch back to **Automatic**, and sign in there.
+
+## Clear an on-chain identity and reclaim the deposit
+
+Use this section when you no longer want an on-chain identity and want your locked **Reserve** deposit back in your transferable balance.
+
+First, open the clear-identity dialog from your account card menu on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the account card.
+2. Click **Clear on chain identity** under **Identity**.
+
+</Steps>
+
+![Open the account card menu and click Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Second, sign the confirmation dialog to clear the record and release your deposit.
+
+<Steps>
+
+1. Enter your password in **Account password** at the bottom (extension accounts omit this box).
+2. Click the red **Clear it** button in the bottom right. Once the block lands, the dialog closes and the full identity deposit returns to your transferable balance.
+
+</Steps>
+
+![Enter Account password and click Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Add sub-accounts that share your identity
+
+A verified main account can attach sub-account addresses under its name, passing its registrar verification down to each sub-account. Each sub-account locks a deposit on the main account to deter spam, and a sub-account can unilaterally reject the link and take that deposit.
+
+First, open **Sub accounts** from the verified main card's menu on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the verified main account card.
+2. Click **Sub accounts** under **Identity**.
+
+</Steps>
+
+![Open the main account card menu and click Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Second, add each sub-account to the list and submit on chain.
+
+<Steps>
+
+1. Select or paste the sub-account's Numen `nu…` address or EVM `0x` address in **Add an account**.
+2. Enter a suffix label for that sub-account in **Called** (such as `Payouts`, up to 32 bytes).
+3. Click **Add** to put the sub-account onto the list above (you must click **Add** before signing, and you can repeat this to add several sub-accounts at once).
+4. Enter the main account password in **Account password** at the bottom (extension accounts omit this box).
+5. Check the estimated fee and total sub-account deposit in the bottom left, then click **Sign and send**.
+
+</Steps>
+
+![Fill sub-account address and suffix, click Add to queue it, and click Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Once the block lands, the dialog closes and the sub-account card displays `MainName/Suffix` alongside the green verified badge inherited from the parent.
+
+## Remove a sub-identity
+
+Removing a sub-identity works two ways. Removing it from the main account refunds the deposit in full, while rejecting it from the sub-account forfeits the main account's deposit to the sub-account.
+
+### Remove a sub-account from the main account and reclaim the deposit
+
+Use this section as the main account holder to detach a sub-account and get your sub-account deposit back.
+
+First, open **Sub accounts** from the main account card menu on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the main account card.
+2. Click **Sub accounts** under **Identity**.
+
+</Steps>
+
+![Open the main account card menu and click Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Second, delete the sub-account from the list and submit on chain.
+
+<Steps>
+
+1. Find the sub-account in the list at the top and click the trash icon on its right to remove it from the list.
+2. Enter the main account password in **Account password** at the bottom (extension accounts omit this box).
+3. Click **Sign and send**. Once the block lands, the dialog closes, the sub-account drops the parent name, and its deposit returns in full to the main account's transferable balance.
+
+</Steps>
+
+![Click the trash icon on the sub-account row, enter your password and click Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Reject a parent identity from the sub-account
+
+If someone attached your account as a sub-account without permission, or you want the sub-account to break the link on its own without the main account's signature, follow this section.
+
+First, open the reject dialog from the sub-account card menu on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the sub-account card.
+2. Click **Reject the parent identity** under **Identity**.
+
+</Steps>
+
+![Open the sub-account card menu and click Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Second, sign the confirmation dialog to reject the link and claim the parent's deposit.
+
+<Steps>
+
+1. Enter the sub-account password in **Account password** at the bottom (extension accounts omit this box).
+2. Click the red **Reject it** button in the bottom right. Once the block lands, the dialog closes and the parent tag clears from the sub-account card. The deposit locked by the main account goes straight to the sub-account as a penalty.
+
+</Steps>
+
+![Enter the sub-account password and click Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

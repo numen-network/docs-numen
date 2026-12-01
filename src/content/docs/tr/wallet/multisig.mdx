@@ -1,0 +1,96 @@
+---
+title: Çoklu imza
+description: Web cüzdanında çoklu imza hesabı oluşturun, çoklu imza çağrısı başlatıp çağrı verisini kopyalayın ve ortak imzacı olarak çağrıları doğrulayıp yürütün.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Çoklu imza (multisig) hesabı, her çağrının yürütülmeden önce N imzacıdan M tanesinin onayını gerektirmesi için kontrolü birden fazla anahtar arasında paylaştırır.
+
+## Çoklu imza hesap kartı oluşturma
+
+Önce **Accounts** sayfasında araç çubuğundaki **Multisig** düğmesine tıklayın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve üst araç çubuğundaki **Multisig** düğmesine tıklayın.
+
+</Steps>
+
+![Araç çubuğundaki Multisig düğmesine tıklayın](../../../../assets/screenshots/wallet-multisig-open.png)
+
+İkinci olarak imzacı adreslerini ve onay eşiğini girin.
+
+<Steps>
+
+1. **Name** alanına bir kart adı (örneğin `Example Multisig`) girin.
+2. **Signatories** altındaki satırlara her bir ortak imzacının Numen adresini seçin veya yapıştırın (2 ile 100 arasında farklı adres için satır eklemek üzere **Add signatory** düğmesine tıklayın).
+3. **Threshold** alanına gereken asgari onay sayısını girin.
+4. En altta türetilen `nu…` çoklu imza adresini kontrol edin ve panonuza yerleştirmek için **Add** düğmesine tıklayın.
+
+</Steps>
+
+![Name, Signatories ve Threshold alanlarını doldurun, ardından Add düğmesine tıklayın](../../../../assets/screenshots/wallet-multisig.png)
+
+Çoklu imza kartı eklemek zincir üstü bir işlem göndermez. Aynı çoklu imza hesabını görmek için her ortak imzacının kendi cüzdanında birebir aynı imzacıları ve eşik değerini girmesini sağlayın ve çağrı başlatmadan önce bu çoklu imza adresine NUMN gönderin.
+
+## Çoklu imza çağrısı başlatma ve ortak imzacılar için çağrı verisini kopyalama
+
+Çoklu imza kartından bir işlemi başlatan ilk imzacı sizseniz bu bölümü izleyin.
+
+İşlemi çoklu imza kartı üzerinde normal bir kartta olduğu gibi (**Send**, **Vote** veya **Tokens** düğmeleriyle) başlatın. Cüzdanınızda birden fazla imzacı anahtarı varsa **Sign with** alanında ilk imzayı hangi anahtarın atacağını seçin. Bir çağrı başlatmak, başlatan hesapta 5 NUMN artı eşik sayısı başına 0.32 NUMN tutarında iade edilebilir bir depozito kilitler.
+
+Ardından çağrı verisini kopyalamak için çoklu imza kartının onaylar penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında çoklu imza kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Account** altında bulunan **Multisig approvals** seçeneğine tıklayın.
+
+    ![Çoklu imza kartı menüsünü açın ve Multisig approvals seçeneğini seçin](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Bekleyen kartın içindeki **Copy the call data** düğmesine tıklayın ve kopyalanan `0x…` onaltılık dizgesini diğer imzacılara gönderin. Çağrıyı iptal edip depozitonuzu geri almak isterseniz soldaki **Call it off** düğmesine tıklayın.
+
+    ![Multisig approvals içinde Copy the call data düğmesine tıklayın](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Ortak imzacı olarak çağrı verisini doğrulama ve yürütme
+
+Başka bir üye çoklu imza çağrısını başlatıp onaylamanız için size `0x…` çağrı verisini gönderdiyse bu bölümü izleyin.
+
+Önce kendi cüzdanınızdaki çoklu imza kartında **Multisig approvals** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında çoklu imza kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Account** altında bulunan **Multisig approvals** seçeneğine tıklayın.
+
+</Steps>
+
+![Çoklu imza kartı menüsünü açın ve Multisig approvals seçeneğini seçin](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+İkinci olarak `0x…` dizgesini yapıştırın ve argümanlarını çözümleyin.
+
+<Steps>
+
+1. Çağrıyı başlatan kişiden gelen `0x…` dizgesini **Call data** alanına yapıştırın.
+2. **Read it** düğmesine tıklayın. Cüzdan baytları zincir üzerindeki çağrı özetiyle karşılaştırır ve imzalamadan önce her şeyi doğrulayabilmeniz için çağrı türünü ve alıcı argümanlarını eksiksiz olarak açar.
+
+</Steps>
+
+![Onaltılık çağrı verisini yapıştırın ve çözümleyip doğrulamak için Read it düğmesine tıklayın](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Üçüncü olarak imzacı hesabınızı seçin, parolanızı girin ve çalıştırmak için imzalayın.
+
+<Steps>
+
+1. Alt kısımdaki **Signing as** alanında kendi imzacı hesabınızın seçili olduğunu doğrulayın.
+2. Yerel tarayıcı hesaplarında aşağıdaki **Account password** alanına parolanızı girin.
+3. Son onayı tamamlayıp işlemi hemen yürütmek için üstteki kartta bulunan **Sign and run it** düğmesine tıklayın (daha fazla onay gerekiyorsa düğmede **Add my signature** yazar). İşlem çoklu imza bakiyesinden yürütüldüğünde çağrıyı başlatan kişinin depozitosu otomatik olarak iade edilir.
+
+</Steps>
+
+![Aşağıda Signing as seçin ve Account password girin, ardından yukarıdaki Sign and run it düğmesine tıklayın](../../../../assets/screenshots/wallet-multisig-run.png)

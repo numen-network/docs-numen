@@ -1,0 +1,65 @@
+---
+title: Sign and verify
+description: Sign messages with your account and verify signatures from others.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Signing and verifying messages both run off chain with zero transactions and zero fees.
+
+## Sign a message with your account
+
+First, open the sign-and-verify dialog on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click **Sign/Verify** in the top toolbar (or click **Sign a message** inside an account card's `⋮` menu).
+
+</Steps>
+
+![Click Sign/Verify in the toolbar](../../../../assets/screenshots/wallet-sign-open.png)
+
+Second, enter the message, sign it, and copy the signature for the recipient.
+
+<Steps>
+
+1. Stay on the **Sign** tab and choose the signing account in **Signed by**.
+2. Type the exact message text in **Message**.
+3. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+4. Click **Sign it** to generate the signature.
+5. Click **Copy the signature** in the top right of **Signature** to copy the `0x…` hex signature, and send it along with your account address and the exact message text.
+
+</Steps>
+
+![Pick Signed by, enter Message and Account password, and click Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Click Copy the signature to copy the hex signature](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Verify a message signature someone sent you
+
+First, open the sign-and-verify dialog on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click **Sign/Verify** in the top toolbar.
+
+</Steps>
+
+![Click Sign/Verify in the toolbar](../../../../assets/screenshots/wallet-sign-open.png)
+
+Second, switch to **Verify** and paste the address, message and signature.
+
+<Steps>
+
+1. Click the **Verify** tab in the top right of the dialog.
+2. Select or paste the claimed signer's address in **Signed by**.
+3. Paste the exact message text into **Message** (every character counts, and an extra space or newline fails verification).
+4. Paste the `0x…` hex signature into **Signature**.
+5. Click **Check it** to verify.
+6. Read the result at the bottom. Green `That address signed that message` confirms a valid signature, while red means it doesn't match.
+
+</Steps>
+
+![Switch to Verify, fill address, message and signature, and check the result](../../../../assets/screenshots/wallet-verify-message.png)

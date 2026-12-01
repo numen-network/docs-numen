@@ -1,0 +1,50 @@
+---
+title: 独立挖矿
+description: 使用矿机独立挖 NUMN，并对照日志确认同步与出块状态。
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## 准备收款地址
+
+在[网页钱包创建一个 Numen 账户](/zh-cn/wallet/create-an-account/)并点卡片上的 **Copy** 按钮复制 `nu…` 格式的地址，或者[使用节点离线创建一个账户](/zh-cn/node/run-a-node/#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%88%9B%E5%BB%BA%E9%92%B1%E5%8C%85%E4%B8%8E%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86)。把 12 个助记词离线保管在个人设备，只将公开的 `nu…` 地址传给 `--miner`。
+
+## 启动节点
+
+在开始挖矿前，你还需要运行一个节点用来发放挖矿任务、打包出块和接收奖励。当然你也可以选择连接到矿池，由矿池维护节点，无需你操作这部分。
+
+[下载解压发布包](/zh-cn/node/run-a-node/#%E4%B8%8B%E8%BD%BD%E5%8F%91%E5%B8%83%E5%8C%85)或者[自己编译节点](/zh-cn/node/build-from-source/)后，带上 `--miner` 参数启动 `numen`。挖矿只需要填入公开的 `nu…` 收款地址，不需要也不应该把私钥或助记词放到矿机上。
+
+```bash
+./numen --chain mainnet-raw.json --miner <你的_NU_地址>
+```
+
+<Aside type="caution">区块奖励发给谁由节点启动命令的 `--miner` 决定，矿工程序无法重定向奖励接收者，请不要连接陌生节点，否则就是给别人打工。</Aside>
+
+| 参数 | 作用 |
+| --- | --- |
+| `--miner <SS58>` | 指定挖矿收益收款地址，同时开启本机[挖矿 RPC](/zh-cn/developers/mining-rpc/) |
+| `--node-miner` | 使用全部 CPU 核心运行节点内置挖矿循环 |
+| `--node-miner <线程数>` | 将内置 CPU 挖矿限制为指定线程数 |
+
+`--node-miner` 只是用来配合测试的，它的算力很低，不适合实际挖矿。
+
+## 启动矿工
+
+启动参数请查阅所用矿工程序的说明文档，也可[查看支持 Numen 的矿工程序](/zh-cn/start/resources/#%E9%83%A8%E5%88%86%E7%9F%BF%E5%B7%A5%E7%A8%8B%E5%BA%8F)。
+
+## 对照日志确认挖矿正常运作
+
+启动后按顺序在终端输出中核对以下三步。
+
+<Steps>
+
+1. 启动阶段核对 `Miner` 打印的是你的 `nu…` 收款地址。
+2. 等待区块同步完成，直到日志不再刷 `Syncing` 而是打印最新高度的 `Idle` 行。未追平链头前挖出的块属于孤块，没有收益。
+3. 每当本机扫出满足难度的区块时，日志会依次打印 `Successfully mined block` 与 `Imported #<高度>`，奖励直接入账收款地址。
+
+</Steps>
+
+![对照日志核验矿工收款地址、Idle 同步完成状态与挖出区块提示](../../../../assets/screenshots/mining-node-logs.png)

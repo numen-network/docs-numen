@@ -1,0 +1,216 @@
+---
+title: Zincir üstü kimlik
+description: Web cüzdanında zincir üstü kimliğinizi otomatik veya elle doğrulayın, depozitonuzu geri almak için kimliğinizi temizleyin ya da kimliğinizi paylaşan alt hesapları yönetin.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Zincir üstü kimlik, Numen hesabınıza herkese açık bir görünen ad ve doğrulanmış sosyal medya kullanıcı adı bağlar. Yönetişim referandumu açmak ve doğrulayıcı kümesine katılmak için nitelikli bir kimlik (kayıt kuruluşundan alınmış `Reasonable` veya `KnownGood` onayı ile doğrulanmış bir Telegram, Discord veya X kullanıcı adı) gerekir.
+
+## Otomatik bot ile zincir üstü kimlik doğrulama
+
+Önce **Accounts** sayfasında hesap kartı menünüzden kimlik penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve Numen hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Set an on chain identity** seçeneğine tıklayın (hesabın zaten bir kaydı varsa **Edit the on chain identity** olarak görünür).
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Set an on chain identity seçeneğini seçin](../../../../assets/screenshots/wallet-identity-open.png)
+
+İkinci olarak bir görünen ad girin, sosyal medya hesabınızla oturum açın ve işlemi zincire gönderin.
+
+<Steps>
+
+1. Sağ üstteki anahtarı **Automatic** konumunda tutun ve **Display name** alanına herkese açık bir ad (örneğin `Example`) girin. **Avatar** (`https://` ile başlayan bir görsel bağlantısı) ve **Bio** alanları isteğe bağlıdır.
+2. Yerel tarayıcı hesabında **önce** en alttaki **Account password** alanına parolanızı girin. Bir sonraki adımda doğrulama düğmesine tıkladığınızda bu parola kullanılarak hemen bir oturum açma isteği imzalanır (uzantı hesapları bu kutuyu göstermez).
+3. **Verify with Telegram** veya **Verify with Discord** düğmesine tıklayın ve açılan pencerede oturum açın. Pencere kendiliğinden kapandıktan sonra ilgili satırda doğrulanmış kullanıcı adınız ve 60 dakikalık bir geri sayım görünür.
+4. Üç ücret kalemini (**Sign fee**, **Judgement** ve iade edilebilir **Reserve**) kontrol edin ve geri sayım bitmeden önce **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Display name alanını doldurun, önce Account password girin, Telegram doğrulamasını yapın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-identity.png)
+
+Birkaç blok içinde otomatik kayıt kuruluşu zincir üzerine `Reasonable` onayını yazar ve hesap adınızın yanında yeşil bir nokta rozeti yanar.
+
+<Aside type="caution">Daha sonra herhangi bir kimlik alanını değiştirmek mevcut zincir üstü onayınızı sıfırlar ve yeniden doğrulama gerektirir. Zaten doğrulanmış bir Telegram veya Discord kullanıcı adına dokunmadan yalnızca görünen adınızı, avatarınızı veya biyografinizi değiştirirseniz o kullanıcı adı için 10 NUMN oturum açma ücreti tekrar alınmaz.</Aside>
+
+## Elle kimlik doğrulaması talep etme
+
+Otomatik bot yalnızca Telegram ve Discord hesaplarını kontrol eder ve ek iletişim alanı kabul etmez. Bir **X** kullanıcı adını doğrulamak veya elle yapılan kayıt kuruluşu talebiyle birlikte web sitenizi, e-posta adresinizi, GitHub ya da Matrix hesabınızı zincire yazmak istiyorsanız bu bölümü kullanın.
+
+Önce **Accounts** sayfasında hesap kartı menünüzden kimlik penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve Numen hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Set an on chain identity** seçeneğine tıklayın (hesabın zaten bir kaydı varsa **Edit the on chain identity** olarak görünür).
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Set an on chain identity seçeneğini seçin](../../../../assets/screenshots/wallet-identity-open.png)
+
+İkinci olarak **Manual** sekmesine geçin, profilinizi doldurun, kayıt kuruluşu kontrolünü işaretli bırakın ve işlemi zincire gönderin.
+
+<Steps>
+
+1. Pencerenin sağ üst köşesindeki **Manual** sekmesine tıklayın.
+2. **Display name** alanına herkese açık bir ad (zorunlu, en fazla 32 bayt) ve isteğe bağlı profil alanlarını girin. Referandum açma veya doğrulayıcı koltuğu koşullarını sağlamak için **X**, **Telegram** veya **Discord** alanlarından en az birini doldurun.
+3. **Checking** altındaki **Registrar** alanından elle doğrulama yapan bir kayıt kuruluşu seçin. Kimlik kaydı ile ücret ödemesinin tek işlemde gerçekleşmesi için **Ask this registrar to check it in the same signature** kutusunu işaretli tutun. Ağda henüz elle doğrulama yapan bir kayıt kuruluşu yoksa formda uygun kuruluş bulunmadığı belirtilir ve yukarıdaki otomatik botu kullanabilirsiniz.
+4. En alttaki **Account password** alanına parolanızı girin (uzantı hesapları bu kutuyu göstermez).
+5. Sol alttaki tahmini işlem ücretini ve iade edilebilir kimlik depozitosunu kontrol edin, ardından **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Manual sekmesine geçin, Display name ve sosyal medya hesaplarını doldurun, kayıt kuruluşu kontrolünü işaretli tutun ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Blok onaylandığında pencere kapanır ve hesap adınızın yanında bekleyen işlem simgesi görünür. İlgili kayıt kuruluşunun talimatlarını izleyerek belirttiğiniz hesapların size ait olduğunu zincir dışında kanıtlayın. Kayıt kuruluşu zincire `Reasonable` veya `KnownGood` yazdığında simge yeşil noktaya dönüşür. Onay verilmeden önce bekleyen bir talebi iptal etmek ve tutulan kayıt kuruluşu ücretini geri almak için kartınızın `⋮` menüsünü açın, **Withdraw the request** seçeneğine ve ardından **Withdraw it** düğmesine tıklayın.
+
+## Doğrulama olmadan kimlik ayarlama
+
+Yönetişim veya doğrulayıcı koşullarını sağlamaya gerek duymadan cüzdanda ve blok gezgininde yalnızca herkese açık bir görünen ad veya biyografi göstermek istiyorsanız kayıt kuruluşuna başvurmadan kimlik kaydedin. Bu durumda doğrulama ücretini atlar ve yalnızca iade edilebilir kimlik depozitosunu kilitlersiniz.
+
+Önce **Accounts** sayfasında hesap kartı menünüzden kimlik penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve Numen hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Set an on chain identity** seçeneğine tıklayın (hesabın zaten bir kaydı varsa **Edit the on chain identity** olarak görünür).
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Set an on chain identity seçeneğini seçin](../../../../assets/screenshots/wallet-identity-open.png)
+
+İkinci olarak **Manual** sekmesine geçin, herkese açık profilinizi doldurun, kayıt kuruluşu kontrolünün işaretini kaldırın ve işlemi zincire gönderin.
+
+<Steps>
+
+1. Pencerenin sağ üst köşesindeki **Manual** sekmesine tıklayın.
+2. **Display name** alanına herkese açık bir ad (zorunlu, en fazla 32 bayt) ve isteğe bağlı avatar, biyografi veya iletişim alanlarını girin.
+3. **Checking** altındaki **Ask this registrar to check it in the same signature** kutusunun işaretini kaldırın. Açıklama `No request goes on chain` olarak değişir ve yalnızca kimlik bilgisi zincire yazılır (ağda henüz elle doğrulama yapan bir kayıt kuruluşu yoksa bu onay kutusu görünmez).
+4. En alttaki **Account password** alanına parolanızı girin (uzantı hesapları bu kutuyu göstermez).
+5. Sol alttaki tahmini işlem ücretini ve iade edilebilir kimlik depozitosunu kontrol edin, ardından **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Manual sekmesine geçin, Display name alanını doldurun, kayıt kuruluşu kontrolünün işaretini kaldırın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Blok onaylandığında pencere kapanır ve görünen adınız gri renkli doğrulanmamış simgesiyle kartınızda ve blok gezgininde yer alır. Doğrulanmamış kimlik, referandum açma veya doğrulayıcı kümesine katılma koşullarını sağlamaz. Alanlarınızı düzenlemeden daha sonra elle doğrulama talep etmek için kartınızın `⋮` menüsünü açıp **Ask a registrar** seçeneğine tıklayın. Bunun yerine otomatik botla doğrulama yapmak için **Edit the on chain identity** seçeneğine tıklayın, **Automatic** sekmesine geri dönün ve oradan oturum açın.
+
+## Zincir üstü kimliği temizleme ve depozitoyu geri alma
+
+Artık bir zincir üstü kimlik istemiyorsanız ve kilitli **Reserve** depozitonuzu transfer edilebilir bakiyenize geri almak istiyorsanız bu bölümü kullanın.
+
+Önce **Accounts** sayfasında hesap kartı menünüzden kimlik temizleme penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Clear on chain identity** seçeneğine tıklayın.
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Clear on chain identity seçeneğine tıklayın](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+İkinci olarak kaydı temizlemek ve depozitonuzu serbest bırakmak için onay penceresini imzalayın.
+
+<Steps>
+
+1. En alttaki **Account password** alanına parolanızı girin (uzantı hesapları bu kutuyu göstermez).
+2. Sağ alttaki kırmızı **Clear it** düğmesine tıklayın. Blok onaylandığında pencere kapanır ve tüm kimlik depozitosu transfer edilebilir bakiyenize geri döner.
+
+</Steps>
+
+![Account password alanını doldurun ve Clear it düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Kimliğinizi paylaşan alt hesaplar ekleme
+
+Doğrulanmış bir ana hesap, kendi adı altına alt hesap adresleri bağlayarak kayıt kuruluşu doğrulamasını her bir alt hesaba aktarabilir. İstenmeyen kayıtları önlemek amacıyla her alt hesap için ana hesapta bir depozito kilitlenir ve alt hesap bağlantıyı tek taraflı olarak reddedip bu depozitoyu alabilir.
+
+Önce **Accounts** sayfasında doğrulanmış ana kartın menüsünden **Sub accounts** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında doğrulanmış ana hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Sub accounts** seçeneğine tıklayın.
+
+</Steps>
+
+![Ana hesap kartı menüsünü açın ve Sub accounts seçeneğine tıklayın](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+İkinci olarak her alt hesabı listeye ekleyin ve işlemi zincire gönderin.
+
+<Steps>
+
+1. **Add an account** alanından alt hesabın Numen `nu…` adresini veya EVM `0x` adresini seçin ya da yapıştırın.
+2. **Called** alanına bu alt hesap için bir sonek etiketi (örneğin `Payouts`, en fazla 32 bayt) girin.
+3. Alt hesabı yukarıdaki listeye eklemek için **Add** düğmesine tıklayın (imzalamadan önce **Add** düğmesine tıklamanız gerekir ve aynı anda birden fazla alt hesap eklemek için bu adımı tekrarlayabilirsiniz).
+4. En alttaki **Account password** alanına ana hesap parolasını girin (uzantı hesapları bu kutuyu göstermez).
+5. Sol alttaki tahmini işlem ücretini ve toplam alt hesap depozitosunu kontrol edin, ardından **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Alt hesap adresini ve sonekini doldurun, sıraya almak için Add düğmesine tıklayın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Blok onaylandığında pencere kapanır ve alt hesap kartında üst hesaptan devralınan yeşil doğrulama rozetiyle birlikte `MainName/Suffix` adı görünür.
+
+## Alt kimliği kaldırma
+
+Alt kimliği kaldırmanın iki yolu vardır. Ana hesaptan kaldırmak depozitoyu eksiksiz iade ederken, alt hesaptan reddetmek ana hesabın depozitosunu ceza olarak alt hesaba geçirir.
+
+### Ana hesaptan bir alt hesabı kaldırma ve depozitoyu geri alma
+
+Bir alt hesabın bağlantısını kesmek ve alt hesap depozitonuzu geri almak için ana hesap sahibi olarak bu bölümü kullanın.
+
+Önce **Accounts** sayfasında ana hesap kartı menüsünden **Sub accounts** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında ana hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Sub accounts** seçeneğine tıklayın.
+
+</Steps>
+
+![Ana hesap kartı menüsünü açın ve Sub accounts seçeneğine tıklayın](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+İkinci olarak alt hesabı listeden silin ve işlemi zincire gönderin.
+
+<Steps>
+
+1. Üstteki listede ilgili alt hesabı bulun ve listeden çıkarmak için sağındaki çöp kutusu simgesine tıklayın.
+2. En alttaki **Account password** alanına ana hesap parolasını girin (uzantı hesapları bu kutuyu göstermez).
+3. **Sign and send** düğmesine tıklayın. Blok onaylandığında pencere kapanır, alt hesaptan üst hesap adı kalkar ve depozito eksiksiz olarak ana hesabın transfer edilebilir bakiyesine döner.
+
+</Steps>
+
+![Alt hesap satırındaki çöp kutusu simgesine tıklayın, parolanızı girin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Alt hesaptan üst kimliği reddetme
+
+Birisi hesabınızı izniniz olmadan alt hesap olarak bağladıysa veya ana hesabın imzasına gerek kalmadan alt hesabın bağlantıyı kendi başına koparmasını istiyorsanız bu bölümü izleyin.
+
+Önce **Accounts** sayfasında alt hesap kartı menüsünden reddetme penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında alt hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Identity** altında bulunan **Reject the parent identity** seçeneğine tıklayın.
+
+</Steps>
+
+![Alt hesap kartı menüsünü açın ve Reject the parent identity seçeneğine tıklayın](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+İkinci olarak bağlantıyı reddetmek ve üst hesabın depozitosunu almak için onay penceresini imzalayın.
+
+<Steps>
+
+1. En alttaki **Account password** alanına alt hesap parolasını girin (uzantı hesapları bu kutuyu göstermez).
+2. Sağ alttaki kırmızı **Reject it** düğmesine tıklayın. Blok onaylandığında pencere kapanır ve alt hesap kartındaki üst kimlik etiketi silinir. Ana hesabın kilitlediği depozito ceza olarak doğrudan alt hesaba aktarılır.
+
+</Steps>
+
+![Alt hesap parolasını girin ve Reject it düğmesine tıklayın](../../../../assets/screenshots/wallet-identity-quit-sub.png)

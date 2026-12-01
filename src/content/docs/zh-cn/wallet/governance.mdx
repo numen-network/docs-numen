@@ -1,0 +1,559 @@
+---
+title: 治理与投票
+description: 理解赞成、反对、弃权与信念锁仓倍数，在网页钱包中单笔或批量投票、委托票权、按轨道逐类发起公投、认领国库拨款以及领回押金。
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+网页钱包仅作为操作平台，所提供信息简陋，完整链上数据请查阅[区块浏览器](https://explorer.numen-network.org/governance)。
+
+## 怎么给公投投票
+
+### 给单笔公投投票
+
+第一步，切到治理面板找到要投票的公投卡片。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。默认的 **Referenda** 页签下，每一张长条卡片代表一项正在进行的公投，显示公投编号、标题、拨款或调用内容，以及实时赞成率（Approval）与支持率（Support）。
+2. 在目标公投卡片左下角点击 **Vote** 打开投票窗口。
+
+</Steps>
+
+![点击顶部 Governance 并在目标公投卡片左下角点击 Vote](../../../../assets/screenshots/wallet-governance-board.png)
+
+第二步，在投票窗口里选择投票账户、票向、锁仓倍数与金额。
+
+<Steps>
+
+1. 在 **Voting as** 选择用来投票的账户。
+2. 在 **VOTE** 一栏选中 **Aye**（赞成）、**Nay**（反对）或 **Abstain**（弃权）。
+3. 在 **Conviction** 选择锁仓倍增系数（选 **Abstain** 时无此项）。
+4. 在 **Amount** 输入投入的 NUMN 数量（点 **MAX** 填入全部可投额度）。
+5. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+6. 点击 **Sign and send** 提交。若想撤回已投选票，可在对应公投卡片上点击 **Take back** 并签名。
+
+</Steps>
+
+![选择投票账户、票向、锁仓倍数与金额并点击 Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### 批量投票
+
+当链上同时有两项及以上正在进行的公投时，可用 **Batch vote** 在一次签名内完成多笔公投表决，同一笔金额投给所有公投只会锁定一次。
+
+第一步，进入 **Governance** 打开批量投票窗口。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Batch vote** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点击工具栏的 Batch vote](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+第二步，选定投票账户，逐行设置票向并填写统一倍数与金额。
+
+<Steps>
+
+1. 在 **Voting as** 选择用来投票的账户。
+2. 在公投列表中，把你要表态的公投右侧下拉框从 **Skip** 改为 **Aye**、**Nay** 或 **Abstain**（保持 **Skip** 的公投本次跳过不投）。
+3. 在左下角 **Conviction** 选择锁仓倍增系数（对该批选了 **Aye** 或 **Nay** 的公投生效）。
+4. 在右下角 **Amount** 输入每项公投投入的 NUMN 数量。
+5. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+6. 点击 **Sign and send** 一次性提交全部选票。
+
+</Steps>
+
+![选择投票账户、逐行选择票向、设置锁仓倍数与金额并点击 Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## 委托投票
+
+如果你想参与公投但是不想研究提案，可以将投票权委托给他人进行跟投。
+
+### 把票权委托给他人
+
+第一步，在 **Accounts** 页打开账户卡片菜单选择 **Delegate votes**。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击你的账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Delegate** 分组下点击 **Delegate votes**。
+
+</Steps>
+
+![打开账户卡片菜单并点击 Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+第二步，勾选轨道、选择受托人并提交委托。
+
+<Steps>
+
+1. 在 **Tracks** 框内勾选要委托的治理轨道，未委托的轨道不会跟投。
+2. 在 **Delegate to** 选择或粘贴受托人的 Numen 地址。
+3. 在 **Conviction** 选择锁仓倍增系数。
+4. 在 **Amount** 输入委托的票权数量。
+5. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+6. 点击 **Sign and send**。
+
+</Steps>
+
+![勾选治理轨道、填写受托人地址、设置倍数与金额并点击 Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### 收回票权委托
+
+第一步，从账户卡片菜单打开收回委托窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击你的账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Delegate** 分组下点击 **Take a delegation back**。
+
+</Steps>
+
+![打开账户卡片菜单并点击 Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+第二步，勾选要收回的轨道并签名提交。
+
+<Steps>
+
+1. 在 **TRACKS** 框内勾选要收回委托的治理轨道。
+2. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+3. 点击 **Sign and send**（收回后余额仍须走完原定倍数的锁仓天数，期满后再按[解锁已到期的投票锁仓](/zh-cn/wallet/governance/#解锁已到期的投票锁仓)释放）。
+
+</Steps>
+
+![勾选治理轨道、输入密码并点击 Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## 怎么发起治理公投
+
+只有持有[合格链上身份](/zh-cn/wallet/on-chain-identity/)的 Numen 账户才可以发起以下治理公投，请在发起前获取合格链上身份。
+
+<Aside type="caution">提交公投后还**不会**开始计票，14 天内必须有人在公投卡片上点击 **Place decision deposit** 缴足决策押金才会进入正式表决，逾期无人缴纳会自动超时作废。</Aside>
+
+### 发起国库拨款公投
+
+向国库申请单笔或分期项目资金时按本节操作。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击上方工具栏左侧的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，填写拨款标题、理由与收款明细并提交上链。
+
+<Steps>
+
+1. **Track** 保持默认的 **Spender**（钱包会根据申请总额自动匹配 `Small spender`、`Medium spender` 或 `Big spender` 轨道）。
+2. 在 **Title** 输入不超过 120 字符的申请标题。
+3. 在 **Description** 写明项目内容、交付里程碑与预算明细（正文存储在链上，锁定可退还的 5 NUMN 加每字节 0.01 NUMN 押金）。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 逐行填写收款人 **Address**、金额 **Amount** 与发放日期 **Release**（多期拨款点 **Add** 增加行，留空表示通过执行后立即可领。发放日期按今天起算的日历日期而非通过后顺延，公投表决最长 28 天，远期里程碑请留足余量）。
+6. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+7. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![保持 Spender 轨道、填写标题与正文、选择发起账户、填写收款明细并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+第三步，在新建的公投卡片上缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到刚发出的公投卡片，点击卡片底部的 **Place decision deposit** 并签名（可以由他人缴纳）。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起链上表决公投
+
+就网络路线、社区共识或治理规则发起不执行链上资金与权限变更的公开表决时，使用 **Wish for change** 轨道。其他任何需要在链上记录的投票表决都可以用此轨道。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Wish for change** 填写提案正文并提交。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Wish for change**。
+2. 在 **Title** 输入不超过 120 字符的表决标题。
+3. 在 **Description** 填写完整提案正文（该轨道还会将标题与正文写入链上备注调用，签发后该调用内的文本不可修改，提交前请核对无误）。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+6. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Wish for change 轨道、填写标题与正文、选择发起账户并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起添加身份注册商公投
+
+提议任命新的链上身份核验注册商（Registrar）时按本节操作。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Identity admin** 并指定新注册商账户。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Identity admin**。
+2. 在 **Title** 输入提案标题。
+3. 在 **Description** 写明候选注册商的核验方式、服务说明与收费计划。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. **Change** 下拉框保持 **Add a registrar**。
+6. 在 **Account** 选择或粘贴候选注册商的 Numen `nu…` 地址。
+7. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+8. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Identity admin、选择发起账户、选定 Add a registrar 与目标账户并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起移除身份注册商公投
+
+提议清退停运或失职的身份注册商时按本节操作。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Identity admin** 并选定待移除的注册商。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Identity admin**。
+2. 在 **Title** 输入提案标题。
+3. 在 **Description** 写明移除原因与事实依据。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 点击 **Change** 下拉框选择 **Remove a registrar**。
+6. 点击 **Registrar** 选择要移除的注册商编号与地址。
+7. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+8. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Identity admin、选择发起账户、选定 Remove a registrar 与目标注册商并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起添加用户名颁发机构公投
+
+提议授权某个账户按指定后缀（Suffix）及配额发放链上用户名时按本节操作。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Identity admin** 填写颁发机构地址、后缀与配额。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Identity admin**。
+2. 在 **Title** 输入提案标题。
+3. 在 **Description** 写明后缀用途与发放规则。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 点击 **Change** 下拉框选择 **Add a username authority**。
+6. 在 **Account** 选择或粘贴颁发机构的 Numen `nu…` 地址。
+7. 在 **Suffix** 输入不含点号的小写字母或数字后缀（界面右侧提示最大允许字符数）。
+8. 在 **Allocation** 输入允许该机构发放的用户名总数上限。
+9. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+10. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Identity admin、选择发起账户、填写颁发机构账户与后缀及配额并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起移除用户名颁发机构公投
+
+提议收回某个现有用户名颁发机构权限时按本节操作。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Identity admin** 并选定要收回的颁发机构。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Identity admin**。
+2. 在 **Title** 输入提案标题。
+3. 在 **Description** 写明收回原因。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 点击 **Change** 下拉框选择 **Remove a username authority**。
+6. 点击 **Authority** 下拉框选择要移除的后缀与机构地址。
+7. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+8. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Identity admin、选择发起账户、选定 Remove a username authority 与目标机构并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起取消公投
+
+当某项在投公投存在参数填错、重复提交或客观情况变化需要中止且不惩罚提案方时，使用 **Referendum canceller** 轨道（7 天快速表决期，通过后目标公投中止，其提交押金与决策押金均可退回）。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Referendum canceller** 并选定要取消的在投公投。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Referendum canceller**。
+2. 在 **Title** 输入取消提案标题。
+3. 在 **Description** 写明需要取消该公投的原因。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 点击 **Referendum** 下拉框选择要中止的在投公投编号与标题。
+6. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+7. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Referendum canceller 轨道、选择发起账户、选定目标公投并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的取消公投卡片，14 天内点击 **Place decision deposit** 锁定 1,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 发起斩杀违规公投
+
+当某项在投公投属于恶意欺诈、钓鱼或垃圾攻击时，使用 **Referendum killer** 轨道（通过后目标公投立即中止，且其提交押金与决策押金一并罚没入国库）。
+
+第一步，进入 **Governance** 点击 **Referendum**。
+
+<Steps>
+
+1. 点击钱包顶部导航栏的 **Governance**。
+2. 点击工具栏的 **Referendum** 按钮。
+
+</Steps>
+
+![点击顶部 Governance 并点工具栏的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切换到 **Referendum killer** 并选定要斩杀的违规公投。
+
+<Steps>
+
+1. 点击 **Track** 下拉框选择 **Referendum killer**。
+2. 在 **Title** 输入斩杀提案标题。
+3. 在 **Description** 列出该公投恶意违规的证据。
+4. 在 **Voting as** 选择持有合格链上身份的发起账户（提交押金与正文押金从该账户锁定）。
+5. 点击 **Referendum** 下拉框选择要斩杀的在投公投编号与标题。
+6. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+7. 点击 **Sign and send**（锁定 5 NUMN 提交押金）。
+
+</Steps>
+
+![选择 Referendum killer 轨道、选择发起账户、选定目标违规公投并点击 Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+第三步，缴纳决策押金启动计票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的斩杀公投卡片，14 天内点击 **Place decision deposit** 锁定 10,000 NUMN 决策押金启动表决。
+
+</Steps>
+
+![在新建的公投卡片底部点击 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## 国库拨款通过后怎么领款
+
+国库拨款公投通过后不会自动发放支出，需要有人手动触发，任何人都能发送交易来触发支出发放。超过 30 天不认领将会过期。
+
+<Steps>
+
+1. 在 **Governance** 页点击 **Approved spends** 页签。
+2. 在标有 `READY` 的拨款卡片左下角点击 **Pay out**（或点工具栏 **Claim every ready spend**）并签名，资金将会打入公投指定的收款人账户。
+
+</Steps>
+
+![切到 Approved spends 页签并点击拨款卡片左下角的 Pay out](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## 怎么解锁各种治理锁仓
+
+### 解锁已到期的投票锁仓
+
+公投结束或取消委托后，一旦锁仓天数届满，按以下步骤把锁定金额释放回可用余额。
+
+第一步，从账户卡片菜单打开释放投票锁窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击你的账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Account** 分组下点击 **Release vote locks**。
+
+</Steps>
+
+![打开账户卡片菜单并点击 Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+第二步，核对可释放金额并签名提交。
+
+<Steps>
+
+1. 在 **For** 确认或选择要释放投票锁的目标账户（也可替其他已到期账户代为触发释放）。
+2. 核对各轨道的锁仓明细以及下方即将释放回可用余额的汇总金额。
+3. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+4. 点击 **Sign and send**。
+
+</Steps>
+
+![确认目标账户、核对解锁金额、输入密码并点击 Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### 领回公投押金
+
+<Steps>
+
+1. 在 **Governance** 页点击 **Deposits to return** 页签。
+2. 点击工具栏的 **Return every deposit** 一次性退回全部可退押金（或点单张卡片上的 **Return it** / **Clear it**）。
+
+</Steps>
+
+![切到 Deposits to return 页签并点击工具栏的 Return every deposit](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **决策押金。** 无论公投通过、被否决、超时还是被取消均全额退回，仅在被 `Referendum killer` 斩杀时罚没。
+- **提交押金（5 NUMN）。** 公投通过或被取消时退回，被否决、超时未缴决策押金或被 `Referendum killer` 斩杀则不退。
+- **正文与调用原像押金（5 NUMN 加每字节 0.01 NUMN）。** 公投结算后清理即可退回。
+
+## FAQ
+
+### Aye（赞成）、Nay（反对）、Abstain（弃权）是什么意思
+
+每项公投必须同时跨过 **Approval（赞成率）** 和 **Support（支持率）** 两道门槛并持续走完确认期才会通过。赞成率看正反双方加权票数的比例，支持率看实际参与表决的本金占全网活跃发行量的比例。三种票向对两道门槛的作用如下。
+
+| 票向 | 对赞成率（Approval）的作用 | 对支持率（Support）的作用 | 适用场景 |
+| --- | --- | --- | --- |
+| **Aye（赞成）** | 增加赞成票重（金额乘以 Conviction 倍数），推高赞成率 | 增加支持率分子（按实际投入 NUMN 本金计算，不乘倍数） | 支持该公投通过 |
+| **Nay（反对）** | 增加反对票重（金额乘以 Conviction 倍数），拉低赞成率 | 不计入支持率分子，避免投反对票反而帮冷门提案凑够参与度 | 反对该公投通过 |
+| **Abstain（弃权）** | 不计入赞成也不计入反对，赞成率保持不变 | 增加支持率分子（按实际投入 NUMN 本金计算），无倍数且公投结束后不锁仓 | 支持该公投通过但不想参与赞成率争夺 |
+
+### Conviction 是什么意思
+
+**Conviction**（信念锁仓倍数）让你用公投结束后的锁仓时间换取更高的计票权重。承诺锁仓越久，同一笔 NUMN 在计算赞成率（Approval）时的票重就越大。
+
+| 选项 | 计票权重 | 公投结束后锁多久 |
+| --- | --- | --- |
+| `0.1x` | 0.1 倍 | 不锁仓 |
+| `1x` | 1 倍 | 7 天 |
+| `2x` | 2 倍 | 14 天 |
+| `3x` | 3 倍 | 28 天 |
+| `4x` | 4 倍 | 56 天 |
+| `5x` | 5 倍 | 112 天 |
+| `6x` | 6 倍 | 224 天 |
+
+- 倍数只放大 **Aye** 与 **Nay** 在赞成率（Approval）中的票重，支持率（Support）始终按实际投入的 NUMN 本金计算，选 **Abstain** 时无此选项。
+- 投票期间 NUMN 始终留在你自己的账户内，已经处于锁定状态的余额（如线性锁仓余额）同样可以用来投票。
+- 同一账户同时给多笔公投投票时，链上只按单笔最大票额锁定一次而非累加。
+- 锁仓天数从公投结束之日起算（若中途点 **Take back** 撤回 `1x` 及以上选票，则从撤票之时起算），期满后需手动执行一次[解锁已到期的投票锁仓](/zh-cn/wallet/governance/#解锁已到期的投票锁仓)将锁定余额转回可用状态。
+
+### 我的币会锁定多久
+
+公投进行期间，投票所用的币始终处于锁定状态。公投结束或撤票后，这笔币还会按你所选的 Conviction 倍数继续锁定对应天数。

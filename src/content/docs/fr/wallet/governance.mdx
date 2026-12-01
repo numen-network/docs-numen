@@ -1,0 +1,559 @@
+---
+title: Gouvernance et vote
+description: Comprendre les votes Aye, Nay, Abstain et les multiplicateurs de conviction, voter individuellement ou en lot, déléguer ses votes, ouvrir des référendums sur chaque voie, réclamer des dépenses de trésorerie et récupérer ses dépôts dans le portefeuille web.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Le portefeuille web se concentre sur la signature des actions de gouvernance et affiche des statistiques concises. Pour consulter l'historique complet sur la chaîne et les graphiques, rendez-vous sur l'[explorateur](https://explorer.numen-network.org/governance).
+
+## Comment voter sur les référendums
+
+### Voter sur un seul référendum
+
+Passez d'abord sur **Governance** et trouvez la carte du référendum sur lequel vous souhaitez voter.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure. Sous l'onglet par défaut **Referenda**, chaque grande carte représente un référendum actif avec son identifiant, son titre, la dépense ou l'appel demandé, ainsi que les indicateurs en direct **Approval** et **Support**.
+2. Cliquez sur **Vote** en bas à gauche de la carte du référendum.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Vote en bas à gauche d'une carte de référendum](../../../../assets/screenshots/wallet-governance-board.png)
+
+Choisissez ensuite votre compte de vote, le sens du vote, le multiplicateur de conviction et le montant.
+
+<Steps>
+
+1. Sélectionnez le compte qui exprime le vote dans **Voting as**.
+2. Choisissez **Aye**, **Nay** ou **Abstain** sous **VOTE**.
+3. Sélectionnez un multiplicateur de verrouillage dans **Conviction** (masqué lorsque **Abstain** est sélectionné).
+4. Saisissez la quantité de NUMN à engager dans le vote dans **Amount** (**MAX** remplit la totalité de votre solde utilisable pour voter).
+5. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+6. Cliquez sur **Sign and send**. Pour retirer un vote existant ultérieurement, cliquez sur **Take back** sur la carte de ce référendum et signez.
+
+</Steps>
+
+![Choisir Voting as, sélectionner Aye, Nay ou Abstain, définir Conviction et Amount, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Vote groupé
+
+Lorsque deux référendums ou plus sont en cours simultanément, **Batch vote** permet de voter sur plusieurs référendums en une seule signature, en ne verrouillant qu'une seule fois un montant commun de NUMN sur l'ensemble d'entre eux.
+
+Ouvrez d'abord **Governance** et cliquez sur **Batch vote**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Batch vote** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Batch vote dans la barre d'outils](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Sélectionnez ensuite votre compte de vote, définissez un choix sur chaque ligne et choisissez une conviction ainsi qu'un montant communs.
+
+<Steps>
+
+1. Sélectionnez le compte qui soumet le lot dans **Voting as**.
+2. Modifiez le menu déroulant à droite de chaque référendum sur lequel vous souhaitez voter en passant de **Skip** à **Aye**, **Nay** ou **Abstain** (les lignes laissées sur **Skip** ne reçoivent aucun vote).
+3. Choisissez un multiplicateur de verrouillage dans **Conviction** en bas à gauche (s'applique à tous les choix **Aye** et **Nay** de ce lot).
+4. Saisissez la quantité de NUMN à engager sur chaque référendum dans **Amount** en bas à droite.
+5. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+6. Cliquez sur **Sign and send** pour soumettre tous les votes en une fois.
+
+</Steps>
+
+![Choisir Voting as, définir le sens de vote par ligne, régler Conviction et Amount, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Déléguer ses votes
+
+Si vous souhaitez que votre solde soit représenté lors des référendums sans examiner chaque proposition vous-même, déléguez votre pouvoir de vote à un autre compte afin que vos votes suivent les siens.
+
+### Déléguer votre pouvoir de vote
+
+Ouvrez d'abord **Delegate votes** depuis le menu de votre carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte.
+2. Cliquez sur **Delegate votes** sous **Delegate**.
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et cliquer sur Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Cochez ensuite les voies, choisissez votre représentant et validez.
+
+<Steps>
+
+1. Cochez les voies de gouvernance que vous souhaitez déléguer dans **Tracks** (les voies non cochées ne suivent pas le délégataire).
+2. Sélectionnez ou collez l'adresse Numen de votre représentant dans **Delegate to**.
+3. Choisissez un multiplicateur de verrouillage dans **Conviction**.
+4. Saisissez la quantité de pouvoir de vote à déléguer dans **Amount**.
+5. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+6. Cliquez sur **Sign and send**.
+
+</Steps>
+
+![Cocher Tracks, choisir Delegate to, définir Conviction et Amount, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Retirer une délégation
+
+Ouvrez d'abord **Take a delegation back** depuis le menu de votre carte de compte.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte.
+2. Cliquez sur **Take a delegation back** sous **Delegate**.
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et cliquer sur Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Cochez ensuite les voies à reprendre et signez.
+
+<Steps>
+
+1. Cochez les voies de gouvernance que vous ne souhaitez plus déléguer dans **TRACKS**.
+2. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+3. Cliquez sur **Sign and send** (le solde reste soumis à la période de verrouillage de son multiplicateur de conviction initial et pourra être déverrouillé via [Déverrouiller les verrous de vote expirés](/fr/wallet/governance/#déverrouiller-les-verrous-de-vote-expirés) une fois expiré).
+
+</Steps>
+
+![Cocher les voies de gouvernance, saisir Account password et cliquer sur Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Comment ouvrir un référendum de gouvernance
+
+Seul un compte Numen disposant d'une [identité sur la chaîne qualifiée](/fr/wallet/on-chain-identity/) peut ouvrir les référendums de gouvernance ci-dessous. Vérifiez votre identité avant de commencer.
+
+<Aside type="caution">Soumettre un référendum **ne** lance pas encore le décompte des votes. Quelqu'un doit cliquer sur **Place decision deposit** sur la carte du référendum dans un délai de 14 jours pour démarrer la période de décision, faute de quoi la proposition expire automatiquement.</Aside>
+
+### Ouvrir un référendum de dépense de trésorerie
+
+Utilisez cette section pour demander un versement unique ou échelonné par jalons depuis la trésorerie.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** à gauche de la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Remplissez ensuite le titre, la présentation de la demande et le calendrier de versement, puis soumettez sur la chaîne.
+
+<Steps>
+
+1. Gardez **Track** sur la valeur par défaut **Spender** (le portefeuille sélectionne automatiquement `Small spender`, `Medium spender` ou `Big spender` selon le montant total demandé).
+2. Saisissez un titre de proposition de 120 caractères maximum dans **Title**.
+3. Rédigez le périmètre, les jalons et la répartition budgétaire dans **Description** (stocké sur la chaîne avec un dépôt remboursable de 5 NUMN plus 0,01 NUMN par octet).
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Remplissez **Address**, **Amount** et la date **Release** sur chaque ligne de versement. Cliquez sur **Add** pour ajouter des jalons supplémentaires, ou laissez **Release** vide afin que les fonds soient réclamables dès l'exécution. Les dates de déblocage sont des dates calendaires et non des délais à partir de l'approbation, et le vote peut durer jusqu'à 28 jours, prévoyez donc une marge suffisante pour les jalons futurs.
+6. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+7. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Garder Track sur Spender, remplir Title et Description, choisir Voting as, remplir les lignes de versement et cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Déposez enfin le dépôt de décision sur la nouvelle carte de référendum pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez votre nouvelle carte publiée sous **Referenda**, cliquez sur **Place decision deposit** en bas et signez (n'importe qui peut déposer ce montant).
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum de signalement sur la chaîne
+
+Utilisez **Wish for change** pour soumettre une feuille de route réseau, une prise de position communautaire ou une règle de gouvernance à un vote public contraignant sans déplacer de fonds ni modifier d'autorisations. Toute consultation générale destinée à figurer dans les registres de la chaîne relève de cette voie.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Wish for change**, rédigez le texte de la motion et validez.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Wish for change**.
+2. Saisissez un titre de 120 caractères maximum dans **Title**.
+3. Rédigez le texte complet de la proposition dans **Description**. Cette voie intègre le titre et le corps du texte dans un appel remark sur la chaîne qui ne peut plus être modifié une fois signé, relisez-vous donc attentivement avant de valider.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+6. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Wish for change, remplir Title et Description, choisir Voting as et cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez la nouvelle carte de référendum sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour ajouter un registraire d'identité
+
+Utilisez cette section pour proposer la nomination d'un nouveau registraire d'identité sur la chaîne.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Identity admin** et indiquez le compte du registraire candidat.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Identity admin**.
+2. Saisissez un titre de proposition dans **Title**.
+3. Décrivez le processus de vérification, les conditions de service et la grille tarifaire du registraire candidat dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Gardez **Change** sur **Add a registrar**.
+6. Sélectionnez ou collez l'adresse Numen `nu…` du registraire candidat dans **Account**.
+7. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+8. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Identity admin, choisir Voting as, garder Add a registrar, sélectionner Account et cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez la nouvelle carte de référendum sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour révoquer un registraire d'identité
+
+Utilisez cette section pour proposer le retrait d'un registraire d'identité inactif ou négligent.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Identity admin** et choisissez le registraire à révoquer.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Identity admin**.
+2. Saisissez un titre de proposition dans **Title**.
+3. Exposez les motifs et les preuves justifiant la révocation dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Cliquez sur **Change** et sélectionnez **Remove a registrar**.
+6. Cliquez sur **Registrar** et sélectionnez l'index ainsi que l'adresse du registraire à révoquer.
+7. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+8. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Identity admin, choisir Voting as, sélectionner Remove a registrar et le Registrar visé, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez la nouvelle carte de référendum sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour ajouter une autorité de noms d'utilisateur
+
+Utilisez cette section pour autoriser un compte à attribuer des noms d'utilisateur sur la chaîne sous un suffixe choisi et dans la limite d'un quota défini.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Identity admin** et renseignez l'adresse de l'autorité, le suffixe et le quota d'attribution.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Identity admin**.
+2. Saisissez un titre de proposition dans **Title**.
+3. Expliquez la vocation du suffixe et les règles d'attribution dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Cliquez sur **Change** et sélectionnez **Add a username authority**.
+6. Sélectionnez ou collez l'adresse Numen `nu…` de l'autorité dans **Account**.
+7. Saisissez un suffixe alphanumérique en minuscules sans point dans **Suffix** (le nombre maximal de caractères s'affiche à droite).
+8. Saisissez le nombre total de noms d'utilisateur que cette autorité pourra émettre dans **Allocation**.
+9. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+10. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Identity admin, choisir Voting as, remplir Account, Suffix et Allocation, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez la nouvelle carte de référendum sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour révoquer une autorité de noms d'utilisateur
+
+Utilisez cette section pour proposer la révocation d'une autorité de noms d'utilisateur existante.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Identity admin** et sélectionnez l'autorité à révoquer.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Identity admin**.
+2. Saisissez un titre de proposition dans **Title**.
+3. Indiquez la raison pour laquelle l'autorité est révoquée dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Cliquez sur **Change** et sélectionnez **Remove a username authority**.
+6. Cliquez sur **Authority** et choisissez le suffixe ainsi que l'adresse de l'autorité à supprimer.
+7. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+8. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Identity admin, choisir Voting as, sélectionner Remove a username authority et l'Authority visée, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez la nouvelle carte de référendum sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour annuler un référendum
+
+Utilisez **Referendum canceller** lorsqu'un référendum en cours comporte une erreur de paramètre, fait doublon avec une autre proposition ou n'est plus nécessaire et doit être interrompu sans pénaliser son auteur. Cette voie suit une période de décision de 7 jours et son adoption laisse les dépôts de soumission et de décision remboursables.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Referendum canceller** et sélectionnez le référendum en cours à annuler.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Referendum canceller**.
+2. Saisissez un titre d'annulation dans **Title**.
+3. Expliquez pourquoi ce référendum doit être annulé dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Cliquez sur **Referendum** et choisissez l'identifiant ainsi que le titre du référendum en cours à arrêter.
+6. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+7. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Referendum canceller, choisir Voting as, sélectionner le Referendum cible et cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez votre nouvelle carte de référendum d'annulation sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 1 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Ouvrir un référendum pour supprimer un référendum malveillant
+
+Utilisez **Referendum killer** lorsqu'un référendum actif relève de la fraude, de l'hameçonnage ou du spam. Son adoption arrête immédiatement le référendum ciblé et confisque ses dépôts de soumission et de décision au profit de la trésorerie.
+
+Ouvrez d'abord **Governance** et cliquez sur **Referendum**.
+
+<Steps>
+
+1. Cliquez sur **Governance** dans la barre de navigation supérieure.
+2. Cliquez sur **Referendum** dans la barre d'outils.
+
+</Steps>
+
+![Cliquer sur Governance dans l'en-tête puis sur Referendum dans la barre d'outils](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Passez ensuite sur **Referendum killer** et sélectionnez le référendum malveillant à supprimer.
+
+<Steps>
+
+1. Cliquez sur **Track** et sélectionnez **Referendum killer**.
+2. Saisissez un titre de motion de suppression dans **Title**.
+3. Présentez les preuves de l'abus dans **Description**.
+4. Sélectionnez votre compte proposant à l'identité vérifiée dans **Voting as** (qui porte les dépôts de soumission et de texte).
+5. Cliquez sur **Referendum** et choisissez l'identifiant ainsi que le titre du référendum en cours à supprimer.
+6. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+7. Cliquez sur **Sign and send** (verrouille un dépôt de soumission de 5 NUMN).
+
+</Steps>
+
+![Sélectionner Referendum killer, choisir Voting as, sélectionner le Referendum malveillant cible et cliquer sur Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Déposez enfin le dépôt de décision pour lancer le décompte des votes.
+
+<Steps>
+
+1. Trouvez votre nouvelle carte de référendum de suppression sous **Referenda** et cliquez sur **Place decision deposit** dans un délai de 14 jours pour verrouiller le dépôt de décision de 10 000 NUMN et démarrer le vote.
+
+</Steps>
+
+![Cliquer sur Place decision deposit en bas de la nouvelle carte de référendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Comment réclamer une dépense de trésorerie approuvée
+
+Les dépenses de trésorerie adoptées ne sont pas versées automatiquement. N'importe qui peut soumettre l'appel de versement, et les dépenses non réclamées au bout de 30 jours expirent.
+
+<Steps>
+
+1. Sur **Governance**, cliquez sur l'onglet **Approved spends**.
+2. Cliquez sur **Pay out** en bas à gauche d'une carte de dépense marquée `READY` (ou cliquez sur **Claim every ready spend** dans la barre d'outils) et signez pour envoyer les fonds au bénéficiaire désigné dans le référendum.
+
+</Steps>
+
+![Passer sur Approved spends et cliquer sur Pay out ou Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Comment déverrouiller les verrous de gouvernance
+
+### Déverrouiller les verrous de vote expirés
+
+Une fois qu'un référendum est terminé ou qu'une délégation prend fin et que les jours de verrouillage liés à la conviction sont écoulés, libérez le montant verrouillé pour le réintégrer à votre solde transférable.
+
+Ouvrez d'abord **Release vote locks** depuis le menu de votre carte de compte.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte.
+2. Cliquez sur **Release vote locks** sous **Account**.
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et cliquer sur Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Vérifiez ensuite le montant libérable et signez.
+
+<Steps>
+
+1. Confirmez ou choisissez le compte dont vous souhaitez libérer les verrous de vote dans **For** (vous pouvez également déclencher le déverrouillage de verrous expirés pour un autre compte).
+2. Vérifiez le détail des verrous par voie ainsi que le total retournant dans le solde transférable ci-dessous.
+3. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+4. Cliquez sur **Sign and send**.
+
+</Steps>
+
+![Confirmer le compte cible dans For, vérifier le total à déverrouiller, saisir le mot de passe et cliquer sur Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Récupérer les dépôts de référendum
+
+<Steps>
+
+1. Sur **Governance**, cliquez sur l'onglet **Deposits to return**.
+2. Cliquez sur **Return every deposit** dans la barre d'outils pour récupérer tous les dépôts remboursables en une seule fois (ou cliquez sur **Return it** ou **Clear it** sur une carte individuelle).
+
+</Steps>
+
+![Passer sur Deposits to return et cliquer sur Return every deposit dans la barre d'outils](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Dépôt de décision.** Remboursé intégralement que le référendum soit adopté, rejeté, expiré ou annulé, et confisqué uniquement s'il est supprimé via `Referendum killer`.
+- **Dépôt de soumission (5 NUMN).** Remboursé lorsqu'un référendum est adopté ou annulé, et conservé s'il est rejeté, expiré sans dépôt de décision ou supprimé via `Referendum killer`.
+- **Dépôts de texte et de préimage d'appel (5 NUMN plus 0,01 NUMN par octet).** Remboursés une fois effacés après la conclusion du référendum.
+
+## FAQ
+
+### Que signifient Aye, Nay et Abstain
+
+Chaque référendum doit franchir à la fois les seuils **Approval** et **Support** tout au long de sa période de confirmation pour être adopté. L'indicateur Approval mesure les votes Aye pondérés par la conviction face aux votes Nay, tandis que Support mesure le capital brut participant par rapport à l'émission active du réseau. Les trois choix de vote agissent différemment sur ces deux barres.
+
+| Choix | Effet sur Approval | Effet sur Support | Quand l'utiliser |
+| --- | --- | --- | --- |
+| **Aye** | Ajoute des votes Aye pondérés par la conviction (montant multiplié par Conviction) et augmente Approval | Ajoute le capital brut en NUMN (non multiplié) à Support | Soutenir le référendum |
+| **Nay** | Ajoute des votes Nay pondérés par la conviction (montant multiplié par Conviction) et réduit Approval | Exclu de Support afin que voter contre une proposition fragile ne l'aide jamais à atteindre le quorum | S'opposer au référendum |
+| **Abstain** | Exclu d'Aye comme de Nay, laissant Approval inchangé | Ajoute le capital brut en NUMN à Support, sans multiplicateur et sans aucun verrouillage après la clôture | Aider un référendum à franchir le seuil Support sans modifier Approval |
+
+### Que signifie Conviction
+
+**Conviction** échange une durée de verrouillage après la fin du référendum contre un poids de vote supérieur. Plus le verrouillage est long, plus un même solde de NUMN pèse lourd dans **Approval**.
+
+| Option | Poids du vote | Verrouillage après la fin du référendum |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Aucun verrouillage |
+| `1x` | 1x | 7 jours |
+| `2x` | 2x | 14 jours |
+| `3x` | 3x | 28 jours |
+| `4x` | 4x | 56 jours |
+| `5x` | 5x | 112 jours |
+| `6x` | 6x | 224 jours |
+
+- Les multiplicateurs n'amplifient le poids des votes **Aye** et **Nay** que dans **Approval**. **Support** comptabilise toujours le capital brut en NUMN, et **Abstain** ne comporte pas de sélecteur de conviction.
+- Les NUMN engagés dans un vote restent sur votre propre compte, et les soldes déjà verrouillés (comme les soldes en cours d'acquisition linéaire) peuvent également servir à voter.
+- Voter sur plusieurs référendums depuis un même compte ne verrouille que le montant du vote le plus élevé au lieu de les additionner.
+- Les jours de verrouillage sont décomptés à partir de la fin du référendum (ou à partir du moment où vous retirez un vote `1x` ou supérieur via **Take back**). Une fois le délai expiré, exécutez une fois [Déverrouiller les verrous de vote expirés](/fr/wallet/governance/#déverrouiller-les-verrous-de-vote-expirés) pour réintégrer le solde verrouillé dans votre solde transférable.
+
+### Combien de temps mes jetons restent-ils verrouillés
+
+Vos jetons restent verrouillés tant que le référendum est en cours. Une fois le référendum terminé ou votre vote retiré, ils demeurent verrouillés pendant la durée fixée par le multiplicateur de conviction que vous avez choisi.

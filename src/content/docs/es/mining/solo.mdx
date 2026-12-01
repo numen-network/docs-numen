@@ -1,0 +1,50 @@
+---
+title: Minería en solitario
+description: Mina NUMN por tu cuenta con tu propio rig y verifica la sincronización y las recompensas de bloque en los registros.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Preparar una dirección de cobro
+
+[Crea una cuenta de Numen en la billetera web](/es/wallet/create-an-account/) y haz clic en **Copy** en la tarjeta para copiar su dirección `nu…`, o [genera una cuenta fuera de línea con la CLI del nodo](/es/node/run-a-node/#creación-de-billetera-y-gestión-de-claves-por-cli). Guarda tu frase semilla de 12 palabras fuera de línea en un dispositivo personal y pasa únicamente la dirección pública `nu…` al parámetro `--miner`.
+
+## Iniciar el nodo
+
+Necesitas ejecutar un nodo para repartir tareas de minería, producir bloques y recibir las recompensas. Si prefieres conectarte a un pool de minería, el pool gestiona el nodo por ti y puedes omitir esta sección.
+
+[Descarga y descomprime un paquete publicado](/es/node/run-a-node/#descarga) o [compila el nodo desde el código fuente](/es/node/build-from-source/), y luego inicia `numen` con `--miner`. Para minar solo hace falta tu dirección pública de cobro `nu…`. Nunca guardes tu clave privada ni tu frase semilla en un rig de minería.
+
+```bash
+./numen --chain mainnet-raw.json --miner <TU_DIRECCION_NU>
+```
+
+<Aside type="caution">Las recompensas de bloque se envían a la dirección configurada con `--miner` en el nodo. El programa minero no puede redirigir los pagos, así que nunca apuntes tu rig a un nodo desconocido o estarás minando para otra persona.</Aside>
+
+| Parámetro | Función |
+| --- | --- |
+| `--miner <SS58>` | Configura la dirección de cobro de minería y activa el [RPC de minería](/es/developers/mining-rpc/) local |
+| `--node-miner` | Ejecuta el bucle integrado de escaneo por CPU en todos los núcleos |
+| `--node-miner <hilos>` | Limita la minería por CPU integrada al número de hilos indicado |
+
+`--node-miner` sirve únicamente para pruebas. Su tasa de hash es demasiado baja para minar en producción.
+
+## Iniciar el minero
+
+Consulta el manual de tu programa minero para ver los parámetros de arranque, o [explora los mineros compatibles con Numen](/es/start/resources/#mineros-destacados).
+
+## Verificar los registros
+
+Comprueba estos tres pasos en la salida de tu terminal tras el arranque.
+
+<Steps>
+
+1. Confirma al iniciar que `Miner` muestra tu dirección de cobro `nu…`.
+2. Espera a que termine la sincronización de bloques hasta que deje de aparecer `Syncing` y se impriman líneas `Idle` en la punta de la cadena. Los bloques minados antes de alcanzar la altura actual son huérfanos y no generan recompensa.
+3. Cada vez que tu rig encuentra un bloque válido, el registro imprime `Successfully mined block` seguido de `Imported #<altura>`, y la recompensa se acredita directamente en tu dirección de cobro.
+
+</Steps>
+
+![Verifica tu dirección de cobro de minería, el estado sincronizado Idle y las líneas de bloques minados en el registro](../../../../assets/screenshots/mining-node-logs.png)

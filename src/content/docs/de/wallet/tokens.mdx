@@ -1,0 +1,46 @@
+---
+title: Token
+description: Token-Verwaltung in der Web-Wallet.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ERC-20-Token auf Numen liegen unter EVM-`0x`-Adressen. Sowohl native Numen-`nu…`-Karten als auch verbundene EVM-Wallet-Karten besitzen eine `0x`-Adresse, sodass beide direkt in der Web-Wallet Token empfangen und senden können.
+
+## ERC-20-Token hinzufügen und anzeigen
+
+Klicken Sie zunächst unter **Accounts** unten auf einer beliebigen Kontokarte auf **Tokens**.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie unten rechts auf einer Kontokarte auf **Tokens**.
+
+</Steps>
+
+![Unten rechts auf einer Kontokarte auf Tokens klicken](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Klicken Sie als Nächstes oben rechts im Dialog auf **Manage tokens**.
+
+<Steps>
+
+1. Klicken Sie in **Token balances** oben rechts auf **Manage tokens**.
+
+</Steps>
+
+![In Token balances oben rechts auf Manage tokens klicken](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Suchen Sie abschließend nach dem Contract und aktivieren Sie dessen Schalter für die Anzeige.
+
+<Steps>
+
+1. Geben Sie in **Search** das Token-Symbol, den Namen oder die `0x`-Contract-Adresse ein.
+2. Legen Sie rechts in der Zeile des Tokens den Schalter um, um ihn zu aktivieren.
+3. Klicken Sie auf **Done**. Aktivierte Token werden auf allen Kontokarten im aktuellen Netzwerk angezeigt.
+
+</Steps>
+
+![Nach dem Token-Contract suchen, Schalter aktivieren und auf Done klicken](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Jeder kann einen Token-Contract mit identischem Namen und Symbol bereitstellen. Überprüfen Sie die Contract-Adresse zuerst im [Explorer](https://explorer.numen-network.org) und aktivieren Sie nur Contracts, denen Sie vertrauen.</Aside>

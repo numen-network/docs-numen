@@ -1,0 +1,71 @@
+---
+title: Proxies
+description: Grant and use on-chain proxies in the web wallet.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+An on-chain proxy lets a cold wallet hand scoped signing rights to an everyday hot key (up to 32 proxies per main account).
+
+## Grant on-chain proxy access from the main account
+
+First, open **Add proxy** from the main account card menu.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the main account card.
+2. Click **Add proxy** under **Delegate**.
+
+</Steps>
+
+![Open the main account card menu and click Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Second, pick the delegate hot account and permission scope.
+
+<Steps>
+
+1. Select or paste the delegate hot account's Numen address in **Proxy account**.
+2. Pick what the proxy is allowed to run in **Allowed to do**.
+3. Enter the main account password in **Account password**.
+4. Click **Sign and send**. The main account locks a refundable deposit of 5.37 NUMN for the first proxy plus 0.37 NUMN for each extra one. To revoke a proxy later and reclaim the deposit, open the main card's `⋮` menu and pick **Remove proxy**.
+
+</Steps>
+
+![Select Proxy account and Allowed to do, enter the main account password and click Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Add and use a proxied card on the delegate's wallet
+
+Once the main account grants the proxy on chain, add a proxied card in the wallet holding the delegate hot key.
+
+First, click **Proxied** in the toolbar.
+
+<Steps>
+
+1. On **Accounts** in the wallet holding the delegate hot key, click **Proxied** in the top toolbar.
+
+</Steps>
+
+![Click Proxied in the toolbar](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Second, pair the main account address with your local hot key.
+
+<Steps>
+
+1. Enter a card label in **Name**.
+2. Paste the main account's `nu…` address in **Acting for**.
+3. Pick the delegate hot key held in this wallet in **Acting through**.
+4. Click **Add**. Any action started on that card now signs with your hot key and executes on chain as the main account (calls outside the granted scope are rejected by the chain).
+
+</Steps>
+
+![Fill Name, Acting for and Acting through, then click Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Proxy permission scopes
+
+| Scope | Allowed calls |
+| --- | --- |
+| **Any, the whole account** | Every call, including transfers and smart contract calls |
+| **Everything but moving funds** | On-chain identity, validator seat, governance and unlocking matured vesting shares (blocks transfers, contract calls and new vesting grants) |
+| **Governance only** | Voting, delegating votes, referenda, treasury spends and bounties |

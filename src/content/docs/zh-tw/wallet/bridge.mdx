@@ -1,0 +1,50 @@
+---
+title: 跨鏈轉帳
+description: 在網頁錢包中透過 Hyperlane 將 NUMN 從 Numen 跨鏈到 Base，或從 Base 跨回 Numen。
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">暫不支援代幣跨鏈轉帳。</Aside>
+
+錢包頂部的 **Bridge** 分頁透過 Hyperlane 在 Numen 與 Base 之間（測試網錢包為 Numen Testnet 與 Base Sepolia 之間）雙向跨鏈 NUMN。跨出時在 Numen 鎖定原生 NUMN 並在 Base 鑄造 18 位小數的 ERC-20 NUMN，跨回時在 Base 銷毀代幣並在 Numen 解鎖原生 NUMN。
+
+## 開始之前
+
+- 解鎖瀏覽器中的 EVM 錢包擴充功能（如 MetaMask、Rabby 或 SubWallet）。所有跨鏈交易均由 EVM 錢包簽名。
+- 如果你的 NUMN 還在 Numen `nu…` 帳戶裡，先把它[轉到你 EVM 錢包的 `0x` 地址](/zh-tw/wallet/transfer/#向單個地址轉帳-numn)。
+- 從 Numen 跨往 Base 時，在付款 `0x` 地址多留一點 NUMN 支付跨鏈費與 Numen gas。從 Base 跨回 Numen 時，在同一 `0x` 地址準備少量 Base ETH 支付 Base gas 與跨鏈費。
+
+## 從 Numen 跨鏈到 Base
+
+<Steps>
+
+1. 點擊頂部導覽列的 **Bridge**，保持 **From** 為 **Numen**、**To** 為 **Base**（若尚未連線錢包，先在 **Signer** 選擇你的 EVM 錢包並點擊 **Connect**）。
+2. 在 **Recipient on Base** 填入你在 Base 上自己掌握私鑰的 `0x` 地址（點右側 **Self** 可直接填入當前付款 `0x` 地址）。
+3. 在 **Amount** 輸入跨鏈數量（點 **MAX** 自動填入扣除跨鏈費與預估 gas 後的最大可轉數量），並在下方核對到帳金額（**You receive**）、跨鏈費（**Bridge fee**）與總扣款（**Total debited**）。
+4. 點擊 **Bridge to Base**（若錢包當前不在 Numen 網路，先點 **Use Numen** 切換網路），在彈出的 EVM 錢包視窗確認簽名。
+
+</Steps>
+
+![點擊頂部 Bridge、填寫 Base 收款地址與金額並點擊 Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">嚴禁在 **Recipient on Base** 填寫交易所入金地址，也不要填寫由 Numen `nu…` 帳戶衍生出的 `0x` 地址。Numen 原生私鑰無法在 Base 鏈上簽名，錢包會主動攔截這類衍生地址以防資金鎖死。</Aside>
+
+等 Numen 區塊完成 GRANDPA 終局（約 1 分鐘），Hyperlane 中繼器會自動在 Base 鑄造 ERC-20 NUMN。
+
+點擊右側 **Route** 卡片裡的 **Add Base** 可把 Base 網路一鍵加進錢包，點 **Import Base NUMN** 可匯入代幣合約顯示餘額。
+
+## 從 Base 跨回 Numen
+
+<Steps>
+
+1. 點擊頂部導覽列的 **Bridge**，再點擊 **From** 與 **To** 中間的雙向切換按鈕（`⇄`），使 **From** 變為 **Base**、**To** 變為 **Numen**。
+2. 在 **Recipient on Numen** 填入收款用的 Numen `0x` 地址（點 **Self** 填自己的 EVM 地址，或貼上已啟用 Numen 帳戶的 `0x` 地址，切勿填 `nu…` 字串或交易所入金地址）。
+3. 在 **Amount** 輸入跨回數量。
+4. 如果 EVM 錢包當前不在 Base 網路，先點擊底部按鈕 **Use Base** 核准切換網路，隨後按鈕變為 **Bridge to Numen**，點擊並在錢包彈出視窗中確認簽名。Base 交易終局後，原生 NUMN 即解鎖到該 `0x` 地址名下。
+
+</Steps>
+
+![點擊雙向切換按鈕切到 Base 轉 Numen、填寫收款 0x 地址與數量並切換網路提交](../../../../assets/screenshots/wallet-bridge-reverse.png)

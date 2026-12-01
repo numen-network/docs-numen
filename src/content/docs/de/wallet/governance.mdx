@@ -1,0 +1,559 @@
+---
+title: Governance und Abstimmungen
+description: Aye, Nay, Abstain und Überzeugungsmultiplikatoren verstehen, Einzel- oder Sammelstimmen abgeben, Stimmrechte delegieren, Referenden auf allen Tracks einreichen, Treasury-Auszahlungen einfordern und Kautionen in der Web-Wallet zurückholen.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Die Web-Wallet konzentriert sich auf das Signieren von Governance-Aktionen und hält die Kennzahlen auf dem Bildschirm bewusst kompakt. Vollständige On-Chain-Aufzeichnungen und Diagramme finden Sie im [Explorer](https://explorer.numen-network.org/governance).
+
+## Über Referenden abstimmen
+
+### Über ein einzelnes Referendum abstimmen
+
+Wechseln Sie zunächst zu **Governance** und suchen Sie die Karte des Referendums, über das Sie abstimmen möchten.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**. Unter dem Standardreiter **Referenda** steht jede breite Karte für ein aktives Referendum mit ID, Titel, beantragter Auszahlung oder Aufruf sowie den aktuellen Werten für **Approval** und **Support**.
+2. Klicken Sie unten links auf der Referendumskarte auf **Vote**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und unten links auf einer Referendumskarte auf Vote klicken](../../../../assets/screenshots/wallet-governance-board.png)
+
+Wählen Sie als Nächstes Ihr Abstimmungskonto, die Stimmrichtung, den Überzeugungsmultiplikator und den Betrag.
+
+<Steps>
+
+1. Wählen Sie unter **Voting as** das Konto aus, das die Stimme abgibt.
+2. Wählen Sie unter **VOTE** die Option **Aye**, **Nay** oder **Abstain**.
+3. Wählen Sie unter **Conviction** einen Sperrmultiplikator (wird ausgeblendet, wenn **Abstain** gewählt ist).
+4. Geben Sie in **Amount** ein, wie viele NUMN Sie für die Stimme einsetzen möchten (**MAX** trägt Ihr gesamtes abstimmungsfähiges Guthaben ein).
+5. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+6. Klicken Sie auf **Sign and send**. Um eine abgegebene Stimme später zurückzuziehen, klicken Sie auf der betreffenden Referendumskarte auf **Take back** und signieren Sie.
+
+</Steps>
+
+![Voting as auswählen, Aye, Nay oder Abstain wählen, Conviction und Amount festlegen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Sammelabstimmung
+
+Wenn zwei oder mehr Referenden gleichzeitig laufen, geben Sie über **Batch vote** mit einer einzigen Signatur Stimmen für mehrere Referenden ab, wobei ein gemeinsamer NUMN-Betrag nur einmal über alle ausgewählten Referenden hinweg gesperrt wird.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Batch vote**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Batch vote**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Batch vote klicken](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Wählen Sie als Nächstes Ihr Abstimmungskonto, legen Sie für jede Zeile eine Stimmrichtung fest und bestimmen Sie einen gemeinsamen Multiplikator sowie den Betrag.
+
+<Steps>
+
+1. Wählen Sie unter **Voting as** das Konto aus, das die Sammelabstimmung abgibt.
+2. Ändern Sie rechts neben jedem Referendum, über das Sie abstimmen möchten, das Auswahlmenü von **Skip** auf **Aye**, **Nay** oder **Abstain** (Zeilen, die auf **Skip** bleiben, werden nicht mitabgestimmt).
+3. Wählen Sie unten links unter **Conviction** einen Sperrmultiplikator (gilt für jede Auswahl mit **Aye** und **Nay** in dieser Sammelabstimmung).
+4. Geben Sie unten rechts in **Amount** ein, wie viele NUMN Sie auf jedes Referendum setzen möchten.
+5. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+6. Klicken Sie auf **Sign and send**, um alle Stimmen auf einmal einzureichen.
+
+</Steps>
+
+![Voting as auswählen, Stimmrichtung pro Zeile festlegen, Conviction und Amount einstellen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Stimmrechte delegieren
+
+Wenn Ihr Guthaben in Referenden vertreten sein soll, ohne dass Sie jeden Vorschlag selbst prüfen müssen, delegieren Sie Ihre Stimmkraft an ein anderes Konto, sodass Ihre Stimmen dessen Abstimmungsverhalten folgen.
+
+### Eigene Stimmkraft delegieren
+
+Öffnen Sie zunächst unter **Accounts** über das Menü Ihrer Kontokarte den Bereich **Delegate votes**.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie oben rechts auf Ihrer Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Delegate** auf **Delegate votes**.
+
+</Steps>
+
+![Menü der Kontokarte öffnen und auf Delegate votes klicken](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Aktivieren Sie als Nächstes die gewünschten Tracks, wählen Sie Ihren Vertreter aus und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Aktivieren Sie unter **Tracks** die Governance-Tracks, die Sie delegieren möchten (nicht aktivierte Tracks folgen dem Vertreter nicht).
+2. Wählen Sie in **Delegate to** die Numen-Adresse Ihres Vertreters aus oder fügen Sie sie ein.
+3. Wählen Sie unter **Conviction** einen Sperrmultiplikator.
+4. Geben Sie in **Amount** ein, wie viel Stimmkraft Sie delegieren möchten.
+5. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+6. Klicken Sie auf **Sign and send**.
+
+</Steps>
+
+![Tracks aktivieren, Delegate to auswählen, Conviction und Amount festlegen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Delegation zurücknehmen
+
+Öffnen Sie zunächst über das Menü Ihrer Kontokarte den Bereich **Take a delegation back**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf Ihrer Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Delegate** auf **Take a delegation back**.
+
+</Steps>
+
+![Menü der Kontokarte öffnen und auf Take a delegation back klicken](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Wählen Sie als Nächstes die zurückzuholenden Tracks aus und signieren Sie.
+
+<Steps>
+
+1. Aktivieren Sie unter **TRACKS** die Governance-Tracks, deren Delegation Sie beenden möchten.
+2. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+3. Klicken Sie auf **Sign and send** (das Guthaben durchläuft weiterhin die Sperrfrist seines ursprünglichen Überzeugungsmultiplikators und lässt sich nach deren Ablauf über [Abgelaufene Abstimmungssperren freigeben](/de/wallet/governance/#abgelaufene-abstimmungssperren-freigeben) freigeben).
+
+</Steps>
+
+![Governance-Tracks auswählen, Account password eingeben und auf Sign and send klicken](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Governance-Referendum einreichen
+
+Nur ein Numen-Konto mit einer [qualifizierten On-Chain-Identität](/de/wallet/on-chain-identity/) kann die unten beschriebenen Governance-Referenden einreichen. Verifizieren Sie Ihre Identität, bevor Sie beginnen.
+
+<Aside type="caution">Das bloße Einreichen eines Referendums startet die Stimmenauszählung noch **nicht**. Innerhalb von 14 Tagen muss jemand auf der Referendumskarte auf **Place decision deposit** klicken, um die Entscheidungsphase zu starten, andernfalls läuft der Vorschlag automatisch ab.</Aside>
+
+### Treasury-Ausgabenreferendum einreichen
+
+Nutzen Sie diesen Abschnitt, um eine einmalige oder nach Meilensteinen aufgeteilte Auszahlung aus der Treasury zu beantragen.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie links in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Füllen Sie als Nächstes Titel, Antragsbegründung und Auszahlungsplan aus und senden Sie das Referendum auf die Chain.
+
+<Steps>
+
+1. Belassen Sie **Track** auf der Standardeinstellung **Spender** (die Wallet ordnet anhand der beantragten Gesamtsumme automatisch `Small spender`, `Medium spender` oder `Big spender` zu).
+2. Geben Sie in **Title** einen Vorschlagstitel mit bis zu 120 Zeichen ein.
+3. Beschreiben Sie in **Description** den Umfang, die Meilensteine und die Budgetaufteilung (wird auf der Chain gegen eine erstattungsfähige Kaution von 5 NUMN zuzüglich 0.01 NUMN pro Byte gespeichert).
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Tragen Sie in jeder Auszahlungszeile **Address**, **Amount** und das Freigabedatum unter **Release** ein. Klicken Sie für weitere Meilensteinzeilen auf **Add** oder lassen Sie **Release** leer, damit das Guthaben sofort nach der Ausführung eingefordert werden kann. Freigabedaten sind feste Kalenderdaten und keine Zeitabstände ab der Annahme. Da eine Abstimmung bis zu 28 Tage dauert, sollten Sie bei zukünftigen Meilensteinen entsprechend zeitlichen Puffer einplanen.
+6. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+7. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Track auf Spender belassen, Title und Description ausfüllen, Voting as auswählen, Auszahlungszeilen ausfüllen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Hinterlegen Sie abschließend auf der neuen Referendumskarte die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** Ihre neu veröffentlichte Karte, klicken Sie unten auf **Place decision deposit** und signieren Sie (jedes Konto kann diese Kaution hinterlegen).
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### On-Chain-Signalreferendum einreichen
+
+Nutzen Sie **Wish for change**, um eine Netzwerk-Roadmap, eine Position der Community oder eine Governance-Regel zur verbindlichen öffentlichen Abstimmung zu stellen, ohne Gelder zu bewegen oder Berechtigungen zu ändern. Jede allgemeine Abstimmung, die dauerhaft auf der Chain dokumentiert werden soll, gehört in diesen Track.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Wish for change**, verfassen Sie den Antragstext und senden Sie ihn ab.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Wish for change**.
+2. Geben Sie in **Title** einen Titel mit bis zu 120 Zeichen ein.
+3. Schreiben Sie den vollständigen Antragstext in **Description**. Dieser Track bettet Titel und Text in einen On-Chain-Remark-Aufruf ein, der nach dem Signieren nicht mehr bearbeitet werden kann. Prüfen Sie den Text daher vor dem Absenden sorgfältig.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+6. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Wish for change auswählen, Title und Description ausfüllen, Voting as wählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** die neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Hinzufügen eines Identitäts-Registrars einreichen
+
+Nutzen Sie diesen Abschnitt, um die Ernennung eines neuen On-Chain-Identitäts-Registrars vorzuschlagen.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Identity admin** und geben Sie das Konto des vorgeschlagenen Registrars an.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Identity admin**.
+2. Geben Sie in **Title** einen Vorschlagstitel ein.
+3. Beschreiben Sie in **Description** das Prüfverfahren, die Nutzungsbedingungen und die Gebührenordnung des vorgeschlagenen Registrars.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Belassen Sie **Change** auf **Add a registrar**.
+6. Wählen Sie in **Account** die Numen-`nu…`-Adresse des vorgeschlagenen Registrars aus oder fügen Sie sie ein.
+7. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+8. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Identity admin auswählen, Voting as wählen, Add a registrar belassen, Account auswählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** die neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Entfernen eines Identitäts-Registrars einreichen
+
+Nutzen Sie diesen Abschnitt, um die Abberufung eines inaktiven oder nachlässigen Identitäts-Registrars vorzuschlagen.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Identity admin** und wählen Sie den zu entfernenden Registrar aus.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Identity admin**.
+2. Geben Sie in **Title** einen Vorschlagstitel ein.
+3. Legen Sie in **Description** die Gründe und Nachweise für die Abberufung dar.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Klicken Sie auf **Change** und wählen Sie **Remove a registrar**.
+6. Klicken Sie auf **Registrar** und wählen Sie den Index sowie die Adresse des zu entfernenden Registrars aus.
+7. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+8. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Identity admin auswählen, Voting as wählen, Remove a registrar und Ziel-Registrar auswählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** die neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Hinzufügen einer Username-Authority einreichen
+
+Nutzen Sie diesen Abschnitt, um ein Konto zu berechtigen, On-Chain-Benutzernamen unter einem festgelegten Suffix und bis zu einer bestimmten Obergrenze zu vergeben.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Identity admin** und tragen Sie die Adresse der Authority, das Suffix und das Kontingent ein.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Identity admin**.
+2. Geben Sie in **Title** einen Vorschlagstitel ein.
+3. Erläutern Sie in **Description** den Zweck des Suffixes und die Vergaberegeln.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Klicken Sie auf **Change** und wählen Sie **Add a username authority**.
+6. Wählen Sie in **Account** die Numen-`nu…`-Adresse der Authority aus oder fügen Sie sie ein.
+7. Geben Sie in **Suffix** ein kleingeschriebenes alphanumerisches Suffix ohne Punkte ein (die maximale Zeichenanzahl wird rechts angezeigt).
+8. Geben Sie in **Allocation** die Gesamtzahl der Benutzernamen ein, die diese Authority vergeben darf.
+9. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+10. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Identity admin auswählen, Voting as wählen, Account, Suffix und Allocation ausfüllen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** die neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Entfernen einer Username-Authority einreichen
+
+Nutzen Sie diesen Abschnitt, um den Entzug der Berechtigung einer bestehenden Username-Authority vorzuschlagen.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Identity admin** und wählen Sie die zu widerrufende Authority aus.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Identity admin**.
+2. Geben Sie in **Title** einen Vorschlagstitel ein.
+3. Begründen Sie in **Description**, warum der Authority die Berechtigung entzogen werden soll.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Klicken Sie auf **Change** und wählen Sie **Remove a username authority**.
+6. Klicken Sie auf **Authority** und wählen Sie das Suffix sowie die Adresse der zu entfernenden Authority aus.
+7. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+8. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Identity admin auswählen, Voting as wählen, Remove a username authority und Ziel-Authority auswählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** die neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Abbrechen eines Referendums einreichen
+
+Nutzen Sie **Referendum canceller**, wenn ein laufendes Referendum einen Parameterfehler enthält, einen anderen Antrag doppelt abbildet oder nicht mehr benötigt wird und beendet werden soll, ohne den Antragsteller zu bestrafen. Dieser Track nutzt eine 7-tägige Entscheidungsphase, und bei Annahme bleiben sowohl die Einreichungs- als auch die Entscheidungskaution erstattungsfähig.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Referendum canceller** und wählen Sie das abzubrechende laufende Referendum aus.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Referendum canceller**.
+2. Geben Sie in **Title** einen Titel für den Abbruchantrag ein.
+3. Erläutern Sie in **Description**, warum das betreffende Referendum abgebrochen werden soll.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Klicken Sie auf **Referendum** und wählen Sie ID und Titel des laufenden Referendums aus, das gestoppt werden soll.
+6. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+7. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Referendum canceller auswählen, Voting as wählen, Ziel-Referendum auswählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** Ihre neue Abbruch-Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 1,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum zum Verwerfen eines böswilligen Referendums einreichen
+
+Nutzen Sie **Referendum killer**, wenn es sich bei einem aktiven Referendum um Betrug, Phishing oder Spam handelt. Wird dieser Antrag angenommen, stoppt das Ziel-Referendum sofort und sowohl dessen Einreichungs- als auch Entscheidungskaution werden zugunsten der Treasury eingezogen.
+
+Öffnen Sie zunächst **Governance** und klicken Sie auf **Referendum**.
+
+<Steps>
+
+1. Klicken Sie in der oberen Navigationsleiste auf **Governance**.
+2. Klicken Sie in der Werkzeugleiste auf **Referendum**.
+
+</Steps>
+
+![In der Kopfzeile auf Governance und in der Werkzeugleiste auf Referendum klicken](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Wechseln Sie als Nächstes zu **Referendum killer** und wählen Sie das böswillige Referendum aus, das verworfen werden soll.
+
+<Steps>
+
+1. Klicken Sie auf **Track** und wählen Sie **Referendum killer**.
+2. Geben Sie in **Title** einen Titel für den Antrag ein.
+3. Legen Sie in **Description** die Belege für den Missbrauch dar.
+4. Wählen Sie unter **Voting as** Ihr identitätsverifiziertes Antragstellerkonto aus (dieses Konto hinterlegt die Einreichungs- und Textkaution).
+5. Klicken Sie auf **Referendum** und wählen Sie ID und Titel des laufenden Referendums aus, das verworfen werden soll.
+6. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+7. Klicken Sie auf **Sign and send** (sperrt eine Einreichungskaution von 5 NUMN).
+
+</Steps>
+
+![Referendum killer auswählen, Voting as wählen, böswilliges Ziel-Referendum auswählen und auf Sign and send klicken](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Hinterlegen Sie abschließend die Entscheidungskaution, um die Stimmenauszählung zu starten.
+
+<Steps>
+
+1. Suchen Sie unter **Referenda** Ihre neue Referendumskarte und klicken Sie innerhalb von 14 Tagen auf **Place decision deposit**, um die Entscheidungskaution von 10,000 NUMN zu sperren und die Abstimmung zu starten.
+
+</Steps>
+
+![Unten auf der neuen Referendumskarte auf Place decision deposit klicken](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Genehmigte Treasury-Auszahlung einfordern
+
+Angenommene Treasury-Ausgaben werden nicht automatisch ausgezahlt. Jedes Konto kann den Auszahlungsaufruf einreichen, und Auszahlungen, die nicht innerhalb von 30 Tagen eingefordert werden, verfallen.
+
+<Steps>
+
+1. Klicken Sie unter **Governance** auf den Reiter **Approved spends**.
+2. Klicken Sie unten links auf einer als `READY` markierten Auszahlungskarte auf **Pay out** (oder klicken Sie in der Werkzeugleiste auf **Claim every ready spend**) und signieren Sie, um das Guthaben an den im Referendum genannten Empfänger auszuzahlen.
+
+</Steps>
+
+![Zu Approved spends wechseln und auf Pay out oder Claim every ready spend klicken](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Governance-Sperren aufheben
+
+### Abgelaufene Abstimmungssperren freigeben
+
+Sobald ein Referendum abgeschlossen oder eine Delegation beendet ist und die Sperrtage des Überzeugungsmultiplikators abgelaufen sind, geben Sie den gesperrten Betrag wieder für Ihr frei übertragbares Guthaben frei.
+
+Öffnen Sie zunächst über das Menü Ihrer Kontokarte den Bereich **Release vote locks**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf Ihrer Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Account** auf **Release vote locks**.
+
+</Steps>
+
+![Menü der Kontokarte öffnen und auf Release vote locks klicken](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Prüfen Sie als Nächstes den freigebbaren Betrag und signieren Sie.
+
+<Steps>
+
+1. Bestätigen oder wählen Sie unter **For** das Konto, dessen Abstimmungssperren Sie freigeben möchten (Sie können abgelaufene Sperren auch für ein anderes Konto freischalten).
+2. Prüfen Sie darunter die Aufschlüsselung der Sperren nach Track sowie den Gesamtbetrag, der in das frei übertragbare Guthaben zurückkehrt.
+3. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+4. Klicken Sie auf **Sign and send**.
+
+</Steps>
+
+![Zielkonto unter For bestätigen, freigebbaren Gesamtbetrag prüfen, Passwort eingeben und auf Sign and send klicken](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Referendumskautionen zurückholen
+
+<Steps>
+
+1. Klicken Sie unter **Governance** auf den Reiter **Deposits to return**.
+2. Klicken Sie in der Werkzeugleiste auf **Return every deposit**, um alle erstattungsfähigen Kautionen auf einmal zurückzuholen (oder klicken Sie auf einer einzelnen Karte auf **Return it** beziehungsweise **Clear it**).
+
+</Steps>
+
+![Zu Deposits to return wechseln und in der Werkzeugleiste auf Return every deposit klicken](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Entscheidungskaution.** Wird unabhängig davon, ob das Referendum angenommen, abgelehnt, wegen Zeitüberschreitung beendet oder abgebrochen wird, vollständig erstattet und nur dann eingezogen, wenn das Referendum über `Referendum killer` verworfen wurde.
+- **Einreichungskaution (5 NUMN).** Wird erstattet, wenn ein Referendum angenommen oder abgebrochen wird, und einbehalten, wenn es abgelehnt wird, ohne Entscheidungskaution abläuft oder über `Referendum killer` verworfen wird.
+- **Text- und Call-Preimage-Kautionen (5 NUMN zuzüglich 0.01 NUMN pro Byte).** Werden erstattet, sobald sie nach Abschluss des Referendums gelöscht werden.
+
+## Häufig gestellte Fragen
+
+### Was bedeuten Aye, Nay und Abstain
+
+Jedes Referendum muss während seiner gesamten Bestätigungsphase sowohl die Schwelle für **Approval** (Zustimmung) als auch für **Support** (Beteiligung) überschreiten, um angenommen zu werden. Approval misst die mit dem Überzeugungsmultiplikator gewichteten Aye-Stimmen im Verhältnis zu den Nay-Stimmen, während Support das eingesetzte Grundkapital als Anteil am aktiven Umlaufbestand des Netzwerks misst. Die drei Stimmoptionen wirken sich unterschiedlich auf diese beiden Kennzahlen aus.
+
+| Option | Wirkung auf Approval | Wirkung auf Support | Wann verwenden |
+| --- | --- | --- | --- |
+| **Aye** | Fügt gewichtete Aye-Stimmen hinzu (Betrag mal Conviction) und erhöht Approval | Fügt den reinen NUMN-Grundbetrag (ohne Multiplikator) zu Support hinzu | Das Referendum unterstützen |
+| **Nay** | Fügt gewichtete Nay-Stimmen hinzu (Betrag mal Conviction) und senkt Approval | Zählt nicht für Support, damit eine Gegenstimme bei einem schwach unterstützten Antrag niemals hilft, das Quorum zu erreichen | Das Referendum ablehnen |
+| **Abstain** | Zählt weder zu Aye noch zu Nay und lässt Approval unverändert | Fügt den reinen NUMN-Grundbetrag zu Support hinzu, ohne Multiplikator und ohne Sperrfrist nach Abschluss | Einem Referendum helfen, die Support-Schwelle zu erreichen, ohne Approval zu verändern |
+
+### Was bedeutet Conviction
+
+**Conviction** tauscht eine Sperrfrist nach Ende des Referendums gegen ein höheres Stimmgewicht. Längere Sperrfristen verleihen demselben NUMN-Guthaben mehr Gewicht bei **Approval**.
+
+| Einstellung | Stimmgewicht | Sperrfrist nach Ende des Referendums |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Keine Sperre |
+| `1x` | 1x | 7 Tage |
+| `2x` | 2x | 14 Tage |
+| `3x` | 3x | 28 Tage |
+| `4x` | 4x | 56 Tage |
+| `5x` | 5x | 112 Tage |
+| `6x` | 6x | 224 Tage |
+
+- Multiplikatoren skalieren das Gewicht von **Aye** und **Nay** ausschließlich bei **Approval**. **Support** zählt immer den reinen NUMN-Grundbetrag, und bei **Abstain** gibt es keine Auswahl für Conviction.
+- Für Abstimmungen eingesetzte NUMN verbleiben auf Ihrem eigenen Konto, und bereits gesperrte Guthaben (wie etwa Vesting-Guthaben) können ebenfalls mitabstimmen.
+- Wenn Sie mit einem Konto über mehrere Referenden abstimmen, wird nicht die Summe aller Einsätze gesperrt, sondern nur der höchste einzelne Abstimmungsbetrag.
+- Die Sperrtage zählen ab dem Tag, an dem ein Referendum endet (oder ab dem Zeitpunkt, an dem Sie eine Stimme mit `1x` oder höher über **Take back** zurückziehen). Führen Sie nach Ablauf der Frist einmal [Abgelaufene Abstimmungssperren freigeben](/de/wallet/governance/#abgelaufene-abstimmungssperren-freigeben) aus, um das gesperrte Guthaben wieder in Ihr frei übertragbares Guthaben zu verschieben.
+
+### Wie lange sind meine Coins gesperrt
+
+Ihre Coins bleiben für die gesamte Laufzeit des Referendums gesperrt. Sobald das Referendum endet oder Sie Ihre Stimme zurückziehen, bleiben sie für die Dauer gesperrt, die durch den von Ihnen gewählten Conviction-Multiplikator festgelegt ist.

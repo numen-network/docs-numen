@@ -1,0 +1,71 @@
+---
+title: Liniowy vesting
+description: Twórz harmonogramy liniowego vestingu, odblokowuj zapadłe transze dla siebie lub odblokowuj środki w imieniu niezasilonego konta objętego vestingiem w portfelu internetowym.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Liniowy vesting blokuje NUMN na liniowej krzywej uwalniania blok po bloku, dzięki czemu zablokowanych monet nie można wydać przed czasem. Zapadłe transze pozostają oznaczone on-chain jako zablokowane i nie zwalniają się samoczynnie, dopóki ktoś nie wyśle transakcji odblokowującej.
+
+## Utworzenie harmonogramu liniowego vestingu
+
+Możesz utworzyć harmonogram liniowego vestingu, aby wysłać komuś monety odblokowujące się stopniowo w czasie, albo przypisać go do własnego adresu, aby zablokować czasowo własne saldo.
+
+<Aside type="caution">Po zapisaniu on-chain przydziału vestingu nie można anulować ani wycofać. Przed wysłaniem dokładnie sprawdź każde pole.</Aside>
+
+Najpierw otwórz **Vesting** na karcie konta wysyłającego.
+
+<Steps>
+
+1. Na stronie **Accounts** znajdź kartę wysyłającą środki i kliknij przycisk menu `⋮` w jej prawym górnym rogu.
+2. W menu kliknij **Vesting**.
+
+</Steps>
+
+![Otwórz menu karty konta wysyłającego i wybierz Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Następnie przełącz na kartę **Grant** oraz wpisz odbiorcę i liczbę dni uwalniania.
+
+<Steps>
+
+1. Kliknij kartę **Grant** w prawym górnym rogu okna.
+2. W polu **To** wybierz lub wklej adres Numen `nu…` albo adres EVM `0x` odbiorcy (wybranie własnego adresu blokuje własne saldo).
+3. W polu **Amount** wpisz łączną kwotę przydziału (minimum 1 NUMN, maksymalnie 28 aktywnych harmonogramów na jednego odbiorcę).
+4. W polu **Unlocks over** wpisz liczbę dni, przez które przydział ma się uwalniać.
+5. W polu **Starts at block** wpisz numer bloku początkowego (z przeszłości lub przyszłości) albo pozostaw pole puste, aby uwalnianie ruszyło w chwili zapisania transakcji on-chain.
+6. Na karcie podsumowania sprawdź dzienną stawkę uwalniania oraz numer bloku końcowego.
+7. Wpisz hasło w polu **Account password** i kliknij **Sign and send**.
+
+</Steps>
+
+![Przełącz na kartę Grant, uzupełnij odbiorcę, kwotę oraz dni uwalniania i wyślij](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Odblokowanie zapadłych transz
+
+Zapadłe transze możesz odblokować dla siebie lub w imieniu innego konta. Odblokowanie wysyła transakcję on-chain i pobiera opłatę sieciową. Jeśli konto objęte vestingiem ma zero dostępnych do przelewu NUMN, prześlij na nie niewielką kwotę NUMN na opłatę albo odblokuj środki w jego imieniu z innego zasilonego konta.
+
+Najpierw otwórz **Vesting** na karcie konta opłacającego transakcję (własnej karcie, gdy odblokowujesz środki dla siebie).
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij przycisk menu `⋮` w prawym górnym rogu karty opłacającej transakcję (własnej karty, gdy odblokowujesz dla siebie).
+2. W menu kliknij **Vesting**.
+
+</Steps>
+
+![Otwórz menu karty opłacającej lub objętej vestingiem i wybierz Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Następnie sprawdź kwotę możliwą do odblokowania i wyślij transakcję.
+
+<Steps>
+
+1. Pozostaw przełącznik w prawym górnym rogu na **Unlock**, kliknij **For** i wybierz lub wklej adres `nu…` konta objętego vestingiem, które chcesz odblokować (domyślnie wybrane jest konto bieżącej karty).
+2. Sprawdź pozycję **Unlockable**, aby upewnić się, że zapadła kwota jest większa od zera.
+3. W przypadku lokalnych kont przeglądarkowych wpisz hasło w polu **Account password** (konta z rozszerzeń pomijają to pole).
+4. Kliknij **Sign and send**. Po zatwierdzeniu bloku kwota z pozycji **Unlockable** trafi bezpośrednio do salda dostępnego do przelewu na koncie objętym vestingiem.
+
+</Steps>
+
+![Wskaż konto objęte vestingiem w polu For, sprawdź Unlockable i podpisz](../../../../assets/screenshots/wallet-vesting-other.png)

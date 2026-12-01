@@ -1,0 +1,50 @@
+---
+title: Kopanie solo
+description: Kop NUMN samodzielnie na własnej koparce oraz weryfikuj synchronizację i nagrody za bloki w logach.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Przygotowanie adresu wypłat
+
+[Utwórz konto Numen w portfelu webowym](/pl/wallet/create-an-account/) i kliknij **Copy** na karcie konta, aby skopiować jego adres `nu…`, albo [wygeneruj konto offline za pomocą CLI węzła](/pl/node/run-a-node/#tworzenie-portfela-i-narzędzia-kluczy-w-cli). Przechowuj swoją 12-słowną frazę mnemoniczną offline na prywatnym urządzeniu, a do flagi `--miner` przekazuj wyłącznie publiczny adres `nu…`.
+
+## Uruchomienie węzła
+
+Uruchom węzeł, aby przydzielał zadania wydobywcze, tworzył bloki i przypisywał nagrody za bloki. Jeśli zamiast tego łączysz się z pulą wydobywczą, pula sama utrzymuje węzeł i możesz pominąć tę część.
+
+[Pobierz i rozpakuj archiwum z wydaniem](/pl/node/run-a-node/#pobieranie) lub [zbuduj węzeł ze źródeł](/pl/node/build-from-source/), a następnie uruchom `numen` z flagą `--miner`. Kopanie wymaga wyłącznie Twojego publicznego adresu wypłat `nu…`. Nigdy nie umieszczaj klucza prywatnego ani frazy mnemonicznej na koparce.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Nagrody za bloki trafiają na adres ustawiony we fladze `--miner` na węźle. Program koparki nie może przekierować wypłat, dlatego nigdy nie kieruj swojej koparki na niezaufany węzeł, bo będziesz kopać dla kogoś innego.</Aside>
+
+| Flaga | Rola |
+| --- | --- |
+| `--miner <SS58>` | Ustawia adres wypłat z kopania i włącza lokalne [RPC wydobywcze](/pl/developers/mining-rpc/) |
+| `--node-miner` | Uruchamia wbudowaną pętlę skanowania CPU na wszystkich rdzeniach |
+| `--node-miner <threads>` | Ogranicza wbudowane kopanie CPU do podanej liczby wątków |
+
+Flaga `--node-miner` służy wyłącznie do testów. Jej hashrate jest zbyt niski do realnego kopania w sieci.
+
+## Uruchomienie koparki
+
+Sprawdź instrukcję swojej koparki pod kątem flag startowych lub [przejrzyj koparki obsługujące Numen](/pl/start/resources/#wybrane-koparki).
+
+## Sprawdzanie logów
+
+Po uruchomieniu zweryfikuj te trzy kroki w wyjściu terminala.
+
+<Steps>
+
+1. Sprawdź przy starcie, czy `Miner` wypisuje Twój adres wypłat `nu…`.
+2. Poczekaj na zakończenie synchronizacji bloków, aż wpisy `Syncing` ustaną i na czubku łańcucha pojawią się linie `Idle`. Bloki wykopane przed dogonieniem sieci to bloki osierocone (orphan) i nie dają żadnej nagrody.
+3. Za każdym razem, gdy Twoja koparka znajdzie prawidłowy blok, w logu pojawi się `Successfully mined block`, a zaraz po nim `Imported #<height>`, natomiast nagroda trafi prosto na Twój adres wypłat.
+
+</Steps>
+
+![Sprawdź adres wypłat górnika, zsynchronizowany stan Idle oraz linie wykopanego bloku w logu](../../../../assets/screenshots/mining-node-logs.png)

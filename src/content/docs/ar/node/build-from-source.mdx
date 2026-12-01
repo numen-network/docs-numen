@@ -1,0 +1,253 @@
+---
+title: البناء من المصدر
+description: ترجمة الملف التنفيذي numen باستخدام Rust على أنظمة Linux أو macOS أو Windows.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+يستغرق البناء ما بين 20 و60 دقيقة ويتطلب ذاكرة عشوائية بحجم 6 GB ومساحة قرص بحجم 12 GB.
+
+## تثبيت اعتمادات البناء
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+تتطلب معالجات Apple silicon تثبيت Rosetta 2 لتشغيل أداة `protoc`، ويمكن تثبيتها عبر الأمر `softwareupdate --install-rosetta`. أما عملية البناء نفسها فتتم بشكل أصلي للمعالج.
+
+</TabItem>
+<TabItem label="Windows">
+
+ثبّت [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) مع اختيار حزمة Desktop development with C++. بعد ذلك ثبّت Git وLLVM و`protoc` وStrawberry Perl في PowerShell باستخدام `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+افتح نافذة PowerShell جديدة حتى تصبح أوامر `git` و`protoc` متاحة ضمن المسار `PATH`. عطّل تحويل نهاية الأسطر CRLF وفحص مسارات NTFS في Git قبل استنساخ المستودع.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+يمكنك أيضاً استخدام بيئة WSL2 واتباع خطوات Ubuntu / Debian.
+
+</TabItem>
+</Tabs>
+
+## تثبيت Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+افتح نافذة PowerShell جديدة حتى تصبح أوامر `rustup` و`cargo` ضمن المسار `PATH`، ثم أضف سلسلة الأدوات والهدف `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+يجب أن يظهر `wasm32v1-none` ضمن الأهداف المثبتة عند تشغيل `rustup show`. لا حاجة لتثبيت إصدار nightly.
+
+## البناء
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+ينتج الملف التنفيذي في المسار `target/release/numen`. شغّله بالطريقة نفسها المتبعة مع [الملف التنفيذي المنزّل](/ar/node/run-a-node/#التشغيل).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+ينتج الملف التنفيذي في المسار `target/release/numen`. شغّله بالطريقة نفسها المتبعة مع [الملف التنفيذي المنزّل](/ar/node/run-a-node/#التشغيل).
+
+</TabItem>
+<TabItem label="Windows">
+
+اضبط متغيرات بيئة البناء واستنسخ المستودع. يحتوي `polkadot-sdk` على مجلد باسم `aux` وهو اسم محجوز في نظام Windows، لذا تخطَّ مسار الاختبار هذا عند الجلب الأول قبل بدء البناء.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+ينتج الملف التنفيذي في المسار `target\release\numen.exe`. شغّله بالطريقة نفسها المتبعة مع [الملف التنفيذي المنزّل](/ar/node/run-a-node/#التشغيل).
+
+</TabItem>
+</Tabs>
+
+## إعادة إنتاج ملف الإصدار الرسمي
+
+تُبنى الملفات التنفيذية المنشورة باستخدام ملف الإعداد `production` (تحسين ربط كامل fat LTO مع وحدة توليد شيفرة واحدة) ومع تفعيل الميزة `metadata-hash`. تدمج هذه الميزة تجزئة البيانات الوصفية لبيئة التشغيل داخل ملف WASM للتحقق عبر محافظ الأجهزة. توقع أن تستغرق العملية أكثر من ساعة عند البناء بدون ذاكرة تخزين مؤقت سابقة.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+ينتج الملف التنفيذي في المسار `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+ينتج الملف التنفيذي في المسار `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+نفّذ هذا الأمر في نافذة PowerShell نفسها التي تحتوي على متغيرات البيئة والاعتمادات التي جُلبت في الخطوة السابقة.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+ينتج الملف التنفيذي في المسار `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## بناء eth-rpc
+
+إذا كانت عقدتك ستقدم خدمة Ethereum JSON-RPC، فابنِ `eth-rpc` من نفس التزام Polkadot SDK المثبت في الملف `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+ينتج الملف التنفيذي في المسار `target/eth-rpc/bin/eth-rpc`. اقرنه مع `numen` كما هو موضح في صفحة [تشغيل عقدة](/ar/node/run-a-node/#تقديم-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+ينتج الملف التنفيذي في المسار `target/eth-rpc/bin/eth-rpc`. اقرنه مع `numen` كما هو موضح في صفحة [تشغيل عقدة](/ar/node/run-a-node/#تقديم-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+شغّل السكربت عبر Git Bash من نافذة PowerShell نفسها.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+ينتج الملف التنفيذي في المسار `target\eth-rpc\bin\eth-rpc.exe`. اقرنه مع `numen` كما هو موضح في صفحة [تشغيل عقدة](/ar/node/run-a-node/#تقديم-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,731 @@
+---
+title: تشغيل عقدة
+description: مزامنة سلسلة Numen من ملف ثنائي جاهز وإقران eth-rpc وتشغيلهما كخدمتين في الخلفية.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+تتولى عقدة Numen مزامنة السلسلة وتقديم واجهة RPC محلية وترحيل الكتل إلى الأقران دون الحاجة إلى حساب أو رهن أو تسجيل.
+
+## المتطلبات
+
+| الفئة | المعالج | الذاكرة العشوائية | القرص |
+| --- | --- | --- | --- |
+| الحد الأدنى | نواة واحدة | 1 GB | 5 GB |
+| الموصى به | 4 أنوية | 4 GB | 20 GB |
+
+افتح منفذ TCP رقم 30333 في جدار الحماية ليتمكن الأقران من الاتصال بك. اسمح بحركة UDP الواردة والصادرة على المنفذ 123 ليبقي بروتوكول NTP ساعة النظام دقيقة. ترفض بيئة التشغيل أي كتلة ينحرف طابعها الزمني بأكثر من ثانيتين عن ساعتك، وأي انحراف في الساعة يعزل عقدتك على تفرع منفصل خاص بها.
+
+## التنزيل
+
+نزّل الأرشيف الخاص بنظام Linux `x86_64` أو macOS `arm64` أو Windows `x86_64` من [صفحة الإصدارات](https://github.com/numen-network/numen/releases)، أو [ابنِ من المصدر](/ar/node/build-from-source/) على المنصات الأخرى. يحتوي كل أرشيف على الملف الثنائي للعقدة وأداة `eth-rpc` وملف `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+فك ضغط الأرشيف وامسح سمة العزل التي يضيفها المتصفح ليسمح Gatekeeper بتشغيل الملفات الثنائية غير الموقعة.
+
+</TabItem>
+<TabItem label="Windows">
+
+ثبّت حزمة [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) أولاً، ثم فك ضغط الأرشيف.
+
+</TabItem>
+</Tabs>
+
+## التشغيل
+
+تستمع واجهة RPC افتراضياً على العنوان `ws://127.0.0.1:9944`. مرر الخيار `--base-path <dir>` لاختيار مجلد بيانات مخصص.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+ابدأ مزامنة الشبكة الرئيسية بالإعدادات الافتراضية. تُحفظ بيانات السلسلة في المسار `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+أضف `--state-pruning archive` للاحتفاظ بالحالة التاريخية الكاملة من أجل [مستكشف الكتل](https://github.com/numen-network/explorer) أو استعلامات EVM التاريخية.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+نزّل ملف [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) في المجلد نفسه ومرره إلى الخيار `--chain` لمزامنة شبكة الاختبار بدلاً من ذلك.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+ابدأ مزامنة الشبكة الرئيسية بالإعدادات الافتراضية. تُحفظ بيانات السلسلة في المسار `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+أضف `--state-pruning archive` للاحتفاظ بالحالة التاريخية الكاملة من أجل [مستكشف الكتل](https://github.com/numen-network/explorer) أو استعلامات EVM التاريخية.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+نزّل ملف [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) في المجلد نفسه ومرره إلى الخيار `--chain` لمزامنة شبكة الاختبار بدلاً من ذلك.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+ابدأ مزامنة الشبكة الرئيسية بالإعدادات الافتراضية. تُحفظ بيانات السلسلة في المسار `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+أضف `--state-pruning archive` للاحتفاظ بالحالة التاريخية الكاملة من أجل [مستكشف الكتل](https://github.com/numen-network/explorer) أو استعلامات EVM التاريخية.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+نزّل ملف [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) في المجلد نفسه ومرره إلى الخيار `--chain` لمزامنة شبكة الاختبار بدلاً من ذلك.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## تقديم Ethereum JSON-RPC
+
+أقرن العقدة بأداة `eth-rpc` من أرشيف الإصدار نفسه لتقديم دوال `eth_*` و`net_*` و`web3_*`. شغّل العقدة في نافذة طرفية أولى مع الخيارين `--state-pruning archive` و`--eth-rpc`، ثم افتح نافذة طرفية ثانية ووجّه `eth-rpc` إلى منفذ WebSocket الخاص بالعقدة.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+وجّه أدوات Ethereum إلى `http://127.0.0.1:9944` للوصول إلى السجل الكامل للكتل، أو إلى `http://127.0.0.1:8545` للاتصال بخدمة `eth-rpc` مباشرة. احرص دائماً على ترقية الملف الثنائي للعقدة وأداة `eth-rpc` معاً من الإصدار نفسه.
+
+## التشغيل كخدمة في الخلفية
+
+سجّل العقدة وأداة `eth-rpc` كخدمتين في الخلفية لتعملا تلقائياً عند إقلاع النظام وتعيدا التشغيل عند التوقف المفاجئ.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+ضع الملفات `numen` و`eth-rpc` و`mainnet-raw.json` في المسار `/numen`، ثم احفظ ملف `/etc/systemd/system/numen.service` (احذف `--state-pruning archive` و`--eth-rpc` إذا لم تكن بحاجة إلى واجهة Ethereum RPC).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+إذا كنت تقدم واجهة Ethereum RPC، فاحفظ أيضاً ملف `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+فعّل الخدمتين وتابع السجلات.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+انسخ الملفات `numen` و`eth-rpc` و`mainnet-raw.json` إلى المسار `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+احفظ ملف `/Library/LaunchDaemons/org.numen.node.plist` (احذف الأسطر `--state-pruning` و`archive` و`--eth-rpc` و`http://127.0.0.1:8545` إذا لم تكن بحاجة إلى واجهة Ethereum RPC).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+إذا كنت تقدم واجهة Ethereum RPC، فاحفظ أيضاً ملف `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+اضبط صلاحيات ملفات plist وحمّل الخدمتين وتابع السجلات.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+افتح PowerShell بصلاحيات المسؤول، وانسخ `numen.exe` و`eth-rpc.exe` و`mainnet-raw.json` إلى المسار `C:\numen`، وثبّت أداة [NSSM](https://nssm.cc/) عبر `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+افتح نافذة PowerShell جديدة بصلاحيات المسؤول لتصبح أداة `nssm` متاحة في `PATH`، ثم سجّل خدمة `numen` (احذف سطري `--state-pruning archive` و`--eth-rpc` إذا لم تكن بحاجة إلى واجهة Ethereum RPC).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+إذا كنت تقدم واجهة Ethereum RPC، فسجّل أيضاً خدمة `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+شغّل الخدمتين وراقب سجل العقدة (مرر المسار `C:\numen\eth-rpc.log` بدلاً من ذلك لفحص سجل `eth-rpc`).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+تحقق من هذه المراحل الأربع في مخرجات السجل.
+
+<Steps>
+
+1. تأكد من أن `numen` يفتح خادم JSON-RPC على العنوان `127.0.0.1:9944`.
+2. راقب سطر `Syncing` وتقدم قيمة `best` نحو `target` مع استيراد الكتل.
+3. انتظر حتى تظهر أسطر `Idle` عند قمة السلسلة الحالية، مما يدل على اكتمال مزامنة عقدتك.
+4. تأكد من أن `eth-rpc` يفتح خادم JSON-RPC على العنوان `127.0.0.1:8545` (عند تشغيل `eth-rpc`).
+
+</Steps>
+
+![التحقق من منفذ العقدة 9944 وتقدم Syncing وحالة Idle المتزامنة ومنفذ eth-rpc رقم 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## ترقية الملفات الثنائية
+
+أوقف الخدمتين، واستبدل الملفين الثنائيين من أرشيف الإصدار الجديد، ثم شغّلهما مجدداً (تستمر بيانات السلسلة الحالية دون تغيير).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## إتاحة واجهة RPC عامة بأمان
+
+لا تكشف منفذ RPC المحلي الافتراضي للإنترنت مباشرة أبداً، إذ تشترك دوال الإدارة في المنفذ نفسه ما لم تُقيّد. مرر الخيارات `--rpc-external --rpc-methods safe --rpc-cors all` عند خدمة العملاء الخارجيين، وأضف `--rpc-rate-limit <calls-per-min>` و`--rpc-max-connections <n>`، وأنهِ اتصال TLS (`wss://`) أمام العقدة باستخدام Caddy أو Nginx.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## خيارات سطر الأوامر
+
+يندرج كل خيار تشغيل وأمر فرعي في `numen` ضمن إحدى المجموعات الإحدى عشرة أدناه. تبدأ الأقسام التي تضم خيارات مترابطة أو متعارضة بجدول يوضح التركيبات القياسية لها.
+
+### مواصفات السلسلة والدور ومسارات البيانات
+
+مرر مسار ملف JSON (`mainnet-raw.json` أو `testnet-raw.json`) إلى الخيار `--chain` للاتصال بالشبكات الحية. أما الاسمان المدمجان `mainnet` و`testnet` فيبنيان كتلة تكوين جديدة من الملف الثنائي الحالي ويعزلان العقدة على سلسلة خاصة فارغة بلا أي أقران.
+
+يمثل الخيار `--dev` اختصاراً لتشغيل عقدة تطوير محلية منفردة. وهو يفعّل تلقائياً الخيارات `--chain dev` و`--alice` (أي `--name Alice --validator` مع تحميل مفاتيح الجلسة الخاصة بالحساب Alice في مخزن المفاتيح) و`--rpc-cors all` و`--tmp` (ما لم يُحدد `--base-path`) و`--no-mdns` و`--discover-local` و`--allow-private-ip`.
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--chain <SPEC>` | مطلوب (إلا مع `--dev`) | مسار ملف JSON لمواصفات السلسلة، أو إعداد تطوير مدمج (`dev` أو `local` أو `integration`). مرر دائماً `mainnet-raw.json` أو `testnet-raw.json` للشبكات الحية، ولا تستخدم الاسمين المدمجين `mainnet` أو `testnet` أبداً |
+| `--dev` | معطل | تشغيل إعداد سلسلة تطوير محلية بعقدة واحدة |
+| `-d, --base-path <PATH>` | مجلد بيانات النظام | مجلد جذر مخصص لقاعدة بيانات السلسلة ومفتاح الشبكة ومخزن المفاتيح |
+| `--tmp` | معطل (يُفعّل تلقائياً مع `--dev` دون `--base-path`) | استخدام مجلد مؤقت عشوائي ومسح قاعدة البيانات ومفتاح الشبكة ومخزن المفاتيح عند الخروج |
+| `--name <NAME>` | اسم عشوائي | اسم العقدة الظاهر للأقران ولخدمة القياس عن بعد، بحد أقصى 64 حرفاً |
+| `--validator` | معطل | التشغيل بدور `AUTHORITY` للتصويت على النهائية في GRANDPA، وتحويل مستمعي P2P الافتراضيين إلى TCP خام، وتفعيل عمال خارج السلسلة |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | معطل | اختصارات لمدققي التطوير. يكافئ كل منها `--name <Role> --validator` مع تحميل مفاتيح الجلسة لحساب الاختبار المقابل مسبقاً في مخزن المفاتيح |
+| `-h, --help` | بلا | طباعة المساعدة المختصرة (`-h`) أو الكاملة (`--help`) ثم الخروج |
+| `-V, --version` | بلا | طباعة إصدار الملف الثنائي ثم الخروج |
+
+### إنشاء المحفظة وأدوات المفاتيح عبر CLI
+
+ينشئ الأمر `numen key` الحسابات دون اتصال، ويفحص العناوين، ويكتب مفاتيح الجلسة في مخزن المفاتيح، ويدير مفاتيح هوية شبكة P2P دون تشغيل العقدة. يستخدم الملف الثنائي بادئة SS58 الافتراضية `14240`، لذا يطبع الأمر الفرعي `generate` عنوان `nu…` جاهزاً للاستخدام مباشرة. استخدمه على خادم بلا واجهة رسومية لإنشاء عنوان استلام مكافآت للخيار `--miner`. استورد الكلمات الاثنتي عشرة لاحقاً إلى محفظة الويب عبر [إنشاء حساب](/ar/wallet/create-an-account/) عندما ترغب في إرسال الأموال.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">يطبع الأمران `key generate` و`key inspect` البيانات السرية في الطرفية ولا يكتبان شيئاً على القرص حتى عند تمرير `--keystore-path`. احفظ نسخة احتياطية من عبارة الاسترداد دون اتصال قبل إغلاق النافذة. في كلا الأمرين يضيف الخيار `--password` عبارة مرور لاشتقاق BIP39 بالصيغة `seed///password` مما يغير عنوان `nu…` المشتق. إذا عينت كلمة مرور هنا، فألحق `///password` مباشرة بعد الكلمات الاثنتي عشرة عند الاستيراد عبر **From seed** في محفظة الويب، إذ يؤدي إغفالها إلى فتح عنوان آخر فارغ.</Aside>
+
+| الأمر الفرعي | الغرض |
+| --- | --- |
+| `key generate` | إنشاء حساب محفظة عشوائي دون اتصال وطباعة عبارة الاسترداد والبذرة الست عشرية والمفتاح العام وعنوان `nu…` |
+| `key inspect [URI]` | اشتقاق المفتاح العام وعنوان `nu…` من عبارة استرداد (مع مسار اختياري `//hard` أو `/soft` أو `///password`) أو بذرة ست عشرية أو عنوان `nu…` أو مفتاح عام أو مسار ملف. يطلب الإدخال تفاعلياً عند إغفال `[URI]` |
+| `key insert` | حفظ مفتاح سري في مخزن المفاتيح الخاص بالعقدة على القرص تحت نوع مفتاح جلسة محدد (الأمر الفرعي الوحيد ضمن `key` الذي يكتب في مخزن المفاتيح) |
+| `key generate-node-key` | توليد مفتاح شبكة P2P من نوع `ed25519` يحدد معرّف `PeerId` للعقدة. لا يحتفظ بأموال وليس حساب محفظة |
+| `key inspect-node-key` | قراءة مفتاح شبكة P2P وطباعة معرّف `PeerId` المقابل له |
+
+تظهر خيارات الأوامر الفرعية للأمر `numen key` في الجدول أدناه. يقبل الأمر `key insert` أيضاً الخيارات `--chain` و`--dev` و`--base-path` وخيارات السجلات لتحديد مجلد السلسلة.
+
+| الخيار | الأوامر الفرعية | القيمة الافتراضية | الغرض |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | عدد كلمات عبارة الاسترداد (12 أو 15 أو 18 أو 21 أو 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | منحنى التوقيع (مطلوب مع `insert`)، ويقبل `sr25519` أو `ed25519` أو `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | تنسيق المخرجات (`text` أو `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | تجاوز بادئة عنوان SS58 (مهمل وبلا أثر مع `inspect-node-key`) |
+| `--public` | `inspect` | معطل | التعامل مع `[URI]` كمفتاح عام ست عشري يبدأ بـ `0x…` بدلاً من عبارة سرية أو بذرة |
+| `--expect-public <KEY>` | `inspect` | معطل | التحقق من أن عبارة الاسترداد المجردة (دون مسارات اشتقاق) تطابق هذا المفتاح العام أو العنوان. يتعارض مع `--public` |
+| `--key-type <TYPE>` | `insert` | مطلوب | وسم مخزن المفاتيح المكون من أربعة أحرف مثل `gran` لبروتوكول GRANDPA أو `imon` لنبضات الاتصال |
+| `--suri <SURI>` | `insert` | إدخال تفاعلي | العبارة السرية أو البذرة الست عشرية أو مسار الملف المراد إدراجه |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | بلا | عبارة مرور تُمرر كوسيط أو تُقرأ من ملف أو تُطلب تفاعلياً وتُدمج في اشتقاق المفتاح (تغير المفتاح والعنوان الناتجين) |
+| `--keystore-path <PATH>` | `insert` | مخزن مفاتيح السلسلة | مجلد مخزن مفاتيح مخصص للأمر `insert` (الافتراضي هو `<chain-dir>/keystore`، ويتجاهله الأمران `generate` و`inspect`) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | التدفق القياسي | مسار ملف مفتاح عقدة P2P. عند عدم تمرير ملف أو مسار أساسي، يكتب التوليد المفتاح السري في stdout ومعرّف `PeerId` في stderr بينما يقرأ الفحص من stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | معطل | قراءة أو كتابة مفتاح عقدة P2P بصيغة 32 بايت خام (الافتراضي نص ست عشري) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | معطل | يُقرن مع `--chain <SPEC>` لكتابة مفتاح العقدة داخل المجلد الفرعي `network` لمجلد البيانات ذلك. يرفض الكتابة فوق مفتاح موجود مسبقاً |
+
+### تركيبات خيارات التعدين
+
+يتحكم الخياران `--miner` و`--node-miner` في بناء قوالب الكتل وواجهة RPC للتعدين الخارجي وخيوط المسح المعالجية داخل العملية. يؤدي تمرير `--node-miner` دون `--miner` إلى إيقاف بدء التشغيل مع رسالة خطأ.
+
+| الوضع | التركيبة | سلوك العقدة |
+| --- | --- | --- |
+| عقدة مزامنة عادية | بدون أي منهما | تكتفي بمزامنة الكتل وترحيلها. لا تبني قوالب كتل ولا تتيح دوال `mining_*` عبر RPC |
+| معدّن خارجي أو مجمع تعدين | `--miner <SS58>` | يدفع مكافآت الكتل إلى عنوان `nu…` المحدد ويتيح الدوال `mining_getTask` و`mining_subscribeTask` و`mining_submitSeal` لبرنامج `numen-miner` مع `0` خيوط مسح محلية |
+| تعدين مدمج بكامل أنوية المعالج | `--miner <SS58> --node-miner` | يشغّل خيوط مسح محلية على جميع أنوية المعالج المنطقية (يكافئ `--node-miner 0`) مع إبقاء دوال `mining_*` مفتوحة |
+| تعدين مدمج بعدد أنوية محدد | `--miner <SS58> --node-miner <N>` | يشغّل عدد `<N>` من خيوط المسح المحلية مع إبقاء دوال `mining_*` مفتوحة |
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--miner <SS58>` | معطل | تعيين عنوان مكافأة الكتلة بصيغة `nu…` SS58 وإتاحة واجهة JSON-RPC للتعدين الخارجي |
+| `--node-miner [<THREADS>]` | معطل | يتطلب `--miner`. يبدأ حلقة PoScan داخل العملية على جميع الأنوية (عند تمريره بلا قيمة أو بالقيمة `0`) أو على عدد `<THREADS>` من الأنوية |
+
+### تركيبات توجيه Ethereum RPC
+
+يربط الخيار `--eth-rpc` الدوال `eth_*` و`net_*` و`web3_*` و`eth_subscribe` مباشرة بمنفذ JSON-RPC الخاص بالعقدة (`9944` افتراضياً). ويؤدي إقرانه بوضع الأرشيف لتقليم الحالة إلى إتاحة سجل الكتل المبكر على المنفذ نفسه.
+
+| الوضع | التركيبة | نطاق الاستعلام |
+| --- | --- | --- |
+| الكتل الحديثة وكتل بيئة التشغيل الجديدة | `--eth-rpc http://127.0.0.1:8545` | يوجّه كل استدعاء Ethereum إلى خدمة `eth-rpc`. لا تتوفر الكتل السابقة للانتقال إلى `pallet-revive` |
+| السجل الكامل من التكوين حتى قمة السلسلة | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | يفهرس كتل Frontier السابقة للانتقال ويجيب عنها داخل العقدة، بينما يحيل الكتل والاشتراكات اللاحقة للانتقال إلى `eth-rpc`. تمنع زيادة `--runtime-cache-size` استنزاف ذاكرة التخزين المؤقت لبيئة التشغيل عبر الحقب التاريخية |
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | معطل | عنوان خادم `eth-rpc` الخلفي (`http://` أو `https://` أو `ws://` أو `wss://`) |
+
+### تركيبات تقليم الحالة وقاعدة البيانات والمزامنة
+
+يُثبّت وضع تقليم الحالة في قاعدة البيانات عند التشغيل الأول. لا يمكنك تبديل قاعدة بيانات قائمة بين الوضع المقلّم ووضع الأرشيف عند إعادة التشغيل (يمكن فقط تغيير نافذة الاحتفاظ الرقمية، ولا تؤدي زيادتها إلى استرجاع الكتل التي قُلّمت سابقاً). شغّل الأمر `purge-chain` قبل تبديل الوضع.
+
+| النمط | التركيبة | سلوك المزامنة والقرص |
+| --- | --- | --- |
+| عقدة كاملة مقلّمة افتراضية | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | تعيد تنفيذ كل كتلة وتحتفظ بالحالة لآخر 256 كتلة نهائية بالإضافة إلى أجسام الكتل المعتمدة. أقل استهلاك لمساحة القرص |
+| عقدة كاملة بمزامنة سريعة | `--state-pruning 256`<br />`--sync fast` | تتخطى التنفيذ التاريخي وتنزّل الحالة الحديثة مع براهين Merkle للحاق السريع بقمة السلسلة |
+| عقدة أرشيف كاملة | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | تحتفظ بجميع الحالات وأجسام الكتل منذ كتلة التكوين من أجل مستكشفات الكتل واستدعاءات EVM التاريخية وتصدير المجسمات ثلاثية الأبعاد. لا تسمح بوضعي المزامنة `fast` و`fast-unsafe` |
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | وضع الاحتفاظ بالحالة (`archive` لجميع الكتل، أو `archive-canonical` للكتل النهائية المعتمدة، أو `<N>` للاحتفاظ بعدد محدد من الكتل النهائية) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | وضع الاحتفاظ بأجسام الكتل وإثباتات النهائية (`archive` أو `archive-canonical` أو `<N>`) |
+| `--sync <MODE>` | `full` | وضع المزامنة (`full` لتنفيذ الكتل بالكامل، أو `fast` لتنزيل الحالة مع البراهين على العقد المقلّمة، أو `fast-unsafe` دون براهين). لا تضبط Numen مزود مزامنة warp، لذا يفشل الخيار `warp` عند بدء التشغيل |
+| `--database <DB>` | `rocksdb` | محرك التخزين (`rocksdb` أو `paritydb` أو `auto` الذي يبقي على قاعدة البيانات القائمة ويعتمد ParityDb للقواعد الجديدة. القيمة `paritydb-experimental` اسم بديل مهمل للقيمة `paritydb`) |
+| `--db-cache <MiB>` | `1024` | سقف ذاكرة التخزين المؤقت لقاعدة البيانات بالميبيبايت MiB (ينطبق على RocksDB) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | حجم ذاكرة التخزين المؤقت لشجرة الحالة بالبايت. مرر `0` لتعطيلها |
+| `--warm-up-trie-cache [<MODE>]` | معطل | تسخين ذاكرة التخزين المؤقت لشجرة الحالة بعد بدء التشغيل. يختار الخيار المجرد الوضع `non-blocking`، أو مرر `non-blocking` أو `blocking` (تجنب `blocking` في بيئة الإنتاج) |
+
+### واجهة JSON-RPC والإتاحة العامة وتحديد المعدل
+
+تستمع العقدة افتراضياً على المنفذ المحلي `9944` فقط مع تفعيل استدعاءات الإدارة. استخدم التركيبات أدناه لنقاط النهاية العامة أو الوكلاء العكسيين أو فصل منفذ الإدارة عن المنفذ العام.
+
+| الإعداد | التركيبة | الأثر |
+| --- | --- | --- |
+| واجهة RPC عامة آمنة | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | يربط جميع واجهات الشبكة، ويحجب دوال المفاتيح والإدارة غير الآمنة، ويقبل طلبات المتصفحات من أي مصدر |
+| حد المعدل حسب IP عبر الوكيل | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | يفرض سقف استدعاءات في الدقيقة خلف Caddy أو Nginx اعتماداً على ترويسات IP من الوكيل، مع استثناء الشبكات الفرعية الداخلية للمفهرسات |
+| فصل المنافذ | تكرار `--experimental-rpc-endpoint <KV>` | يبقي واجهة RPC المحلية غير المقيدة على منفذ، ويقدم نقطة نهاية آمنة محددة المعدل على منفذ آخر داخل العملية نفسها |
+
+يفتح المثال أدناه منفذ إدارة محلياً إلى جانب منفذ عام محدد المعدل في عملية واحدة. تتطلب كل سلسلة مفصولة بفواصل المفتاح `listen-addr=<ip:port>` وتقبل المفاتيح الاختيارية `methods` و`cors` و`max-connections` و`max-request-size` و`max-response-size` و`max-subscriptions-per-connection` و`max-buffer-capacity-per-connection` و`disable-batch-requests` و`max-batch-request-len` و`rate-limit` و`rate-limit-trust-proxy-headers` و`rate-limit-whitelisted-ips` و`optional` و`retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">قبل تفعيل `--rpc-rate-limit-trust-proxy-headers`، احمِ منفذ RPC الخاص بالعقدة بجدار الحماية بحيث لا يصل إليه سوى الوكيل العكسي المحلي، وإلا فسيتمكن المتصلون المباشرون من تزوير ترويستي `X-Forwarded-For` أو `X-Real-IP` لتجاوز حد المعدل وقوائم IP البيضاء.</Aside>
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | منفذ TCP لواجهة JSON-RPC عبر HTTP وWebSocket |
+| `--rpc-external` | معطل | الاستماع على جميع واجهات الشبكة وتسجيل تحذير أمني |
+| `--unsafe-rpc-external` | معطل | يماثل `--rpc-external` ولكن دون تسجيل التحذير |
+| `--rpc-methods <SET>` | `auto` | مجموعة الدوال المتاحة (`auto` يتيح الكل محلياً و`safe` خارجياً، أو اختر `safe` أو `unsafe`) |
+| `--rpc-cors <ORIGINS>` | المضيف المحلي | قائمة مصادر `Origin` المسموح بها (الافتراضي هو المضيف المحلي و`https://polkadot.js.org`، أو `all` مع `--dev`). مرر `all` لتخطي الفحص |
+| `--rpc-max-connections <N>` | `100` | الحد الأقصى لاتصالات RPC المتزامنة |
+| `--rpc-max-request-size <MB>` | `15` | الحد الأقصى لحجم حمولة طلب HTTP وWS بالميجابايت MB |
+| `--rpc-max-response-size <MB>` | `15` | الحد الأقصى لحجم حمولة استجابة HTTP وWS بالميجابايت MB (مشترك مع `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | الحد الأقصى للاشتراكات النشطة لكل اتصال |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | سقف الرسائل المتراكمة لكل اتصال قبل إيقاف القراءة مؤقتاً |
+| `--rpc-disable-batch-requests` | معطل | رفض مصفوفات الدفعات في JSON-RPC |
+| `--rpc-max-batch-request-len <N>` | غير محدود | الحد الأقصى لعدد الاستدعاءات داخل دفعة JSON-RPC واحدة |
+| `--rpc-rate-limit <N>` | معطل | الحد الأقصى للاستدعاءات في الدقيقة لكل اتصال |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | فارغ | نطاقات CIDR المستثناة من حد المعدل |
+| `--rpc-rate-limit-trust-proxy-headers` | معطل | الوثوق بترويسات التوجيه من الوكيل العكسي لتحديد IP العميل وفحص القائمة البيضاء |
+| `--experimental-rpc-endpoint <KV>...` | معطل | إعداد متعدد نقاط النهاية قابل للتكرار يحل محل خيارات المنفذ الواحد، راجع المفاتيح أعلاه |
+
+### شبكة P2P والاتصال بالأقران
+
+تعمل شبكة P2P افتراضياً على محرك `litep2p` عبر المنفذ `30333`. أقرن الخيارات أدناه لاتصال الأقران الحراس أو عبور NAT أو تقديم المعاملات عبر Bitswap.
+
+| الإعداد | التركيبة | الأثر |
+| --- | --- | --- |
+| أقران حراس أو اتصال خاص | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | يعطل اكتشاف الأقران عبر DHT ويزامن الكتل مع الأقران المحجوزين فقط (قد يظل المدققون يتصلون بمدققين آخرين) |
+| الإعلان عن عنوان عام خلف NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | يربط عنوان المقبس المحلي مع الإعلان عن عنوان Multiaddr الخارجي الذي ينبغي للأقران الاتصال به |
+| تقديم المعاملات عبر IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | يقدم المعاملات المفهرسة عبر بروتوكول Bitswap. يتطلب المحرك الافتراضي `--network-backend litep2p` (يفشل عند بدء التشغيل مع `libp2p`) |
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | منفذ استماع TCP لشبكة P2P |
+| `--listen-addr <ADDR>...` | TCP خام للمدققين، وWS وWebRTC لغيرهم | عناوين Multiaddr مخصصة للاستماع (قابل للتكرار). يُتحقق من أي لاحقة `/p2p/<PeerId>` أو `/certhash/<Hash>` مقابل مفتاح العقدة المحلي |
+| `--public-addr <ADDR>...` | فارغ | عناوين Multiaddr خارجية معلنة للأقران (قابل للتكرار) |
+| `--bootnodes <ADDR>...` | قائمة مواصفات السلسلة | عناوين Multiaddr إضافية لأقران التمهيد |
+| `--reserved-nodes <ADDR>...` | فارغ | أقران ذوو أولوية يُحتفظ باتصالات دائمة معهم |
+| `--reserved-only` | معطل | المزامنة مع `--reserved-nodes` فقط وتعطيل الاكتشاف التلقائي للأقران |
+| `--out-peers <N>` | `8` | عدد اتصالات الأقران الصادرة التي تحافظ عليها العقدة |
+| `--in-peers <N>` | `32` | الحد الأقصى لأقران العقد الكاملة الواردين |
+| `--in-peers-light <N>` | `500` | الحد الأقصى لأقران العملاء الخفيفين الواردين |
+| `--no-private-ip` | مفعل للشبكة الرئيسية وشبكة الاختبار | حجب الاتصالات بعناوين IP الخاصة وفق RFC1918 (لا يؤثر في `--bootnodes` أو `--reserved-nodes`) |
+| `--allow-private-ip` | مفعل لسلاسل `local` ومع `--dev` | السماح بالاتصال بعناوين IPv4 وIPv6 الخاصة |
+| `--no-mdns` | معطل (يُفعّل تلقائياً مع `--dev`) | تعطيل اكتشاف الأقران عبر mDNS على الشبكة المحلية |
+| `--discover-local` | معطل على الشبكات الحية (مفعل مع `local` و`--dev`) | اكتشاف أقران الشبكة المحلية الخاصة عبر DHT |
+| `--force-enable-webrtc` | معطل | إبقاء مستمعي UDP WebRTC مفتوحين حتى مع `--validator` (يتطلب `litep2p` وعدم تمرير `--listen-addr` مخصص) |
+| `--network-backend <BACKEND>` | `litep2p` | مكدس P2P (`litep2p` لاستهلاك معالج أقل مع دعم WebRTC وIPFS، أو `libp2p` القديم) |
+| `--max-parallel-downloads <N>` | `5` | الحد الأقصى للأقران الذين يُستعلم منهم بالتوازي عن الكتل المعلنة نفسها |
+| `--max-blocks-per-request <N>` | `64` | الحد الأقصى للكتل المجلوبة في كل طلب مزامنة. خفّض هذه القيمة إذا كانت الاتصالات البطيئة تنتهي مهلتها |
+| `--kademlia-disjoint-query-paths` | معطل | استخدام مسارات بحث S/Kademlia منفصلة لمقاومة أقوى ضد التوجيه العدائي |
+| `--kademlia-replication-factor <N>` | `20` | عدد أقرب الأقران الذين يجب نسخ سجل DHT إليهم |
+| `--ipfs-server` | معطل | الانضمام إلى شبكة IPFS وتقديم المعاملات المفهرسة عبر Bitswap (مع `litep2p` فقط) |
+| `--ipfs-bootnodes <ADDR>...` | فارغ | عناوين Multiaddr التمهيدية لشبكة IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | السقف الزمني بالملي ثانية لكل استدعاء بيئة تشغيل من عميل خفيف (`0` للتعطيل، وعند انتهاء المهلة يُعاد برهان فارغ) |
+| `--light-request-call-workers <N>` | نصف أنوية المعالج (بحد أقصى `4`) | عدد العمال المتوازيين لاستدعاءات العملاء الخفيفين (حوالي 128 MiB من الذاكرة لكل عامل) |
+
+### تركيبات مفتاح شبكة العقدة ومخزن المفاتيح
+
+يستخدم بدء التشغيل مجموعتي مفاتيح محليتين منفصلتين. تضبط خيارات `--node-key*` معرّف `PeerId` لشبكة P2P (حيث يتغلب `--node-key` على `--node-key-file` الذي يتغلب بدوره على `<chain-dir>/network/secret_ed25519`). بينما يفتح `--keystore-path` وخيارات كلمة المرور الثلاثة مفاتيح الجلسة `grandpa` و`im_online` الخاصة بالمدقق على القرص. لا تترك الخيار `--unsafe-force-node-key-generation` مفعلاً على مدقق في بيئة الإنتاج، وإلا فقد يؤدي غياب نقطة التحميل إلى تدوير معرّف `PeerId` بصمت.
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | خوارزمية مفتاح هوية P2P (`ed25519`) |
+| `--node-key <HEX>` | معطل | تمرير المفتاح السري للعقدة بصيغة Ed25519 ست عشرية من 64 حرفاً مباشرة في سطر الأوامر (يظهر في قوائم العمليات، للتطوير والاختبار فقط، ويتغلب على `--node-key-file`) |
+| `--node-key-file <FILE>` | مجلد شبكة السلسلة | قراءة المفتاح السري لعقدة P2P من ملف خام بحجم 32 بايت أو ملف ست عشري (الافتراضي `<chain-dir>/network/secret_ed25519`، ويُولّد تلقائياً على العقد غير المدققة إن لم يكن موجوداً) |
+| `--unsafe-force-node-key-generation` | معطل | توليد مفتاح عقدة جديد بدلاً من إيقاف التشغيل عند غياب ملف `--node-key-file` على عقدة مدقق. احذفه قبل عمليات إعادة التشغيل اللاحقة |
+| `--keystore-path <PATH>` | مخزن مفاتيح السلسلة | مجلد مخصص لمفاتيح الجلسة الخاصة بالمدقق (الافتراضي `<chain-dir>/keystore`) |
+| `--password <PWD>` | بلا | كلمة مرور اشتقاق مخزن المفاتيح مُمررة مباشرة في سطر الأوامر |
+| `--password-filename <PATH>` | بلا | قراءة كلمة مرور اشتقاق مخزن المفاتيح من ملف |
+| `--password-interactive` | معطل | طلب كلمة مرور مخزن المفاتيح تفاعلياً عند بدء التشغيل |
+
+### مجمع المعاملات ومنفذ WASM وعمال خارج السلسلة
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | الحد الأقصى لعدد المعاملات المحتفظ بها في مجمع المعاملات |
+| `--pool-kbytes <KB>` | `20480` | السقف الإجمالي لذاكرة المعاملات في المجمع بالكيلوبايت KB |
+| `--tx-ban-seconds <SEC>` | `1800` | مدة الحظر بالثواني للمعاملات غير الصالحة |
+| `--pool-type <TYPE>` | `fork-aware` | تنفيذ مجمع المعاملات (`fork-aware` المدرك للتفرعات أو `single-state` القديم) |
+| `--pool-best-blocks-only` | معطل | قصر صيانة المجمع `fork-aware` على أفضل الكتل فقط وتجاهل التفرعات الجانبية (مخرج طوارئ احتياطي، أبطأ عند حدوث تفرعات، ويُتجاهل مع `single-state`) |
+| `--wasm-execution <METHOD>` | `compiled` | محرك تنفيذ WASM (`compiled` عبر Wasmtime، أو الوضع المفسر البطيء المهمل `interpreted-i-know-what-i-do`) |
+| `--wasmtime-instantiation-strategy <STRAT>` | CoW مجمّع | استراتيجية إنشاء نسخ Wasmtime، والافتراضي هو `pooling-copy-on-write` (الأسرع، يستخدم النسخ عند الكتابة على Linux)، أو `recreate-instance-copy-on-write` أو `pooling` أو `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | عدد نسخ WASM المجمّعة لكل بيئة تشغيل مخزنة مؤقتاً، بحد أقصى `32` |
+| `--runtime-cache-size <N>` | `2` | عدد إصدارات بيئة التشغيل المختلفة المحتفظ بها في الذاكرة (اضبطه على `4` في عقد RPC الأرشيفية التي تمتد عبر عدة ترقيات) |
+| `--wasm-runtime-overrides <PATH>` | معطل | مجلد يضم ملفات WASM محلية تحل محل بيئات التشغيل المطابقة لرقم `spec_version` على السلسلة (لتصحيح الأخطاء محلياً فقط، ولا يُستخدم أبداً على عقد الإجماع الحية) |
+| `--offchain-worker <MODE>` | `when-authority` | سياسة عمال خارج السلسلة (`when-authority` عند تفعيل `--validator`، أو `always` أو `never`) |
+| `--enable-offchain-indexing <BOOL>` | `false` | السماح لبيئة التشغيل بالكتابة في التخزين المحلي خارج السلسلة أثناء استيراد الكتل (`true` أو `false`) |
+
+### السجلات والتتبع وPrometheus والقياس عن بعد
+
+| الخيار | القيمة الافتراضية | الغرض |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | مرشح سجلات شامل أو لكل هدف (مثل `-l error,pow=debug`) عبر المستويات `error` و`warn` و`info` و`debug` و`trace` |
+| `--detailed-log-output` | معطل | تضمين هدف السجل والمستوى واسم الخيط في كل سطر (يُفعّل تلقائياً للمستويات الأعلى من `info`) |
+| `--disable-log-color` | معطل | إزالة رموز ألوان ANSI من مخرجات السجل |
+| `--enable-log-reloading` | معطل | تفعيل تحديث مرشحات السجل مباشرة عبر دالتي RPC وهما `system_addLogFilter` و`system_resetLogFilter` (يفرض عبئاً كبيراً على الأداء) |
+| `--tracing-targets <TARGETS>` | معطل | مرشح قياس الأداء بصيغة `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | وجهة مخرجات قياس الأداء (`log`) |
+| `--prometheus-port <PORT>` | `9615` | منفذ TCP لمصدّر مقاييس Prometheus |
+| `--prometheus-external` | معطل | ربط مصدّر Prometheus على جميع واجهات الشبكة (الافتراضي المضيف المحلي فقط) |
+| `--no-prometheus` | معطل | إيقاف نقطة نهاية مقاييس Prometheus الافتراضية |
+| `--no-telemetry` | معطل | تعطيل إرسال التقارير إلى نقاط نهاية القياس عن بعد المدرجة في مواصفات السلسلة |
+| `--telemetry-url <SPEC>` | قائمة مواصفات السلسلة | نقطة نهاية مخصصة للقياس عن بعد ومستوى تفصيل من `0` إلى `9` (مثل `'wss://example.com/submit 0'`، قابل للتكرار) |
+
+### الخيارات الموروثة غير الفعالة والأوامر الفرعية للصيانة
+
+تأتي الخيارات الثمانية أدناه من بنية CLI المشتركة في Polkadot SDK وليس لها أي أثر في Numen.
+
+| الخيار | السلوك في Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | أُزيل التنفيذ الأصلي لبيئة التشغيل في الإطار الأساسي وتُنفذ كل كتلة عبر WASM. تكتفي هذه الخيارات الستة بطباعة تحذير إهمال |
+| `--no-grandpa` | غير مربوط في Numen. تبدأ العقدة دائماً مهمة المصوت أو المراقب في GRANDPA |
+| `--force-authoring` | صُمم لإجماع الفترات الزمنية. أما تعدين PoW في Numen فيتوقف مؤقتاً أثناء المزامنة الكبرى فقط وينتج الكتل دون اتصال تلقائياً بلا حاجة إلى هذا الخيار |
+
+إلى جانب `key`، يوفر `numen` تسعة أوامر فرعية لصيانة قاعدة البيانات واستيراد الكتل وتصديرها وفحص العتاد. تشترك جميعها باستثناء `export-chain-spec` في الخيارات `--chain` و`--dev` و`--base-path` و`--database` و`--db-cache` وخيارات السجلات لاختيار قاعدة البيانات المستهدفة. وتظهر الخيارات الفريدة والوسائط الموضعية في الجدول أدناه.
+
+| الأمر الفرعي | الوسائط والخيارات الفريدة | الغرض |
+| --- | --- | --- |
+| `purge-chain` | `-y` | حذف قاعدة بيانات الكتل الخاصة بالسلسلة (مع الإبقاء على مخزن المفاتيح ومفتاح الشبكة). أضف `-y` لتخطي التأكيد، وهو مفيد قبل تغيير `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (الافتراضي `256`) | التراجع عن عدد محدد من الكتل غير النهائية من قمة قاعدة البيانات |
+| `chain-info` | بلا خيارات إضافية | طباعة إحصاءات البيانات الوصفية للأعمدة في قاعدة بيانات السلسلة |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | إعادة تنفيذ كتلة واحدة من قاعدة البيانات المحلية والتحقق منها بواسطة التجزئة أو الارتفاع |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (الافتراضي stdout)<br />`--from <BLOCK>` (الافتراضي `1`)<br />`--to <BLOCK>` (الافتراضي أفضل كتلة)<br />`--binary` | تصدير نطاق من الكتل بصيغة JSON أو بالصيغة الثنائية (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (الافتراضي stdin)<br />`--binary`<br />`--default-heap-pages <N>` | استيراد الكتل والتحقق منها من صيغة JSON أو الصيغة الثنائية (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (الافتراضي أفضل كتلة) | تفريغ الحالة عند كتلة محددة إلى ملف JSON لمواصفات السلسلة |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | تصدير ملف JSON لمواصفات السلسلة (يُخرج `--raw` مفاتيح تخزين التكوين الخام، ويطبع إلى stdout عند إغفال `--output`) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | حزمة قياس الأداء. يمكن للملفات الثنائية في الإصدارات تشغيل `numen benchmark machine --chain mainnet-raw.json` مباشرة لفحص المعالج والذاكرة العشوائية والقرص مقارنة بالعتاد المرجعي (`--tolerance` و`--verify-duration` و`--hash-duration` و`--memory-duration` و`--disk-duration` و`--allow-fail`). بينما يتطلب الأمران `pallet` و`storage` بناءً من المصدر مع تفعيل `--features runtime-benchmarks` |

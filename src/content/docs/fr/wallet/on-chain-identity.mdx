@@ -1,0 +1,216 @@
+---
+title: Identité sur la chaîne
+description: Vérifier une identité sur la chaîne automatiquement ou manuellement, effacer votre identité pour récupérer son dépôt ou gérer des sous-comptes partageant votre identité.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Une identité sur la chaîne associe un nom d'affichage public et un identifiant social vérifié à votre compte Numen. Pour ouvrir un référendum de gouvernance ou rejoindre l'ensemble des validateurs, il faut disposer d'une identité qualifiée (un jugement de registraire `Reasonable` ou `KnownGood` accompagné d'un identifiant Telegram, Discord ou X vérifié).
+
+## Vérifier une identité sur la chaîne avec le robot automatisé
+
+Ouvrez d'abord la boîte de dialogue d'identité depuis le menu de votre carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte Numen.
+2. Cliquez sur **Set an on chain identity** sous **Identity** (affiché sous le nom **Edit the on chain identity** si le compte possède déjà un enregistrement).
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et sélectionner Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Saisissez ensuite un nom d'affichage, connectez-vous avec votre compte social et soumettez la transaction sur la chaîne.
+
+<Steps>
+
+1. Gardez le sélecteur en haut à droite sur **Automatic** et saisissez un nom public dans **Display name** (par exemple `Example`). **Avatar** (un lien d'image `https://`) et **Bio** sont facultatifs.
+2. Sur un compte local du navigateur, saisissez **Account password** en bas **en premier**. Cliquer sur un bouton de vérification à l'étape suivante signe immédiatement une demande de connexion avec ce mot de passe (les comptes d'extension n'affichent pas ce champ).
+3. Cliquez sur **Verify with Telegram** ou **Verify with Discord** et connectez-vous dans la fenêtre contextuelle. Une fois la fenêtre refermée automatiquement, la ligne affiche votre nom d'utilisateur vérifié ainsi qu'un compte à rebours de 60 minutes.
+4. Vérifiez les trois lignes de facturation (**Sign fee**, **Judgement** et le dépôt remboursable **Reserve**), puis cliquez sur **Sign and send** avant la fin du compte à rebours.
+
+</Steps>
+
+![Remplir Display name, saisir Account password d'abord, vérifier Telegram et cliquer sur Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+En quelques blocs, le registraire automatisé inscrit un jugement `Reasonable` sur la chaîne et un badge vert s'allume à côté du nom de votre compte.
+
+<Aside type="caution">Toute modification ultérieure d'un champ d'identité efface votre jugement existant sur la chaîne et nécessite une nouvelle vérification. Si vous modifiez uniquement votre nom d'affichage, votre avatar ou votre biographie sans toucher à un identifiant Telegram ou Discord déjà vérifié, cet identifiant est dispensé des frais de connexion de 10 NUMN.</Aside>
+
+## Demander une vérification d'identité manuelle
+
+Le robot automatisé vérifie uniquement Telegram et Discord et n'accepte aucun champ de contact supplémentaire. Utilisez cette section si vous souhaitez vérifier un identifiant **X** ou publier votre site web, adresse e-mail, GitHub ou Matrix sur la chaîne avec une demande auprès d'un registraire manuel.
+
+Ouvrez d'abord la boîte de dialogue d'identité depuis le menu de votre carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte Numen.
+2. Cliquez sur **Set an on chain identity** sous **Identity** (affiché sous le nom **Edit the on chain identity** si le compte possède déjà un enregistrement).
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et sélectionner Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Passez ensuite à l'onglet **Manual**, remplissez votre profil, laissez la vérification par registraire cochée et soumettez sur la chaîne.
+
+<Steps>
+
+1. Cliquez sur l'onglet **Manual** en haut à droite de la boîte de dialogue.
+2. Saisissez un nom public dans **Display name** (obligatoire, jusqu'à 32 octets) ainsi que les champs de profil facultatifs souhaités. Pour être éligible aux référendums ou aux places de validateur, renseignez au moins l'un des champs **X**, **Telegram** ou **Discord**.
+3. Sélectionnez un registraire manuel dans **Registrar** sous **Checking**. Laissez la case **Ask this registrar to check it in the same signature** cochée afin que l'enregistrement de l'identité et le paiement des frais s'effectuent en une seule transaction. Si le réseau ne dispose pas encore de registraire manuel, le formulaire indique qu'aucun n'est disponible et vous pouvez utiliser le robot automatisé ci-dessus.
+4. Saisissez votre mot de passe dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+5. Vérifiez les frais estimés et le dépôt d'identité remboursable en bas à gauche, puis cliquez sur **Sign and send**.
+
+</Steps>
+
+![Passer sur Manual, remplir Display name et les identifiants sociaux, garder la vérification par registraire cochée et cliquer sur Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Une fois le bloc validé, la boîte de dialogue se ferme et une icône d'attente apparaît à côté du nom de votre compte. Prouvez la propriété de vos identifiants hors chaîne en suivant les instructions de ce registraire, et l'icône deviendra un point vert dès que le registraire inscrira `Reasonable` ou `KnownGood` sur la chaîne. Pour annuler une demande en attente et récupérer les frais de registraire bloqués avant que le jugement ne soit rendu, ouvrez le menu `⋮` de votre carte, cliquez sur **Withdraw the request**, puis sur **Withdraw it**.
+
+## Définir une identité sans vérification
+
+Si vous souhaitez uniquement afficher un nom public ou une biographie dans le portefeuille et l'explorateur sans remplir les conditions de gouvernance ou de validateur, enregistrez une identité sans solliciter de registraire. Vous évitez ainsi les frais de vérification et ne verrouillez que le dépôt d'identité remboursable.
+
+Ouvrez d'abord la boîte de dialogue d'identité depuis le menu de votre carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur le bouton de menu `⋮` en haut à droite de votre carte de compte Numen.
+2. Cliquez sur **Set an on chain identity** sous **Identity** (affiché sous le nom **Edit the on chain identity** si le compte possède déjà un enregistrement).
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et sélectionner Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Passez ensuite à l'onglet **Manual**, remplissez votre profil public, décochez la vérification par registraire et soumettez sur la chaîne.
+
+<Steps>
+
+1. Cliquez sur l'onglet **Manual** en haut à droite de la boîte de dialogue.
+2. Saisissez un nom public dans **Display name** (obligatoire, jusqu'à 32 octets), ainsi que tout champ facultatif d'avatar, de biographie ou de contact.
+3. Décochez **Ask this registrar to check it in the same signature** sous **Checking**. La mention passe à `No request goes on chain`, de sorte que seule l'identité est inscrite (cette case est absente si le réseau ne compte pas encore de registraire manuel).
+4. Saisissez votre mot de passe dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+5. Vérifiez les frais estimés et le dépôt d'identité remboursable en bas à gauche, puis cliquez sur **Sign and send**.
+
+</Steps>
+
+![Passer sur Manual, remplir Display name, décocher la vérification par registraire et cliquer sur Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Une fois le bloc validé, la boîte de dialogue se ferme et votre nom d'affichage apparaît sur votre carte et dans l'explorateur avec une icône grise non vérifiée. Une identité non vérifiée ne permet ni d'ouvrir des référendums ni de rejoindre l'ensemble des validateurs. Pour demander une vérification manuelle ultérieurement sans modifier vos champs, ouvrez le menu `⋮` de votre carte et cliquez sur **Ask a registrar**. Pour vérifier plutôt via le robot automatisé, cliquez sur **Edit the on chain identity**, repassez sur **Automatic** et connectez-vous.
+
+## Effacer une identité sur la chaîne et récupérer le dépôt
+
+Utilisez cette section lorsque vous ne souhaitez plus conserver d'identité sur la chaîne et voulez récupérer votre dépôt verrouillé **Reserve** dans votre solde transférable.
+
+Ouvrez d'abord la boîte de dialogue de suppression d'identité depuis le menu de votre carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte de compte.
+2. Cliquez sur **Clear on chain identity** sous **Identity**.
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte et cliquer sur Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Signez ensuite la boîte de dialogue de confirmation pour effacer l'enregistrement et libérer votre dépôt.
+
+<Steps>
+
+1. Saisissez votre mot de passe dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+2. Cliquez sur le bouton rouge **Clear it** en bas à droite. Une fois le bloc validé, la boîte de dialogue se ferme et l'intégralité du dépôt d'identité retourne dans votre solde transférable.
+
+</Steps>
+
+![Saisir Account password et cliquer sur Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Ajouter des sous-comptes partageant votre identité
+
+Un compte principal vérifié peut rattacher des adresses de sous-comptes sous son nom, transmettant ainsi sa vérification de registraire à chaque sous-compte. Chaque sous-compte verrouille un dépôt sur le compte principal afin de dissuader le spam, et un sous-compte peut rejeter unilatéralement le lien et récupérer ce dépôt.
+
+Ouvrez d'abord **Sub accounts** depuis le menu de la carte principale vérifiée sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte du compte principal vérifié.
+2. Cliquez sur **Sub accounts** sous **Identity**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte principal et cliquer sur Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Ajoutez ensuite chaque sous-compte à la liste et soumettez sur la chaîne.
+
+<Steps>
+
+1. Sélectionnez ou collez l'adresse Numen `nu…` ou l'adresse EVM `0x` du sous-compte dans **Add an account**.
+2. Saisissez un suffixe pour ce sous-compte dans **Called** (par exemple `Payouts`, jusqu'à 32 octets).
+3. Cliquez sur **Add** pour placer le sous-compte dans la liste ci-dessus (vous devez cliquer sur **Add** avant de signer, et vous pouvez répéter l'opération pour ajouter plusieurs sous-comptes à la fois).
+4. Saisissez le mot de passe du compte principal dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+5. Vérifiez les frais estimés et le dépôt total des sous-comptes en bas à gauche, puis cliquez sur **Sign and send**.
+
+</Steps>
+
+![Remplir l'adresse et le suffixe du sous-compte, cliquer sur Add pour l'ajouter à la file, puis cliquer sur Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Une fois le bloc validé, la boîte de dialogue se ferme et la carte du sous-compte affiche `NomPrincipal/Suffixe` accompagné du badge vert vérifié hérité du compte parent.
+
+## Supprimer une sous-identité
+
+La suppression d'une sous-identité fonctionne de deux manières. La supprimer depuis le compte principal rembourse intégralement le dépôt, tandis que la rejeter depuis le sous-compte transfère le dépôt du compte principal au sous-compte.
+
+### Supprimer un sous-compte depuis le compte principal et récupérer le dépôt
+
+Utilisez cette section en tant que titulaire du compte principal pour détacher un sous-compte et récupérer votre dépôt de sous-compte.
+
+Ouvrez d'abord **Sub accounts** depuis le menu de la carte du compte principal sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte du compte principal.
+2. Cliquez sur **Sub accounts** sous **Identity**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte principal et cliquer sur Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Supprimez ensuite le sous-compte de la liste et soumettez sur la chaîne.
+
+<Steps>
+
+1. Trouvez le sous-compte dans la liste en haut et cliquez sur l'icône de corbeille à sa droite pour le retirer de la liste.
+2. Saisissez le mot de passe du compte principal dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+3. Cliquez sur **Sign and send**. Une fois le bloc validé, la boîte de dialogue se ferme, le sous-compte perd le nom parent et son dépôt est intégralement reversé au solde transférable du compte principal.
+
+</Steps>
+
+![Cliquer sur l'icône de corbeille sur la ligne du sous-compte, saisir le mot de passe et cliquer sur Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Rejeter une identité parente depuis le sous-compte
+
+Si quelqu'un a rattaché votre compte comme sous-compte sans votre autorisation, ou si vous souhaitez que le sous-compte rompe lui-même le lien sans la signature du compte principal, suivez cette section.
+
+Ouvrez d'abord la boîte de dialogue de rejet depuis le menu de la carte du sous-compte sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte du sous-compte.
+2. Cliquez sur **Reject the parent identity** sous **Identity**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du sous-compte et cliquer sur Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Signez ensuite la boîte de dialogue de confirmation pour rejeter le lien et réclamer le dépôt du parent.
+
+<Steps>
+
+1. Saisissez le mot de passe du sous-compte dans **Account password** en bas (les comptes d'extension n'affichent pas ce champ).
+2. Cliquez sur le bouton rouge **Reject it** en bas à droite. Une fois le bloc validé, la boîte de dialogue se ferme et l'étiquette parente disparaît de la carte du sous-compte. Le dépôt verrouillé par le compte principal est directement transféré au sous-compte à titre de pénalité.
+
+</Steps>
+
+![Saisir le mot de passe du sous-compte et cliquer sur Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

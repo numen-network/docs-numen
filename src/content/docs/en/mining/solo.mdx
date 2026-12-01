@@ -1,0 +1,50 @@
+---
+title: Solo mining
+description: Mine NUMN independently on your own rig and verify sync and block rewards in the logs.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Prepare a payout address
+
+[Create a Numen account in the web wallet](/en/wallet/create-an-account/) and click **Copy** on the card to copy its `nu…` address, or [generate an account offline with the node CLI](/en/node/run-a-node/#cli-wallet-creation-and-key-tools). Keep your 12-word phrase offline on a personal device, and pass only the public `nu…` address to `--miner`.
+
+## Start the node
+
+Run a node to hand out mining tasks, author blocks and credit block rewards. If you connect to a mining pool instead, the pool runs the node and you can skip this part.
+
+[Download and extract a release archive](/en/node/run-a-node/#download) or [build the node from source](/en/node/build-from-source/), then start `numen` with `--miner`. Mining needs only your public `nu…` payout address. Never put your secret key or mnemonic on a mining rig.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Block rewards go to whichever address `--miner` sets on the node. A miner binary can't redirect payouts, so never point your rig at an untrusted node or you'll mine for someone else.</Aside>
+
+| Flag | Role |
+| --- | --- |
+| `--miner <SS58>` | Set the mining payout address and turn on the local [mining RPC](/en/developers/mining-rpc/) |
+| `--node-miner` | Run the built-in CPU scan loop across all cores |
+| `--node-miner <threads>` | Cap built-in CPU mining at the given thread count |
+
+`--node-miner` is meant for testing only. Its hashrate is too low for live mining.
+
+## Start the miner
+
+Check your miner's manual for startup flags, or [browse miners that support Numen](/en/start/resources/#selected-miners).
+
+## Check the logs
+
+Verify these three steps in your terminal output after launch.
+
+<Steps>
+
+1. Check at startup that `Miner` prints your `nu…` payout address.
+2. Wait for block sync to finish until `Syncing` stops and `Idle` lines print at the chain tip. Blocks mined before catching up are orphans and pay nothing.
+3. Each time your rig finds a valid block, the log prints `Successfully mined block` followed by `Imported #<height>`, and the reward lands straight in your payout address.
+
+</Steps>
+
+![Check your miner payout address, synced Idle state and mined block lines in the log](../../../../assets/screenshots/mining-node-logs.png)

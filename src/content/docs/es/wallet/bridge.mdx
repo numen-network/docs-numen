@@ -1,0 +1,50 @@
+---
+title: Puente
+description: Transfiere NUMN de Numen a Base o de Base de vuelta a Numen mediante Hyperlane en la billetera web.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">El puente de tokens aún no está disponible.</Aside>
+
+La pestaña **Bridge** en el encabezado de la billetera mueve NUMN en ambos sentidos entre Numen y Base (o entre Numen Testnet y Base Sepolia en la billetera de testnet) a través de Hyperlane. Al transferir hacia fuera, se bloquean NUMN nativos en Numen y se acuñan NUMN ERC-20 de 18 decimales en Base. Al transferir de vuelta, se quema el token en Base y se desbloquean NUMN nativos en Numen.
+
+## Antes de empezar
+
+- Desbloquea una extensión de billetera EVM en tu navegador (como MetaMask, Rabby o SubWallet). Cada transacción del puente se firma con una billetera EVM.
+- Si tus NUMN todavía están en una cuenta `nu…` de Numen, [envíalos primero a la dirección `0x` de tu billetera EVM](/es/wallet/transfer/#enviar-numn-a-una-sola-dirección).
+- Mantén NUMN adicionales en tu dirección `0x` emisora para la comisión del puente y el gas de Numen al transferir hacia Base. Mantén un poco de ETH de Base en la misma dirección `0x` para el gas de Base y la comisión del puente al transferir de vuelta a Numen.
+
+## Transferir de Numen a Base
+
+<Steps>
+
+1. Haz clic en **Bridge** en la barra de navegación superior y mantén **From** en **Numen** y **To** en **Base** (si tu billetera aún no está conectada, elige tu billetera EVM en **Signer** y haz clic en **Connect**).
+2. Introduce una dirección `0x` de autocustodia en Base que controles en **Recipient on Base** (haz clic en **Self** a la derecha para completar tu propia dirección `0x` emisora).
+3. Introduce el importe de la transferencia en **Amount** (**MAX** completa tu importe máximo transferible tras descontar la comisión del puente y el gas estimado) y revisa **You receive**, **Bridge fee** y **Total debited** debajo.
+4. Haz clic en **Bridge to Base** (si tu billetera aún no está en Numen, haz clic primero en **Use Numen** para cambiar de red) y confirma la firma en la ventana emergente de tu billetera EVM.
+
+</Steps>
+
+![Haz clic en Bridge en el encabezado, completa Recipient on Base y Amount, y haz clic en Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Nunca introduzcas una dirección de depósito de un exchange en **Recipient on Base**, ni tampoco una dirección `0x` derivada de una cuenta `nu…` de Numen. Las claves nativas de Numen no pueden firmar en Base, por lo que la billetera bloquea las direcciones derivadas para evitar que los fondos queden inmovilizados.</Aside>
+
+Una vez que el bloque de Numen alcanza la finalidad GRANDPA (aproximadamente 1 minuto), el relayer de Hyperlane acuña automáticamente NUMN ERC-20 en Base.
+
+Haz clic en **Add Base** dentro de la tarjeta **Route** a la derecha para añadir la red Base a tu billetera en un clic, y haz clic en **Import Base NUMN** para mostrar tu saldo del token.
+
+## Transferir de vuelta de Base a Numen
+
+<Steps>
+
+1. Haz clic en **Bridge** en la barra de navegación superior y luego pulsa el botón de intercambio (`⇄`) entre **From** y **To** para que **From** pase a ser **Base** y **To** pase a ser **Numen**.
+2. Introduce tu dirección `0x` receptora de Numen en **Recipient on Numen** (haz clic en **Self** para usar tu propia dirección EVM, o pega la dirección `0x` de una cuenta de Numen activada, nunca una cadena `nu…` ni una dirección de depósito de un exchange).
+3. Introduce el importe que quieres transferir de vuelta en **Amount**.
+4. Si tu billetera EVM aún no está en Base, haz clic en **Use Base** en la parte inferior para cambiar de red, luego haz clic en **Bridge to Numen** y confirma la firma en la ventana emergente de tu billetera. Una vez finalizada la transacción en Base, los NUMN nativos se desbloquean bajo esa dirección `0x`.
+
+</Steps>
+
+![Haz clic en el botón de intercambio para pasar de Base a Numen, completa Recipient on Numen y Amount, y cambia de red para enviar](../../../../assets/screenshots/wallet-bridge-reverse.png)

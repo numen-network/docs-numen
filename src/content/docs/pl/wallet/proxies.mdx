@@ -1,0 +1,71 @@
+---
+title: Pełnomocnicy (Proxy)
+description: Nadawaj uprawnienia pełnomocnika on-chain i korzystaj z nich w portfelu internetowym.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Pełnomocnik on-chain (proxy) pozwala zimnemu portfelowi przekazać ograniczony zakres uprawnień do podpisywania transakcji gorącemu kluczowi używanemu na co dzień (maksymalnie 32 pełnomocników na jedno konto główne).
+
+## Nadanie dostępu pełnomocnika on-chain z poziomu konta głównego
+
+Najpierw otwórz **Add proxy** z menu karty konta głównego.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta głównego.
+2. W sekcji **Delegate** kliknij **Add proxy**.
+
+</Steps>
+
+![Otwórz menu karty konta głównego i kliknij Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Następnie wskaż gorące konto pełnomocnika oraz zakres uprawnień.
+
+<Steps>
+
+1. W polu **Proxy account** wybierz lub wklej adres Numen gorącego konta pełnomocnika.
+2. W polu **Allowed to do** wybierz operacje, do których pełnomocnik ma być uprawniony.
+3. W polu **Account password** wpisz hasło konta głównego.
+4. Kliknij **Sign and send**. Konto główne blokuje zwrotny depozyt w wysokości 5.37 NUMN za pierwszego pełnomocnika oraz 0.37 NUMN za każdego kolejnego. Aby później odwołać pełnomocnika i odzyskać depozyt, otwórz menu `⋮` na karcie konta głównego i wybierz **Remove proxy**.
+
+</Steps>
+
+![Wybierz Proxy account oraz Allowed to do, wpisz hasło konta głównego i kliknij Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Dodanie i używanie karty zastępowanego konta w portfelu pełnomocnika
+
+Gdy konto główne nada pełnomocnictwo on-chain, dodaj kartę zastępowanego konta (`Proxied`) w portfelu przechowującym gorący klucz pełnomocnika.
+
+Najpierw kliknij **Proxied** na pasku narzędzi.
+
+<Steps>
+
+1. Na stronie **Accounts** w portfelu przechowującym gorący klucz pełnomocnika kliknij **Proxied** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Proxied na pasku narzędzi](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Następnie połącz adres konta głównego ze swoim lokalnym gorącym kluczem.
+
+<Steps>
+
+1. W polu **Name** wpisz etykietę karty.
+2. W polu **Acting for** wklej adres `nu…` konta głównego.
+3. W polu **Acting through** wskaż gorący klucz pełnomocnika przechowywany w tym portfelu.
+4. Kliknij **Add**. Każda operacja wywołana z tej karty będzie teraz podpisywana Twoim gorącym kluczem i wykonywana on-chain w imieniu konta głównego (wywołania wykraczające poza nadany zakres uprawnień zostaną odrzucone przez łańcuch).
+
+</Steps>
+
+![Uzupełnij Name, Acting for oraz Acting through, a następnie kliknij Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Zakresy uprawnień pełnomocnika
+
+| Zakres | Dozwolone wywołania |
+| --- | --- |
+| **Any, the whole account** | Każde wywołanie, w tym przelewy i wywołania inteligentnych kontraktów |
+| **Everything but moving funds** | Tożsamość on-chain, miejsce walidatora, zarządzanie oraz odblokowywanie zapadłych transz vestingu (blokuje przelewy, wywołania kontraktów i tworzenie nowych harmonogramów vestingu) |
+| **Governance only** | Głosowanie, delegowanie głosów, referenda, wypłaty ze skarbca oraz nagrody (bounties) |

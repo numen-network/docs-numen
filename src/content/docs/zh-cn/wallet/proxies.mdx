@@ -1,0 +1,71 @@
+---
+title: 代理
+description: 授予和使用链上代理。
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+链上代理（Proxy）让冷钱包把限定范围的操作权交给日常热密钥代签（每个主账户最多登记 32 个代理）。
+
+## 主账户授予链上代理权限
+
+第一步，在主账户卡片菜单打开 **Add proxy**。
+
+<Steps>
+
+1. 在 **Accounts** 页点击主账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Delegate** 分组下点击 **Add proxy**。
+
+</Steps>
+
+![打开主账户卡片菜单并点击 Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+第二步，指定受托热账户地址与授权范围。
+
+<Steps>
+
+1. 在 **Proxy account** 选择或粘贴受托热账户的 Numen 地址。
+2. 在 **Allowed to do** 选择允许该代理执行的权限范围。
+3. 在 **Account password** 输入主账户密码。
+4. 点击 **Sign and send**（在主账户锁定可退押金，首个代理 5.37 NUMN，每增一个加 0.37 NUMN。日后撤销代理时打开主账户卡片 `⋮` 菜单选 **Remove proxy** 即可退回押金）。
+
+</Steps>
+
+![选择代理地址与权限范围、输入主账户密码并点击 Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## 受托人添加并使用被代理卡片
+
+主账户在链上完成代理授权后，持有热密钥的受托人在自己的钱包里按本章添加被代理卡片。
+
+第一步，点击工具栏的 **Proxied**。
+
+<Steps>
+
+1. 在持有受托热密钥的钱包 **Accounts** 页，点击上方工具栏的 **Proxied** 按钮。
+
+</Steps>
+
+![点击工具栏的 Proxied 按钮](../../../../assets/screenshots/wallet-proxied-open.png)
+
+第二步，绑定主账户地址与本地热密钥。
+
+<Steps>
+
+1. 在 **Name** 填写卡片备注名。
+2. 在 **Acting for** 粘贴主账户的 `nu…` 地址。
+3. 在 **Acting through** 选择当前钱包里持有的那把受托热密钥。
+4. 点击 **Add**。此后在该卡片上点任何操作都会由热密钥签名、以主账户身份上链执行（超出授权范围的操作会被链拒绝）。
+
+</Steps>
+
+![填写名称、主账户地址与代签热密钥并点击 Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## 代理权限范围对照
+
+| 权限范围 | 允许代签的操作 |
+| --- | --- |
+| **Any, the whole account** | 全部调用，包含转账与智能合约调用 |
+| **Everything but moving funds** | 链上身份、验证者席位、治理及解锁到期线性锁仓（禁止转账、合约调用与发放新锁仓） |
+| **Governance only** | 投票、委托票权、公投、国库支出与赏金操作 |

@@ -1,0 +1,177 @@
+---
+title: 帳戶建立、匯入與備份
+description: 在 Numen 網頁錢包中新建本機帳戶、連線錢包擴充功能、匯入助記詞或 JSON 備份、匯出備份及衍生子帳戶。
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## 新建或匯入帳戶
+
+### 新建本機帳戶
+
+第一步，在 **Accounts** 頁打開新增帳戶視窗。
+
+<Steps>
+
+1. 打開錢包進入 **Accounts** 頁，點擊上方工具列的 **Account**。
+
+</Steps>
+
+![點擊上方工具列的 Account 按鈕](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，選擇新建帳戶並設定名稱與密碼。
+
+<Steps>
+
+1. 在 **Source** 一欄選中 **New account**。
+2. 在 **Name** 輸入帳戶名稱。
+3. 在 **Password** 與 **Repeat password** 輸入並確認加密密碼。
+4. 點擊 **Create** 進入助記詞抄寫頁。
+
+</Steps>
+
+![選中 New account、填寫名稱與密碼並點擊 Create](../../../../assets/screenshots/wallet-add-account.png)
+
+第三步，離線抄寫助記詞並儲存帳戶。
+
+<Steps>
+
+1. 按從左到右從上到下的順序把 **Mnemonic seed** 框內的 12 個英文單字抄寫到紙上或離線媒介。
+2. 勾選 **I have written the seed down somewhere safe**。
+3. 點擊 **Done**。加密後的帳戶卡片隨即出現在 **Accounts** 看板上。
+
+</Steps>
+
+![離線抄寫助記詞、勾選確認框並點擊 Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">遺失密碼和助記詞，帳戶資產將永久無法找回。</Aside>
+
+### 匯入瀏覽器錢包擴充功能中的帳戶
+
+網頁錢包支援從 `substrate` 或 `EIP-6963` 錢包匯入帳戶。
+
+第一步，在 **Accounts** 頁打開新增帳戶視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊上方工具列的 **Account**。
+
+</Steps>
+
+![點擊工具列的 Account 按鈕](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，選擇目標錢包擴充功能並授權連線。
+
+<Steps>
+
+1. **Source** 一欄保持選中 **Browser extension**。
+2. 瀏覽器裝有多個錢包擴充功能時，在 **Extension** 下拉選單選擇你要連線的擴充功能。
+3. 點擊 **Connect**，並在彈出的擴充功能視窗中核准連線。
+
+</Steps>
+
+![選中 Browser extension、選擇錢包擴充功能並點擊 Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### 把 Numen 網路加進 MetaMask 等 EVM 錢包
+
+連線 EVM 錢包擴充功能後，可以兩步把 Numen 網路一鍵寫入擴充功能，也可以在擴充功能自訂網路設定裡手動填寫。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊已連線的 EVM 錢包卡片右上角的 `⋮` 選單按鈕。
+2. 點擊選單中的 **Add Numen to MetaMask**（文字隨所連錢包名稱變化），在彈出的錢包視窗確認新增網路。
+
+</Steps>
+
+![打開 EVM 錢包卡片選單並點擊 Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+如需在 EVM 錢包擴充功能內手動新增網路，按以下參數填寫。
+
+| 欄位 | 主網 | 測試網 |
+| --- | --- | --- |
+| 網路名稱 | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| 鏈 ID | `32026` | `320261` |
+| 貨幣符號 | `NUMN` | `tNUMN` |
+| 區塊瀏覽器 | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### 使用助記詞匯入帳戶
+
+第一步，在 **Accounts** 頁打開新增帳戶視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊上方工具列的 **Account**。
+
+</Steps>
+
+![點擊工具列的 Account 按鈕](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，貼上助記詞並設定本機加密密碼。
+
+<Steps>
+
+1. 在 **Source** 一欄選中 **From seed**。
+2. 在 **Seed** 貼上助記詞或私鑰，支援附帶 `//路徑`。
+3. 在 **Name** 填寫帳戶名稱。
+4. 在 **Password** 與 **Repeat password** 設定本機加密密碼。
+5. 點擊 **Add** 將帳戶卡片加入看板。
+
+</Steps>
+
+![選中 From seed、貼上助記詞、填寫密碼並點擊 Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## 帳戶備份與復原
+
+### 匯出本機帳戶加密備份檔
+
+瀏覽器擴充功能帳戶無法在此匯出備份，請在對應擴充功能內備份。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊瀏覽器本機（`LOCAL`）帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 點擊 **Create a backup file**，按提示輸入帳戶密碼下載 `.json` 備份檔，並將備份檔同助記詞分開儲存。
+
+</Steps>
+
+![打開本機帳戶卡片選單並點擊 Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### 用備份檔復原帳戶
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊工具列的 **From JSON**，選擇此前從本錢包或 polkadot-js 匯出的 `.json` 備份檔，輸入該備份檔的密碼即可復原。
+
+</Steps>
+
+![點擊工具列的 From JSON 復原備份檔](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## 從本機主帳戶衍生子帳戶
+
+第一步，從主帳戶卡片選單打開衍生視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊本機主帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單中點擊 **Derive an account**。
+
+</Steps>
+
+![打開主帳戶卡片選單並點擊 Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+第二步，填寫衍生路徑與密碼產生子帳戶。
+
+<Steps>
+
+1. 在 **Derivation path** 填寫衍生路徑（如 `//0`）。
+2. 在 **Name** 填寫子帳戶名稱。
+3. 先填主帳戶密碼（**Password for**），再填兩遍新子帳戶的密碼（**New account password** 與 **Repeat**）。
+4. 點擊 **Derive**。
+
+</Steps>
+
+![填寫衍生路徑、名稱與密碼並點擊 Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">請務必記住衍生路徑，日後復原子帳戶必須提供衍生路徑。</Aside>

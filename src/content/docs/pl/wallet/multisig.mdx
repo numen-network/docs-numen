@@ -1,0 +1,96 @@
+---
+title: Multisig
+description: Utwórz konto multisig, inicjuj i kopiuj dane wywołania multisig oraz weryfikuj i wykonuj wywołania jako współsygnatariusz w portfelu internetowym.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Konto wielopodpisowe (multisig) dzieli kontrolę między wiele kluczy, dzięki czemu każde wywołanie wymaga przed wykonaniem zatwierdzenia przez M z N współsygnatariuszy.
+
+## Utworzenie karty konta multisig
+
+Najpierw kliknij **Multisig** na pasku narzędzi na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij **Multisig** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Multisig na pasku narzędzi](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Następnie wpisz adresy sygnatariuszy oraz próg podpisów.
+
+<Steps>
+
+1. W polu **Name** wpisz etykietę karty (na przykład `Example Multisig`).
+2. W kolejnych wierszach sekcji **Signatories** wybierz lub wklej adres Numen każdego współsygnatariusza (klikaj **Add signatory**, aby dodawać wiersze, od 2 do 100 różnych adresów).
+3. W polu **Threshold** wpisz minimalną wymaganą liczbę zatwierdzeń.
+4. Sprawdź wyprowadzony adres multisig `nu…` u dołu okna i kliknij **Add**, aby umieścić kartę na swojej tablicy.
+
+</Steps>
+
+![Uzupełnij Name, Signatories oraz Threshold, a następnie kliknij Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Dodanie karty multisig nie wysyła żadnej transakcji on-chain. Poproś każdego współsygnatariusza o wpisanie w jego portfelu dokładnie tego samego zestawu sygnatariuszy oraz progu, aby wszyscy widzieli to samo konto multisig, a przed rozpoczęciem wywołań zasil adres multisig środkami NUMN.
+
+## Rozpoczęcie wywołania multisig i skopiowanie danych wywołania dla współsygnatariuszy
+
+Skorzystaj z tej sekcji, gdy jesteś pierwszym sygnatariuszem inicjującym operację z karty multisig.
+
+Rozpocznij operację na karcie multisig dokładnie tak jak na zwykłej karcie, na przykład **Send**, **Vote** lub **Tokens**. Jeśli Twój portfel przechowuje klucze kilku sygnatariuszy, w polu **Sign with** wskaż klucz, który podpisuje jako pierwszy. Rozpoczęcie wywołania blokuje na koncie inicjatora zwrotny depozyt w wysokości 5 NUMN plus 0.32 NUMN za każdy punkt progu podpisów.
+
+Następnie otwórz okno zatwierdzeń karty multisig, aby skopiować dane wywołania.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty multisig.
+2. W sekcji **Account** kliknij **Multisig approvals**.
+
+    ![Otwórz menu karty multisig i wybierz Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Wewnątrz karty oczekującej operacji kliknij **Copy the call data** i prześlij skopiowany ciąg szesnastkowy `0x…` pozostałym sygnatariuszom. Aby zamiast tego anulować wywołanie i odzyskać swój depozyt, kliknij **Call it off** po lewej stronie.
+
+    ![Kliknij Copy the call data w oknie Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Weryfikacja danych wywołania i wykonanie transakcji jako współsygnatariusz
+
+Skorzystaj z tej sekcji, gdy inny uczestnik zainicjował wywołanie multisig i przesłał Ci dane wywołania `0x…` do zatwierdzenia.
+
+Najpierw otwórz **Multisig approvals** na karcie multisig we własnym portfelu.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty multisig.
+2. W sekcji **Account** kliknij **Multisig approvals**.
+
+</Steps>
+
+![Otwórz menu karty multisig i wybierz Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Następnie wklej ciąg `0x…` i zdekoduj jego argumenty.
+
+<Steps>
+
+1. W polu **Call data** wklej ciąg `0x…` otrzymany od inicjatora.
+2. Kliknij **Read it**. Portfel porówna bajty z zapisanym on-chain skrótem wywołania i rozwinie pełny typ wywołania oraz argumenty odbiorcy, dzięki czemu możesz wszystko zweryfikować przed złożeniem podpisu.
+
+</Steps>
+
+![Wklej szesnastkowe dane wywołania i kliknij Read it, aby je zdekodować i zweryfikować](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Na koniec wybierz swoje konto sygnatariusza, wpisz hasło i podpisz, aby wykonać operację.
+
+<Steps>
+
+1. Upewnij się, że u dołu w polu **Signing as** wybrane jest Twoje konto sygnatariusza.
+2. W przypadku lokalnych kont przeglądarkowych wpisz poniżej hasło w polu **Account password**.
+3. Kliknij **Sign and run it** na karcie powyżej, aby złożyć ostatnie brakujące zatwierdzenie i od razu wykonać wywołanie (jeśli nadal potrzebne są kolejne podpisy, na przycisku widnieje napis **Add my signature**). Po wykonaniu operacji z salda konta multisig depozyt inicjatora wraca automatycznie.
+
+</Steps>
+
+![Wybierz Signing as i wpisz poniżej Account password, a następnie kliknij u góry Sign and run it](../../../../assets/screenshots/wallet-multisig-run.png)

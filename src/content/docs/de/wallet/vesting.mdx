@@ -1,0 +1,71 @@
+---
+title: Lineares Vesting
+description: Lineare Vesting-Pläne einrichten, fällige Anteile für sich selbst freischalten oder in der Web-Wallet im Namen eines Kontos ohne eigenes Gas-Guthaben freischalten.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Lineares Vesting sperrt NUMN entlang einer linearen, blockweisen Freigabekurve, sodass gesperrte Coins nicht vorzeitig ausgegeben werden können. Fällige Anteile bleiben auf der Chain als gesperrt markiert und werden erst freigegeben, wenn jemand eine Freischalttransaktion einreicht.
+
+## Linearen Vesting-Plan einrichten
+
+Richten Sie einen linearen Vesting-Plan ein, um jemandem Coins zu senden, die sich schrittweise über einen Zeitraum freischalten, oder weisen Sie den Plan Ihrer eigenen Adresse zu, um Ihr eigenes Guthaben zeitlich zu sperren.
+
+<Aside type="caution">Sobald eine Vesting-Zuweisung auf der Chain gespeichert ist, kann sie weder abgebrochen noch zurückgefordert werden. Prüfen Sie vor dem Absenden jedes Feld sorgfältig.</Aside>
+
+Öffnen Sie zunächst auf der sendenden Kontokarte den Bereich **Vesting**.
+
+<Steps>
+
+1. Suchen Sie unter **Accounts** die Karte, von der das Guthaben gesendet wird, und klicken Sie oben rechts auf die Menüschaltfläche `⋮`.
+2. Klicken Sie im Menü auf **Vesting**.
+
+</Steps>
+
+![Menü der sendenden Kontokarte öffnen und Vesting auswählen](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Wechseln Sie als Nächstes zu **Grant** und tragen Sie den Empfänger sowie die Freigabetage ein.
+
+<Steps>
+
+1. Klicken Sie oben rechts im Dialog auf den Reiter **Grant**.
+2. Wählen Sie in **To** die Numen-`nu…`-Adresse oder die EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein (wenn Sie Ihre eigene Adresse wählen, sperren Sie Ihr eigenes Guthaben).
+3. Geben Sie in **Amount** den Gesamtbetrag der Zuweisung ein (mindestens 1 NUMN, bis zu 28 aktive Pläne pro Empfänger).
+4. Geben Sie in **Unlocks over** die Anzahl der Tage ein, über die sich die Zuweisung freischaltet.
+5. Tragen Sie in **Starts at block** eine Startblocknummer ein (in der Vergangenheit oder Zukunft) oder lassen Sie das Feld leer, damit die Freigabe unmittelbar mit der Aufnahme der Transaktion auf der Chain beginnt.
+6. Prüfen Sie in der Übersichtskarte die tägliche Freigaberate und den Endblock.
+7. Geben Sie in **Account password** Ihr Passwort ein und klicken Sie auf **Sign and send**.
+
+</Steps>
+
+![Zu Grant wechseln, Empfänger, Betrag und Freigabetage ausfüllen und absenden](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Fällige Anteile freischalten
+
+Sie können fällige Anteile für sich selbst oder im Namen eines anderen Kontos freischalten. Das Freischalten sendet eine On-Chain-Transaktion und kostet eine Gebühr. Verfügt ein Vesting-Konto über null übertragbare NUMN, senden Sie ihm entweder einen winzigen Betrag NUMN für das Gas oder führen Sie die Freischaltung über eine andere gedeckte Karte in dessen Namen aus.
+
+Öffnen Sie zunächst auf der Kontokarte, die die Gebühr bezahlt (bei eigener Freischaltung Ihre eigene Karte), den Bereich **Vesting**.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie oben rechts auf der Karte, die die Gebühr übernimmt (bei eigener Freischaltung Ihre eigene Karte), auf die Menüschaltfläche `⋮`.
+2. Klicken Sie im Menü auf **Vesting**.
+
+</Steps>
+
+![Menü der gebührenzahlenden Karte oder der Vesting-Karte öffnen und Vesting auswählen](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Prüfen Sie als Nächstes den freischaltbaren Betrag und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Belassen Sie den Schalter oben rechts auf **Unlock**, klicken Sie auf **For** und wählen oder fügen Sie die `nu…`-Adresse des freizuschaltenden Vesting-Kontos ein (standardmäßig ist das Konto der aktuellen Karte voreingestellt).
+2. Prüfen Sie unter **Unlockable**, ob der fällige Betrag größer als null ist.
+3. Geben Sie bei lokalen Browser-Konten in **Account password** Ihr Passwort ein (bei Erweiterungskonten entfällt dieses Feld).
+4. Klicken Sie auf **Sign and send**. Sobald die Transaktion in einen Block aufgenommen wurde, wandert der unter **Unlockable** ausgewiesene Betrag direkt in das frei übertragbare Guthaben des jeweiligen Vesting-Kontos.
+
+</Steps>
+
+![Unter For das Vesting-Konto auswählen, Unlockable prüfen und signieren](../../../../assets/screenshots/wallet-vesting-other.png)

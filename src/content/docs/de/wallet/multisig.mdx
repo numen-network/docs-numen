@@ -1,0 +1,96 @@
+---
+title: Multisig
+description: Multisig-Konto erstellen, Multisig-Aufrufdaten starten und kopieren sowie Aufrufe als Mitunterzeichner in der Web-Wallet prüfen und ausführen.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Ein Multisig-Konto verteilt die Kontrolle auf mehrere Schlüssel, sodass jeder Aufruf vor der Ausführung M-von-N-Genehmigungen benötigt.
+
+## Multisig-Kontokarte erstellen
+
+Klicken Sie zunächst unter **Accounts** in der Werkzeugleiste auf **Multisig**.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie in der oberen Werkzeugleiste auf **Multisig**.
+
+</Steps>
+
+![In der Werkzeugleiste auf Multisig klicken](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Geben Sie als Nächstes die Adressen der Unterzeichner und den Schwellenwert ein.
+
+<Steps>
+
+1. Geben Sie in **Name** eine Bezeichnung für die Karte ein (etwa `Example Multisig`).
+2. Wählen Sie unter **Signatories** in jeder Zeile die Numen-Adresse eines Mitunterzeichners aus oder fügen Sie sie ein (klicken Sie auf **Add signatory**, um weitere Zeilen für insgesamt 2 bis 100 unterschiedliche Adressen hinzuzufügen).
+3. Tragen Sie in **Threshold** die Mindestanzahl der erforderlichen Genehmigungen ein.
+4. Prüfen Sie unten die abgeleitete `nu…`-Multisig-Adresse und klicken Sie auf **Add**, um die Karte in Ihrer Übersicht abzulegen.
+
+</Steps>
+
+![Name, Signatories und Threshold ausfüllen und auf Add klicken](../../../../assets/screenshots/wallet-multisig.png)
+
+Das Hinzufügen einer Multisig-Karte sendet noch keine On-Chain-Transaktion. Lassen Sie jeden Mitunterzeichner in seiner eigenen Wallet exakt dieselben Unterzeichner und denselben Schwellenwert eintragen, damit alle dasselbe Multisig-Konto sehen, und laden Sie diese Multisig-Adresse mit NUMN auf, bevor Sie Aufrufe starten.
+
+## Multisig-Aufruf starten und Aufrufdaten für Mitunterzeichner kopieren
+
+Folgen Sie diesem Abschnitt, wenn Sie als erster Unterzeichner eine Aktion über die Multisig-Karte anstoßen.
+
+Starten Sie die gewünschte Aktion auf der Multisig-Karte genau wie auf einer normalen Karte, etwa über **Send**, **Vote** oder **Tokens**. Falls Ihre Wallet mehrere Unterzeichnerschlüssel enthält, wählen Sie unter **Sign with** aus, welcher Schlüssel zuerst signiert. Das Starten eines Aufrufs sperrt auf dem Konto des Initiators eine erstattungsfähige Kaution von 5 NUMN zuzüglich 0.32 NUMN pro Schwellenwertstufe.
+
+Öffnen Sie anschließend den Genehmigungsdialog der Multisig-Karte, um die Aufrufdaten zu kopieren.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Multisig-Karte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Account** auf **Multisig approvals**.
+
+    ![Menü der Multisig-Karte öffnen und Multisig approvals auswählen](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Klicken Sie innerhalb der ausstehenden Karte auf **Copy the call data** und senden Sie diese `0x…`-Hex-Zeichenfolge an die anderen Unterzeichner. Um den Aufruf stattdessen abzubrechen und Ihre Kaution zurückzuholen, klicken Sie links auf **Call it off**.
+
+    ![In Multisig approvals auf Copy the call data klicken](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Aufrufdaten prüfen und als Mitunterzeichner ausführen
+
+Folgen Sie diesem Abschnitt, wenn ein anderes Mitglied einen Multisig-Aufruf gestartet und Ihnen die `0x…`-Aufrufdaten zur Genehmigung geschickt hat.
+
+Öffnen Sie zunächst in Ihrer eigenen Wallet auf der Multisig-Karte den Bereich **Multisig approvals**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Multisig-Karte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Account** auf **Multisig approvals**.
+
+</Steps>
+
+![Menü der Multisig-Karte öffnen und Multisig approvals auswählen](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Fügen Sie als Nächstes die `0x…`-Zeichenfolge ein und dekodieren Sie deren Argumente.
+
+<Steps>
+
+1. Fügen Sie die vom Initiator erhaltene `0x…`-Zeichenfolge in **Call data** ein.
+2. Klicken Sie auf **Read it**. Die Wallet gleicht die Bytes mit dem On-Chain-Call-Hash ab und blendet den vollständigen Aufruftyp sowie die Empfängerargumente ein, sodass Sie vor dem Signieren alles genau prüfen können.
+
+</Steps>
+
+![Hex-Aufrufdaten einfügen und zum Dekodieren und Prüfen auf Read it klicken](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Wählen Sie abschließend Ihr Unterzeichnerkonto aus, geben Sie Ihr Passwort ein und signieren Sie, um den Aufruf auszuführen.
+
+<Steps>
+
+1. Stellen Sie sicher, dass weiter unten unter **Signing as** Ihr eigenes Unterzeichnerkonto ausgewählt ist.
+2. Geben Sie bei lokalen Browser-Konten darunter in **Account password** Ihr Passwort ein.
+3. Klicken Sie oben in der Karte auf **Sign and run it**, um die letzte Genehmigung abzuschließen und den Aufruf sofort auszuführen (solange noch weitere Genehmigungen fehlen, lautet die Beschriftung der Schaltfläche **Add my signature**). Sobald der Aufruf über das Guthaben des Multisig-Kontos ausgeführt wurde, fließt die Kaution des Initiators automatisch zurück.
+
+</Steps>
+
+![Unten Signing as auswählen und Account password eingeben, dann oben auf Sign and run it klicken](../../../../assets/screenshots/wallet-multisig-run.png)

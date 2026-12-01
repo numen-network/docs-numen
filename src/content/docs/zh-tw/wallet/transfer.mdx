@@ -1,0 +1,260 @@
+---
+title: 轉帳
+description: 在網頁錢包中接收和發送 Numen 網路資產。
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">本頁介紹 Numen 網路內部轉帳，跨鏈轉帳請參見[跨鏈轉帳](/zh-tw/wallet/bridge/)。轉帳前請仔細核對收款地址所在網路，轉錯網路會導致資產永久遺失。</Aside>
+
+## 接收 NUMN
+
+### 用 `nu…` 地址接收 NUMN
+
+從其他 Numen 網頁錢包、礦工、水龍頭或支援原生網路的交易所收款時，使用 `nu…` 地址。
+
+第一步，點擊收款帳戶卡片上的 **Receive**。
+
+<Steps>
+
+1. 打開錢包切到 **Accounts** 頁，找到收款卡片，點擊卡片底部的 **Receive** 按鈕。
+
+</Steps>
+
+![點擊收款卡片底部的 Receive 按鈕](../../../../assets/screenshots/wallet-receive-open.png)
+
+第二步，複製左側的 **Numen address**。
+
+<Steps>
+
+1. 點擊左側 **Numen address** 下方的 **Copy**（或直接讓付款方掃描上方 QR 碼），將該 `nu…` 地址發給付款方。
+2. 點擊 **Done** 關閉視窗。對方轉帳上鏈後，金額會直接計入卡片餘額。
+
+</Steps>
+
+![點擊左側 Numen address 下方的 Copy 並點擊 Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### 用 `0x` 地址接收來自 EVM 錢包的 NUMN
+
+如果付款方在 MetaMask 等只識別 `0x` 地址的 EVM 錢包裡向你轉帳，使用右側的 **EVM address**。
+
+第一步，點擊收款帳戶卡片上的 **Receive**。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到收款卡片，點擊卡片底部的 **Receive** 按鈕。
+
+</Steps>
+
+![點擊收款卡片底部的 Receive 按鈕](../../../../assets/screenshots/wallet-receive-open.png)
+
+第二步，複製右側的 **EVM address**。
+
+<Steps>
+
+1. 點擊右側 **EVM address** 下方的 **Copy**，將該 `0x` 地址發給付款方。若此處提示 **Not activated**，代表該帳戶尚未在鏈上開戶，先往其 `nu…` 地址轉入任意數量的 NUMN 即可自動啟用。若啟用前對方已將 NUMN 打入該 `0x` 地址，卡片會出現紅字 **You have NUMN to claim**，按下一節[認領啟用前打入衍生 0x 地址的 NUMN](/zh-tw/wallet/transfer/#認領啟用前打入衍生-0x-地址的-numn)領回即可。
+2. 點擊 **Done** 關閉視窗。
+
+</Steps>
+
+![點擊右側 EVM address 下方的 Copy 並點擊 Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### 認領啟用前打入衍生 `0x` 地址的 NUMN
+
+如果一個新建的 `nu…` 帳戶在鏈上啟用前，就有人把原生 NUMN 打進了它的衍生 `0x` 地址，該卡片上會出現紅字提示 **You have NUMN to claim**。
+
+<Aside type="note">若該 `nu…` 帳戶當前可用餘額為零，請先直接往它的 `nu…` 地址轉入極少量 NUMN 用於支付認領手續費。</Aside>
+
+第一步，點擊帳戶卡片紅字提示右側的 **Claim**。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到出現紅字提示的 Numen 帳戶卡片，點擊紅字右側的 **Claim** 按鈕。
+
+</Steps>
+
+![在 Numen 帳戶卡片紅字提示右側點擊 Claim](../../../../assets/screenshots/evm-claim-open.png)
+
+第二步，核對待領金額並簽名領回。
+
+<Steps>
+
+1. 在摘要框核對衍生 **EVM address**、暫存地址（**held at**）與待領金額（**amount**）。
+2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+3. 點擊 **Sign and claim**。出塊後資金轉入可用餘額，同時該帳戶的 `0x` 地址映射一併啟用。
+
+</Steps>
+
+![核對待領金額、輸入帳戶密碼並點擊 Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## 發送 NUMN
+
+### 向單個地址轉帳 NUMN
+
+第一步，在 **Accounts** 頁點擊付款帳戶卡片上的 **Send**。
+
+<Steps>
+
+1. 打開錢包切到 **Accounts** 頁，點擊付款帳戶卡片左下角的 **Send** 按鈕。
+
+</Steps>
+
+![點擊付款帳戶卡片左下角的 Send 按鈕](../../../../assets/screenshots/wallet-send-open.png)
+
+第二步，填寫收款地址、金額與密碼並簽名發送。
+
+<Steps>
+
+1. 在 **Address** 選擇或貼上收款方的 `nu…` 地址或 Numen 網路 EVM `0x` 地址。
+2. 在 **Amount** 輸入轉帳數量（點 **MAX** 會自動預留手續費並填入最大可轉金額，勾選 **Send the full balance, closing this account** 則會將帳戶餘額一次性全部轉空）。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點擊 **Sign and send**。視窗關閉後，頁面角落的進度卡片會追蹤區塊打包，直到 GRANDPA 終局彈出 **Transfer confirmed**（右側 **Activity** 面板記錄顯示 **FINAL**）。
+
+</Steps>
+
+![填寫收款地址、金額與帳戶密碼並點擊 Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### 向多個地址批次轉帳 NUMN
+
+需要同時給多位收款人匯款時，使用批次轉帳可在一次簽名內原子執行（要麼全部成功到帳，要麼全部不生效）。
+
+第一步，在 **Accounts** 頁點擊付款帳戶卡片上的 **Send**。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊付款帳戶卡片左下角的 **Send** 按鈕。
+
+</Steps>
+
+![點擊付款帳戶卡片左下角的 Send 按鈕](../../../../assets/screenshots/wallet-send-open.png)
+
+第二步，切到 **Batch** 逐行填寫收款名單並發送。
+
+<Steps>
+
+1. 點擊視窗右上角的 **Batch** 分頁。
+2. 逐行填寫收款人 **Address** 與金額 **Amount**，每增加一位收款人點一次 **Add**，並在列表右下角核對彙總金額。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點擊 **Sign and send**。
+
+</Steps>
+
+![切到 Batch 分頁、填寫多行收款地址與金額並提交](../../../../assets/screenshots/wallet-send-batch.png)
+
+### 從 EVM 擴充功能帳戶轉帳 NUMN
+
+需要把已連線的 MetaMask 等 EVM 擴充功能卡片裡的 NUMN 直接轉入任意 `nu…` 帳戶（無論對方是否已啟用）時，按本節操作（若從 EVM 錢包轉給另一個 `0x` 地址，直接在 EVM 錢包擴充功能內發起即可）。
+
+第一步，在 **Accounts** 頁點擊已連線 EVM 錢包卡片上的 **Send**。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到標有 `EXTENSION` 的 EVM 錢包卡片，點擊左下角的 **Send** 按鈕。
+
+</Steps>
+
+![點擊已連線 EVM 錢包卡片左下角的 Send 按鈕](../../../../assets/screenshots/evm-move-open.png)
+
+第二步，選定收款 `nu…` 帳戶並在錢包擴充功能中確認簽名。
+
+<Steps>
+
+1. **Token** 下拉選單保持為 **NUMN**（測試網顯示 `tNUMN`）。
+2. 在 **Into** 選擇看板上的收款 `nu…` 帳戶（若收款地址不在看板上，可先點工具列 **Account** 選 **Watch only** 將該 `nu…` 地址加入看板）。
+3. 在 **Amount** 輸入轉出數量（點 **MAX** 自動預留 gas）。
+4. 點擊 **Ask MetaMask**（按鈕名稱隨所連錢包變化），在彈出的錢包視窗確認簽名。
+
+</Steps>
+
+![保持 Token 為 NUMN、在 Into 選擇收款帳戶、輸入金額並點擊 Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## 接收 ERC-20 代幣
+
+第一步，點擊收款帳戶卡片上的 **Receive**。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到收款卡片，點擊卡片底部的 **Receive** 按鈕。
+
+</Steps>
+
+![點擊收款卡片底部的 Receive 按鈕](../../../../assets/screenshots/wallet-receive-open.png)
+
+第二步，複製右側的 **EVM address**。
+
+<Steps>
+
+1. 點擊右側 **EVM address** 下方的 **Copy**，將該 `0x` 地址發給付款方。如果是新建的 Numen 帳戶此處會顯示 **Not activated**，對方打入的代幣會正確記在合約帳本裡不會遺失，等往 `nu…` 地址轉入極少量 NUMN 後即可正常轉出。
+2. 點擊 **Done** 關閉視窗。
+
+</Steps>
+
+![點擊右側 EVM address 下方的 Copy 並點擊 Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## 發送 ERC-20 代幣
+
+發送代幣需要用 NUMN 支付手續費，請確保付款帳戶中有足夠的 NUMN 餘額。
+
+### 從 Numen 帳戶發送 ERC-20 代幣
+
+第一步，在 **Accounts** 頁點擊你的 Numen 帳戶卡片上的 **Tokens**。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊 Numen 帳戶卡片右下角的 **Tokens** 按鈕。
+
+</Steps>
+
+![點擊 Numen 帳戶卡片右下角的 Tokens 按鈕](../../../../assets/screenshots/wallet-tokens-open.png)
+
+第二步，點擊目標代幣行右側的發送圖示。
+
+<Steps>
+
+1. 在 **Token balances** 列表中找到要轉出的代幣，點擊該行右側的紙飛機發送圖示。
+
+</Steps>
+
+![在 Token balances 中點擊代幣行右側的發送圖示](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">如果列表中沒有目標代幣，請按[新增並顯示 ERC-20 代幣](/zh-tw/wallet/tokens/#新增並顯示-erc-20-代幣)開啟顯示。</Aside>
+
+第三步，填寫收款方 `0x` 地址、金額與密碼並發送。
+
+<Steps>
+
+1. 在 **To** 選擇或貼上收款方的 EVM `0x` 地址（看板上已有帳戶會自動按其 `0x` 地址供選擇）。
+2. 在 **Amount** 輸入發送數量（點 **MAX** 填入全部代幣餘額）。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點擊 **Sign and send**。
+
+</Steps>
+
+![填寫收款 0x 地址、數量與帳戶密碼並點擊 Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### 從 EVM 擴充功能帳戶發送 ERC-20 代幣
+
+第一步，在 **Accounts** 頁點擊已連線 EVM 錢包卡片上的 **Send**。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到標有 `EXTENSION` 的 EVM 錢包卡片，點擊左下角的 **Send** 按鈕（或點右下角 **Tokens** 在代幣列表中點發送圖示）。
+
+</Steps>
+
+![點擊已連線 EVM 錢包卡片左下角的 Send 按鈕](../../../../assets/screenshots/evm-move-open.png)
+
+第二步，選擇代幣、填寫收款 `0x` 地址並在錢包擴充功能中確認。
+
+<Steps>
+
+1. 點擊 **Token** 下拉選單選擇要轉出的 ERC-20 代幣。
+2. 在 **To** 選擇或貼上收款方的 EVM `0x` 地址。
+3. 在 **Amount** 輸入發送數量（點 **MAX** 填入全部代幣餘額）。
+4. 點擊 **Ask MetaMask**（按鈕名稱隨所連錢包變化），在彈出的錢包視窗確認簽名。
+
+</Steps>
+
+![選擇 ERC-20 代幣、填寫收款 0x 地址與數量並點擊 Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

@@ -1,0 +1,96 @@
+---
+title: 멀티시그
+description: 웹 지갑에서 멀티시그 계정을 생성하고, 멀티시그 호출을 시작하여 호출 데이터를 복사하며 공동 서명자로서 호출을 검증하고 실행합니다.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+멀티시그 계정은 여러 키에 제어권을 분산하여 모든 호출이 실행되기 전에 N명 중 M명의 승인을 받도록 합니다.
+
+## 멀티시그 계정 카드 생성
+
+먼저 **Accounts** 화면의 툴바에서 **Multisig**를 클릭합니다.
+
+<Steps>
+
+1. 지갑의 **Accounts** 화면을 열고 상단 툴바에서 **Multisig**를 클릭합니다.
+
+</Steps>
+
+![툴바에서 Multisig 클릭](../../../../assets/screenshots/wallet-multisig-open.png)
+
+다음으로 서명자 주소들과 임계값을 입력합니다.
+
+<Steps>
+
+1. **Name**에 카드 이름(예 `Example Multisig`)을 입력합니다.
+2. **Signatories** 아래의 각 행에 공동 서명자의 Numen 주소를 선택하거나 붙여넣습니다(**Add signatory**를 클릭하여 행을 추가할 수 있으며 서로 다른 주소를 2개에서 최대 100개까지 등록 가능).
+3. **Threshold**에 필요한 최소 승인 수를 입력합니다.
+4. 하단에서 파생된 `nu…` 멀티시그 주소를 확인하고 **Add**를 클릭하여 보드에 추가합니다.
+
+</Steps>
+
+![Name, Signatories, Threshold를 입력하고 Add 클릭](../../../../assets/screenshots/wallet-multisig.png)
+
+멀티시그 카드를 추가할 때는 온체인 트랜잭션이 전송되지 않습니다. 각 공동 서명자가 각자의 지갑에 완전히 동일한 서명자 목록과 임계값을 입력하면 같은 멀티시그 계정을 볼 수 있으며 호출을 시작하기 전에 해당 멀티시그 주소로 NUMN을 입금해 두어야 합니다.
+
+## 멀티시그 호출 시작 및 공동 서명자용 호출 데이터 복사
+
+멀티시그 카드에서 첫 번째 서명자로서 작업을 시작할 때 이 절차를 따릅니다.
+
+일반 카드에서와 마찬가지로 멀티시그 카드에서 **Send**, **Vote** 또는 **Tokens** 등의 작업을 시작합니다. 지갑에 여러 서명자 키가 있다면 **Sign with**에서 먼저 서명할 키를 선택합니다. 호출을 시작하면 발의자의 계정에 5 NUMN과 임계값 수당 0.32 NUMN을 더한 환불 가능한 예치금이 잠깁니다.
+
+다음으로 멀티시그 카드의 승인 창을 열어 호출 데이터를 복사합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 멀티시그 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Account** 아래에서 **Multisig approvals**를 클릭합니다.
+
+    ![멀티시그 카드 메뉴를 열고 Multisig approvals 선택](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. 대기 중인 카드 안의 **Copy the call data**를 클릭하고 복사된 `0x…` 16진수 문자열을 다른 서명자들에게 전달합니다. 대신 호출을 취소하고 예치금을 돌려받으려면 왼쪽의 **Call it off**를 클릭하세요.
+
+    ![Multisig approvals 안에서 Copy the call data 클릭](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## 공동 서명자로서 호출 데이터 검증 및 실행
+
+다른 구성원이 멀티시그 호출을 시작하고 승인을 위해 `0x…` 호출 데이터를 보내왔을 때 이 절차를 따릅니다.
+
+먼저 본인 지갑의 멀티시그 카드에서 **Multisig approvals**를 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 멀티시그 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Account** 아래에서 **Multisig approvals**를 클릭합니다.
+
+</Steps>
+
+![멀티시그 카드 메뉴를 열고 Multisig approvals 선택](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+다음으로 `0x…` 문자열을 붙여넣고 인수를 디코딩합니다.
+
+<Steps>
+
+1. 발의자에게 받은 `0x…` 문자열을 **Call data**에 붙여넣습니다.
+2. **Read it**을 클릭합니다. 지갑이 바이트 데이터를 온체인 호출 해시와 대조하고 전체 호출 유형과 수령인 인수를 펼쳐서 보여 주므로 서명하기 전에 모든 내용을 검증할 수 있습니다.
+
+</Steps>
+
+![16진수 호출 데이터를 붙여넣고 Read it을 클릭하여 디코딩 및 검증](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+마지막으로 본인의 서명자 계정을 선택하고 비밀번호를 입력한 뒤 서명하여 실행합니다.
+
+<Steps>
+
+1. 하단 근처의 **Signing as**에서 본인의 서명자 계정이 선택되어 있는지 확인합니다.
+2. 로컬 브라우저 계정은 아래의 **Account password**에 비밀번호를 입력합니다.
+3. 위쪽 카드의 **Sign and run it**을 클릭하여 최종 승인을 완료하고 즉시 실행합니다(아직 추가 승인이 더 필요한 경우에는 버튼에 **Add my signature**가 표시됨). 멀티시그 잔액에서 실행이 완료되면 발의자의 예치금은 자동으로 반환됩니다.
+
+</Steps>
+
+![아래에서 Signing as를 선택하고 Account password를 입력한 뒤 위쪽의 Sign and run it 클릭](../../../../assets/screenshots/wallet-multisig-run.png)

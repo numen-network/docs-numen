@@ -1,0 +1,65 @@
+---
+title: Signer et vérifier
+description: Signer des messages avec votre compte et vérifier les signatures provenant de tiers.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+La signature et la vérification de messages s'effectuent toutes deux hors chaîne, sans aucune transaction ni aucuns frais.
+
+## Signer un message avec votre compte
+
+Ouvrez d'abord la boîte de dialogue de signature et de vérification sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur **Sign/Verify** dans la barre d'outils supérieure (ou cliquez sur **Sign a message** dans le menu `⋮` d'une carte de compte).
+
+</Steps>
+
+![Cliquer sur Sign/Verify dans la barre d'outils](../../../../assets/screenshots/wallet-sign-open.png)
+
+Saisissez ensuite le message, signez-le et copiez la signature pour le destinataire.
+
+<Steps>
+
+1. Restez sur l'onglet **Sign** et choisissez le compte signataire dans **Signed by**.
+2. Saisissez le texte exact du message dans **Message**.
+3. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
+4. Cliquez sur **Sign it** pour générer la signature.
+5. Cliquez sur **Copy the signature** en haut à droite de **Signature** pour copier la signature hexadécimale `0x…`, puis transmettez-la avec l'adresse de votre compte et le texte exact du message.
+
+</Steps>
+
+![Choisir Signed by, saisir Message et Account password, puis cliquer sur Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Cliquer sur Copy the signature pour copier la signature hexadécimale](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Vérifier une signature de message reçue
+
+Ouvrez d'abord la boîte de dialogue de signature et de vérification sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur **Sign/Verify** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Sign/Verify dans la barre d'outils](../../../../assets/screenshots/wallet-sign-open.png)
+
+Passez ensuite sur **Verify** et collez l'adresse, le message et la signature.
+
+<Steps>
+
+1. Cliquez sur l'onglet **Verify** en haut à droite de la boîte de dialogue.
+2. Sélectionnez ou collez l'adresse du signataire annoncé dans **Signed by**.
+3. Collez le texte exact du message dans **Message** (chaque caractère compte, et un espace ou un saut de ligne supplémentaire fait échouer la vérification).
+4. Collez la signature hexadécimale `0x…` dans **Signature**.
+5. Cliquez sur **Check it** pour vérifier.
+6. Lisez le résultat en bas. La mention verte `That address signed that message` confirme que la signature est valide, tandis qu'une mention rouge indique qu'elle ne correspond pas.
+
+</Steps>
+
+![Passer sur Verify, remplir l'adresse, le message et la signature, puis vérifier le résultat](../../../../assets/screenshots/wallet-verify-message.png)

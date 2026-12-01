@@ -1,0 +1,65 @@
+---
+title: 签名与验证
+description: 使用账户对消息签名，或验证他人发来的签名。
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+消息签名与验签都在链下完成，不发交易也不扣手续费。
+
+## 用自己的账户签名一条消息
+
+第一步，在 **Accounts** 页打开消息签名与验证窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击上方工具栏的 **Sign/Verify**（或点击账户卡片右上角 `⋮` 菜单中的 **Sign a message**）。
+
+</Steps>
+
+![点击工具栏的 Sign/Verify 按钮](../../../../assets/screenshots/wallet-sign-open.png)
+
+第二步，填写消息原文、生成签名并复制发给对方。
+
+<Steps>
+
+1. 保持在 **Sign** 页签，在 **Signed by** 选择用来签名的账户。
+2. 在 **Message** 输入要签名的消息原文。
+3. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
+4. 点击 **Sign it** 生成签名。
+5. 点击 **Signature** 右上角的 **Copy the signature** 复制生成的 `0x…` 十六进制签名，连同你的账户地址和完整消息原文一并发给对方。
+
+</Steps>
+
+![选择签名账户、填写消息原文与密码并点击 Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![点击 Copy the signature 复制生成的十六进制签名](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## 验证他人发来的消息签名
+
+第一步，在 **Accounts** 页打开消息签名与验证窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击上方工具栏的 **Sign/Verify**。
+
+</Steps>
+
+![点击工具栏的 Sign/Verify 按钮](../../../../assets/screenshots/wallet-sign-open.png)
+
+第二步，切到 **Verify** 页签填入地址、原文与签名进行核验。
+
+<Steps>
+
+1. 点击窗口右上角的 **Verify** 页签。
+2. 在 **Signed by** 选择或粘贴对方声称签名的账户地址。
+3. 在 **Message** 原样粘贴对方发来的消息原文（必须是原文，多一个空格或换行都会验签失败）。
+4. 在 **Signature** 粘贴对方发来的 `0x…` 十六进制签名。
+5. 点击 **Check it** 执行核验。
+6. 查看窗口下方的核验结论，绿色 `That address signed that message` 代表签名真实有效，红色提示则代表签名不匹配。
+
+</Steps>
+
+![切到 Verify 页签填入地址、消息与签名并核验结果](../../../../assets/screenshots/wallet-verify-message.png)

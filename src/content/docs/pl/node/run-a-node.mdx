@@ -1,0 +1,731 @@
+---
+title: Uruchomienie węzła
+description: Synchronizuj łańcuch Numen z gotowego pliku binarnego, sparuj usługę eth-rpc i uruchom oba procesy jako usługi w tle.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Węzeł Numen synchronizuje łańcuch, udostępnia lokalny interfejs RPC i przekazuje bloki węzłom partnerskim bez potrzeby posiadania konta, stakowania ani rejestracji.
+
+## Wymagania
+
+| Poziom | CPU | RAM | Dysk |
+| --- | --- | --- | --- |
+| Minimalne | 1 rdzeń | 1 GB | 5 GB |
+| Zalecane | 4 rdzenie | 4 GB | 20 GB |
+
+Otwórz port TCP 30333 na zaporze sieciowej, aby inne węzły mogły nawiązać połączenie. Zezwól na przychodzący i wychodzący ruch UDP 123, dzięki czemu usługa NTP utrzyma dokładny czas systemowy. Środowisko wykonawcze odrzuca bloki ze znacznikiem czasu odchylonym o więcej niż 2 sekundy od zegara lokalnego, a rozsynchronizowany zegar pozostawi węzeł na odizolowanym forku.
+
+## Pobieranie
+
+Pobierz archiwum dla systemu Linux `x86_64`, macOS `arm64` lub Windows `x86_64` ze [strony wydań](https://github.com/numen-network/numen/releases) albo [zbuduj ze źródeł](/pl/node/build-from-source/) na innych platformach. Każde archiwum zawiera plik binarny węzła, `eth-rpc` oraz `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Rozpakuj archiwum i usuń atrybut kwarantanny nadany przez przeglądarkę, aby Gatekeeper pozwolił uruchomić niepodpisane pliki binarne.
+
+</TabItem>
+<TabItem label="Windows">
+
+Najpierw zainstaluj pakiet [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), a następnie rozpakuj archiwum.
+
+</TabItem>
+</Tabs>
+
+## Uruchamianie
+
+Interfejs RPC nasłuchuje domyślnie pod adresem `ws://127.0.0.1:9944`. Przekaż flagę `--base-path <dir>`, aby wybrać własny katalog danych.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Rozpocznij synchronizację sieci mainnet z domyślnymi ustawieniami. Dane łańcucha trafiają do katalogu `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Dodaj `--state-pruning archive`, aby zachować pełny stan historyczny na potrzeby [eksploratora](https://github.com/numen-network/explorer) lub historycznych zapytań EVM.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Pobierz plik [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) do tego samego katalogu i przekaż go do flagi `--chain`, aby zamiast tego synchronizować sieć testnet.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Rozpocznij synchronizację sieci mainnet z domyślnymi ustawieniami. Dane łańcucha trafiają do katalogu `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Dodaj `--state-pruning archive`, aby zachować pełny stan historyczny na potrzeby [eksploratora](https://github.com/numen-network/explorer) lub historycznych zapytań EVM.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Pobierz plik [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) do tego samego katalogu i przekaż go do flagi `--chain`, aby zamiast tego synchronizować sieć testnet.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Rozpocznij synchronizację sieci mainnet z domyślnymi ustawieniami. Dane łańcucha trafiają do katalogu `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Dodaj `--state-pruning archive`, aby zachować pełny stan historyczny na potrzeby [eksploratora](https://github.com/numen-network/explorer) lub historycznych zapytań EVM.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Pobierz plik [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) do tego samego katalogu i przekaż go do flagi `--chain`, aby zamiast tego synchronizować sieć testnet.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Obsługa Ethereum JSON-RPC
+
+Sparuj węzeł z usługą `eth-rpc` z tego samego archiwum wydania, aby obsługiwać metody `eth_*`, `net_*` oraz `web3_*`. Uruchom węzeł w pierwszym terminalu z flagami `--state-pruning archive` i `--eth-rpc`, a następnie otwórz drugi terminal i skieruj `eth-rpc` na port WebSocket węzła.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Skieruj narzędzia Ethereum na adres `http://127.0.0.1:9944`, aby uzyskać dostęp do pełnej historii bloków, lub na `http://127.0.0.1:8545`, aby łączyć się bezpośrednio z `eth-rpc`. Zawsze aktualizuj plik binarny węzła oraz `eth-rpc` jednocześnie z tego samego wydania.
+
+## Uruchamianie jako usługa w tle
+
+Zarejestruj węzeł oraz `eth-rpc` jako usługi w tle, aby uruchamiały się przy starcie systemu i wznawiały pracę po awarii.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Umieść pliki `numen`, `eth-rpc` oraz `mainnet-raw.json` w katalogu `/numen`, a następnie zapisz plik `/etc/systemd/system/numen.service` (pomiń `--state-pruning archive` i `--eth-rpc`, jeśli nie potrzebujesz Ethereum RPC).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Jeśli udostępniasz Ethereum RPC, zapisz również plik `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Włącz usługi i sprawdź logi.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Skopiuj pliki `numen`, `eth-rpc` oraz `mainnet-raw.json` do katalogu `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Zapisz plik `/Library/LaunchDaemons/org.numen.node.plist` (pomiń wiersze `--state-pruning`, `archive`, `--eth-rpc` oraz `http://127.0.0.1:8545`, jeśli nie potrzebujesz Ethereum RPC).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Jeśli udostępniasz Ethereum RPC, zapisz również plik `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Ustaw uprawnienia plików plist, załaduj demony i śledź logi.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Otwórz PowerShell jako administrator, skopiuj pliki `numen.exe`, `eth-rpc.exe` oraz `mainnet-raw.json` do katalogu `C:\numen` i zainstaluj narzędzie [NSSM](https://nssm.cc/) za pomocą `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Otwórz nowe okno PowerShell z uprawnieniami administratora, aby `nssm` znalazł się w zmiennej `PATH`, a następnie zarejestruj usługę `numen` (pomiń wiersze `--state-pruning archive` oraz `--eth-rpc`, jeśli nie potrzebujesz Ethereum RPC).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Jeśli udostępniasz Ethereum RPC, zarejestruj również usługę `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Uruchom usługi i obserwuj logi węzła (podaj `C:\numen\eth-rpc.log`, aby sprawdzić logi `eth-rpc`).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Sprawdź w logach cztery poniższe etapy.
+
+<Steps>
+
+1. Upewnij się, że `numen` uruchamia serwer JSON-RPC pod adresem `127.0.0.1:9944`.
+2. Obserwuj, jak w wierszach `Syncing` wartość `best` zbliża się do `target` w miarę importowania bloków.
+3. Poczekaj, aż na bieżącym czubku łańcucha pojawią się wiersze `Idle`, co oznacza pełną synchronizację węzła.
+4. Upewnij się, że `eth-rpc` uruchamia serwer JSON-RPC pod adresem `127.0.0.1:8545` (gdy używasz `eth-rpc`).
+
+</Steps>
+
+![Weryfikacja portu 9944 węzła, postępu Syncing, stanu Idle po synchronizacji oraz portu 8545 usługi eth-rpc](../../../../assets/screenshots/node-sync-logs.png)
+
+## Aktualizacja plików binarnych
+
+Zatrzymaj usługi, podmień pliki binarne z nowego archiwum wydania i uruchom usługi ponownie (dotychczasowe dane łańcucha zostaną zachowane).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Bezpieczne udostępnianie publicznego RPC
+
+Nigdy nie wystawiaj domyślnego lokalnego portu RPC bezpośrednio do internetu. Metody administracyjne współdzielą ten port, o ile nie zostaną ograniczone. Przekaż flagi `--rpc-external --rpc-methods safe --rpc-cors all` podczas obsługi klientów zewnętrznych, dodaj `--rpc-rate-limit <calls-per-min>` oraz `--rpc-max-connections <n>`, a przed węzłem zakończ ruch TLS (`wss://`) za pomocą serwera Caddy lub Nginx.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Opcje CLI
+
+Każda flaga startowa i podkomenda programu `numen` należy do jednej z 11 poniższych grup. Flagi używane w parach lub wykluczające się wzajemnie otwierają odpowiednie sekcje jako standardowe kombinacje.
+
+### Specyfikacja łańcucha, rola i ścieżki danych
+
+Przekaż ścieżkę do pliku JSON (`mainnet-raw.json` lub `testnet-raw.json`) we fladze `--chain`, aby połączyć się z działającymi sieciami. Wbudowane nazwy `mainnet` oraz `testnet` budują nowy blok genezy z bieżącego pliku binarnego i izolują węzeł na pustym prywatnym łańcuchu bez węzłów partnerskich.
+
+`--dev` to skrót uruchamiający lokalny pojedynczy węzeł deweloperski. Włącza on `--chain dev`, `--alice` (`--name Alice --validator` z kluczami sesyjnymi Alice w magazynie kluczy), `--rpc-cors all`, `--tmp` (o ile nie podano `--base-path`), `--no-mdns`, `--discover-local` oraz `--allow-private-ip`.
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--chain <SPEC>` | Wymagana (poza `--dev`) | Ścieżka do pliku JSON specyfikacji łańcucha lub wbudowany profil deweloperski (`dev`, `local`, `integration`). Dla działających sieci zawsze podawaj `mainnet-raw.json` lub `testnet-raw.json`, nigdy wbudowane nazwy `mainnet` ani `testnet` |
+| `--dev` | Wył. | Uruchamia lokalny jednoosobowy profil łańcucha deweloperskiego |
+| `-d, --base-path <PATH>` | Katalog danych systemu | Własny katalog główny dla bazy danych łańcucha, klucza sieciowego i magazynu kluczy |
+| `--tmp` | Wył. (włączane automatycznie przez `--dev` bez `--base-path`) | Używa losowego katalogu tymczasowego i usuwa bazę danych, klucz sieciowy oraz magazyn kluczy przy zamknięciu |
+| `--name <NAME>` | Losowa nazwa | Nazwa węzła widoczna dla węzłów partnerskich i telemetrii, maksymalnie 64 znaki |
+| `--validator` | Wył. | Uruchamia węzeł w roli `AUTHORITY` do głosowania nad finalnością GRANDPA, przełącza domyślne nasłuchiwanie P2P na czysty TCP i włącza offchain workers |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Wył. | Skróty walidatorów deweloperskich. Odpowiadają opcjom `--name <Role> --validator` z kluczami sesyjnymi danego konta testowego załadowanymi do magazynu kluczy |
+| `-h, --help` | Brak | Wyświetla skróconą pomoc (`-h`) lub pełną pomoc (`--help`) i kończy działanie |
+| `-V, --version` | Brak | Wyświetla wersję pliku binarnego i kończy działanie |
+
+### Tworzenie portfela i narzędzia kluczy w CLI
+
+Polecenie `numen key` tworzy konta offline, sprawdza adresy, zapisuje klucze sesyjne w magazynie kluczy i zarządza kluczami tożsamości sieciowej P2P bez uruchamiania węzła. Plik binarny używa domyślnie prefiksu SS58 `14240`, dzięki czemu `generate` od razu wypisuje gotowy do użycia adres `nu…`. Użyj go na serwerze bez środowiska graficznego, aby utworzyć adres wypłat dla flagi `--miner`. Gdy zechcesz wysłać środki, zaimportuj 12 słów do portfela przeglądarkowego zgodnie z instrukcją [Utwórz konto](/pl/wallet/create-an-account/).
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">Polecenia `key generate` oraz `key inspect` wypisują dane tajne na ekran terminala i nie zapisują niczego na dysku, nawet po przekazaniu flagi `--keystore-path`. Zapisz frazę offline przed zamknięciem okna. W obu poleceniach flaga `--password` dodaje hasło derywacji BIP39 (`seed///password`), które zmienia wynikowy adres `nu…`. Jeśli ustawisz tutaj hasło, dopisz `///password` bezpośrednio po 12 słowach podczas importu przez **From seed** w portfelu przeglądarkowym. Pominięcie hasła otworzy inny, pusty adres.</Aside>
+
+| Podkomenda | Przeznaczenie |
+| --- | --- |
+| `key generate` | Tworzy losowe konto portfela offline i wypisuje frazę mnemoniczną, ziarno szesnastkowe, klucz publiczny oraz adres `nu…` |
+| `key inspect [URI]` | Wyprowadza klucz publiczny i adres `nu…` z frazy mnemonicznej (z opcjonalną ścieżką `//hard`, `/soft` lub `///password`), ziarna szesnastkowego, adresu `nu…`, klucza publicznego lub ścieżki pliku. Pyta interaktywnie w przypadku pominięcia `[URI]` |
+| `key insert` | Zapisuje klucz prywatny w dyskowym magazynie kluczy węzła pod wskazanym typem klucza sesyjnego (jedyna podkomenda `key` zapisująca do magazynu kluczy) |
+| `key generate-node-key` | Generuje klucz sieciowy P2P `ed25519`, który określa identyfikator `PeerId` węzła. Nie przechowuje środków i nie jest kontem portfela |
+| `key inspect-node-key` | Odczytuje klucz sieciowy P2P i wypisuje jego identyfikator `PeerId` |
+
+Poniżej znajdują się flagi podkomend `numen key`. Podkomenda `key insert` przyjmuje również `--chain`, `--dev`, `--base-path` oraz flagi logowania w celu ustalenia katalogu łańcucha.
+
+| Flaga | Podkomendy | Domyślnie | Przeznaczenie |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Liczba słów frazy mnemonicznej (12, 15, 18, 21 lub 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Krzywa podpisu (wymagana dla `insert`), `sr25519`, `ed25519` lub `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Format wyjściowy (`text` lub `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Nadpisuje prefiks adresu SS58 (przestarzała opcja bez efektu w `inspect-node-key`) |
+| `--public` | `inspect` | Wył. | Traktuje `[URI]` jako szesnastkowy klucz publiczny `0x…` zamiast tajnej frazy lub ziarna |
+| `--expect-public <KEY>` | `inspect` | Wył. | Sprawdza, czy sama fraza mnemoniczna (bez ścieżek derywacji) odpowiada podanemu kluczowi publicznemu lub adresowi. Wyklucza się z `--public` |
+| `--key-type <TYPE>` | `insert` | Wymagana | Czteroznakowy znacznik magazynu kluczy, na przykład `gran` dla GRANDPA lub `imon` dla sygnałów aktywności |
+| `--suri <SURI>` | `insert` | Pytanie w terminalu | Tajna fraza, ziarno szesnastkowe lub ścieżka pliku do zapisania |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Brak | Hasło przekazane jako argument CLI, z pliku lub wpisane interaktywnie, włączane do derywacji klucza (zmienia wynikowy klucz i adres) |
+| `--keystore-path <PATH>` | `insert` | Magazyn kluczy łańcucha | Własny katalog magazynu kluczy dla `insert` (domyślnie `<chain-dir>/keystore`, ignorowany przez `generate` oraz `inspect`) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Standardowe strumienie | Ścieżka pliku klucza sieciowego P2P. Bez flagi pliku lub katalogu bazowego generowanie wypisuje klucz tajny na stdout i `PeerId` na stderr, a inspekcja czyta ze stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Wył. | Odczytuje lub zapisuje klucz sieciowy P2P jako surowe 32 bajty (domyślnie tekst szesnastkowy) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Wył. | W parze z `--chain <SPEC>` zapisuje klucz węzła w podkatalogu `network` danego katalogu danych. Odmawia nadpisania istniejącego klucza |
+
+### Kombinacje flag kopania
+
+Flagi `--miner` oraz `--node-miner` sterują budowaniem szablonów bloków, zewnętrznym interfejsem RPC kopania oraz wątkami skanowania CPU wewnątrz procesu. Przekazanie `--node-miner` bez `--miner` przerywa uruchamianie błędem.
+
+| Tryb | Kombinacja | Zachowanie węzła |
+| --- | --- | --- |
+| Zwykły węzeł synchronizujący | Brak obu flag | Tylko synchronizuje i przekazuje bloki. Nie buduje szablonów bloków i nie udostępnia metod RPC `mining_*` |
+| Zewnętrzna koparka lub pula | `--miner <SS58>` | Wypłaca nagrody za bloki na wskazany adres `nu…` i udostępnia `mining_getTask`, `mining_subscribeTask` oraz `mining_submitSeal` dla programu `numen-miner`, przy `0` lokalnych wątków skanowania |
+| Wbudowane kopanie na pełnym CPU | `--miner <SS58> --node-miner` | Uruchamia lokalne wątki skanowania na wszystkich logicznych rdzeniach CPU (odpowiednik `--node-miner 0`), pozostawiając otwarte metody `mining_*` |
+| Wbudowane kopanie z limitem CPU | `--miner <SS58> --node-miner <N>` | Uruchamia `<N>` lokalnych wątków skanowania, pozostawiając otwarte metody `mining_*` |
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--miner <SS58>` | Wył. | Ustawia adres nagród za bloki `nu…` w formacie SS58 i udostępnia zewnętrzny interfejs JSON-RPC kopania |
+| `--node-miner [<THREADS>]` | Wył. | Wymaga `--miner`. Uruchamia wewnątrzprocesową pętlę PoScan na wszystkich rdzeniach (sama flaga lub `0`) albo na `<THREADS>` rdzeniach |
+
+### Kombinacje przekazywania Ethereum RPC
+
+Flaga `--eth-rpc` montuje metody `eth_*`, `net_*`, `web3_*` oraz `eth_subscribe` bezpośrednio na porcie JSON-RPC węzła (domyślnie `9944`). Połączenie jej z trybem archiwalnym przycinania stanu odblokowuje wczesną historię bloków na tym samym porcie.
+
+| Tryb | Kombinacja | Zakres zapytań |
+| --- | --- | --- |
+| Bieżące bloki i nowe środowisko wykonawcze | `--eth-rpc http://127.0.0.1:8545` | Przekazuje każde wywołanie Ethereum do usługi `eth-rpc`. Bloki sprzed przełączenia na `pallet-revive` są niedostępne |
+| Pełna historia od genezy do czubka | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Indeksuje i obsługuje bloki Frontier sprzed przełączenia wewnątrz węzła, przekazując nowsze bloki i subskrypcje do `eth-rpc`. Zwiększenie `--runtime-cache-size` zapobiega ciągłemu przeładowywaniu pamięci podręcznej środowisk wykonawczych przy zapytaniach z różnych epok historycznych |
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Wył. | Adres URL docelowego serwera `eth-rpc` (`http://`, `https://`, `ws://` lub `wss://`) |
+
+### Kombinacje przycinania stanu, bazy danych i synchronizacji
+
+Tryb przycinania stanu zostaje zapisany na stałe w bazie danych przy pierwszym uruchomieniu. Nie można przełączyć istniejącej bazy między trybem przycinanym a archiwalnym przy kolejnym starcie (zmienić można jedynie liczbowe okno retencji, a jego zwiększenie nie przywróci przyciętych wcześniej bloków). Przed zmianą trybu uruchom podkomendę `purge-chain`.
+
+| Profil | Kombinacja | Synchronizacja i użycie dysku |
+| --- | --- | --- |
+| Domyślny węzeł pełny z przycinaniem | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Odtwarza każdy blok i zachowuje stan ostatnich 256 sfinalizowanych bloków oraz treści bloków z łańcucha kanonicznego. Najmniejsze zużycie miejsca na dysku |
+| Węzeł pełny z szybką synchronizacją | `--state-pruning 256`<br />`--sync fast` | Pomija wykonywanie bloków historycznych i pobiera najnowszy stan wraz z dowodami Merkle w celu szybkiego dogonienia sieci |
+| Pełny węzeł archiwalny | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Zachowuje cały stan i treści bloków od bloku genezy na potrzeby eksploratorów, historycznych wywołań EVM i eksportu siatek 3D. Wyklucza tryby synchronizacji `fast` oraz `fast-unsafe` |
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Tryb retencji stanu (`archive` dla wszystkich bloków, `archive-canonical` dla sfinalizowanych bloków kanonicznych lub `<N>` sfinalizowanych bloków) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Retencja treści bloków i poświadczeń finalności (`archive`, `archive-canonical` lub `<N>`) |
+| `--sync <MODE>` | `full` | Tryb synchronizacji (`full` wykonuje bloki po kolei, `fast` pobiera stan z dowodami na węzłach z przycinaniem, a `fast-unsafe` pomija weryfikację dowodów). Numen nie konfiguruje dostawcy warp, więc `warp` kończy start błędem |
+| `--database <DB>` | `rocksdb` | Silnik bazy danych (`rocksdb`, `paritydb` lub `auto`, który zachowuje istniejącą bazę, a dla nowych wybiera ParityDb. `paritydb-experimental` to przestarzały alias dla `paritydb`) |
+| `--db-cache <MiB>` | `1024` | Limit pamięci podręcznej bazy danych w MiB (dotyczy RocksDB) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Rozmiar pamięci podręcznej drzewa stanu w bajtach. Podaj `0`, aby wyłączyć |
+| `--warm-up-trie-cache [<MODE>]` | Wył. | Rozgrzewa pamięć podręczną drzewa stanu po uruchomieniu. Sama flaga wybiera `non-blocking`, można też podać `non-blocking` lub `blocking` (unikaj `blocking` na produkcji) |
+
+### JSON-RPC, udostępnianie publiczne i limit zapytań
+
+Domyślnie węzeł nasłuchuje wyłącznie na lokalnym porcie `9944` z włączonymi metodami administracyjnymi. Poniższe kombinacje służą do konfiguracji publicznych punktów końcowych, pracy za odwrotnym proxy lub rozdzielenia portu administracyjnego i publicznego.
+
+| Konfiguracja | Kombinacja | Działanie |
+| --- | --- | --- |
+| Bezpieczny publiczny RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Nasłuchuje na wszystkich interfejsach, blokuje niebezpieczne metody kluczy oraz administracji i przyjmuje zapytania z przeglądarek z dowolnej domeny |
+| Limit zapytań po IP z proxy | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Egzekwuje minutowe limity wywołań za serwerem Caddy lub Nginx na podstawie nagłówków IP z proxy, zwalniając z limitu wewnętrzne podsieci indekserów |
+| Rozdzielone porty | Powtórzone `--experimental-rpc-endpoint <KV>` | Utrzymuje nieograniczony lokalny interfejs RPC na jednym porcie i udostępnia bezpieczny punkt końcowy z limitem zapytań na drugim porcie w ramach jednego procesu |
+
+Poniższy przykład otwiera lokalny port administracyjny oraz publiczny port z limitem zapytań w jednym procesie. Każdy ciąg rozdzielany przecinkami wymaga klucza `listen-addr=<ip:port>` oraz przyjmuje opcjonalne klucze `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional` i `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Przed włączeniem `--rpc-rate-limit-trust-proxy-headers` zablokuj na zaporze sieciowej bezpośredni dostęp z zewnątrz do portu RPC węzła, tak aby mogło się z nim łączyć wyłącznie lokalne odwrotne proxy. W przeciwnym razie zewnętrzni klienci mogą sfałszować nagłówki `X-Forwarded-For` lub `X-Real-IP` i ominąć limit zapytań oraz białą listę adresów IP.</Aside>
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Port TCP dla HTTP oraz WebSocket JSON-RPC |
+| `--rpc-external` | Wył. | Nasłuchuje na wszystkich interfejsach i wypisuje ostrzeżenie bezpieczeństwa |
+| `--unsafe-rpc-external` | Wył. | Działa tak samo jak `--rpc-external`, ale bez ostrzeżenia |
+| `--rpc-methods <SET>` | `auto` | Zestaw metod (`auto` udostępnia wszystkie na localhost oraz `safe` na zewnątrz, można też wybrać `safe` lub `unsafe`) |
+| `--rpc-cors <ORIGINS>` | Localhost | Lista dozwolonych nagłówków `Origin` (domyślnie localhost i `https://polkadot.js.org`, albo `all` w trybie `--dev`). Podaj `all`, aby pominąć weryfikację |
+| `--rpc-max-connections <N>` | `100` | Limit równoczesnych połączeń RPC |
+| `--rpc-max-request-size <MB>` | `15` | Maksymalny rozmiar żądania HTTP i WS w MB |
+| `--rpc-max-response-size <MB>` | `15` | Maksymalny rozmiar odpowiedzi HTTP i WS w MB (współdzielony z `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Maksymalna liczba aktywnych subskrypcji na jedno połączenie |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Limit zakolejkowanych wiadomości na połączenie przed wstrzymaniem odczytu |
+| `--rpc-disable-batch-requests` | Wył. | Odrzuca zbiorcze zapytania JSON-RPC (tablice batch) |
+| `--rpc-max-batch-request-len <N>` | Bez limitu | Maksymalna liczba wywołań wewnątrz jednego zapytania zbiorczego JSON-RPC |
+| `--rpc-rate-limit <N>` | Wył. | Maksymalna liczba wywołań na minutę na połączenie |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Pusta | Zakresy CIDR zwolnione z limitu zapytań |
+| `--rpc-rate-limit-trust-proxy-headers` | Wył. | Ufa nagłówkom przekazywanym przez proxy przy odczycie IP klienta i sprawdzaniu białej listy |
+| `--experimental-rpc-endpoint <KV>...` | Wył. | Powtarzalna konfiguracja wielu punktów końcowych zastępująca flagi pojedynczego portu, dostępne klucze opisano wyżej |
+
+### Sieć P2P i połączenia z węzłami partnerskimi
+
+Sieć P2P działa domyślnie na stosie `litep2p` i porcie `30333`. Połącz poniższe flagi do pracy przez węzły strażnicze (sentry), za translacją NAT lub do udostępniania transakcji przez Bitswap.
+
+| Konfiguracja | Kombinacja | Działanie |
+| --- | --- | --- |
+| Węzły strażnicze lub prywatne peery | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Wyłącza wykrywanie węzłów przez DHT i synchronizuje bloki wyłącznie z zarezerwowanymi węzłami partnerskimi (walidatory mogą nadal łączyć się z innymi walidatorami) |
+| Rozgłaszanie publicznego adresu za NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Wiąże lokalne gniazdo nasłuchiwania i rozgłasza zewnętrzny adres Multiaddr, pod który powinny dzwonić inne węzły |
+| Udostępnianie transakcji przez IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Udostępnia zindeksowane transakcje przez protokół Bitswap. Wymaga domyślnego stosu `--network-backend litep2p` (zakończy start błędem przy `libp2p`) |
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Port nasłuchiwania TCP dla sieci P2P |
+| `--listen-addr <ADDR>...` | Czysty TCP dla walidatorów, WS i WebRTC dla pozostałych | Własne adresy nasłuchiwania Multiaddr (powtarzalna). Każdy przyrostek `/p2p/<PeerId>` lub `/certhash/<Hash>` jest weryfikowany względem lokalnego klucza węzła |
+| `--public-addr <ADDR>...` | Pusta | Zewnętrzne adresy Multiaddr rozgłaszane węzłom partnerskim (powtarzalna) |
+| `--bootnodes <ADDR>...` | Lista ze specyfikacji łańcucha | Dodatkowe adresy Multiaddr węzłów startowych |
+| `--reserved-nodes <ADDR>...` | Pusta | Priorytetowe węzły partnerskie, z którymi utrzymywane są stałe połączenia |
+| `--reserved-only` | Wył. | Synchronizuje wyłącznie z węzłami z `--reserved-nodes` i wyłącza automatyczne wykrywanie węzłów partnerskich |
+| `--out-peers <N>` | `8` | Liczba utrzymywanych połączeń wychodzących do węzłów partnerskich |
+| `--in-peers <N>` | `32` | Maksymalna liczba przychodzących połączeń od pełnych węzłów |
+| `--in-peers-light <N>` | `500` | Maksymalna liczba przychodzących połączeń od lekkich klientów |
+| `--no-private-ip` | Wł. dla mainnet i testnet | Blokuje połączenia z prywatnymi adresami IP RFC1918 (nie dotyczy `--bootnodes` ani `--reserved-nodes`) |
+| `--allow-private-ip` | Wł. dla łańcuchów `local` oraz `--dev` | Zezwala na połączenia z prywatnymi adresami IPv4 oraz IPv6 |
+| `--no-mdns` | Wył. (włączane automatycznie przez `--dev`) | Wyłącza wykrywanie węzłów partnerskich przez mDNS w sieci lokalnej |
+| `--discover-local` | Wył. w sieciach publicznych (wł. dla `local` i `--dev`) | Wykrywa węzły z prywatnymi adresami LAN za pośrednictwem DHT |
+| `--force-enable-webrtc` | Wył. | Utrzymuje otwarte gniazda nasłuchiwania UDP WebRTC nawet z flagą `--validator` (wymaga `litep2p` oraz braku własnego `--listen-addr`) |
+| `--network-backend <BACKEND>` | `litep2p` | Stos P2P (`litep2p` zapewniający mniejsze obciążenie CPU oraz obsługę WebRTC i IPFS lub starszy `libp2p`) |
+| `--max-parallel-downloads <N>` | `5` | Maksymalna liczba węzłów partnerskich odpytywanych równolegle o te same ogłoszone bloki |
+| `--max-blocks-per-request <N>` | `64` | Maksymalna liczba bloków pobieranych w jednym żądaniu synchronizacji. Zmniejsz tę wartość, jeśli wolne łącza przekraczają limit czasu |
+| `--kademlia-disjoint-query-paths` | Wył. | Używa rozłącznych ścieżek zapytań S/Kademlia dla większej odporności na wrogie trasowanie |
+| `--kademlia-replication-factor <N>` | `20` | Liczba najbliższych węzłów partnerskich, do których musi zostać zreplikowany rekord DHT |
+| `--ipfs-server` | Wył. | Dołącza do sieci IPFS i udostępnia zindeksowane transakcje przez Bitswap (tylko `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Pusta | Adresy Multiaddr węzłów startowych IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Limit czasu zegarowego w ms na wykonanie pojedynczego wywołania środowiska wykonawczego dla lekkiego klienta (`0` wyłącza limit, przekroczenie czasu zwraca pusty dowód) |
+| `--light-request-call-workers <N>` | Połowa rdzeni CPU (maksymalnie `4`) | Liczba równoległych wątków roboczych obsługujących wywołania lekkich klientów (około 128 MiB RAM na wątek) |
+
+### Kombinacje klucza sieciowego węzła i magazynu kluczy
+
+Podczas uruchamiania używane są dwa niezależne lokalne zestawy kluczy. Flagi `--node-key*` ustawiają identyfikator P2P `PeerId` (`--node-key` ma pierwszeństwo przed `--node-key-file`, który z kolei nadpisuje `<chain-dir>/network/secret_ed25519`). Flaga `--keystore-path` wraz z trzema flagami haseł odblokowuje zapisane na dysku klucze sesyjne `grandpa` oraz `im_online` walidatora. Nie zostawiaj flagi `--unsafe-force-node-key-generation` na produkcyjnym walidatorze, ponieważ brak zamontowanego wolumenu mógłby po cichu wygenerować nowy `PeerId`.
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Algorytm klucza tożsamości P2P (`ed25519`) |
+| `--node-key <HEX>` | Wył. | Przekazuje 64-znakowy szesnastkowy klucz tajny węzła Ed25519 bezpośrednio w wierszu poleceń (widoczny na liście procesów, wyłącznie do testów, nadpisuje `--node-key-file`) |
+| `--node-key-file <FILE>` | Katalog `network` łańcucha | Odczytuje klucz tajny węzła P2P z surowego pliku 32-bajtowego lub szesnastkowego (domyślnie `<chain-dir>/network/secret_ed25519`, generowany automatycznie na zwykłych węzłach w przypadku braku pliku) |
+| `--unsafe-force-node-key-generation` | Wył. | Generuje nowy klucz węzła zamiast zakończyć start błędem, gdy na walidatorze brakuje pliku `--node-key-file`. Usuń tę flagę przed kolejnymi restartami |
+| `--keystore-path <PATH>` | Magazyn kluczy łańcucha | Własny katalog na klucze sesyjne walidatora (domyślnie `<chain-dir>/keystore`) |
+| `--password <PWD>` | Brak | Hasło derywacji magazynu kluczy przekazane bezpośrednio w CLI |
+| `--password-filename <PATH>` | Brak | Odczytuje hasło derywacji magazynu kluczy z pliku |
+| `--password-interactive` | Wył. | Pyta interaktywnie o hasło magazynu kluczy przy uruchomieniu |
+
+### Pula transakcji, wykonawca WASM i offchain workers
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Maksymalna liczba transakcji przechowywanych w puli transakcji |
+| `--pool-kbytes <KB>` | `20480` | Łączny limit pamięci dla transakcji w puli wyrażony w KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Czas blokady nieprawidłowych transakcji w sekundach |
+| `--pool-type <TYPE>` | `fork-aware` | Implementacja puli transakcji (`fork-aware` świadoma rozgałęzień lub starsza `single-state`) |
+| `--pool-best-blocks-only` | Wył. | Utrzymuje pulę `fork-aware` wyłącznie na najlepszych blokach i ignoruje boczne rozgałęzienia (awaryjne obejście, wolniejsze podczas forków, ignorowane przy `single-state`) |
+| `--wasm-execution <METHOD>` | `compiled` | Silnik wykonania WASM (`compiled` przez Wasmtime lub przestarzały i wolny `interpreted-i-know-what-i-do`) |
+| `--wasmtime-instantiation-strategy <STRAT>` | Pula z CoW | Strategia tworzenia instancji Wasmtime, domyślnie `pooling-copy-on-write` (najszybsza, używa CoW na Linuksie), lub `recreate-instance-copy-on-write`, `pooling` albo `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Liczba instancji WASM w puli na jedno środowisko wykonawcze w pamięci podręcznej, maksymalnie `32` |
+| `--runtime-cache-size <N>` | `2` | Liczba różnych wersji środowiska wykonawczego trzymanych w pamięci (ustaw `4` na archiwalnych węzłach RPC obsługujących zapytania z wielu aktualizacji) |
+| `--wasm-runtime-overrides <PATH>` | Wył. | Katalog z lokalnymi plikami WASM nadpisującymi odpowiadające im wersje `spec_version` na łańcuchu (wyłącznie do lokalnego debugowania, nigdy na węzłach w sieci produkcyjnej) |
+| `--offchain-worker <MODE>` | `when-authority` | Polityka uruchamiania offchain workers (`when-authority` przy fladze `--validator`, `always` lub `never`) |
+| `--enable-offchain-indexing <BOOL>` | `false` | Pozwala środowisku wykonawczemu zapisywać dane do lokalnej pamięci offchain podczas importu bloków (`true` lub `false`) |
+
+### Logowanie, śledzenie, Prometheus i telemetria
+
+| Flaga | Domyślnie | Przeznaczenie |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Globalny lub przypisany do modułu filtr logowania (na przykład `-l error,pow=debug`), dostępne poziomy to `error`, `warn`, `info`, `debug` oraz `trace` |
+| `--detailed-log-output` | Wył. | Dołącza nazwę modułu, poziom i nazwę wątku w każdym wierszu logów (włączane automatycznie powyżej poziomu `info`) |
+| `--disable-log-color` | Wył. | Usuwa kody kolorów ANSI z wyjścia logów |
+| `--enable-log-reloading` | Wył. | Włącza dynamiczną aktualizację filtrów przez metody RPC `system_addLogFilter` oraz `system_resetLogFilter` (wiąże się z dużym spadkiem wydajności) |
+| `--tracing-targets <TARGETS>` | Wył. | Filtr profilowania używający składni `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Odbiornik danych profilowania (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Port TCP eksportera metryk Prometheus |
+| `--prometheus-external` | Wył. | Wiąże eksporter Prometheus na wszystkich interfejsach sieciowych (domyślnie tylko localhost) |
+| `--no-prometheus` | Wył. | Wyłącza domyślny punkt końcowy metryk Prometheus |
+| `--no-telemetry` | Wył. | Wyłącza wysyłanie raportów do serwerów telemetrii zapisanych w specyfikacji łańcucha |
+| `--telemetry-url <SPEC>` | Lista ze specyfikacji łańcucha | Własny punkt końcowy telemetrii oraz poziom szczegółowości od `0` do `9` (na przykład `'wss://example.com/submit 0'`, powtarzalna) |
+
+### Odziedziczone nieaktywne flagi i podkomendy konserwacyjne
+
+Poniższe 8 flag pochodzi ze wspólnej struktury CLI Polkadot SDK i nie wywołuje żadnego efektu w węźle Numen.
+
+| Flaga | Zachowanie w Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | Natywne wykonywanie środowiska wykonawczego zostało usunięte w kodzie nadrzędnym i każdy blok jest wykonywany w WASM. Wszystkie 6 flag wypisuje jedynie ostrzeżenie o wycofaniu opcji |
+| `--no-grandpa` | Niepodłączona w Numen. Węzeł zawsze uruchamia zadanie głosującego lub obserwatora GRANDPA |
+| `--force-authoring` | Zaprojektowana dla konsensusów opartych na slotach czasowych. Kopanie PoW w Numen wstrzymuje pracę wyłącznie podczas głównej synchronizacji i tworzy bloki offline bez tej flagi |
+
+Oprócz `key` program `numen` udostępnia 9 podkomend do konserwacji bazy danych, importu i eksportu bloków oraz testów wydajności sprzętu. Wszystkie poza `export-chain-spec` współdzielą flagi `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache` oraz opcje logowania służące do wskazania docelowej bazy danych. Unikalne flagi i argumenty pozycyjne zestawiono poniżej.
+
+| Podkomenda | Unikalne argumenty i flagi | Przeznaczenie |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Usuwa bazę danych bloków łańcucha (pozostawia nienaruszony magazyn kluczy i klucz sieciowy). Dodaj `-y`, aby pominąć potwierdzenie, przydatne przed zmianą `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (domyślnie `256`) | Wycofuje niesfinalizowane bloki z czubka bazy danych |
+| `chain-info` | Brak dodatkowych flag | Wypisuje statystyki metadanych kolumn bazy danych łańcucha |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Ponownie wykonuje i weryfikuje pojedynczy blok z lokalnej bazy danych na podstawie hasza lub wysokości |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (domyślnie stdout)<br />`--from <BLOCK>` (domyślnie `1`)<br />`--to <BLOCK>` (domyślnie najlepszy)<br />`--binary` | Eksportuje zakres bloków w formacie JSON lub binarnym (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (domyślnie stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Importuje i weryfikuje bloki z formatu JSON lub binarnego (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (domyślnie najlepszy) | Zrzuca stan na danym bloku do pliku JSON specyfikacji łańcucha |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Eksportuje plik JSON specyfikacji łańcucha (`--raw` generuje surowe klucze pamięci genezy, a brak `--output` wypisuje wynik na stdout) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Pakiet testów wydajnościowych. Wydania binarne mogą bezpośrednio uruchomić `numen benchmark machine --chain mainnet-raw.json`, aby porównać CPU, RAM i dysk ze sprzętem referencyjnym (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Podkomendy `pallet` oraz `storage` wymagają kompilacji ze źródeł z flagą `--features runtime-benchmarks` |

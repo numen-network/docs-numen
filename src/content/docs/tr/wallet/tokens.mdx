@@ -1,0 +1,46 @@
+---
+title: Tokenlar
+description: Web cüzdanında token yönetimi.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Numen üzerindeki ERC-20 tokenları EVM `0x` adresleri altında tutulur. Hem yerel Numen `nu…` kartları hem de bağlı EVM cüzdan kartları birer `0x` adresi taşıdığından her ikisi de web cüzdanında doğrudan token alıp gönderebilir.
+
+## ERC-20 tokenlarını ekleme ve görüntüleme
+
+Önce **Accounts** sayfasında herhangi bir hesap kartının altındaki **Tokens** düğmesine tıklayın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve bir hesap kartının sağ altındaki **Tokens** düğmesine tıklayın.
+
+</Steps>
+
+![Bir hesap kartının sağ altındaki Tokens düğmesine tıklayın](../../../../assets/screenshots/wallet-tokens-open.png)
+
+İkinci olarak pencerenin sağ üst köşesindeki **Manage tokens** düğmesine tıklayın.
+
+<Steps>
+
+1. **Token balances** penceresinin sağ üst köşesindeki **Manage tokens** düğmesine tıklayın.
+
+</Steps>
+
+![Token balances penceresinin sağ üst köşesindeki Manage tokens düğmesine tıklayın](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Üçüncü olarak sözleşmeyi arayın ve görünüm anahtarını açın.
+
+<Steps>
+
+1. **Search** alanına token sembolünü, adını veya `0x` sözleşme adresini girin.
+2. Tokenı etkinleştirmek için token satırının sağındaki anahtarı açık konuma getirin.
+3. **Done** düğmesine tıklayın. Etkinleştirilen tokenlar mevcut ağdaki tüm hesap kartlarında görünür.
+
+</Steps>
+
+![Token sözleşmesini arayın, anahtarını açın ve Done düğmesine tıklayın](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Herkes aynı ad ve sembole sahip bir token sözleşmesi dağıtabilir. Önce [blok gezgini](https://explorer.numen-network.org) üzerinden sözleşme adresini doğrulayın ve yalnızca güvendiğiniz sözleşmeleri etkinleştirin.</Aside>

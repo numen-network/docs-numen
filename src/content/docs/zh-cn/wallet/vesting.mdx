@@ -1,0 +1,72 @@
+---
+title: 线性锁仓（Vesting）
+description: 在网页钱包中解锁自己的到期份额、代无手续费的锁仓账户解锁，或向他人发放线性锁仓。
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+线性锁仓是一种锁定 NUMN 的机制，被锁定的 NUMN 不可交易，且按比例逐块释放。已经到期的份额仍然处于锁定状态，不会自动解锁，需要发一笔解锁交易才会解锁。
+
+## 发放线性锁仓
+
+你可以向他人发放线性锁仓，让转出的币按锁仓计划逐步解锁，也可以发给自己来按期锁定自身余额。
+
+<Aside type="caution">线性锁仓一经上链无法撤销或追回，请谨慎操作。</Aside>
+
+第一步，在付款账户卡片上打开 **Vesting** 窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页找到要转出资金的账户卡片，点击该卡片右上角的 `⋮` 菜单按钮。
+2. 在弹出的菜单中点击 **Vesting**。
+
+</Steps>
+
+![点击付款账户卡片右上角菜单并选择 Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+第二步，切到 **Grant** 页签填写收款地址与释放天数。
+
+<Steps>
+
+1. 点击窗口右上角的 **Grant** 页签。
+2. 在 **To** 选择或粘贴收款方的 Numen `nu…` 地址或 EVM `0x` 地址（填自己的地址就是锁定自己的币）。
+3. 在 **Amount** 输入发放总额（最低 1 NUMN，单个收款账户最多同时持有 28 条锁仓计划）。
+4. 在 **Unlocks over** 输入分多少天线性释放完毕。
+5. 在 **Starts at block** 输入起算区块号，可以是未来也可以是过去，如打算当下起算请留空不填，按交易上链时间起算。
+6. 核对摘要卡片显示的每日释放量与结束区块。
+7. 在 **Account password** 输入密码，点击 **Sign and send**。
+
+</Steps>
+
+![切到 Grant 页签、填写收款地址与释放天数并提交](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## 解锁到期份额
+
+你可以为自己解锁到期份额，也可以为他人解锁到期份额。解锁需要发一笔交易，发交易就要付手续费，如果锁仓账上没有可用 NUMN，则无法自己发起解锁，需要由他人转入一些 NUMN 作交易手续费，或从其他有余额的账户卡片代为解锁。
+
+第一步，在 **Accounts** 页打开支付手续费账户（给自己解锁即点锁仓账户本身）的 **Vesting** 窗口。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击支付手续费的账户卡片（给自己解锁就点自己的卡片）右上角的 `⋮` 菜单按钮。
+2. 在弹出的菜单中点击 **Vesting**。
+
+</Steps>
+
+![点击付款或锁仓账户卡片右上角菜单并选择 Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+第二步，核对可解锁金额并提交解锁。
+
+<Steps>
+
+1. 保持右上角在 **Unlock**，点击 **For** 一栏选择或粘贴需要解锁的锁仓账户 `nu…` 地址（默认为当前卡片账户）。
+2. 查看 **Unlockable** 确认当前可解锁金额大于零。
+3. 浏览器本地账户在 **Account password** 输入密码（浏览器扩展账户无此输入框）。
+4. 点击 **Sign and send**。区块打包后，**Unlockable** 中的金额即刻转入该锁仓账户的可用余额。
+
+</Steps>
+
+![在 For 选择被代解锁的账户、核对可解锁金额并用代付账户签名](../../../../assets/screenshots/wallet-vesting-other.png)
+

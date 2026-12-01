@@ -1,0 +1,253 @@
+---
+title: 소스 코드에서 빌드
+description: Linux, macOS 또는 Windows에서 Rust로 numen 바이너리를 컴파일합니다.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+빌드에는 20분에서 60분 정도 걸리며 6 GB 메모리와 12 GB 디스크 여유 공간이 필요합니다.
+
+## 빌드 의존성 패키지 설치
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple Silicon에서는 `protoc` 도구를 실행하기 위해 Rosetta 2가 필요하며 `softwareupdate --install-rosetta` 명령으로 설치합니다. 컴파일된 노드 바이너리 자체는 네이티브 아키텍처로 빌드됩니다.
+
+</TabItem>
+<TabItem label="Windows">
+
+[Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)를 설치할 때 C++를 사용한 데스크톱 개발 워크로드를 선택합니다. 그다음 PowerShell에서 `winget`으로 Git, LLVM, `protoc`, Strawberry Perl을 설치합니다.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+`git`과 `protoc`이 `PATH`에 반영되도록 새 PowerShell 창을 엽니다. 저장소를 클론하기 전에 Git의 CRLF 줄바꿈 변환과 NTFS 경로 검사를 비활성화합니다.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2를 활성화해 Ubuntu / Debian 절차대로 빌드할 수도 있습니다.
+
+</TabItem>
+</Tabs>
+
+## Rust 설치
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+`rustup`과 `cargo`가 `PATH`에 반영되도록 새 PowerShell 창을 연 다음 툴체인과 `wasm32v1-none` 타깃을 추가합니다.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` 명령을 실행했을 때 설치된 타깃 목록에 `wasm32v1-none`이 포함되어 있어야 합니다. nightly 툴체인은 필요하지 않습니다.
+
+## 빌드
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+컴파일된 바이너리는 `target/release/numen`에 생성됩니다. [다운로드한 바이너리](/ko/node/run-a-node/#실행)와 동일한 방식으로 실행하면 됩니다.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+컴파일된 바이너리는 `target/release/numen`에 생성됩니다. [다운로드한 바이너리](/ko/node/run-a-node/#실행)와 동일한 방식으로 실행하면 됩니다.
+
+</TabItem>
+<TabItem label="Windows">
+
+빌드 환경 변수를 설정하고 저장소를 클론합니다. `polkadot-sdk`에는 Windows 예약어인 `aux` 폴더가 포함되어 있으므로 처음 의존성을 가져올 때 해당 테스트 경로를 제외한 뒤 빌드합니다.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+컴파일된 바이너리는 `target\release\numen.exe`에 생성됩니다. [다운로드한 바이너리](/ko/node/run-a-node/#실행)와 동일한 방식으로 실행하면 됩니다.
+
+</TabItem>
+</Tabs>
+
+## 공식 릴리스 바이너리 재현
+
+공식 배포되는 바이너리는 `production` 프로필(fat LTO 및 단일 codegen unit)과 `metadata-hash` 피처를 사용해 빌드됩니다. 이 피처는 하드웨어 지갑 서명 검증을 위해 런타임 메타데이터 해시를 WASM에 내장합니다. 캐시가 없는 상태에서는 컴파일에 1시간 이상 걸립니다.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+컴파일된 바이너리는 `target/production/numen`에 생성됩니다.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+컴파일된 바이너리는 `target/production/numen`에 생성됩니다.
+
+</TabItem>
+<TabItem label="Windows">
+
+위에서 환경 변수를 설정하고 의존성 패치를 마친 동일한 PowerShell 창에서 실행합니다.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+컴파일된 바이너리는 `target\production\numen.exe`에 생성됩니다.
+
+</TabItem>
+</Tabs>
+
+## eth-rpc 빌드
+
+노드에서 Ethereum JSON-RPC도 함께 제공하려면 `Cargo.lock`에 고정된 동일한 Polkadot SDK 커밋에서 `eth-rpc`를 빌드합니다.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+컴파일된 바이너리는 `target/eth-rpc/bin/eth-rpc`에 생성됩니다. [노드 실행](/ko/node/run-a-node/#ethereum-json-rpc-제공) 문서의 안내에 따라 `numen`과 함께 실행하세요.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+컴파일된 바이너리는 `target/eth-rpc/bin/eth-rpc`에 생성됩니다. [노드 실행](/ko/node/run-a-node/#ethereum-json-rpc-제공) 문서의 안내에 따라 `numen`과 함께 실행하세요.
+
+</TabItem>
+<TabItem label="Windows">
+
+동일한 PowerShell 창에서 Git Bash를 통해 빌드 스크립트를 실행합니다.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+컴파일된 바이너리는 `target\eth-rpc\bin\eth-rpc.exe`에 생성됩니다. [노드 실행](/ko/node/run-a-node/#ethereum-json-rpc-제공) 문서의 안내에 따라 `numen`과 함께 실행하세요.
+
+</TabItem>
+</Tabs>

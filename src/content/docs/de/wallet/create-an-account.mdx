@@ -1,0 +1,177 @@
+---
+title: Konto erstellen, importieren und sichern
+description: Lokales Konto erstellen, Browser-Erweiterung verbinden, Seed oder JSON-Backup importieren, Backups exportieren und Unterkonten in der Numen-Web-Wallet ableiten.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Konto erstellen oder importieren
+
+### Lokales Konto erstellen
+
+Öffnen Sie zunächst unter **Accounts** den Dialog zum Hinzufügen eines Kontos.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie in der oberen Werkzeugleiste auf **Account**.
+
+</Steps>
+
+![Auf Account in der oberen Werkzeugleiste klicken](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Wählen Sie als Nächstes **New account** und legen Sie einen Namen sowie ein Passwort fest.
+
+<Steps>
+
+1. Wählen Sie unter **Source** die Option **New account**.
+2. Geben Sie in **Name** eine Bezeichnung für das Konto ein.
+3. Geben Sie in **Password** und **Repeat password** ein Verschlüsselungspasswort ein und bestätigen Sie es.
+4. Klicken Sie auf **Create**, um zur Sicherung der Seed-Phrase zu wechseln.
+
+</Steps>
+
+![New account auswählen, Name und Password ausfüllen und auf Create klicken](../../../../assets/screenshots/wallet-add-account.png)
+
+Notieren Sie abschließend die Mnemonik offline und speichern Sie das Konto.
+
+<Steps>
+
+1. Schreiben Sie die 12 englischen Wörter unter **Mnemonic seed** von links nach rechts und von oben nach unten auf Papier oder speichern Sie sie auf einem Offline-Medium.
+2. Aktivieren Sie das Kontrollkästchen **I have written the seed down somewhere safe**.
+3. Klicken Sie auf **Done**. Ihre verschlüsselte Kontokarte erscheint nun unter **Accounts**.
+
+</Steps>
+
+![Mnemonik offline notieren, Kontrollkästchen aktivieren und auf Done klicken](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Wenn Sie sowohl Ihr Passwort als auch Ihre Mnemonik verlieren, ist Ihr Guthaben unwiderruflich verloren.</Aside>
+
+### Konto aus einer Browser-Wallet-Erweiterung importieren
+
+Die Web-Wallet importiert Konten aus `substrate`- und `EIP-6963`-Wallet-Erweiterungen.
+
+Öffnen Sie zunächst unter **Accounts** den Dialog zum Hinzufügen eines Kontos.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der oberen Werkzeugleiste auf **Account**.
+
+</Steps>
+
+![Auf Account in der Werkzeugleiste klicken](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Wählen Sie als Nächstes Ihre Wallet-Erweiterung aus und bestätigen Sie den Zugriff.
+
+<Steps>
+
+1. Belassen Sie unter **Source** die Auswahl auf **Browser extension**.
+2. Wählen Sie unter **Extension** Ihre Erweiterung aus, falls mehrere Wallet-Erweiterungen installiert sind.
+3. Klicken Sie auf **Connect** und erlauben Sie den Zugriff im Popup der Erweiterung.
+
+</Steps>
+
+![Browser extension ausgewählt lassen, Wallet-Erweiterung wählen und auf Connect klicken](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Numen zu MetaMask oder einer anderen EVM-Wallet hinzufügen
+
+Sobald eine EVM-Wallet-Erweiterung verbunden ist, fügen Sie das Numen-Netzwerk mit zwei Klicks hinzu oder tragen Sie die Netzwerkdaten manuell in den Einstellungen Ihrer Wallet ein.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte Ihrer verbundenen EVM-Wallet auf die Menüschaltfläche `⋮`.
+2. Klicken Sie auf **Add Numen to MetaMask** (benannt nach Ihrer verbundenen Wallet) und bestätigen Sie das Hinzufügen des Netzwerks im Popup.
+
+</Steps>
+
+![Menü der EVM-Wallet-Karte öffnen und auf Add Numen to MetaMask klicken](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Um das Netzwerk manuell in den Einstellungen Ihrer EVM-Wallet einzutragen, verwenden Sie die folgenden Werte.
+
+| Feld | Mainnet | Testnet |
+| --- | --- | --- |
+| Netzwerkname | `Numen` | `Numen Testnet` |
+| RPC-URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain-ID | `32026` | `320261` |
+| Währungssymbol | `NUMN` | `tNUMN` |
+| Block-Explorer | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Konto über eine Seed-Phrase importieren
+
+Öffnen Sie zunächst unter **Accounts** den Dialog zum Hinzufügen eines Kontos.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der oberen Werkzeugleiste auf **Account**.
+
+</Steps>
+
+![Auf Account in der Werkzeugleiste klicken](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Fügen Sie als Nächstes Ihre Seed-Phrase ein und vergeben Sie ein lokales Verschlüsselungspasswort.
+
+<Steps>
+
+1. Wählen Sie unter **Source** die Option **From seed**.
+2. Fügen Sie Ihre Mnemonik oder Ihren geheimen Seed in **Seed** ein (ein optionaler Ableitungspfad nach dem Muster `//path` wird unterstützt).
+3. Geben Sie in **Name** eine Bezeichnung für das Konto ein.
+4. Legen Sie in **Password** und **Repeat password** ein lokales Verschlüsselungspasswort fest.
+5. Klicken Sie auf **Add**, um die Karte unter **Accounts** abzulegen.
+
+</Steps>
+
+![From seed auswählen, Phrase einfügen, Passwort festlegen und auf Add klicken](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Konten sichern und wiederherstellen
+
+### Verschlüsselte Backup-Datei für ein lokales Konto exportieren
+
+Erweiterungskonten lassen sich hier nicht sichern. Erstellen Sie deren Backup direkt in der jeweiligen Erweiterung.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte eines im Browser gespeicherten Kontos (`LOCAL`) auf die Menüschaltfläche `⋮`.
+2. Klicken Sie auf **Create a backup file**, geben Sie Ihr Kontopasswort ein, um die `.json`-Datei herunterzuladen, und bewahren Sie diese getrennt von Ihrer Mnemonik auf.
+
+</Steps>
+
+![Menü der lokalen Kontokarte öffnen und auf Create a backup file klicken](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Konto aus einer Backup-Datei wiederherstellen
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der Werkzeugleiste auf **From JSON**, wählen Sie eine aus dieser Wallet oder aus polkadot-js exportierte `.json`-Backup-Datei aus und geben Sie das Passwort dieser Datei ein, um das Konto wiederherzustellen.
+
+</Steps>
+
+![Auf From JSON in der Werkzeugleiste klicken, um eine Backup-Datei wiederherzustellen](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Unterkonto von einem lokalen Hauptkonto ableiten
+
+Öffnen Sie zunächst über das Menü der Hauptkarte den Dialog zur Kontenableitung.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte Ihres lokalen Hauptkontos auf die Menüschaltfläche `⋮`.
+2. Klicken Sie auf **Derive an account**.
+
+</Steps>
+
+![Menü der Hauptkontokarte öffnen und auf Derive an account klicken](../../../../assets/screenshots/wallet-derive-open.png)
+
+Tragen Sie als Nächstes den Ableitungspfad und die Passwörter ein.
+
+<Steps>
+
+1. Geben Sie in **Derivation path** einen Pfad wie `//0` ein.
+2. Geben Sie in **Name** eine Bezeichnung für das abgeleitete Konto ein.
+3. Geben Sie das Passwort des Hauptkontos ein (**Password for**) und tragen Sie anschließend zweimal das Passwort für das abgeleitete Konto ein (**New account password** und **Repeat**).
+4. Klicken Sie auf **Derive**.
+
+</Steps>
+
+![Derivation path, Name und Passwörter ausfüllen und auf Derive klicken](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Bewahren Sie eine Kopie des Ableitungspfads auf. Für eine spätere Wiederherstellung des abgeleiteten Kontos wird dieser Pfad zwingend benötigt.</Aside>

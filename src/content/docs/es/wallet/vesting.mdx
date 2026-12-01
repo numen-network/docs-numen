@@ -1,0 +1,71 @@
+---
+title: Adquisición lineal (Vesting)
+description: Otorga planes de adquisición lineal, desbloquea participaciones vencidas para ti o desbloquéalas en nombre de una cuenta sin fondos en la billetera web.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+La adquisición lineal bloquea NUMN bajo una curva de liberación lineal bloque a bloque para que las monedas bloqueadas no puedan gastarse antes de tiempo. Las participaciones vencidas siguen marcadas como bloqueadas en la cadena y no se liberan solas hasta que alguien envía una transacción de desbloqueo.
+
+## Otorgar un plan de adquisición lineal
+
+Otorga un plan de adquisición lineal para enviar monedas a otra persona de modo que se desbloqueen gradualmente con el tiempo, u otórgate uno a tu propia dirección para bloquear tu saldo temporalmente.
+
+<Aside type="caution">Una vez en la cadena, un plan de adquisición no se puede cancelar ni revocar. Revisa bien todos los campos antes de enviar.</Aside>
+
+Primero, abre **Vesting** en la tarjeta de la cuenta emisora.
+
+<Steps>
+
+1. En **Accounts**, busca la tarjeta que enviará los fondos y haz clic en su botón de menú `⋮` arriba a la derecha.
+2. Haz clic en **Vesting** en el menú.
+
+</Steps>
+
+![Abre el menú de la tarjeta de la cuenta emisora y selecciona Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Segundo, cambia a **Grant** y completa el destinatario y los días de liberación.
+
+<Steps>
+
+1. Haz clic en la pestaña **Grant** arriba a la derecha del diálogo.
+2. Selecciona o pega la dirección `nu…` de Numen o la dirección EVM `0x` del destinatario en **To** (elegir tu propia dirección bloquea tu propio saldo).
+3. Introduce el total a otorgar en **Amount** (mínimo 1 NUMN, hasta 28 planes activos por destinatario).
+4. Introduce durante cuántos días se liberará el plan en **Unlocks over**.
+5. Introduce un número de bloque inicial en **Starts at block** (pasado o futuro), o déjalo en blanco para empezar en cuanto la transacción se registre en la cadena.
+6. Revisa la tasa de liberación diaria y el bloque final en la tarjeta de resumen.
+7. Introduce tu contraseña en **Account password** y haz clic en **Sign and send**.
+
+</Steps>
+
+![Cambia a Grant, completa el destinatario, el importe y los días de liberación, y envía](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Desbloquear participaciones vencidas
+
+Puedes desbloquear participaciones vencidas para ti mismo o en nombre de otra persona. El desbloqueo envía una transacción en cadena y cuesta una comisión. Si una cuenta con fondos en adquisición tiene cero NUMN transferibles, envíale una pequeña cantidad de NUMN para el gas o desbloquea en su nombre desde una tarjeta con fondos.
+
+Primero, abre **Vesting** en la tarjeta de la cuenta que pagará la comisión (tu propia tarjeta si desbloqueas para ti).
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta que pagará la comisión (tu propia tarjeta si desbloqueas para ti).
+2. Haz clic en **Vesting** en el menú.
+
+</Steps>
+
+![Abre el menú de la tarjeta que paga la comisión o de la cuenta con adquisición y selecciona Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Segundo, revisa el importe desbloqueable y envía.
+
+<Steps>
+
+1. Deja el selector superior derecho en **Unlock**, haz clic en **For** y selecciona o pega la dirección `nu…` de la cuenta a desbloquear (por defecto es la cuenta de la tarjeta actual).
+2. Revisa **Unlockable** para confirmar que el importe vencido sea mayor que cero.
+3. Introduce tu contraseña en **Account password** en las cuentas locales del navegador (las cuentas de extensión omiten este campo).
+4. Haz clic en **Sign and send**. Una vez minada la transacción, el importe de **Unlockable** pasa directamente al saldo transferible de esa cuenta.
+
+</Steps>
+
+![Elige la cuenta con adquisición en For, revisa Unlockable y firma](../../../../assets/screenshots/wallet-vesting-other.png)

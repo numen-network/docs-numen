@@ -1,0 +1,253 @@
+---
+title: ソースからビルド
+description: Linux、macOS、Windows で Rust を使って numen バイナリをコンパイルする手順。
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+ビルドには 20〜60 分ほどかかり、6 GB の RAM と 12 GB のディスク空き容量が必要です。
+
+## ビルド依存パッケージのインストール
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple シリコン環境では `protoc` ツールの実行に Rosetta 2 が必要になるため、`softwareupdate --install-rosetta` でインストールしてください。ビルドされるバイナリ自体はネイティブアーキテクチャになります。
+
+</TabItem>
+<TabItem label="Windows">
+
+[Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) をインストールし、インストーラーで「C++ によるデスクトップ開発」ワークロードにチェックを入れます。続いて PowerShell を開き、`winget` で Git、LLVM、`protoc`、Strawberry Perl をインストールします。
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+新しい PowerShell ウィンドウを開いて `git` と `protoc` を `PATH` に反映させ、リポジトリをクローンする前に Git の CRLF 改行変換と NTFS パス検査を無効化します。
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 を有効にして Ubuntu / Debian の手順でビルドすることも可能です。
+
+</TabItem>
+</Tabs>
+
+## Rust のインストール
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+新しい PowerShell ウィンドウを開いて `rustup` と `cargo` を `PATH` に反映させてから、ツールチェーンと `wasm32v1-none` ターゲットを追加します。
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` を実行し、インストール済みターゲットの一覧に `wasm32v1-none` が含まれていることを確認してください。nightly ツールチェーンは不要です。
+
+## ビルド
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+生成されたバイナリは `target/release/numen` に出力されます。[ダウンロードしたバイナリ](/ja/node/run-a-node/#実行)と同じ手順で実行できます。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+生成されたバイナリは `target/release/numen` に出力されます。[ダウンロードしたバイナリ](/ja/node/run-a-node/#実行)と同じ手順で実行できます。
+
+</TabItem>
+<TabItem label="Windows">
+
+ビルドに必要な環境変数を設定してからリポジトリをクローンします。`polkadot-sdk` には Windows の予約名である `aux` フォルダが含まれているため、初回フェッチ時にそのテスト用パスを除外してからビルドを実行します。
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+生成されたバイナリは `target\release\numen.exe` に出力されます。[ダウンロードしたバイナリ](/ja/node/run-a-node/#実行)と同じ手順で実行できます。
+
+</TabItem>
+</Tabs>
+
+## リリースバイナリの再現ビルド
+
+公式リリースバイナリは `production` プロファイル（fat LTO および単一 codegen unit）と `metadata-hash` フィーチャーを有効にしてビルドされています。このフィーチャーはハードウェアウォレットでの署名検証用にランタイムのメタデータハッシュを WASM に埋め込みます。キャッシュがない状態からのビルドには 1 時間以上かかります。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+生成されたバイナリは `target/production/numen` に出力されます。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+生成されたバイナリは `target/production/numen` に出力されます。
+
+</TabItem>
+<TabItem label="Windows">
+
+上記の環境変数設定と依存関係のフェッチを行ったのと同じ PowerShell ウィンドウで実行してください。
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+生成されたバイナリは `target\production\numen.exe` に出力されます。
+
+</TabItem>
+</Tabs>
+
+## eth-rpc のビルド
+
+ノードで Ethereum JSON-RPC も提供する場合は、`Cargo.lock` で固定されているのと同一の Polkadot SDK コミットから `eth-rpc` をビルドします。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+生成されたバイナリは `target/eth-rpc/bin/eth-rpc` に出力されます。[ノードの実行](/ja/node/run-a-node/#ethereum-json-rpc-の提供)の手順に従って `numen` と組み合わせて起動してください。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+生成されたバイナリは `target/eth-rpc/bin/eth-rpc` に出力されます。[ノードの実行](/ja/node/run-a-node/#ethereum-json-rpc-の提供)の手順に従って `numen` と組み合わせて起動してください。
+
+</TabItem>
+<TabItem label="Windows">
+
+同じ PowerShell ウィンドウから Git Bash 経由でビルドスクリプトを実行します。
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+生成されたバイナリは `target\eth-rpc\bin\eth-rpc.exe` に出力されます。[ノードの実行](/ja/node/run-a-node/#ethereum-json-rpc-の提供)の手順に従って `numen` と組み合わせて起動してください。
+
+</TabItem>
+</Tabs>

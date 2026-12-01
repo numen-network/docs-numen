@@ -1,0 +1,216 @@
+---
+title: 链上身份
+description: 在网页钱包中自动设置并核验链上身份、清除身份退回押金，或挂接共享身份的子账户。
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+链上身份把公开显示名与经过核验的社交账号绑定到你的 Numen 账户上。发起治理公投和申请成为验证者都要求账户具备合格身份（注册商判定达到 `Reasonable` 或 `KnownGood`，且填有已核验的 Telegram、Discord 或 X 账号）。
+
+## 使用自动核验机器人验证链上身份
+
+第一步，在 **Accounts** 页从你的账户卡片菜单打开链上身份窗口。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击目标 Numen 账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Set an on chain identity**（已有身份记录时显示为 **Edit the on chain identity**）。
+
+</Steps>
+
+![点击账户卡片右上角菜单并选择 Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+第二步，填写名称、完成社交账号登录授权并签名上链。
+
+<Steps>
+
+1. 保持右上角切在 **Automatic**，在 **Display name** 填入公开名称（如 `示例`）。**Avatar**（`https://` 图片链接）与 **Bio** 为选填项。
+2. 如果你用的是浏览器本地账户，**先**在窗口底部的 **Account password** 输入账户密码，因为下一步点击验证按钮时会立刻用该密码签发登录请求（浏览器扩展账户无此输入框）。
+3. 点击 **Verify with Telegram** 或 **Verify with Discord**，在弹出的窗口完成登录。弹窗自动关闭后，该行会显示已验证的用户名与 60 分钟有效期倒计时。
+4. 核对账单三项明细（**Sign fee** 签名费、**Judgement** 判定费与可退 **Reserve** 押金），在倒计时内点击 **Sign and send**。
+
+</Steps>
+
+![填写名称、先输入底部密码、验证 Telegram 并点击 Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+几个区块内自动注册商就会写回 `Reasonable` 判定，你的账户卡片名称旁随即亮起绿色圆点徽标。
+
+<Aside type="caution">日后修改任何身份字段都会清掉链上现有判定，需重新提交核验。如果只改显示名、头像或简介而不改动已核验过的 Telegram 或 Discord 账号，原社交渠道无需重交 10 NUMN 签名费。</Aside>
+
+## 申请人工验证链上身份
+
+自动核验机器人只能核验 Telegram 与 Discord，且不允许附带其他联系方式字段。如果你要核验 **X** 账号，或想把网站、邮箱、GitHub、Matrix 等资料一并写上链并请人工注册商核验，按本章操作。
+
+第一步，在 **Accounts** 页从你的账户卡片菜单打开链上身份窗口。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击目标 Numen 账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Set an on chain identity**（已有身份记录时显示为 **Edit the on chain identity**）。
+
+</Steps>
+
+![点击账户卡片右上角菜单并选择 Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+第二步，切到 **Manual** 填写资料、勾选注册商核验并签名上链。
+
+<Steps>
+
+1. 点击窗口右上角的 **Manual** 页签。
+2. 在 **Display name** 填入公开名称（必填，上限 32 字节），并按需填写其余资料与社交账号（要满足发起公投或申请成为验证者的资格，**X**、**Telegram**、**Discord** 至少填一项）。
+3. 在下方 **Checking** 区域的 **Registrar** 选择人工注册商，保持勾选 **Ask this registrar to check it in the same signature**，使写入身份与支付核验费在同一笔签名内一并提交（若当前网络尚未登记人工注册商，此处会提示暂无可申请的注册商，请改用上一章的自动核验机器人）。
+4. 在窗口底部的 **Account password** 输入账户密码（浏览器扩展账户无此输入框）。
+5. 核对左下角预估手续费与可退身份押金，点击 **Sign and send**。
+
+</Steps>
+
+![切到 Manual 页签、填写名称与社交账号、保持勾选注册商核验并点击 Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+区块打包后窗口自动关闭，账户卡片名称旁会显示待核验图标。随后按所选注册商公布的流程在链下证明所填账号归你所有，待注册商链上写回 `Reasonable` 或 `KnownGood` 判定后，图标即变为绿色圆点徽标。若在注册商给出判定前想撤回申请，打开账户卡片右上角 `⋮` 菜单点击 **Withdraw the request** 并点 **Withdraw it**，即可退回预留的核验费。
+
+## 仅设置身份不做验证
+
+如果你只想让地址在钱包和区块浏览器中显示公开名称或简介，不需要满足治理公投和验证者的身份门槛，可以只写入链上身份而不提交注册商核验，省去核验费（仅锁定可随时退回的身份押金）。
+
+第一步，在 **Accounts** 页从你的账户卡片菜单打开链上身份窗口。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击目标 Numen 账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Set an on chain identity**（已有身份记录时显示为 **Edit the on chain identity**）。
+
+</Steps>
+
+![点击账户卡片右上角菜单并选择 Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+第二步，切到 **Manual** 填写公开资料、取消勾选注册商核验并签名上链。
+
+<Steps>
+
+1. 点击窗口右上角的 **Manual** 页签。
+2. 在 **Display name** 填入公开名称（必填，上限 32 字节），其余头像、简介和联系方式按需选填。
+3. 在下方 **Checking** 区域取消勾选 **Ask this registrar to check it in the same signature**（下方提示变为 `No request goes on chain`，代表本次只写身份不发核验请求，若当前网络尚无人工注册商则无此复选框）。
+4. 在窗口底部的 **Account password** 输入账户密码（浏览器扩展账户无此输入框）。
+5. 核对左下角预估手续费与可退身份押金，点击 **Sign and send**。
+
+</Steps>
+
+![切到 Manual 页签、填写名称、取消勾选注册商核验并点击 Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+区块打包后窗口自动关闭，账户卡片和区块浏览器即会显示你设置的公开名称，名称旁带有灰色未核验图标。未核验身份不满足发起治理公投或申请成为验证者的要求。日后若需补交人工核验而不改动资料，打开账户卡片右上角 `⋮` 菜单点击 **Ask a registrar** 选择注册商签名即可；若改用自动核验机器人，点击 **Edit the on chain identity** 切回 **Automatic** 完成登录验证即可。
+
+## 清除链上身份并退回押金
+
+当你不再需要链上身份、想把锁定的 **Reserve** 押金退回可用余额时，按本章操作。
+
+第一步，在 **Accounts** 页从你的账户卡片菜单打开清除身份窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击该账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Clear on chain identity**。
+
+</Steps>
+
+![打开账户卡片菜单并点击 Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+第二步，在确认弹窗签名清除并退回押金。
+
+<Steps>
+
+1. 在窗口底部的 **Account password** 输入账户密码（浏览器扩展账户无此输入框）。
+2. 点击右下角红色的 **Clear it**。区块打包后窗口关闭，身份押金全额退回可用余额。
+
+</Steps>
+
+![输入账户密码并点击红色的 Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## 添加共享身份的子账户
+
+已通过核验的主账户可以在名下挂接多个子账户地址，子账户直接继承主账户的注册商核验资格。你需要为每个子账户锁定一些押金，目的是防止乱发身份，子账户有权拒绝你给的身份并罚没你的押金。
+
+第一步，在 **Accounts** 页从已核验主账户的卡片菜单打开子账户窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击已核验主账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Sub accounts**。
+
+</Steps>
+
+![打开主账户卡片菜单并点击 Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+第二步，将子账户加入列表并签名上链。
+
+<Steps>
+
+1. 在 **Add an account** 选择或粘贴子账户的 Numen `nu…` 地址或 EVM `0x` 地址。
+2. 在 **Called** 填写该子账户的后缀名称（如 `Payouts`，上限 32 字节）。
+3. 点击 **Add** 将该子账户加入上方列表（必须先点 **Add** 入列才能提交，可重复此步一次添加多个子账户）。
+4. 在窗口底部的 **Account password** 输入主账户密码（浏览器扩展账户无此输入框）。
+5. 核对左下角预估手续费与子账户押金总额，点击 **Sign and send**。
+
+</Steps>
+
+![填写子账户地址与后缀名称、点击 Add 加入列表并点击 Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+区块打包后窗口自动关闭，子账户卡片名称旁即会显示 `主账户名/后缀名` 及继承自父账户的绿色圆点徽标。
+
+## 清除子身份
+
+清除子账户身份分两种场景，由主账户移除会全额退回押金，由子账户单方面拒绝则会将主账户押金罚没给子账户。
+
+### 主账户移除子账户并退回押金
+
+当你作为主账户持有人想摘掉某个子账户并拿回锁定的子账户押金时，按本节操作。
+
+第一步，在 **Accounts** 页从主账户卡片菜单打开子账户窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击主账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Sub accounts**。
+
+</Steps>
+
+![打开主账户卡片菜单并点击 Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+第二步，从列表中删掉目标子账户并签名上链。
+
+<Steps>
+
+1. 在上方已挂接列表中找到要移除的子账户，点击该行右侧的垃圾桶图标将其从列表删掉。
+2. 在窗口底部的 **Account password** 输入主账户密码（浏览器扩展账户无此输入框）。
+3. 点击 **Sign and send**。区块打包后窗口关闭，该子账户不再携带主账户身份，对应的子账户押金全额退回主账户可用余额。
+
+</Steps>
+
+![点击子账户行右侧的垃圾桶图标、输入密码并点击 Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### 子账户主动拒绝主账户身份
+
+如果你的账户被他人擅自挂为子账户，或你想由子账户直接单方面解除绑定，无须主账户同意即可按本节操作。
+
+第一步，在 **Accounts** 页从子账户卡片菜单打开拒绝身份窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击该子账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Identity** 分组下点击 **Reject the parent identity**。
+
+</Steps>
+
+![打开子账户卡片菜单并点击 Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+第二步，在确认弹窗签名拒绝并罚没主账户押金。
+
+<Steps>
+
+1. 在窗口底部的 **Account password** 输入该子账户的密码（浏览器扩展账户无此输入框）。
+2. 点击右下角红色的 **Reject it**。区块打包后窗口关闭，子账户卡片上的父身份标签立即清除，主账户为该子账户锁定的押金作为惩罚直接归该子账户所有。
+
+</Steps>
+
+![在确认弹窗输入子账户密码并点击红色的 Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

@@ -1,0 +1,253 @@
+---
+title: Build from source
+description: Compile the numen binary with Rust on Linux, macOS or Windows.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Building takes 20 to 60 minutes and needs 6 GB of RAM and 12 GB of disk.
+
+## Install the build dependencies
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple silicon needs Rosetta 2 for the `protoc` tool, installed with `softwareupdate --install-rosetta`. The build itself stays native.
+
+</TabItem>
+<TabItem label="Windows">
+
+Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the Desktop development with C++ workload. Install Git, LLVM, `protoc` and Strawberry Perl in PowerShell with `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Open a new PowerShell window so `git` and `protoc` are on `PATH`. Turn off Git CRLF conversion and NTFS path checks before cloning.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 with the Ubuntu / Debian steps also works.
+
+</TabItem>
+</Tabs>
+
+## Install Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Open a new PowerShell window so `rustup` and `cargo` are on `PATH`, then add the toolchain and `wasm32v1-none` target.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` should list `wasm32v1-none` among the installed targets. No nightly toolchain is needed.
+
+## Build
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+The binary lands in `target/release/numen`. Run it the same way as a [downloaded one](/en/node/run-a-node/#run).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+The binary lands in `target/release/numen`. Run it the same way as a [downloaded one](/en/node/run-a-node/#run).
+
+</TabItem>
+<TabItem label="Windows">
+
+Set the build environment variables and clone the repo. `polkadot-sdk` has an `aux` folder that Windows reserves, so skip that test path on the first fetch before building.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+The binary lands in `target\release\numen.exe`. Run it the same way as a [downloaded one](/en/node/run-a-node/#run).
+
+</TabItem>
+</Tabs>
+
+## Reproduce a release binary
+
+Published binaries use the `production` profile (fat LTO, single codegen unit) and the `metadata-hash` feature. That feature bakes the runtime metadata hash into the WASM for hardware wallet verification. Expect well over an hour on a cold cache.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+The binary lands in `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+The binary lands in `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Run this in the same PowerShell window with the environment variables and fetched dependencies from above.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+The binary lands in `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Build eth-rpc
+
+If your node will serve Ethereum JSON-RPC, build `eth-rpc` from the exact Polkadot SDK commit pinned in `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+The binary lands in `target/eth-rpc/bin/eth-rpc`. Pair it with `numen` as shown on [Run a node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+The binary lands in `target/eth-rpc/bin/eth-rpc`. Pair it with `numen` as shown on [Run a node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+Run the script through Git Bash from the same PowerShell window.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+The binary lands in `target\eth-rpc\bin\eth-rpc.exe`. Pair it with `numen` as shown on [Run a node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,71 @@
+---
+title: Vekiller
+description: Web cüzdanında zincir üstü vekil yetkisi tanımlayın ve kullanın.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Zincir üstü vekil (proxy), soğuk bir cüzdanın günlük kullanılan sıcak bir anahtara belirli kapsamda imzalama yetkisi devretmesini sağlar (ana hesap başına en fazla 32 vekil).
+
+## Ana hesaptan zincir üstü vekil erişimi verme
+
+Önce ana hesap kartı menüsünden **Add proxy** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında ana hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Delegate** altında bulunan **Add proxy** seçeneğine tıklayın.
+
+</Steps>
+
+![Ana hesap kartı menüsünü açın ve Add proxy seçeneğine tıklayın](../../../../assets/screenshots/wallet-proxies-open.png)
+
+İkinci olarak vekil sıcak hesabı ve yetki kapsamını seçin.
+
+<Steps>
+
+1. **Proxy account** alanından vekil sıcak hesabın Numen adresini seçin veya yapıştırın.
+2. **Allowed to do** alanında vekilin çalıştırmasına izin verilen yetki kapsamını seçin.
+3. **Account password** alanına ana hesap parolasını girin.
+4. **Sign and send** düğmesine tıklayın. Ana hesap ilk vekil için 5.37 NUMN ve eklenen her vekil için 0.37 NUMN tutarında iade edilebilir bir depozito kilitler. Daha sonra bir vekili iptal etmek ve depozitoyu geri almak için ana kartın `⋮` menüsünü açıp **Remove proxy** seçeneğini seçin.
+
+</Steps>
+
+![Proxy account ve Allowed to do alanlarını seçin, ana hesap parolasını girin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-proxies.png)
+
+## Vekilin cüzdanında vekalet edilen kartı ekleme ve kullanma
+
+Ana hesap zincir üzerinde vekil yetkisini verdikten sonra vekil sıcak anahtarı tutan cüzdana vekalet edilen bir kart ekleyin.
+
+Önce araç çubuğundaki **Proxied** düğmesine tıklayın.
+
+<Steps>
+
+1. Vekil sıcak anahtarı tutan cüzdanın **Accounts** sayfasında üst araç çubuğundaki **Proxied** düğmesine tıklayın.
+
+</Steps>
+
+![Araç çubuğundaki Proxied düğmesine tıklayın](../../../../assets/screenshots/wallet-proxied-open.png)
+
+İkinci olarak ana hesap adresini yerel sıcak anahtarınızla eşleştirin.
+
+<Steps>
+
+1. **Name** alanına bir kart adı girin.
+2. **Acting for** alanına ana hesabın `nu…` adresini yapıştırın.
+3. **Acting through** alanında bu cüzdanda tutulan vekil sıcak anahtarı seçin.
+4. **Add** düğmesine tıklayın. Artık bu kart üzerinden başlatılan her işlem sıcak anahtarınızla imzalanır ve zincir üzerinde ana hesap adına yürütülür (verilen kapsamın dışındaki çağrılar zincir tarafından reddedilir).
+
+</Steps>
+
+![Name, Acting for ve Acting through alanlarını doldurun, ardından Add düğmesine tıklayın](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Vekil yetki kapsamları
+
+| Kapsam | İzin verilen çağrılar |
+| --- | --- |
+| **Any, the whole account** | Transferler ve akıllı sözleşme çağrıları dahil tüm çağrılar |
+| **Everything but moving funds** | Zincir üstü kimlik, doğrulayıcı koltuğu, yönetişim ve vadesi gelen hak ediş paylarının kilidini açma (transferleri, sözleşme çağrılarını ve yeni hak ediş tanımlamalarını engeller) |
+| **Governance only** | Oy kullanma, oy devri, referandumlar, hazine harcamaları ve ödüller |

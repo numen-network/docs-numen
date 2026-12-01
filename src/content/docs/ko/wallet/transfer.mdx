@@ -1,0 +1,260 @@
+---
+title: 전송
+description: 웹 지갑에서 Numen 네트워크 자산을 수령하고 전송합니다.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">이 페이지는 Numen 네트워크 내부 전송을 다룹니다. 크로스체인 전송은 [브릿지](/ko/wallet/bridge/)를 참고하세요. 전송하기 전에 받는 주소의 네트워크를 반드시 확인하세요. 잘못된 네트워크로 보내면 자산을 영구히 잃게 됩니다.</Aside>
+
+## NUMN 수령
+
+### `nu…` 주소로 NUMN 수령
+
+다른 Numen 웹 지갑, 채굴자, 파우셋 또는 네이티브 Numen을 지원하는 거래소에서 받을 때는 `nu…` 주소를 사용합니다.
+
+먼저 수령할 계정 카드에서 **Receive**를 클릭합니다.
+
+<Steps>
+
+1. 지갑의 **Accounts** 화면에서 수령할 카드를 찾아 하단의 **Receive**를 클릭합니다.
+
+</Steps>
+
+![수령할 카드 하단의 Receive 클릭](../../../../assets/screenshots/wallet-receive-open.png)
+
+다음으로 왼쪽의 **Numen address**를 복사합니다.
+
+<Steps>
+
+1. 왼쪽 **Numen address** 아래의 **Copy**를 클릭하거나 보내는 사람이 QR 코드를 스캔하게 한 뒤 해당 `nu…` 주소를 공유합니다.
+2. **Done**을 클릭하여 창을 닫습니다. 전송 트랜잭션이 블록에 포함되면 카드 잔액에 바로 반영됩니다.
+
+</Steps>
+
+![왼쪽 Numen address 아래의 Copy를 클릭하고 Done 클릭](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### `0x` 주소로 EVM 지갑에서 NUMN 수령
+
+보내는 사람이 MetaMask 등 `0x` 주소만 지원하는 EVM 지갑에서 전송할 때는 오른쪽의 **EVM address**를 사용합니다.
+
+먼저 수령할 계정 카드에서 **Receive**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 수령할 카드를 찾아 하단의 **Receive**를 클릭합니다.
+
+</Steps>
+
+![수령할 카드 하단의 Receive 클릭](../../../../assets/screenshots/wallet-receive-open.png)
+
+다음으로 오른쪽의 **EVM address**를 복사합니다.
+
+<Steps>
+
+1. 오른쪽 **EVM address** 아래의 **Copy**를 클릭하여 해당 `0x` 주소를 공유합니다. 여기에 **Not activated**가 표시되면 아직 온체인에 생성되지 않은 계정이므로 먼저 해당 계정의 `nu…` 주소로 임의 수량의 NUMN을 보내면 자동으로 활성화됩니다. 활성화되기 전에 누군가 이미 해당 `0x` 주소로 NUMN을 보냈다면 카드에 빨간색 **You have NUMN to claim** 알림이 나타납니다. 아래의 [활성화 전 파생 0x 주소로 전송된 NUMN 청구](/ko/wallet/transfer/#활성화-전-파생-0x-주소로-전송된-numn-청구)에 따라 청구하세요.
+2. **Done**을 클릭하여 창을 닫습니다.
+
+</Steps>
+
+![오른쪽 EVM address 아래의 Copy를 클릭하고 Done 클릭](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### 활성화 전 파생 `0x` 주소로 전송된 NUMN 청구
+
+새로 만든 `nu…` 계정이 온체인에 활성화되기 전에 파생 `0x` 주소로 네이티브 NUMN이 전송된 경우 카드에 빨간색으로 **You have NUMN to claim**이 표시됩니다.
+
+<Aside type="note">현재 `nu…` 계정에 전송 가능한 NUMN 잔액이 없다면 청구 수수료를 지불할 수 있도록 먼저 해당 `nu…` 주소로 소량의 NUMN을 직접 전송하세요.</Aside>
+
+먼저 계정 카드의 빨간색 알림 옆에 있는 **Claim**을 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 빨간색 알림이 표시된 Numen 카드를 찾아 오른쪽의 **Claim**을 클릭합니다.
+
+</Steps>
+
+![Numen 계정 카드의 빨간색 알림 옆에 있는 Claim 클릭](../../../../assets/screenshots/evm-claim-open.png)
+
+다음으로 수량을 확인하고 서명하여 청구합니다.
+
+<Steps>
+
+1. 요약 카드에서 파생 **EVM address**, 보관 계정(**held at**) 및 수량(**amount**)을 확인합니다.
+2. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+3. **Sign and claim**을 클릭합니다. 블록에 포함되면 자금이 전송 가능 잔액으로 이동하고 동시에 `0x` 주소 매핑이 활성화됩니다.
+
+</Steps>
+
+![청구 요약을 확인하고 Account password를 입력한 뒤 Sign and claim 클릭](../../../../assets/screenshots/evm-claim-funds.png)
+
+## NUMN 전송
+
+### 단일 주소로 NUMN 전송
+
+먼저 **Accounts** 화면에서 보낼 계정 카드의 **Send**를 클릭합니다.
+
+<Steps>
+
+1. 지갑의 **Accounts** 화면을 열고 보낼 카드 왼쪽 아래의 **Send**를 클릭합니다.
+
+</Steps>
+
+![보낼 카드 왼쪽 아래의 Send 클릭](../../../../assets/screenshots/wallet-send-open.png)
+
+다음으로 받는 주소, 수량, 비밀번호를 입력하고 제출합니다.
+
+<Steps>
+
+1. **Address**에서 받는 사람의 `nu…` 주소 또는 Numen EVM `0x` 주소를 선택하거나 붙여넣습니다.
+2. **Amount**에 전송할 수량을 입력합니다(**MAX**를 클릭하면 수수료를 자동으로 제외한 최대 수량이 입력되며 **Send the full balance, closing this account**에 체크하면 잔액 전체를 모두 보냅니다).
+3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+4. **Sign and send**를 클릭합니다. 창이 닫힌 후 화면 구석의 알림에 블록 포함 진행 상황이 표시되며 GRANDPA 최종성이 확정되면 **Transfer confirmed**가 나타납니다(**Activity** 사이드바에는 **FINAL**로 표시됨).
+
+</Steps>
+
+![받는 Address, Amount, Account password를 입력하고 Sign and send 클릭](../../../../assets/screenshots/wallet-send-numn.png)
+
+### 여러 주소로 NUMN 일괄 전송
+
+일괄 전송은 한 번의 서명으로 여러 수령인에게 원자적 일괄 트랜잭션으로 송금합니다(모든 송금이 함께 처리되거나 전체가 취소됨).
+
+먼저 **Accounts** 화면에서 보낼 계정 카드의 **Send**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 보낼 카드 왼쪽 아래의 **Send**를 클릭합니다.
+
+</Steps>
+
+![보낼 카드 왼쪽 아래의 Send 클릭](../../../../assets/screenshots/wallet-send-open.png)
+
+다음으로 **Batch** 탭으로 전환하여 각 수령인 행을 입력하고 제출합니다.
+
+<Steps>
+
+1. 창 오른쪽 위의 **Batch** 탭을 클릭합니다.
+2. 각 행에 **Address**와 **Amount**를 입력하고 수령인을 추가할 때마다 **Add**를 클릭한 뒤 목록 오른쪽 아래에서 총합을 확인합니다.
+3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+4. **Sign and send**를 클릭합니다.
+
+</Steps>
+
+![Batch로 전환하고 수령인 행을 입력한 뒤 제출](../../../../assets/screenshots/wallet-send-batch.png)
+
+### EVM 확장 지갑 계정에서 NUMN 전송
+
+연결된 MetaMask 등 EVM 확장 지갑 카드에서 활성화 여부와 상관없이 임의의 `nu…` 계정으로 NUMN을 바로 옮길 때 이 방법을 사용합니다. EVM 지갑에서 다른 `0x` 주소로 보낼 때는 EVM 확장 지갑 안에서 직접 전송하세요.
+
+먼저 **Accounts** 화면에서 연결된 EVM 지갑 카드의 **Send**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 `EXTENSION`이 표시된 EVM 지갑 카드를 찾아 왼쪽 아래의 **Send**를 클릭합니다.
+
+</Steps>
+
+![연결된 EVM 지갑 카드 왼쪽 아래의 Send 클릭](../../../../assets/screenshots/evm-move-open.png)
+
+다음으로 수령할 `nu…` 계정을 선택하고 확장 지갑에서 승인합니다.
+
+<Steps>
+
+1. **Token**을 **NUMN**(테스트넷은 `tNUMN`)으로 유지합니다.
+2. **Into**에서 보드에 있는 수령용 `nu…` 계정을 선택합니다(주소가 아직 보드에 없다면 먼저 툴바의 **Account**를 클릭하고 **Watch only**로 추가하세요).
+3. **Amount**에 전송할 수량을 입력합니다(**MAX**는 가스비를 자동으로 남겨 둡니다).
+4. **Ask MetaMask**(연결된 지갑 이름이 표시됨)를 클릭하고 지갑 팝업 창에서 서명을 승인합니다.
+
+</Steps>
+
+![Token을 NUMN으로 유지하고 Into에서 수령 계정을 선택한 뒤 Amount를 입력하고 Ask MetaMask 클릭](../../../../assets/screenshots/evm-move-funds.png)
+
+## ERC-20 토큰 수령
+
+먼저 수령할 계정 카드에서 **Receive**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 수령할 카드를 찾아 하단의 **Receive**를 클릭합니다.
+
+</Steps>
+
+![수령할 카드 하단의 Receive 클릭](../../../../assets/screenshots/wallet-receive-open.png)
+
+다음으로 오른쪽의 **EVM address**를 복사합니다.
+
+<Steps>
+
+1. 오른쪽 **EVM address** 아래의 **Copy**를 클릭하여 해당 `0x` 주소를 공유합니다. 새 Numen 계정에 **Not activated**가 표시되어 있더라도 들어오는 토큰은 컨트랙트 장부에 안전하게 기록됩니다. 나중에 토큰을 외부로 전송할 때 해당 `nu…` 주소로 소량의 NUMN을 보내면 됩니다.
+2. **Done**을 클릭하여 창을 닫습니다.
+
+</Steps>
+
+![오른쪽 EVM address 아래의 Copy를 클릭하고 Done 클릭](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## ERC-20 토큰 전송
+
+토큰 전송 수수료는 NUMN으로 지불하므로 보내는 계정에 충분한 NUMN을 보유하고 있어야 합니다.
+
+### Numen 계정에서 ERC-20 토큰 전송
+
+먼저 **Accounts** 화면의 Numen 계정 카드에서 **Tokens**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 Numen 계정 카드 오른쪽 아래의 **Tokens**를 클릭합니다.
+
+</Steps>
+
+![Numen 계정 카드 오른쪽 아래의 Tokens 클릭](../../../../assets/screenshots/wallet-tokens-open.png)
+
+다음으로 토큰 행의 전송 아이콘을 클릭합니다.
+
+<Steps>
+
+1. **Token balances**에서 보낼 토큰을 찾아 오른쪽의 종이비행기 전송 아이콘을 클릭합니다.
+
+</Steps>
+
+![Token balances의 토큰 행에서 전송 아이콘 클릭](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">토큰이 아직 목록에 보이지 않는다면 [이 가이드](/ko/wallet/tokens/#erc-20-토큰-추가-및-표시)를 따라 표시를 켜세요.</Aside>
+
+마지막으로 받는 `0x` 주소, 수량, 비밀번호를 입력하고 제출합니다.
+
+<Steps>
+
+1. **To**에서 받는 사람의 EVM `0x` 주소를 선택하거나 붙여넣습니다(보드에 있는 계정은 해당 `0x` 주소로 선택 목록에 표시됨).
+2. **Amount**에 보낼 토큰 수량을 입력합니다(**MAX**는 보유한 토큰 전액을 채웁니다).
+3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+4. **Sign and send**를 클릭합니다.
+
+</Steps>
+
+![받는 0x 주소, Amount, Account password를 입력하고 Sign and send 클릭](../../../../assets/screenshots/wallet-token-send.png)
+
+### EVM 확장 지갑 계정에서 ERC-20 토큰 전송
+
+먼저 **Accounts** 화면에서 연결된 EVM 지갑 카드의 **Send**를 클릭합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 `EXTENSION`이 표시된 EVM 지갑 카드를 찾아 왼쪽 아래의 **Send**를 클릭합니다(또는 오른쪽 아래의 **Tokens**를 클릭하고 토큰 행의 전송 아이콘 클릭).
+
+</Steps>
+
+![연결된 EVM 지갑 카드 왼쪽 아래의 Send 클릭](../../../../assets/screenshots/evm-move-open.png)
+
+다음으로 토큰을 선택하고 받는 `0x` 주소를 입력한 뒤 확장 지갑에서 승인합니다.
+
+<Steps>
+
+1. **Token**을 클릭하여 보낼 ERC-20 토큰을 선택합니다.
+2. **To**에서 받는 사람의 EVM `0x` 주소를 선택하거나 붙여넣습니다.
+3. **Amount**에 보낼 토큰 수량을 입력합니다(**MAX**는 보유한 토큰 전액을 채웁니다).
+4. **Ask MetaMask**(연결된 지갑 이름이 표시됨)를 클릭하고 지갑 팝업 창에서 서명을 승인합니다.
+
+</Steps>
+
+![ERC-20 토큰을 선택하고 받는 0x 주소와 Amount를 입력한 뒤 Ask MetaMask 클릭](../../../../assets/screenshots/wallet-evm-token-send.png)

@@ -1,0 +1,559 @@
+---
+title: 거버넌스 및 투표
+description: 웹 지갑에서 찬성, 반대, 기권과 확신 배수를 이해하고, 단일 또는 일괄 투표를 행사하고, 투표권을 위임하고, 모든 트랙에서 국민투표를 발의하며 트레저리 지출 청구와 예치금 회수를 수행합니다.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+웹 지갑은 거버넌스 작업 서명에 집중하며 화면 통계는 간결하게 표시합니다. 전체 온체인 기록과 차트는 [익스플로러](https://explorer.numen-network.org/governance)에서 확인하세요.
+
+## 국민투표에 투표하는 방법
+
+### 단일 국민투표에 투표
+
+먼저 **Governance**로 전환하여 투표할 국민투표 카드를 찾습니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다. 기본 **Referenda** 탭 아래에 있는 각 카드는 진행 중인 국민투표 하나를 나타내며 ID, 제목, 요청 지출액 또는 호출 내용, 실시간 **Approval** 및 **Support** 수치를 보여줍니다.
+2. 국민투표 카드 왼쪽 아래의 **Vote**를 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 국민투표 카드 왼쪽 아래의 Vote 클릭](../../../../assets/screenshots/wallet-governance-board.png)
+
+다음으로 투표할 계정, 투표 방향, 확신 배수 및 수량을 선택합니다.
+
+<Steps>
+
+1. **Voting as**에서 투표할 계정을 선택합니다.
+2. **VOTE** 아래에서 **Aye**, **Nay** 또는 **Abstain**을 선택합니다.
+3. **Conviction**에서 잠금 배수를 선택합니다(**Abstain**을 선택하면 숨겨짐).
+4. **Amount**에 투표에 사용할 NUMN 수량을 입력합니다(**MAX**는 투표 가능한 전체 잔액을 채움).
+5. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+6. **Sign and send**를 클릭합니다. 나중에 기존 투표를 철회하려면 해당 국민투표 카드에서 **Take back**을 클릭하고 서명하세요.
+
+</Steps>
+
+![Voting as를 선택하고 Aye, Nay 또는 Abstain을 고른 뒤 Conviction과 Amount를 설정하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### 일괄 투표
+
+두 개 이상의 국민투표가 동시에 진행 중일 때 **Batch vote**를 사용하면 한 번의 서명으로 여러 국민투표에 동시에 투표할 수 있으며 모든 안건에 걸쳐 동일한 NUMN 수량을 단 한 번만 잠급니다.
+
+먼저 **Governance**를 열고 **Batch vote**를 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Batch vote**를 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Batch vote 클릭](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+다음으로 투표할 계정을 고르고 각 행의 투표 방향을 설정한 뒤 공통 확신 배수와 수량을 선택합니다.
+
+<Steps>
+
+1. **Voting as**에서 일괄 투표를 행사할 계정을 선택합니다.
+2. 투표하려는 각 국민투표 오른쪽의 드롭다운을 **Skip**에서 **Aye**, **Nay** 또는 **Abstain**으로 변경합니다(**Skip**으로 남겨 둔 행에는 투표하지 않음).
+3. 왼쪽 아래 **Conviction**에서 잠금 배수를 선택합니다(이번 일괄 투표의 모든 **Aye**와 **Nay**에 적용됨).
+4. 오른쪽 아래 **Amount**에 각 국민투표에 투입할 NUMN 수량을 입력합니다.
+5. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+6. **Sign and send**를 클릭하여 모든 투표를 한 번에 제출합니다.
+
+</Steps>
+
+![Voting as를 선택하고 행별 투표 방향을 고른 뒤 Conviction과 Amount를 설정하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## 투표권 위임
+
+모든 제안을 직접 검토하지 않고도 국민투표에 내 잔액의 의사를 반영하고 싶다면 다른 계정에 투표권을 위임하여 내 표가 대리인의 투표를 따르게 할 수 있습니다.
+
+### 투표권 위임하기
+
+먼저 **Accounts** 화면의 계정 카드 메뉴에서 **Delegate votes**를 엽니다.
+
+<Steps>
+
+1. 지갑의 **Accounts** 화면을 열고 계정 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Delegate** 아래에서 **Delegate votes**를 클릭합니다.
+
+</Steps>
+
+![계정 카드 메뉴를 열고 Delegate votes 클릭](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+다음으로 트랙에 체크하고 대리인을 선택한 뒤 제출합니다.
+
+<Steps>
+
+1. **Tracks** 안에서 위임할 거버넌스 트랙에 체크합니다(체크하지 않은 트랙은 대리인을 따르지 않음).
+2. **Delegate to**에서 대리인의 Numen 주소를 선택하거나 붙여넣습니다.
+3. **Conviction**에서 잠금 배수를 선택합니다.
+4. **Amount**에 위임할 투표권 수량을 입력합니다.
+5. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+6. **Sign and send**를 클릭합니다.
+
+</Steps>
+
+![Tracks에 체크하고 Delegate to를 선택한 뒤 Conviction과 Amount를 설정하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### 위임 철회
+
+먼저 계정 카드 메뉴에서 **Take a delegation back**을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 계정 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Delegate** 아래에서 **Take a delegation back**을 클릭합니다.
+
+</Steps>
+
+![계정 카드 메뉴를 열고 Take a delegation back 클릭](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+다음으로 회수할 트랙에 체크하고 서명합니다.
+
+<Steps>
+
+1. **TRACKS** 안에서 위임을 중단할 거버넌스 트랙에 체크합니다.
+2. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+3. **Sign and send**를 클릭합니다(잔액은 원래 설정한 확신 배수의 잠금 기간이 끝날 때까지 유지되며 만료 후 [만료된 투표 잠금 해제](/ko/wallet/governance/#만료된-투표-잠금-해제) 방법으로 잠금을 해제합니다).
+
+</Steps>
+
+![거버넌스 트랙에 체크하고 Account password를 입력한 뒤 Sign and send 클릭](../../../../assets/screenshots/wallet-undelegate.png)
+
+## 거버넌스 국민투표 발의 방법
+
+아래의 거버넌스 국민투표는 [적격 온체인 신원](/ko/wallet/on-chain-identity/)을 보유한 Numen 계정만 발의할 수 있습니다. 시작하기 전에 먼저 신원을 인증하세요.
+
+<Aside type="caution">국민투표를 제출하는 것만으로는 투표 집계가 바로 시작되지 **않습니다**. 14일 이내에 누군가 국민투표 카드에서 **Place decision deposit**을 클릭해 결정 기간을 시작해야 하며 그렇지 않으면 안건이 자동으로 시간 초과 처리됩니다.</Aside>
+
+### 트레저리 지출 국민투표 발의
+
+트레저리에서 일시불 지급 또는 마일스톤 분할 지급을 요청할 때 이 방법을 사용합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바 왼쪽의 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 제목, 제안 요약 및 지급 일정을 입력한 뒤 온체인에 제출합니다.
+
+<Steps>
+
+1. **Track**을 기본값인 **Spender**로 유지합니다(요청 총액에 따라 지갑이 자동으로 `Small spender`, `Medium spender` 또는 `Big spender` 트랙을 매칭함).
+2. **Title**에 최대 120자 이내로 제안 제목을 입력합니다.
+3. **Description**에 업무 범위, 마일스톤 및 예산 내역을 작성합니다(환불 가능한 예치금 5 NUMN 및 바이트당 0.01 NUMN과 함께 온체인에 저장됨).
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. 각 지급 행에 **Address**, **Amount**, **Release** 날짜를 입력합니다. 추가 마일스톤 행이 필요하면 **Add**를 클릭하고 가결 및 실행 직후 바로 청구할 수 있게 하려면 **Release**를 비워 둡니다. 지급일은 승인 시점 기준 상대 일수가 아니라 달력 날짜이며 투표에 최대 28일이 걸리므로 미래 마일스톤 날짜는 여유 있게 설정하세요.
+6. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+7. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Track을 Spender로 유지하고 Title과 Description을 입력한 뒤 Voting as를 선택하고 지급 행을 채워 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose.png)
+
+마지막으로 새 국민투표 카드에 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 방금 등록된 카드를 찾아 하단의 **Place decision deposit**을 클릭하고 서명합니다(누구나 예치 가능).
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 온체인 의견 표명 국민투표 발의
+
+자금 이동이나 권한 변경 없이 네트워크 로드맵, 커뮤니티 입장 또는 거버넌스 규칙을 구속력 있는 공개 투표에 부치려면 **Wish for change**를 사용합니다. 온체인 기록으로 남겨야 하는 일반 표결은 모두 이 트랙에 해당합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Wish for change**로 전환하여 안건 본문을 작성하고 제출합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Wish for change**를 선택합니다.
+2. **Title**에 최대 120자 이내로 제목을 입력합니다.
+3. **Description**에 제안 전문을 작성합니다. 이 트랙은 제목과 본문을 온체인 remark 호출에 직접 포함하므로 한번 서명하면 수정할 수 없습니다. 제출하기 전에 오탈자를 꼼꼼히 확인하세요.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+6. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Wish for change를 선택하고 Title과 Description을 입력한 뒤 Voting as를 선택하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 신원 등록기관 추가 국민투표 발의
+
+새로운 온체인 신원 등록기관 임명을 제안할 때 이 방법을 사용합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Identity admin**으로 전환하고 후보 등록기관 계정을 지정합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Identity admin**을 선택합니다.
+2. **Title**에 제안 제목을 입력합니다.
+3. **Description**에 후보 등록기관의 인증 절차, 서비스 약관 및 수수료 체계를 설명합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Change**를 **Add a registrar**로 유지합니다.
+6. **Account**에서 후보 등록기관의 Numen `nu…` 주소를 선택하거나 붙여넣습니다.
+7. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+8. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Identity admin을 선택하고 Voting as를 고른 뒤 Add a registrar를 유지하고 Account를 선택해 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 신원 등록기관 해임 국민투표 발의
+
+활동하지 않거나 직무를 태만히 하는 신원 등록기관의 해임을 제안할 때 이 방법을 사용합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Identity admin**으로 전환하고 해임할 등록기관을 선택합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Identity admin**을 선택합니다.
+2. **Title**에 제안 제목을 입력합니다.
+3. **Description**에 해임 사유와 근거를 기재합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Change**를 클릭하고 **Remove a registrar**를 선택합니다.
+6. **Registrar**를 클릭하고 해임할 등록기관 인덱스와 주소를 선택합니다.
+7. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+8. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Identity admin을 선택하고 Voting as를 고른 뒤 Remove a registrar와 대상 Registrar를 선택하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 사용자 이름 발급 기관 추가 국민투표 발의
+
+특정 접미사와 발급 한도 아래에서 온체인 사용자 이름을 발급할 수 있는 권한을 계정에 부여할 때 이 방법을 사용합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Identity admin**으로 전환하고 발급 기관 주소, 접미사 및 발급 한도를 입력합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Identity admin**을 선택합니다.
+2. **Title**에 제안 제목을 입력합니다.
+3. **Description**에 접미사의 용도와 발급 규칙을 설명합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Change**를 클릭하고 **Add a username authority**를 선택합니다.
+6. **Account**에서 발급 기관의 Numen `nu…` 주소를 선택하거나 붙여넣습니다.
+7. **Suffix**에 마침표 없는 영문 소문자 및 숫자 조합의 접미사를 입력합니다(오른쪽에 최대 글자 수 표시됨).
+8. **Allocation**에 이 기관이 발급할 수 있는 총 사용자 이름 수를 입력합니다.
+9. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+10. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Identity admin을 선택하고 Voting as를 고른 뒤 Account, Suffix, Allocation을 입력하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 사용자 이름 발급 기관 해임 국민투표 발의
+
+기존 사용자 이름 발급 기관의 권한을 회수할 때 이 방법을 사용합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Identity admin**으로 전환하고 권한을 회수할 기관을 선택합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Identity admin**을 선택합니다.
+2. **Title**에 제안 제목을 입력합니다.
+3. **Description**에 권한 회수 사유를 기재합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Change**를 클릭하고 **Remove a username authority**를 선택합니다.
+6. **Authority**를 클릭하고 제거할 접미사와 기관 주소를 선택합니다.
+7. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+8. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Identity admin을 선택하고 Voting as를 고른 뒤 Remove a username authority와 대상 Authority를 선택하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 국민투표 취소 국민투표 발의
+
+진행 중인 국민투표에 매개변수 오류가 있거나 다른 안건과 중복되거나 더 이상 필요하지 않아 제안자에게 불이익을 주지 않고 중단해야 할 때 **Referendum canceller**를 사용합니다. 결정 기간은 7일이며 가결되더라도 제출 예치금과 결정 예치금 모두 환불 가능합니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Referendum canceller**로 전환하고 취소할 진행 중인 국민투표를 선택합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Referendum canceller**를 선택합니다.
+2. **Title**에 취소 안건 제목을 입력합니다.
+3. **Description**에 해당 국민투표를 취소해야 하는 이유를 설명합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Referendum**을 클릭하고 중단할 진행 중인 국민투표의 ID와 제목을 선택합니다.
+6. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+7. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Referendum canceller를 선택하고 Voting as를 고른 뒤 대상 Referendum을 선택하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새로 등록한 취소 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 1,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 악의적 국민투표 강제 폐기 및 몰수 국민투표 발의
+
+진행 중인 국민투표가 사기, 피싱 또는 스팸일 때 **Referendum killer**를 사용합니다. 가결되면 대상 국민투표가 즉시 중단되고 제출 예치금과 결정 예치금이 모두 몰수되어 트레저리로 귀속됩니다.
+
+먼저 **Governance**를 열고 **Referendum**을 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Governance**를 클릭합니다.
+2. 툴바에서 **Referendum**을 클릭합니다.
+
+</Steps>
+
+![헤더에서 Governance를 클릭하고 툴바에서 Referendum 클릭](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+다음으로 **Referendum killer**로 전환하고 강제 폐기할 악의적 국민투표를 선택합니다.
+
+<Steps>
+
+1. **Track**을 클릭하고 **Referendum killer**를 선택합니다.
+2. **Title**에 강제 폐기 안건 제목을 입력합니다.
+3. **Description**에 악용 근거를 제시합니다.
+4. **Voting as**에서 신원이 인증된 제안자 계정을 선택합니다(제출 예치금과 텍스트 예치금이 이 계정에서 잠김).
+5. **Referendum**을 클릭하고 강제 폐기할 진행 중인 국민투표의 ID와 제목을 선택합니다.
+6. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+7. **Sign and send**를 클릭합니다(5 NUMN 제출 예치금이 잠김).
+
+</Steps>
+
+![Referendum killer를 선택하고 Voting as를 고른 뒤 대상 악의적 Referendum을 선택하고 Sign and send 클릭](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+마지막으로 결정 예치금을 예치하여 투표 집계를 시작합니다.
+
+<Steps>
+
+1. **Referenda** 아래에서 새로 등록한 강제 폐기 국민투표 카드를 찾아 14일 이내에 **Place decision deposit**을 클릭하여 10,000 NUMN 결정 예치금을 잠그고 투표를 시작합니다.
+
+</Steps>
+
+![새 국민투표 카드 하단의 Place decision deposit 클릭](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## 승인된 트레저리 지출 청구 방법
+
+가결된 트레저리 지출은 자동으로 지급되지 않습니다. 누구나 지급 호출을 제출할 수 있으며 30일이 지나도록 청구하지 않은 지출 건은 만료됩니다.
+
+<Steps>
+
+1. **Governance**에서 **Approved spends** 탭을 클릭합니다.
+2. `READY` 상태인 지출 카드 왼쪽 아래의 **Pay out**을 클릭하고(또는 툴바의 **Claim every ready spend** 클릭) 서명하여 국민투표에 지정된 수혜자에게 자금을 전송합니다.
+
+</Steps>
+
+![Approved spends로 전환하고 Pay out 또는 Claim every ready spend 클릭](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## 거버넌스 잠금 해제 방법
+
+### 만료된 투표 잠금 해제
+
+국민투표가 종료되거나 위임이 끝난 뒤 확신 배수에 따른 잠금 일수가 모두 지나면 잠긴 금액을 다시 전송 가능 잔액으로 해제할 수 있습니다.
+
+먼저 계정 카드 메뉴에서 **Release vote locks**를 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 계정 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Account** 아래에서 **Release vote locks**를 클릭합니다.
+
+</Steps>
+
+![계정 카드 메뉴를 열고 Release vote locks 클릭](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+다음으로 해제 가능 수량을 확인하고 서명합니다.
+
+<Steps>
+
+1. **For**에서 투표 잠금을 해제할 계정을 확인하거나 선택합니다(다른 계정의 만료된 잠금도 대신 해제 가능).
+2. 아래에서 트랙별 잠금 내역과 전송 가능 잔액으로 돌아오는 총액을 확인합니다.
+3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+4. **Sign and send**를 클릭합니다.
+
+</Steps>
+
+![For에서 대상 계정을 확인하고 해제 총액을 확인한 뒤 비밀번호를 입력하고 Sign and send 클릭](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### 국민투표 예치금 회수
+
+<Steps>
+
+1. **Governance**에서 **Deposits to return** 탭을 클릭합니다.
+2. 툴바의 **Return every deposit**을 클릭하여 환불 가능한 모든 예치금을 한 번에 회수합니다(또는 개별 카드에서 **Return it**이나 **Clear it** 클릭).
+
+</Steps>
+
+![Deposits to return으로 전환하고 툴바에서 Return every deposit 클릭](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **결정 예치금.** 국민투표가 가결, 부결, 시간 초과 또는 취소되더라도 전액 환불되며 `Referendum killer`로 강제 폐기된 경우에만 몰수됩니다.
+- **제출 예치금(5 NUMN).** 국민투표가 가결되거나 취소되면 환불되며 부결되거나 결정 예치금 없이 시간 초과되거나 `Referendum killer`로 강제 폐기되면 환불되지 않습니다.
+- **텍스트 및 호출 프리이미지 예치금(5 NUMN 및 바이트당 0.01 NUMN).** 국민투표가 종료된 뒤 기록을 정리하면 환불됩니다.
+
+## 자주 묻는 질문
+
+### Aye, Nay, Abstain은 무엇을 의미하나요
+
+모든 국민투표가 가결되려면 확정 기간 내내 **Approval**(찬성률)과 **Support**(지지율) 기준선을 모두 넘어야 합니다. Approval은 확신 배수가 가중된 찬성표를 반대표와 비교하고 Support는 활성 네트워크 발행량 대비 실제 참여한 원금 비율을 측정합니다. 세 가지 투표 선택지는 이 두 지표에 서로 다르게 작용합니다.
+
+| 선택지 | Approval에 미치는 영향 | Support에 미치는 영향 | 사용 시점 |
+| --- | --- | --- | --- |
+| **Aye** | 확신 배수가 반영된 찬성표(수량 곱하기 Conviction)를 더하여 Approval 상승 | 배수가 적용되지 않은 NUMN 원금을 Support에 합산 | 국민투표 찬성 |
+| **Nay** | 확신 배수가 반영된 반대표(수량 곱하기 Conviction)를 더하여 Approval 하락 | 반대표를 던져 정족수를 채워 주는 일이 없도록 Support에서 제외 | 국민투표 반대 |
+| **Abstain** | 찬성과 반대 양쪽에서 모두 제외되어 Approval 변동 없음 | 배수 없이 NUMN 원금만 Support에 합산하며 종료 후 잠금 기간 없음 | Approval을 바꾸지 않고 국민투표가 Support 기준을 넘도록 지원 |
+
+### Conviction은 무엇을 의미하나요
+
+**Conviction**(확신 배수)은 국민투표 종료 후의 잠금 기간을 늘리는 대신 더 큰 투표 가중치를 얻는 장치입니다. 잠금 기간이 길수록 동일한 NUMN 잔액이 **Approval**에서 더 큰 비중을 차지합니다.
+
+| 옵션 | 투표 가중치 | 국민투표 종료 후 잠금 기간 |
+| --- | --- | --- |
+| `0.1x` | 0.1x | 잠금 없음 |
+| `1x` | 1x | 7일 |
+| `2x` | 2x | 14일 |
+| `3x` | 3x | 28일 |
+| `4x` | 4x | 56일 |
+| `5x` | 5x | 112일 |
+| `6x` | 6x | 224일 |
+
+- 배수는 **Approval**에서 **Aye**와 **Nay**의 가중치만 키웁니다. **Support**는 항상 NUMN 원금만 계산하며 **Abstain**에는 확신 배수 선택기가 없습니다.
+- 투표에 사용한 NUMN은 본인 계정 안에 그대로 유지되며 베스팅 잔액처럼 이미 잠겨 있는 잔액으로도 투표할 수 있습니다.
+- 한 계정에서 여러 국민투표에 투표하더라도 잠금 금액은 합산되지 않고 가장 큰 단일 투표 금액 하나만 잠깁니다.
+- 잠금 일수는 국민투표가 종료된 날부터(또는 `1x` 이상 투표를 **Take back**으로 철회한 시점부터) 계산됩니다. 잠금 기간이 만료되면 [만료된 투표 잠금 해제](/ko/wallet/governance/#만료된-투표-잠금-해제)를 한 번 실행하여 잠긴 잔액을 전송 가능 잔액으로 되돌리세요.
+
+### 코인은 얼마나 오래 잠기나요
+
+코인은 국민투표가 진행되는 동안 잠금 상태를 유지합니다. 국민투표가 종료되거나 투표를 철회한 뒤에는 선택한 Conviction 배수에 설정된 기간만큼 잠금이 유지됩니다.

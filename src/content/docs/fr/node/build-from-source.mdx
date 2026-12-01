@@ -1,0 +1,253 @@
+---
+title: Compiler depuis les sources
+description: Compilez le binaire numen avec Rust sous Linux, macOS ou Windows.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+La compilation prend entre 20 et 60 minutes et nécessite 6 Go de RAM ainsi que 12 Go d'espace disque.
+
+## Installer les dépendances de compilation
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Les puces Apple Silicon ont besoin de Rosetta 2 pour faire tourner l'outil `protoc`, installable via `softwareupdate --install-rosetta`. Le binaire compilé reste quant à lui natif.
+
+</TabItem>
+<TabItem label="Windows">
+
+Installez [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) en cochant la charge de travail Desktop development with C++. Installez ensuite Git, LLVM, `protoc` et Strawberry Perl dans PowerShell avec `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Ouvrez une nouvelle fenêtre PowerShell pour que `git` et `protoc` soient présents dans le `PATH`. Désactivez la conversion CRLF de Git et la vérification des chemins NTFS avant de cloner le dépôt.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 avec la procédure Ubuntu / Debian fonctionne également.
+
+</TabItem>
+</Tabs>
+
+## Installer Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Ouvrez une nouvelle fenêtre PowerShell pour que `rustup` et `cargo` soient dans le `PATH`, puis ajoutez la chaîne d'outils et la cible `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+La commande `rustup show` doit afficher `wasm32v1-none` parmi les cibles installées. Aucune chaîne d'outils nightly n'est requise.
+
+## Compiler
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Le binaire est généré dans `target/release/numen`. Lancez-le de la même façon qu'un [binaire téléchargé](/fr/node/run-a-node/#exécution).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Le binaire est généré dans `target/release/numen`. Lancez-le de la même façon qu'un [binaire téléchargé](/fr/node/run-a-node/#exécution).
+
+</TabItem>
+<TabItem label="Windows">
+
+Définissez les variables d'environnement de compilation et clonez le dépôt. Comme `polkadot-sdk` contient un dossier `aux` réservé par Windows, excluez ce répertoire de test lors de la première récupération des dépendances avant de compiler.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Le binaire est généré dans `target\release\numen.exe`. Lancez-le de la même façon qu'un [binaire téléchargé](/fr/node/run-a-node/#exécution).
+
+</TabItem>
+</Tabs>
+
+## Reproduire un binaire officiel
+
+Les binaires publiés utilisent le profil `production` (fat LTO et unité de génération de code unique) ainsi que la fonctionnalité `metadata-hash`. Cette fonctionnalité intègre l'empreinte des métadonnées du runtime dans le WASM pour la vérification par les portefeuilles matériels. Comptez largement plus d'une heure avec un cache à froid.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Le binaire est généré dans `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Le binaire est généré dans `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Exécutez cette commande dans la même fenêtre PowerShell où les variables d'environnement et les dépendances ont été préparées ci-dessus.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Le binaire est généré dans `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Compiler eth-rpc
+
+Si votre nœud doit servir le JSON-RPC Ethereum, compilez `eth-rpc` à partir du commit exact du Polkadot SDK verrouillé dans `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Le binaire est généré dans `target/eth-rpc/bin/eth-rpc`. Associez-le à `numen` comme indiqué sur la page [Faire tourner un nœud](/fr/node/run-a-node/#servir-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Le binaire est généré dans `target/eth-rpc/bin/eth-rpc`. Associez-le à `numen` comme indiqué sur la page [Faire tourner un nœud](/fr/node/run-a-node/#servir-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+Exécutez le script via Git Bash depuis la même fenêtre PowerShell.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Le binaire est généré dans `target\eth-rpc\bin\eth-rpc.exe`. Associez-le à `numen` comme indiqué sur la page [Faire tourner un nœud](/fr/node/run-a-node/#servir-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

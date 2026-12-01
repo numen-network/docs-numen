@@ -1,0 +1,57 @@
+---
+title: 交易記錄
+description: 查看近期交易記錄以及修改重發失敗交易。
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+當前瀏覽器分頁內發出的所有交易都會記在右上角的 **Activity** 側欄中（關閉分頁後清空，永久歷史隨時可在[區塊瀏覽器](https://explorer.numen-network.org)查詢）。
+
+## 查看交易記錄
+
+第一步，點擊頁面右上角的 **Activity** 按鈕。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列最右側的 **Activity** 按鈕。
+
+</Steps>
+
+![點擊錢包右上角的 Activity 按鈕](../../../../assets/screenshots/wallet-activity-open.png)
+
+第二步，在 **History** 下查看已確認的轉帳明細。
+
+<Steps>
+
+1. 在 **History** 列表中查看 **Transfer** 卡片的狀態標籤、收款地址、金額與交易雜湊（可複製雜湊或直接點擊雜湊跳往區塊瀏覽器）。
+
+</Steps>
+
+![在 History 列表查看已完成終局確認的轉帳記錄](../../../../assets/screenshots/wallet-activity-history.png)
+
+## 交易失敗後修改並重發
+
+當交易因密碼輸錯或餘額不足等原因失敗時，右上角的 **Activity** 按鈕會出現紅色數字角標。
+
+第一步，點擊頁面右上角的 **Activity** 按鈕。
+
+<Steps>
+
+1. 點擊錢包頂部右上角帶紅色數字角標的 **Activity** 按鈕。
+
+</Steps>
+
+![點擊右上角帶紅色角標的 Activity 按鈕](../../../../assets/screenshots/wallet-activity-open.png)
+
+第二步，查看報錯原因並帶原參數重新打開表單。
+
+<Steps>
+
+1. 在 **Needs attention** 區域閱讀紅字提示的具體失敗原因。
+2. 點擊 **Edit and retry** 重新打開原表單，剛才填過的收款人與金額會原樣保留，修正後即可重發（不想重發可點 **Dismiss** 清除提示）。
+
+</Steps>
+
+![在 Needs attention 查看紅字失敗原因並點擊 Edit and retry](../../../../assets/screenshots/wallet-activity.png)

@@ -1,0 +1,50 @@
+---
+title: Solo madencilik
+description: Kendi riginizle bağımsız olarak NUMN kazın, senkronizasyon ve blok ödüllerini günlüklerden doğrulayın.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Ödeme adresini hazırlama
+
+[Web cüzdanında bir Numen hesabı oluşturun](/tr/wallet/create-an-account/) ve kart üzerindeki **Copy** düğmesine tıklayarak `nu…` adresini kopyalayın ya da [düğüm CLI aracıyla çevrimdışı bir hesap üretin](/tr/node/run-a-node/#cli-ile-cüzdan-oluşturma-ve-anahtar-araçları). 12 kelimelik kurtarma ifadenizi kişisel bir cihazda çevrimdışı saklayın ve `--miner` parametresine yalnızca herkese açık `nu…` adresini verin.
+
+## Düğümü başlatma
+
+Madencilik görevlerini dağıtmak, blok üretmek ve blok ödüllerini almak için bir düğüm çalıştırın. Bir madencilik havuzuna bağlanmayı tercih ederseniz düğümü havuz işletir, bu bölümü atlayabilirsiniz.
+
+[Yayın arşivini indirip çıkartın](/tr/node/run-a-node/#arşivi-indirme) veya [düğümü kaynak koddan derleyin](/tr/node/build-from-source/), ardından `numen` uygulamasını `--miner` parametresiyle başlatın. Madencilik için yalnızca açık `nu…` ödeme adresiniz gerekir. Özel anahtarınızı veya kurtarma ifadenizi asla bir madencilik rigine koymayın.
+
+```bash
+./numen --chain mainnet-raw.json --miner <NU_ADRESINIZ>
+```
+
+<Aside type="caution">Blok ödülleri düğümde `--miner` ile hangi adres tanımlandıysa oraya gider. Madenci yazılımı ödemeleri başka adrese yönlendiremez, bu yüzden riginizi asla güvenmediğiniz bir düğüme bağlamayın, aksi halde başkası için kazım yapmış olursunuz.</Aside>
+
+| Bayrak | İşlev |
+| --- | --- |
+| `--miner <SS58>` | Madencilik ödeme adresini belirler ve yerel [madencilik RPC](/tr/developers/mining-rpc/) arayüzünü açar |
+| `--node-miner` | Yerleşik CPU tarama döngüsünü tüm çekirdeklerde çalıştırır |
+| `--node-miner <iş_parçacığı>` | Yerleşik CPU madenciliğini belirtilen iş parçacığı sayısıyla sınırlar |
+
+`--node-miner` yalnızca test amaçlıdır. Hashrate değeri gerçek madencilik için çok düşüktür.
+
+## Madenciyi başlatma
+
+Başlatma parametreleri için madenci yazılımınızın kılavuzuna bakın veya [Numen destekleyen madencilere göz atın](/tr/start/resources/#seçili-madenciler).
+
+## Günlükleri kontrol etme
+
+Başlattıktan sonra terminal çıktısında şu üç adımı sırasıyla doğrulayın.
+
+<Steps>
+
+1. Başlangıçta `Miner` satırının sizin `nu…` ödeme adresinizi yazdırdığını kontrol edin.
+2. Blok senkronizasyonu tamamlanıp `Syncing` satırları durana ve zincir ucunda `Idle` satırları görünene kadar bekleyin. Ağın güncel yüksekliğine yetişmeden önce kazılan bloklar yetim kalır ve ödül getirmez.
+3. Riginiz geçerli bir blok bulduğunda günlükte önce `Successfully mined block`, ardından `Imported #<yükseklik>` satırı yazdırılır ve ödül doğrudan ödeme adresinize yansır.
+
+</Steps>
+
+![Günlükte madenci ödeme adresini, senkronize Idle durumunu ve kazılan blok satırlarını kontrol edin](../../../../assets/screenshots/mining-node-logs.png)

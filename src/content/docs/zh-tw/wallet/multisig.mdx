@@ -1,0 +1,96 @@
+---
+title: 多簽
+description: 在網頁錢包中建立多簽帳戶、發起並複製多簽呼叫資料、作為共管人核驗並簽名執行。
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+多簽帳戶是一種多帳戶權限協作方式，每筆呼叫需集齊 M-of-N 把金鑰核准才能執行。
+
+## 建立多簽帳戶卡片
+
+第一步，在 **Accounts** 頁點擊工具列的 **Multisig**。
+
+<Steps>
+
+1. 打開錢包切到 **Accounts** 頁，點擊上方工具列的 **Multisig** 按鈕。
+
+</Steps>
+
+![點擊工具列的 Multisig 按鈕](../../../../assets/screenshots/wallet-multisig-open.png)
+
+第二步，填寫共管成員地址與簽名門檻。
+
+<Steps>
+
+1. 在 **Name** 輸入多簽卡片名稱（如 `範例多簽`）。
+2. 在 **Signatories** 逐行選擇或貼上每位共管成員的 Numen 地址（點 **Add signatory** 增加成員行，支援 2 到 100 個不同地址）。
+3. 在 **Threshold** 輸入生效所需的最少簽名人數。
+4. 核對底部算出的 `nu…` 多簽地址，點擊 **Add** 新增到看板。
+
+</Steps>
+
+![填寫名稱、成員地址與簽名門檻並點擊 Add](../../../../assets/screenshots/wallet-multisig.png)
+
+建立多簽卡片不發鏈上交易。讓每位共管人在各自錢包裡填入完全相同的成員地址與門檻，就能看到同一個多簽帳戶。發起呼叫前請先往該多簽地址轉入 NUMN。
+
+## 發起多簽交易並複製呼叫資料發給共管人
+
+當你作為第一位簽名人從多簽卡片發起一筆操作時，按本章走完。
+
+先像普通卡片一樣點擊多簽卡片上的 **Send**、**Vote** 或 **Tokens** 提交操作（若錢包裡同時持有多個成員金鑰，在 **Sign with** 選擇先用哪把金鑰簽，這會在發起人帳戶上鎖定 5 NUMN 外加按簽名門檻人數每人 0.32 NUMN 的可退押金）。
+
+接著打開多簽卡片的待審批視窗匯出呼叫資料。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊多簽卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Account** 分組下點擊 **Multisig approvals**。
+
+    ![打開多簽卡片右上角選單並選擇 Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. 在待簽卡片中點擊 **Copy the call data**，把複製出的 `0x…` 十六進位串發給其他共管成員（如果發起人想中途撤單拿回押金，點擊左側的 **Call it off**）。
+
+    ![在 Multisig approvals 視窗點擊 Copy the call data](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## 共管人核驗呼叫資料並完成簽名執行
+
+當其他成員發起了多簽呼叫並把 `0x…` 呼叫資料發給你審批時，按本章操作。
+
+第一步，在你自己的錢包裡打開多簽卡片的 **Multisig approvals**。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊多簽卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Account** 分組下點擊 **Multisig approvals**。
+
+</Steps>
+
+![打開多簽卡片右上角選單並選擇 Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+第二步，貼上收到的 `0x…` 資料並解碼核對參數。
+
+<Steps>
+
+1. 把發起人發來的 `0x…` 字串貼進 **Call data**。
+2. 點擊 **Read it**。錢包會將其與鏈上登記的呼叫雜湊比對校驗，並展開完整的呼叫類型與收款參數，方便你確認內容無誤後再簽名。
+
+</Steps>
+
+![貼上十六進位呼叫資料並點擊 Read it 解碼校驗](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+第三步，選定你的成員帳戶、輸入密碼並簽名執行。
+
+<Steps>
+
+1. 先在視窗下方的 **Signing as** 確認選中的是你自己的成員帳戶。
+2. 瀏覽器本機帳戶在下方 **Account password** 輸入密碼。
+3. 點擊上方卡片裡的 **Sign and run it** 完成最後一簽並立即執行（尚未湊滿門檻時按鈕為 **Add my signature**）。呼叫從多簽帳戶扣款執行後，發起人鎖定的押金會自動退回。
+
+</Steps>
+
+![先選定下方簽名成員並輸入密碼，再點擊上方 Sign and run it](../../../../assets/screenshots/wallet-multisig-run.png)

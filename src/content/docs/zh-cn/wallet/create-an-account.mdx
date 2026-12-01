@@ -1,0 +1,178 @@
+---
+title: 账户创建、导入与备份
+description: 在 Numen 网页钱包中新建本地账户、连接钱包扩展、导入助记词或 JSON 备份、导出备份及派生子账户。
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## 新建或导入账户
+
+### 新建本地账户
+
+第一步，在 **Accounts** 页打开添加账户窗口。
+
+<Steps>
+
+1. 打开钱包进入 **Accounts** 页，点击上方工具栏的 **Account**。
+
+</Steps>
+
+![点击上方工具栏的 Account 按钮](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，选择新建账户并设置名称与密码。
+
+<Steps>
+
+1. 在 **Source** 一栏选中 **New account**。
+2. 在 **Name** 输入账户名称。
+3. 在 **Password** 与 **Repeat password** 输入并确认加密密码。
+4. 点击 **Create** 进入助记词抄写页。
+
+</Steps>
+
+![选中 New account、填写名称与密码并点击 Create](../../../../assets/screenshots/wallet-add-account.png)
+
+第三步，离线抄写助记词并保存账户。
+
+<Steps>
+
+1. 按从左到右从上到下的顺序把 **Mnemonic seed** 框内的 12 个英文单词抄写到纸上或离线介质。
+2. 勾选 **I have written the seed down somewhere safe**。
+3. 点击 **Done**。加密后的账户卡片随即出现在 **Accounts** 看板上。
+
+</Steps>
+
+![离线抄写助记词、勾选确认框并点击 Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">遗失密码和助记词，账户资产将永久无法找回。</Aside>
+
+### 导入浏览器钱包扩展中的账户
+
+网页钱包支持从 `substrate` 或 `EIP-6963` 钱包导入账户。
+
+第一步，在 **Accounts** 页打开添加账户窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击上方工具栏的 **Account**。
+
+</Steps>
+
+![点击工具栏的 Account 按钮](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，选择目标钱包扩展并授权连接。
+
+<Steps>
+
+1. **Source** 一栏保持选中 **Browser extension**。
+2. 浏览器装有多个钱包扩展时，在 **Extension** 下拉框选择你要连接的插件。
+3. 点击 **Connect**，并在弹出的扩展窗口中批准连接。
+
+</Steps>
+
+![选中 Browser extension、选择钱包插件并点击 Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### 把 Numen 网络加进 MetaMask 等 EVM 钱包
+
+连接 EVM 钱包扩展后，可以两步把 Numen 网络一键写入插件，也可以在插件自定义网络设置里手动填写。
+
+<Steps>
+
+1. 在 **Accounts** 页点击已连接的 EVM 钱包卡片右上角的 `⋮` 菜单按钮。
+2. 点击菜单中的 **Add Numen to MetaMask**（文字随所连钱包名称变化），在弹出的钱包窗口确认添加网络。
+
+</Steps>
+
+![打开 EVM 钱包卡片菜单并点击 Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+如需在 EVM 钱包插件内手动添加网络，按以下参数填写。
+
+| 字段 | 主网 | 测试网 |
+| --- | --- | --- |
+| 网络名称 | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| 链 ID | `32026` | `320261` |
+| 货币符号 | `NUMN` | `tNUMN` |
+| 区块浏览器 | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### 使用助记词导入账户
+
+第一步，在 **Accounts** 页打开添加账户窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击上方工具栏的 **Account**。
+
+</Steps>
+
+![点击工具栏的 Account 按钮](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+第二步，粘贴助记词并设置本地加密密码。
+
+<Steps>
+
+1. 在 **Source** 一栏选中 **From seed**。
+2. 在 **Seed** 粘贴助记词或私钥，支持附带 `//路径`。
+3. 在 **Name** 填写账户名称。
+4. 在 **Password** 与 **Repeat password** 设定本地加密密码。
+5. 点击 **Add** 将账户卡片加入看板。
+
+</Steps>
+
+![选中 From seed、粘贴助记词、填写密码并点击 Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## 账户备份与恢复
+
+### 导出本地账户加密备份文件
+
+浏览器扩展账户无法在此导出备份，请在对应扩展内备份。
+
+<Steps>
+
+1. 在 **Accounts** 页点击浏览器本地（`LOCAL`）账户卡片右上角的 `⋮` 菜单按钮。
+2. 点击 **Create a backup file**，按提示输入账户密码下载 `.json` 备份文件，并将备份文件同助记词分开保存。
+
+</Steps>
+
+![打开本地账户卡片菜单并点击 Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### 用备份文件恢复账户
+
+<Steps>
+
+1. 在 **Accounts** 页点击工具栏的 **From JSON**，选择此前从本钱包或 polkadot-js 导出的 `.json` 备份文件，输入该备份文件的密码即可恢复。
+
+</Steps>
+
+![点击工具栏的 From JSON 恢复备份文件](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## 从本地主账户派生子账户
+
+第一步，从主账户卡片菜单打开派生窗口。
+
+<Steps>
+
+1. 在 **Accounts** 页点击本地主账户卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单中点击 **Derive an account**。
+
+</Steps>
+
+![打开主账户卡片菜单并点击 Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+第二步，填写派生路径与密码生成子账户。
+
+<Steps>
+
+1. 在 **Derivation path** 填写派生路径（如 `//0`）。
+2. 在 **Name** 填写子账户名称。
+3. 先填主账户密码（**Password for**），再填两遍新子账户的密码（**New account password** 与 **Repeat**）。
+4. 点击 **Derive**。
+
+</Steps>
+
+![填写派生路径、名称与密码并点击 Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">请务必记住派生路径，日后恢复子账户必须提供派生路径。</Aside>
+

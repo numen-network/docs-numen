@@ -1,0 +1,60 @@
+---
+title: Ressources
+description: Site officiel, portefeuille, explorateur, code source, liens communautaires et points de terminaison mainnet et testnet.
+sidebar:
+  order: 2
+---
+
+- Site officiel [numen-network.org](https://numen-network.org/) et [livre blanc](https://numen-network.org/whitepaper.pdf)
+- Code source [github.com/numen-network/numen](https://github.com/numen-network/numen)
+- Communauté sur [Discord](https://discord.gg/ajPKdvrvJK), [Telegram](https://t.me/numen_network) et [X](https://x.com/NumenOnchain)
+
+## Mainnet
+
+| Élément | Valeur |
+| --- | --- |
+| RPC | `https://rpc.numen-network.org` |
+| WebSocket | `wss://rpc.numen-network.org` |
+| GraphQL | `https://graphql.numen-network.org/graphql` |
+| Chain ID EVM | 32026 |
+| Jeton | NUMN, 18 décimales |
+| Préfixe SS58 | 14240 |
+| Spécification de chaîne | [mainnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/mainnet-raw.json) |
+| Explorateur | [explorer.numen-network.org](https://explorer.numen-network.org) |
+| Portefeuille | [wallet.numen-network.org](https://wallet.numen-network.org) |
+| Pont Numen (`HypNative`) | [`0x0CD52BF83734f86Bf3c1E74b702a816001299e96`](https://explorer.numen-network.org/address/0x0CD52BF83734f86Bf3c1E74b702a816001299e96) |
+| Base NUMN (`ERC-20`) | [`0xC947c4c1AA52D1651CeE45d63C7f08aAa140aDF3`](https://basescan.org/token/0xC947c4c1AA52D1651CeE45d63C7f08aAa140aDF3) |
+| Pool Base Uniswap NUMN/USDC | [`0x81FC60b77E91699001fbB45265774ffc1767806D`](https://app.uniswap.org/explore/pools/base/0x81FC60b77E91699001fbB45265774ffc1767806D) |
+
+## Testnet
+
+| Élément | Valeur |
+| --- | --- |
+| RPC | `https://testnet.rpc.numen-network.org` |
+| WebSocket | `wss://testnet.rpc.numen-network.org` |
+| GraphQL | `https://testnet.graphql.numen-network.org/graphql` |
+| Chain ID EVM | 320261 |
+| Jeton | tNUMN, 18 décimales |
+| Préfixe SS58 | 14240 |
+| Spécification de chaîne | [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) |
+| Explorateur | [testnet.explorer.numen-network.org](https://testnet.explorer.numen-network.org) |
+| Portefeuille | [testnet.wallet.numen-network.org](https://testnet.wallet.numen-network.org) |
+| Faucet | [testnet.faucet.numen-network.org](https://testnet.faucet.numen-network.org) |
+| Pont Numen (`HypNative`) | [`0xBa2C6B1a2eE4c1B860081B6dcC7E487195f62e04`](https://testnet.explorer.numen-network.org/address/0xBa2C6B1a2eE4c1B860081B6dcC7E487195f62e04) |
+| Base NUMN (`ERC-20`) | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7) |
+| Pool Base Uniswap NUMN/USDC | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0) |
+
+## Mineurs sélectionnés
+
+| Mineur | Téléchargement | Guide |
+| --- | --- | --- |
+| numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
+
+## Pools de minage sélectionnés
+
+| Pool | Site web |
+| --- | --- |
+| Rplant | [pool.rplant.xyz](https://pool.rplant.xyz/) |
+| NinjaRaider | [ninjaraider.com](https://ninjaraider.com/numen-pplns) |
+| DiffPool | [diffpool.xyz](https://diffpool.xyz/numen/) |
+| Nitopool | [pool.nitopool.online](https://pool.nitopool.online/pools/numenpplnsbf) |

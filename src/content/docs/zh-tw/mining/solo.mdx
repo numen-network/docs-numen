@@ -1,0 +1,50 @@
+---
+title: 獨立挖礦
+description: 使用礦機獨立挖 NUMN，並對照日誌確認同步與出塊狀態。
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## 準備收款地址
+
+在[網頁錢包建立一個 Numen 帳戶](/zh-tw/wallet/create-an-account/)並點卡片上的 **Copy** 按鈕複製 `nu…` 格式的地址，或者[使用節點離線建立一個帳戶](/zh-tw/node/run-a-node/#命令列建立錢包與金鑰管理)。把 12 個助記詞離線保管在個人裝置，只將公開的 `nu…` 地址傳給 `--miner`。
+
+## 啟動節點
+
+在開始挖礦前，你還需要執行一個節點用來發放挖礦任務、打包出塊和接收獎勵。當然你也可以選擇連線到礦池，由礦池維護節點，無需你操作這部分。
+
+[下載解壓發佈包](/zh-tw/node/run-a-node/#下載發佈包)或者[自己編譯節點](/zh-tw/node/build-from-source/)後，帶上 `--miner` 參數啟動 `numen`。挖礦只需要填入公開的 `nu…` 收款地址，不需要也不應該把私鑰或助記詞放到礦機上。
+
+```bash
+./numen --chain mainnet-raw.json --miner <你的_NU_地址>
+```
+
+<Aside type="caution">區塊獎勵發給誰由節點啟動命令的 `--miner` 決定，礦工程式無法重新導向獎勵接收者，請不要連線陌生節點，否則就是給別人打工。</Aside>
+
+| 參數 | 作用 |
+| --- | --- |
+| `--miner <SS58>` | 指定挖礦收益收款地址，同時開啟本機[挖礦 RPC](/zh-tw/developers/mining-rpc/) |
+| `--node-miner` | 使用全部 CPU 核心執行節點內建挖礦迴圈 |
+| `--node-miner <執行緒數>` | 將內建 CPU 挖礦限制為指定執行緒數 |
+
+`--node-miner` 只是用來配合測試的，它的算力很低，不適合實際挖礦。
+
+## 啟動礦工
+
+啟動參數請查閱所用礦工程式的說明文件，也可[查看支援 Numen 的礦工程式](/zh-tw/start/resources/#部分礦工程式)。
+
+## 對照日誌確認挖礦正常運作
+
+啟動後按順序在終端機輸出中核對以下三步。
+
+<Steps>
+
+1. 啟動階段核對 `Miner` 列印的是你的 `nu…` 收款地址。
+2. 等待區塊同步完成，直到日誌不再刷 `Syncing` 而是列印最新高度的 `Idle` 行。未追平鏈頭前挖出的塊屬於孤塊，沒有收益。
+3. 每當本機掃出滿足難度的區塊時，日誌會依次列印 `Successfully mined block` 與 `Imported #<高度>`，獎勵直接入帳收款地址。
+
+</Steps>
+
+![對照日誌核驗礦工收款地址、Idle 同步完成狀態與挖出區塊提示](../../../../assets/screenshots/mining-node-logs.png)

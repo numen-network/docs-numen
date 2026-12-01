@@ -1,0 +1,71 @@
+---
+title: Doğrusal hak ediş
+description: Web cüzdanında doğrusal hak ediş planları tanımlayın, vadesi gelen payların kilidini kendiniz için veya bakiyesiz bir hak ediş hesabı adına açın.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Doğrusal hak ediş (vesting), kilitli coinlerin erken harcanmaması için NUMN bakiyesini blok bazında doğrusal bir serbest bırakma eğrisiyle kilitler. Vadesi gelen paylar zincir üzerinde kilitli olarak işaretlenmeye devam eder ve birisi kilit açma işlemi gönderene kadar kendiliğinden serbest kalmaz.
+
+## Doğrusal hak ediş planı tanımlama
+
+Başka birine zaman içinde kademeli olarak açılacak coin göndermek için veya kendi bakiyenizi zamana bağlı olarak kilitlemek üzere kendi adresinize doğrusal hak ediş planı tanımlayabilirsiniz.
+
+<Aside type="caution">Bir hak ediş planı zincire yazıldıktan sonra iptal edilemez veya geri alınamaz. Göndermeden önce her alanı dikkatle kontrol edin.</Aside>
+
+Önce gönderici hesap kartında **Vesting** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında fonları gönderecek kartı bulun ve sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. Menüden **Vesting** seçeneğine tıklayın.
+
+</Steps>
+
+![Gönderici hesap kartı menüsünü açın ve Vesting seçeneğini seçin](../../../../assets/screenshots/wallet-vesting-open.png)
+
+İkinci olarak **Grant** sekmesine geçin, alıcıyı ve serbest kalma gün sayısını doldurun.
+
+<Steps>
+
+1. Pencerenin sağ üst köşesindeki **Grant** sekmesine tıklayın.
+2. **To** alanından alıcının Numen `nu…` adresini veya EVM `0x` adresini seçin ya da yapıştırın (kendi adresinizi seçmek kendi bakiyenizi kilitler).
+3. **Amount** alanına toplam hak ediş tutarını girin (en az 1 NUMN, alıcı başına en fazla 28 etkin plan).
+4. **Unlocks over** alanına hak edişin kaç gün boyunca serbest bırakılacağını girin.
+5. **Starts at block** alanına bir başlangıç blok numarası (geçmiş veya gelecek) girin ya da işlem zincire girdiği anda başlaması için boş bırakın.
+6. Özet kartında günlük serbest kalma hızını ve bitiş bloğunu kontrol edin.
+7. **Account password** alanına parolanızı girin ve **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Grant sekmesine geçin, alıcıyı, tutarı ve serbest kalma günlerini doldurup gönderin](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Vadesi gelen payların kilidini açma
+
+Vadesi gelen payların kilidini kendiniz için veya bir başkası adına açabilirsiniz. Kilit açma işlemi zincir üstü bir işlem gönderir ve işlem ücreti gerektirir. Hak ediş hesabında transfer edilebilir hiç NUMN yoksa ya gas ücreti için o hesaba çok küçük bir miktar NUMN gönderin ya da bakiyesi olan bir karttan o hesap adına kilidi açın.
+
+Önce işlem ücretini ödeyecek hesap kartında (kendiniz için açıyorsanız kendi kartınızda) **Vesting** penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve işlem ücretini ödeyecek kartın (kendiniz için açıyorsanız kendi kartınızın) sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. Menüden **Vesting** seçeneğine tıklayın.
+
+</Steps>
+
+![Ücreti ödeyen veya hak ediş sahibi kartın menüsünü açın ve Vesting seçeneğini seçin](../../../../assets/screenshots/wallet-vesting-open.png)
+
+İkinci olarak kilidi açılabilir tutarı kontrol edin ve gönderin.
+
+<Steps>
+
+1. Sağ üstteki anahtarı **Unlock** konumunda tutun, **For** alanına tıklayın ve kilidi açılacak hak ediş hesabının `nu…` adresini seçin veya yapıştırın (varsayılan olarak mevcut kartın hesabı seçilidir).
+2. Vadesi gelen tutarın sıfırdan büyük olduğunu doğrulamak için **Unlockable** değerini kontrol edin.
+3. Yerel tarayıcı hesaplarında **Account password** alanına parolanızı girin (uzantı hesapları bu kutuyu göstermez).
+4. **Sign and send** düğmesine tıklayın. İşlem bloğa girdiğinde **Unlockable** tutarı doğrudan ilgili hak ediş hesabının transfer edilebilir bakiyesine aktarılır.
+
+</Steps>
+
+![For alanında hak ediş hesabını seçin, Unlockable değerini kontrol edin ve imzalayın](../../../../assets/screenshots/wallet-vesting-other.png)

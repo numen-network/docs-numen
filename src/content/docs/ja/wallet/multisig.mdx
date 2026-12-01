@@ -1,0 +1,96 @@
+---
+title: マルチシグ
+description: ウェブウォレットでマルチシグアカウントを作成し、マルチシグのコールデータを開始・コピーし、共同署名者としてコールを検証・実行する方法。
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+マルチシグアカウントは複数の鍵で管理権を分担し、すべてのコールを実行する前に M-of-N の承認を必要とする仕組みです。
+
+## マルチシグアカウントカードの作成
+
+まず、**Accounts** でツールバーの **Multisig** をクリックします。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、上部ツールバーの **Multisig** をクリックします。
+
+</Steps>
+
+![ツールバーの Multisig をクリック](../../../../assets/screenshots/wallet-multisig-open.png)
+
+次に、共同署名者のアドレスと閾値を入力します。
+
+<Steps>
+
+1. **Name** にカードの表示名（`Example Multisig` など）を入力します。
+2. **Signatories** の各行に各共同署名者の Numen アドレスを選択または貼り付けます（行を追加するには **Add signatory** をクリックします。2 件から最大 100 件までの異なるアドレスに対応しています）。
+3. **Threshold** に必要な最小承認数を入力します。
+4. 下部に表示される派生 `nu…` マルチシグアドレスを確認し、**Add** をクリックして一覧に追加します。
+
+</Steps>
+
+![Name、Signatories、Threshold を入力し Add をクリック](../../../../assets/screenshots/wallet-multisig.png)
+
+マルチシグカードを追加するだけではオンチェーントランザクションは送信されません。各共同署名者がそれぞれのウォレットでまったく同じ署名者アドレスと閾値を入力すると、同じマルチシグアカウントが表示されます。コールを開始する前に、そのマルチシグアドレスへ NUMN を送金しておいてください。
+
+## マルチシグコールの開始と共同署名者へのコールデータの共有
+
+マルチシグカードから最初の署名者として操作を開始する場合は、このセクションの手順に従います。
+
+通常のカードと同じように、マルチシグカードで **Send**、**Vote**、**Tokens** などの操作を開始します。ウォレット内に複数の署名者の鍵がある場合は、**Sign with** で最初に署名する鍵を選択します。コールを開始すると、発起人のアカウントで 5 NUMN に加え閾値 1 人あたり 0.32 NUMN の返金可能なデポジットがロックされます。
+
+続いて、マルチシグカードの承認ダイアログを開き、コールデータをコピーします。
+
+<Steps>
+
+1. **Accounts** でマルチシグカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Account** の下にある **Multisig approvals** をクリックします。
+
+    ![マルチシグカードのメニューを開き Multisig approvals を選択](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. 承認待ちカード内の **Copy the call data** をクリックし、その `0x…` の 16 進数文字列を他の共同署名者へ送ります。コールを取り消してデポジットを回収する場合は、左側の **Call it off** をクリックします。
+
+    ![Multisig approvals 内の Copy the call data をクリック](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## 共同署名者としてのコールデータの検証と実行
+
+他のメンバーがマルチシグコールを開始し、承認用の `0x…` コールデータが送られてきた場合は、このセクションの手順に従います。
+
+まず、ご自身のウォレットでマルチシグカードの **Multisig approvals** を開きます。
+
+<Steps>
+
+1. **Accounts** でマルチシグカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Account** の下にある **Multisig approvals** をクリックします。
+
+</Steps>
+
+![マルチシグカードのメニューを開き Multisig approvals を選択](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+次に、`0x…` 文字列を貼り付けて引数をデコードします。
+
+<Steps>
+
+1. 発起人から受け取った `0x…` 文字列を **Call data** に貼り付けます。
+2. **Read it** をクリックします。ウォレットがオンチェーンのコールハッシュとバイト列を照合し、コールの種類や受取人などの全引数を展開して表示するため、署名前に内容をすべて確認できます。
+
+</Steps>
+
+![16 進数のコールデータを貼り付け Read it をクリックしてデコードと検証を実行](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+最後に、ご自身の署名者アカウントを選択し、パスワードを入力して署名・実行します。
+
+<Steps>
+
+1. 下部付近の **Signing as** でご自身の署名者アカウントが選択されていることを確認します。
+2. ブラウザのローカルアカウントでは、その下の **Account password** にパスワードを入力します。
+3. 上のカードにある **Sign and run it** をクリックして最終承認を完了し、ただちに実行します（まだ他の承認が必要な場合はボタンが **Add my signature** と表示されます）。マルチシグ残高から実行されると、発起人のデポジットは自動的に返金されます。
+
+</Steps>
+
+![下の Signing as を選択して Account password を入力し、上の Sign and run it をクリック](../../../../assets/screenshots/wallet-multisig-run.png)

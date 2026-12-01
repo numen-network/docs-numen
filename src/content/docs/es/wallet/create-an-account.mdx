@@ -1,0 +1,177 @@
+---
+title: Creación, importación y respaldo de cuentas
+description: Crea una cuenta local, conecta una extensión del navegador, importa una semilla o un respaldo JSON, exporta respaldos y deriva cuentas secundarias en la billetera web de Numen.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Crear o importar una cuenta
+
+### Crear una cuenta local
+
+Primero, abre el diálogo para añadir una cuenta en **Accounts**.
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en **Account** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Account en la barra de herramientas superior](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Segundo, elige **New account** y define un nombre y una contraseña.
+
+<Steps>
+
+1. Selecciona **New account** en **Source**.
+2. Introduce una etiqueta para la cuenta en **Name**.
+3. Introduce y confirma una contraseña de cifrado en **Password** y **Repeat password**.
+4. Haz clic en **Create** para pasar a la pantalla de respaldo de la semilla.
+
+</Steps>
+
+![Selecciona New account, completa Name y Password, y haz clic en Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Tercero, copia el mnemónico sin conexión y guarda la cuenta.
+
+<Steps>
+
+1. Anota las 12 palabras en inglés de **Mnemonic seed** de izquierda a derecha y de arriba abajo en papel o en un medio sin conexión.
+2. Marca **I have written the seed down somewhere safe**.
+3. Haz clic en **Done**. Tu tarjeta de cuenta cifrada aparecerá en **Accounts**.
+
+</Steps>
+
+![Anota el mnemónico sin conexión, marca la casilla y haz clic en Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Si pierdes tanto tu contraseña como tu mnemónico, perderás tus fondos para siempre.</Aside>
+
+### Importar una cuenta desde una extensión de billetera del navegador
+
+La billetera web importa cuentas desde extensiones de billetera `substrate` y `EIP-6963`.
+
+Primero, abre el diálogo para añadir una cuenta en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Account** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Account en la barra de herramientas](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Segundo, elige tu extensión de billetera y autoriza el acceso.
+
+<Steps>
+
+1. Deja **Browser extension** seleccionado en **Source**.
+2. Elige tu extensión en **Extension** si tienes más de una extensión de billetera instalada.
+3. Haz clic en **Connect** y aprueba el acceso en la ventana emergente de la extensión.
+
+</Steps>
+
+![Deja Browser extension seleccionado, elige tu extensión de billetera y haz clic en Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Añadir Numen a MetaMask u otra billetera EVM
+
+Una vez conectada una extensión de billetera EVM, añade la red Numen en dos clics o introduce los datos de la red manualmente en los ajustes de tu billetera.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de tu billetera EVM conectada.
+2. Haz clic en **Add Numen to MetaMask** (con el nombre de tu billetera conectada) y confirma la adición de la red en la ventana emergente.
+
+</Steps>
+
+![Abre el menú de la tarjeta de la billetera EVM y haz clic en Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Para añadir la red manualmente en los ajustes de tu billetera EVM, usa los siguientes valores.
+
+| Campo | Mainnet | Testnet |
+| --- | --- | --- |
+| Nombre de la red | `Numen` | `Numen Testnet` |
+| URL de RPC | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| ID de cadena | `32026` | `320261` |
+| Símbolo de moneda | `NUMN` | `tNUMN` |
+| Explorador de bloques | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Importar una cuenta desde una frase semilla
+
+Primero, abre el diálogo para añadir una cuenta en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Account** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Account en la barra de herramientas](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Segundo, pega tu frase semilla y define una contraseña de cifrado local.
+
+<Steps>
+
+1. Selecciona **From seed** en **Source**.
+2. Pega tu mnemónico o semilla secreta en **Seed** (se admite una ruta opcional `//path`).
+3. Introduce una etiqueta para la cuenta en **Name**.
+4. Define una contraseña de cifrado local en **Password** y **Repeat password**.
+5. Haz clic en **Add** para colocar la tarjeta en **Accounts**.
+
+</Steps>
+
+![Selecciona From seed, pega tu frase, define una contraseña y haz clic en Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Respaldar y restaurar cuentas
+
+### Exportar un archivo de respaldo cifrado de una cuenta local
+
+Las cuentas de extensión no se pueden respaldar aquí. Respáldalas directamente dentro de la propia extensión.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de una tarjeta de cuenta guardada en el navegador (`LOCAL`).
+2. Haz clic en **Create a backup file**, introduce la contraseña de tu cuenta para descargar el archivo `.json` y guárdalo separado de tu mnemónico.
+
+</Steps>
+
+![Abre el menú de la tarjeta de cuenta local y haz clic en Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Restaurar una cuenta desde un archivo de respaldo
+
+<Steps>
+
+1. En **Accounts**, haz clic en **From JSON** en la barra de herramientas, elige un archivo de respaldo `.json` exportado desde esta billetera o polkadot-js, e introduce la contraseña de ese archivo para restaurarlo.
+
+</Steps>
+
+![Haz clic en From JSON en la barra de herramientas para restaurar un archivo de respaldo](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Derivar una cuenta secundaria desde una cuenta principal local
+
+Primero, abre el diálogo de derivación desde el menú de la tarjeta principal.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de tu cuenta principal local.
+2. Haz clic en **Derive an account**.
+
+</Steps>
+
+![Abre el menú de la tarjeta de la cuenta principal y haz clic en Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Segundo, completa la ruta de derivación y las contraseñas.
+
+<Steps>
+
+1. Introduce una ruta como `//0` en **Derivation path**.
+2. Introduce una etiqueta para la cuenta secundaria en **Name**.
+3. Introduce la contraseña de la cuenta principal (**Password for**) y luego escribe dos veces la contraseña de la cuenta secundaria (**New account password** y **Repeat**).
+4. Haz clic en **Derive**.
+
+</Steps>
+
+![Completa Derivation path, Name y las contraseñas, y luego haz clic en Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Guarda una copia de la ruta de derivación. La necesitarás para restaurar la cuenta secundaria más adelante.</Aside>

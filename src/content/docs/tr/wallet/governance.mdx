@@ -1,0 +1,559 @@
+---
+title: Yönetişim ve oylama
+description: Web cüzdanında Aye, Nay, Abstain seçeneklerini ve kararlılık çarpanlarını anlayın, tekli veya toplu oy kullanın, oy devredin, tüm kulvarlarda referandum açın, hazine harcamalarını talep edin ve depozitoları geri alın.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Web cüzdanı yönetişim işlemlerini imzalamaya odaklanır ve ekrandaki istatistikleri kısa tutar. Zincir üstü kayıtların ve grafiklerin tamamı için [blok gezgini](https://explorer.numen-network.org/governance) sayfasını inceleyin.
+
+## Referandumlarda nasıl oy kullanılır
+
+### Tek bir referandumda oy kullanma
+
+Önce **Governance** sayfasına geçin ve oy vermek istediğiniz referandum kartını bulun.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın. Varsayılan **Referenda** sekmesi altında her geniş kart; kimliği, başlığı, talep edilen harcama veya çağrısı ve canlı **Approval** ile **Support** oranlarıyla etkin bir referandumu temsil eder.
+2. Referandum kartının sol altındaki **Vote** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve bir referandum kartının sol altındaki Vote düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-board.png)
+
+İkinci olarak oy kullanacak hesabınızı, oy yönünü, kararlılık çarpanını ve tutarı seçin.
+
+<Steps>
+
+1. **Voting as** alanında oyu hangi hesabın kullanacağını seçin.
+2. **VOTE** altında **Aye**, **Nay** veya **Abstain** seçeneğini belirleyin.
+3. **Conviction** alanında bir kilitleme çarpanı seçin (**Abstain** seçildiğinde gizlenir).
+4. **Amount** alanına oya bağlanacak NUMN tutarını girin (**MAX** oy kullanılabilir tüm bakiyenizi doldurur).
+5. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+6. **Sign and send** düğmesine tıklayın. Mevcut bir oyu daha sonra geri çekmek için ilgili referandum kartındaki **Take back** düğmesine tıklayıp imzalayın.
+
+</Steps>
+
+![Voting as seçin, Aye, Nay veya Abstain belirleyin, Conviction ve Amount ayarlayın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Toplu oy kullanma
+
+İki veya daha fazla referandum aynı anda devam ederken **Batch vote**, ortak bir NUMN tutarını tüm referandumlar genelinde yalnızca bir kez kilitleyerek tek imzayla birden fazla referandumda oy kullanmanızı sağlar.
+
+Önce **Governance** sayfasını açın ve **Batch vote** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Batch vote** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Batch vote düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+İkinci olarak oy kullanacak hesabınızı seçin, her satırda oyunuzu belirleyin ve ortak bir kararlılık çarpanı ile tutar seçin.
+
+<Steps>
+
+1. **Voting as** alanında toplu oyu hangi hesabın kullanacağını seçin.
+2. Oy vermek istediğiniz her referandumun sağındaki açılır menüyü **Skip** değerinden **Aye**, **Nay** veya **Abstain** değerine değiştirin (**Skip** olarak bırakılan satırlarda oy kullanılmaz).
+3. Sol alttaki **Conviction** alanında bir kilitleme çarpanı seçin (bu toplu işlemdeki tüm **Aye** ve **Nay** oylarına uygulanır).
+4. Sağ alttaki **Amount** alanına her referanduma bağlanacak NUMN tutarını girin.
+5. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+6. Tüm oyları tek seferde göndermek için **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Voting as seçin, satır başına oy yönünü belirleyin, Conviction ve Amount ayarlayın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Oy devri
+
+Her teklifi kendiniz incelemeden bakiyenizin referandumlarda temsil edilmesini istiyorsanız, oylarınızın başka bir hesabın oylarını takip etmesi için oy gücünüzü o hesaba devredin.
+
+### Oy gücünüzü devretme
+
+Önce **Accounts** sayfasında hesap kartı menünüzden **Delegate votes** penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Delegate** altında bulunan **Delegate votes** seçeneğine tıklayın.
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Delegate votes seçeneğine tıklayın](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+İkinci olarak kulvarları işaretleyin, temsilcinizi seçin ve gönderin.
+
+<Steps>
+
+1. **Tracks** içinde devretmek istediğiniz yönetişim kulvarlarını işaretleyin (işaretlenmeyen kulvarlar temsilciyi takip etmez).
+2. **Delegate to** alanından temsilcinizin Numen adresini seçin veya yapıştırın.
+3. **Conviction** alanında bir kilitleme çarpanı seçin.
+4. **Amount** alanına devredilecek oy gücü tutarını girin.
+5. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+6. **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![Tracks işaretleyin, Delegate to seçin, Conviction ve Amount ayarlayın ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Oy devrini geri alma
+
+Önce hesap kartı menünüzden **Take a delegation back** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Delegate** altında bulunan **Take a delegation back** seçeneğine tıklayın.
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Take a delegation back seçeneğine tıklayın](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+İkinci olarak geri alınacak kulvarları işaretleyin ve imzalayın.
+
+<Steps>
+
+1. **TRACKS** içinde devretmeyi durdurmak istediğiniz yönetişim kulvarlarını işaretleyin.
+2. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+3. **Sign and send** düğmesine tıklayın (bakiye yine de ilk kararlılık çarpanının kilitleme süresini tamamlar ve süre dolduğunda [Süresi dolan oy kilitlerini açma](/tr/wallet/governance/#süresi-dolan-oy-kilitlerini-açma) adımlarıyla kilidi açılır).
+
+</Steps>
+
+![Yönetişim kulvarlarını işaretleyin, Account password girin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Yönetişim referandumu nasıl açılır
+
+Aşağıdaki yönetişim referandumlarını yalnızca [nitelikli bir zincir üstü kimliğe](/tr/wallet/on-chain-identity/) sahip bir Numen hesabı açabilir. Başlamadan önce kimliğinizi doğrulayın.
+
+<Aside type="caution">Referandum göndermek oy sayımını **henüz başlatmaz**. Karar dönemini başlatmak için birinin 14 gün içinde referandum kartındaki **Place decision deposit** düğmesine tıklaması gerekir, aksi halde teklif otomatik olarak zaman aşımına uğrar.</Aside>
+
+### Hazine harcaması referandumu açma
+
+Hazineden tek seferlik veya aşamalara bölünmüş bir ödeme talep etmek için bu bölümü kullanın.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğunun solundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak başlığı, gerekçe özetini ve ödeme takvimini doldurup zincire gönderin.
+
+<Steps>
+
+1. **Track** alanını varsayılan **Spender** değerinde tutun (cüzdan talep edilen toplam tutara göre otomatik olarak `Small spender`, `Medium spender` veya `Big spender` kulvarını eşleştirir).
+2. **Title** alanına en fazla 120 karakterlik bir teklif başlığı girin.
+3. **Description** alanına kapsamı, aşamaları ve bütçe dağılımını yazın (5 NUMN artı bayt başına 0.01 NUMN tutarında iade edilebilir depozitoyla zincir üzerinde saklanır).
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. Her ödeme satırında **Address**, **Amount** ve **Release** tarihini doldurun. Ek aşama satırları için **Add** düğmesine tıklayın veya fonların yürürlüğe girdikten hemen sonra talep edilebilmesi için **Release** alanını boş bırakın. Serbest bırakma tarihleri onaydan sonraki gün farkı değil takvim tarihidir ve oylama 28 güne kadar sürer, bu nedenle gelecekteki aşama tarihlerini pay bırakarak belirleyin.
+6. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+7. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Track alanını Spender olarak tutun, Title ve Description alanlarını doldurun, Voting as seçin, ödeme satırlarını doldurun ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Üçüncü olarak oy sayımını başlatmak için yeni referandum kartına karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni yayınlanan kartınızı bulun, alt kısımdaki **Place decision deposit** düğmesine tıklayın ve imzalayın (bu depozitoyu herkes yatırabilir).
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Zincir üstü görüş bildirme referandumu açma
+
+Fon hareket ettirmeden veya izinleri değiştirmeden bir ağ yol haritasını, topluluk tutumunu veya yönetişim kuralını bağlayıcı bir genel oylamaya sunmak için **Wish for change** kulvarını kullanın. Zincir kaydında yer alması gereken her türlü genel oylama bu kulvara uygundur.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Wish for change** kulvarına geçin, önerge metnini yazın ve gönderin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Wish for change** seçeneğini seçin.
+2. **Title** alanına en fazla 120 karakterlik bir başlık girin.
+3. **Description** alanına teklif metninin tamamını yazın. Bu kulvar, başlığı ve gövde metnini imzalandıktan sonra düzenlenemeyen bir zincir üstü not çağrısına gömer, bu nedenle göndermeden önce metni dikkatle kontrol edin.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+6. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Wish for change seçin, Title ve Description alanlarını doldurun, Voting as seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni referandum kartını bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kimlik kayıt kuruluşu eklemek için referandum açma
+
+Yeni bir zincir üstü kimlik kayıt kuruluşu atanmasını teklif etmek için bu bölümü kullanın.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Identity admin** kulvarına geçin ve aday kayıt kuruluşu hesabını belirtin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Identity admin** seçeneğini seçin.
+2. **Title** alanına bir teklif başlığı girin.
+3. **Description** alanında aday kayıt kuruluşunun doğrulama sürecini, hizmet koşullarını ve ücret tarifesini açıklayın.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Change** alanını **Add a registrar** değerinde tutun.
+6. **Account** alanından aday kayıt kuruluşunun Numen `nu…` adresini seçin veya yapıştırın.
+7. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+8. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Identity admin seçin, Voting as belirleyin, Add a registrar koruyun, Account seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni referandum kartını bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kimlik kayıt kuruluşunu kaldırmak için referandum açma
+
+Etkin olmayan veya görevini ihmal eden bir kimlik kayıt kuruluşunu görevden almayı teklif etmek için bu bölümü kullanın.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Identity admin** kulvarına geçin ve kaldırılacak kayıt kuruluşunu seçin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Identity admin** seçeneğini seçin.
+2. **Title** alanına bir teklif başlığı girin.
+3. **Description** alanında kaldırılma gerekçelerini ve kanıtları belirtin.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Change** alanına tıklayın ve **Remove a registrar** seçeneğini seçin.
+6. **Registrar** alanına tıklayın ve kaldırılacak kayıt kuruluşunun dizin numarasını ve adresini seçin.
+7. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+8. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Identity admin seçin, Voting as belirleyin, Remove a registrar ve hedef Registrar seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni referandum kartını bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kullanıcı adı yetkilisi eklemek için referandum açma
+
+Bir hesaba seçilen bir sonek ve tahsis üst sınırı altında zincir üstü kullanıcı adları dağıtma yetkisi vermek için bu bölümü kullanın.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Identity admin** kulvarına geçin ve yetkili adresini, soneki ve tahsis miktarını doldurun.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Identity admin** seçeneğini seçin.
+2. **Title** alanına bir teklif başlığı girin.
+3. **Description** alanında sonekin amacını ve tahsis kurallarını açıklayın.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Change** alanına tıklayın ve **Add a username authority** seçeneğini seçin.
+6. **Account** alanından yetkilinin Numen `nu…` adresini seçin veya yapıştırın.
+7. **Suffix** alanına nokta içermeyen küçük harf ve rakamlardan oluşan bir sonek girin (azami karakter sayısı sağda görünür).
+8. **Allocation** alanına bu yetkilinin dağıtabileceği toplam kullanıcı adı sayısını girin.
+9. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+10. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Identity admin seçin, Voting as belirleyin, Account, Suffix ve Allocation alanlarını doldurun ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni referandum kartını bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kullanıcı adı yetkilisini kaldırmak için referandum açma
+
+Mevcut bir kullanıcı adı yetkilisinin yetkisini iptal etmeyi teklif etmek için bu bölümü kullanın.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Identity admin** kulvarına geçin ve yetkisi iptal edilecek yetkiliyi seçin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Identity admin** seçeneğini seçin.
+2. **Title** alanına bir teklif başlığı girin.
+3. **Description** alanında yetkinin neden iptal edildiğini belirtin.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Change** alanına tıklayın ve **Remove a username authority** seçeneğini seçin.
+6. **Authority** alanına tıklayın ve kaldırılacak soneki ve yetkili adresini seçin.
+7. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+8. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Identity admin seçin, Voting as belirleyin, Remove a username authority ve hedef Authority seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni referandum kartını bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Bir referandumu iptal etmek için referandum açma
+
+Etkin bir referandumda parametre hatası olduğunda, başka bir önergeyi tekrarladığında veya artık gerekli olmadığında ve teklif sahibini cezalandırmadan durdurulması gerektiğinde **Referendum canceller** kulvarını kullanın. Bu kulvar 7 günlük karar dönemi kullanır ve kabul edildiğinde hem başvuru hem de karar depozitosu iade edilebilir durumda kalır.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Referendum canceller** kulvarına geçin ve iptal edilecek devam eden referandumu seçin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Referendum canceller** seçeneğini seçin.
+2. **Title** alanına bir iptal başlığı girin.
+3. **Description** alanında ilgili referandumun neden iptal edilmesi gerektiğini açıklayın.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Referendum** alanına tıklayın ve durdurulacak devam eden referandumun kimliğini ve başlığını seçin.
+6. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+7. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Referendum canceller seçin, Voting as belirleyin, hedef Referendum seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni iptal referandumu kartınızı bulun ve 1,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kötü niyetli bir referandumu sonlandırmak için referandum açma
+
+Etkin bir referandum dolandırıcılık, kimlik avı veya spam içerdiğinde **Referendum killer** kulvarını kullanın. Teklif kabul edildiğinde hedef referandum derhal durdurulur ve hem başvuru hem de karar depozitosu kesilerek hazineye aktarılır.
+
+Önce **Governance** sayfasını açın ve **Referendum** düğmesine tıklayın.
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Governance** sekmesine tıklayın.
+2. Araç çubuğundaki **Referendum** düğmesine tıklayın.
+
+</Steps>
+
+![Üst bilgideki Governance sekmesine ve araç çubuğundaki Referendum düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+İkinci olarak **Referendum killer** kulvarına geçin ve sonlandırılacak kötü niyetli referandumu seçin.
+
+<Steps>
+
+1. **Track** alanına tıklayın ve **Referendum killer** seçeneğini seçin.
+2. **Title** alanına bir sonlandırma önergesi başlığı girin.
+3. **Description** alanında kötüye kullanım kanıtlarını ortaya koyun.
+4. **Voting as** alanında kimliği doğrulanmış teklif sahibi hesabınızı seçin (başvuru ve metin depozitolarını bu hesap kilitler).
+5. **Referendum** alanına tıklayın ve sonlandırılacak devam eden referandumun kimliğini ve başlığını seçin.
+6. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+7. **Sign and send** düğmesine tıklayın (5 NUMN başvuru depozitosu kilitler).
+
+</Steps>
+
+![Referendum killer seçin, Voting as belirleyin, kötü niyetli hedef Referendum seçin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Üçüncü olarak oy sayımını başlatmak için karar depozitosunu yatırın.
+
+<Steps>
+
+1. **Referenda** altında yeni sonlandırma referandumu kartınızı bulun ve 10,000 NUMN karar depozitosunu kilitleyip oylamayı başlatmak için 14 gün içinde **Place decision deposit** düğmesine tıklayın.
+
+</Steps>
+
+![Yeni referandum kartının altındaki Place decision deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Onaylanmış bir hazine harcaması nasıl talep edilir
+
+Kabul edilen hazine harcamaları kendiliğinden ödenmez. Ödeme çağrısını herkes gönderebilir ve 30 gün boyunca talep edilmeyen harcamaların süresi dolar.
+
+<Steps>
+
+1. **Governance** sayfasında **Approved spends** sekmesine tıklayın.
+2. `READY` durumundaki bir harcama kartının sol altındaki **Pay out** düğmesine tıklayın (veya araç çubuğundaki **Claim every ready spend** düğmesine tıklayın) ve fonları referandumda belirtilen lehdara göndermek için imzalayın.
+
+</Steps>
+
+![Approved spends sekmesine geçin ve Pay out veya Claim every ready spend düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Yönetişim kilitleri nasıl açılır
+
+### Süresi dolan oy kilitlerini açma
+
+Bir referandum sonuçlandığında veya bir oy devri sona erdiğinde ve kararlılık kilitleme günleri tamamlandığında, kilitli tutarı transfer edilebilir bakiyenize geri aktarın.
+
+Önce hesap kartı menünüzden **Release vote locks** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Account** altında bulunan **Release vote locks** seçeneğine tıklayın.
+
+</Steps>
+
+![Hesap kartı menüsünü açın ve Release vote locks seçeneğine tıklayın](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+İkinci olarak serbest bırakılabilir tutarı kontrol edin ve imzalayın.
+
+<Steps>
+
+1. **For** alanında oy kilitlerini serbest bırakmak istediğiniz hesabı doğrulayın veya seçin (başka bir hesap için de süresi dolmuş kilit açma işlemlerini tetikleyebilirsiniz).
+2. Aşağıda kulvar bazında kilit dağılımını ve transfer edilebilir bakiyeye dönecek toplam tutarı kontrol edin.
+3. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+4. **Sign and send** düğmesine tıklayın.
+
+</Steps>
+
+![For alanında hedef hesabı doğrulayın, kilit açma toplamını kontrol edin, parolayı girin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Referandum depozitolarını geri alma
+
+<Steps>
+
+1. **Governance** sayfasında **Deposits to return** sekmesine tıklayın.
+2. İade edilebilir tüm depozitoları tek seferde geri almak için araç çubuğundaki **Return every deposit** düğmesine tıklayın (veya tek bir kart üzerinde **Return it** ya da **Clear it** düğmesine tıklayın).
+
+</Steps>
+
+![Deposits to return sekmesine geçin ve araç çubuğundaki Return every deposit düğmesine tıklayın](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Karar depozitosu.** Referandum kabul edilse de, reddedilse de, zaman aşımına uğrasa da veya iptal edilse de eksiksiz iade edilir ve yalnızca `Referendum killer` ile sonlandırılırsa kesilir.
+- **Başvuru depozitosu (5 NUMN).** Referandum kabul edildiğinde veya iptal edildiğinde iade edilir; reddedilirse, karar depozitosu yatırılmadan zaman aşımına uğrarsa veya `Referendum killer` ile sonlandırılırsa geri verilmez.
+- **Metin ve çağrı ön görüntüsü depozitoları (5 NUMN artı bayt başına 0.01 NUMN).** Referandum sonuçlandıktan sonra temizlendiğinde iade edilir.
+
+## SSS
+
+### Aye, Nay ve Abstain ne anlama gelir
+
+Her referandumun kabul edilmesi için onay dönemi boyunca hem **Approval** hem de **Support** eşiklerini aşması gerekir. Approval, kararlılık ağırlıklı Aye oylarını Nay oylarına karşı ölçerken Support, katılan ham sermayeyi etkin ağ arzının bir payı olarak ölçer. Üç oy seçeneği bu iki ölçütü farklı şekilde etkiler.
+
+| Seçenek | Approval üzerindeki etkisi | Support üzerindeki etkisi | Ne zaman kullanılır |
+| --- | --- | --- | --- |
+| **Aye** | Kararlılık ağırlıklı Aye oyu (tutar çarpı Conviction) ekler ve Approval oranını yükseltir | Support değerine ham NUMN anaparasını (çarpansız) ekler | Referandumu desteklemek için |
+| **Nay** | Kararlılık ağırlıklı Nay oyu (tutar çarpı Conviction) ekler ve Approval oranını düşürür | Zayıf bir önergeye karşı oy vermenin yeter sayıya ulaşmasına yardımcı olmaması için Support hesabına dahil edilmez | Referanduma karşı çıkmak için |
+| **Abstain** | Hem Aye hem de Nay dışında tutulur ve Approval oranını değiştirmez | Sonuçlandıktan sonra çarpan olmadan ve sıfır kilitle Support değerine ham NUMN anaparasını ekler | Approval oranını değiştirmeden referandumun Support eşiğini aşmasına yardımcı olmak için |
+
+### Conviction ne anlama gelir
+
+**Conviction**, referandum sonrası kilitleme süresi karşılığında daha yüksek oy ağırlığı sağlar. Daha uzun kilitleme süreleri aynı NUMN bakiyesine **Approval** hesabında daha fazla ağırlık kazandırır.
+
+| Seçenek | Oy ağırlığı | Referandum bittikten sonraki kilit süresi |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Kilit yok |
+| `1x` | 1x | 7 gün |
+| `2x` | 2x | 14 gün |
+| `3x` | 3x | 28 gün |
+| `4x` | 4x | 56 gün |
+| `5x` | 5x | 112 gün |
+| `6x` | 6x | 224 gün |
+
+- Çarpanlar yalnızca **Approval** hesabındaki **Aye** ve **Nay** ağırlığını ölçeklendirir. **Support** her zaman ham NUMN anaparasını sayar ve **Abstain** seçeneğinde kararlılık seçici yoktur.
+- Oy verilen NUMN kendi hesabınızın içinde kalır ve halihazırda kilitli olan bakiyeler de (hak ediş bakiyeleri gibi) oy kullanabilir.
+- Tek bir hesaptan birden fazla referandumda oy kullanmak tutarları toplamak yerine yalnızca en büyük tekil oy tutarını kilitler.
+- Kilitleme günleri referandumun bittiği günden (veya `1x` ya da daha yüksek çarpanlı bir oyu **Take back** ile geri çektiğiniz andan) itibaren sayılır. Süre dolduğunda kilitli bakiyeyi tekrar transfer edilebilir duruma taşımak için bir kez [Süresi dolan oy kilitlerini açma](/tr/wallet/governance/#süresi-dolan-oy-kilitlerini-açma) adımlarını çalıştırın.
+
+### Coinlerim ne kadar süre kilitli kalır
+
+Coinleriniz referandum devam ettiği sürece kilitli kalır. Referandum sona erdiğinde veya oyunuzu geri çektiğinizde, seçtiğiniz Conviction çarpanının belirlediği süre boyunca kilitli kalmaya devam eder.

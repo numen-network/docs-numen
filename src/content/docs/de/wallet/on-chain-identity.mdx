@@ -1,0 +1,216 @@
+---
+title: On-Chain-Identität
+description: On-Chain-Identität automatisch oder manuell verifizieren, Identität löschen, um die Kaution zurückzuerhalten, oder Unterkonten verwalten, die Ihre Identität teilen.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Eine On-Chain-Identität verknüpft einen öffentlichen Anzeigenamen und ein verifiziertes Social-Media-Konto mit Ihrem Numen-Konto. Sowohl das Einreichen eines Governance-Referendums als auch der Beitritt zum Validator-Set setzen eine qualifizierte Identität voraus (eine Registrar-Bewertung mit `Reasonable` oder `KnownGood` sowie ein verifiziertes Konto bei Telegram, Discord oder X).
+
+## On-Chain-Identität mit dem automatisierten Bot verifizieren
+
+Öffnen Sie zunächst unter **Accounts** über das Menü Ihrer Kontokarte den Identitätsdialog.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie oben rechts auf Ihrer Numen-Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Set an on chain identity** (wird als **Edit the on chain identity** angezeigt, falls das Konto bereits einen Eintrag besitzt).
+
+</Steps>
+
+![Menü der Kontokarte öffnen und Set an on chain identity auswählen](../../../../assets/screenshots/wallet-identity-open.png)
+
+Geben Sie als Nächstes einen Anzeigenamen ein, melden Sie sich mit Ihrem Social-Media-Konto an und senden Sie die Transaktion auf die Chain.
+
+<Steps>
+
+1. Belassen Sie den Schalter oben rechts auf **Automatic** und geben Sie in **Display name** einen öffentlichen Namen ein (etwa `Example`). **Avatar** (ein `https://`-Bildlink) und **Bio** sind optional.
+2. Tragen Sie bei einem lokalen Browser-Konto unten **zuerst** Ihr **Account password** ein. Wenn Sie im nächsten Schritt auf eine Verifizierungsschaltfläche klicken, wird mit diesem Passwort sofort eine Anmeldeanfrage signiert (bei Erweiterungskonten entfällt dieses Feld).
+3. Klicken Sie auf **Verify with Telegram** oder **Verify with Discord** und melden Sie sich im Popup-Fenster an. Nachdem sich das Popup von selbst geschlossen hat, erscheinen in der Zeile Ihr verifizierter Benutzername und ein 60-Minuten-Countdown.
+4. Prüfen Sie die drei Abrechnungszeilen (**Sign fee**, **Judgement** und die erstattungsfähige Kaution **Reserve**) und klicken Sie vor Ablauf des Countdowns auf **Sign and send**.
+
+</Steps>
+
+![Display name ausfüllen, zuerst Account password eingeben, Telegram verifizieren und auf Sign and send klicken](../../../../assets/screenshots/wallet-identity.png)
+
+Innerhalb weniger Blöcke schreibt der automatisierte Registrar eine `Reasonable`-Bewertung auf die Chain, und neben Ihrem Kontonamen leuchtet ein grüner Punkt auf.
+
+<Aside type="caution">Jede spätere Änderung eines Identitätsfelds löscht Ihre bestehende On-Chain-Bewertung und erfordert eine erneute Verifizierung. Wenn Sie lediglich Ihren Anzeigenamen, Ihren Avatar oder Ihre Biografie ändern und ein bereits verifiziertes Telegram- oder Discord-Konto unverändert lassen, entfällt für dieses Konto die Anmeldegebühr von 10 NUMN.</Aside>
+
+## Manuelle Identitätsverifizierung anfordern
+
+Der automatisierte Bot prüft ausschließlich Telegram und Discord und unterstützt keine zusätzlichen Kontaktfelder. Nutzen Sie diesen Abschnitt, wenn Sie ein **X**-Konto verifizieren oder Ihre Website, E-Mail-Adresse, GitHub oder Matrix zusammen mit einer Anfrage an einen manuellen Registrar auf der Chain hinterlegen möchten.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü Ihrer Kontokarte den Identitätsdialog.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie oben rechts auf Ihrer Numen-Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Set an on chain identity** (wird als **Edit the on chain identity** angezeigt, falls das Konto bereits einen Eintrag besitzt).
+
+</Steps>
+
+![Menü der Kontokarte öffnen und Set an on chain identity auswählen](../../../../assets/screenshots/wallet-identity-open.png)
+
+Wechseln Sie als Nächstes zu **Manual**, füllen Sie Ihr Profil aus, lassen Sie die Registrar-Prüfung aktiviert und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Klicken Sie oben rechts im Dialog auf den Reiter **Manual**.
+2. Geben Sie in **Display name** einen öffentlichen Namen ein (Pflichtfeld, bis zu 32 Byte) und ergänzen Sie beliebige optionale Profilfelder. Um die Voraussetzungen für Referenden oder Validator-Plätze zu erfüllen, füllen Sie mindestens eines der Felder **X**, **Telegram** oder **Discord** aus.
+3. Wählen Sie unter **Checking** in **Registrar** einen manuellen Registrar aus. Belassen Sie das Kontrollkästchen **Ask this registrar to check it in the same signature** aktiviert, damit das Speichern der Identität und die Zahlung der Gebühr in einer einzigen Transaktion erfolgen. Falls im Netzwerk noch kein manueller Registrar registriert ist, weist das Formular darauf hin und Sie können stattdessen den automatisierten Bot oben verwenden.
+4. Geben Sie unten in **Account password** Ihr Passwort ein (bei Erweiterungskonten entfällt dieses Feld).
+5. Prüfen Sie unten links die geschätzte Gebühr und die erstattungsfähige Identitätskaution und klicken Sie anschließend auf **Sign and send**.
+
+</Steps>
+
+![Zu Manual wechseln, Display name und Social-Media-Konten ausfüllen, Registrar-Prüfung aktiviert lassen und auf Sign and send klicken](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Sobald der Block aufgenommen wurde, schließt sich der Dialog und neben Ihrem Kontonamen erscheint ein Symbol für eine ausstehende Prüfung. Weisen Sie gemäß den Anweisungen des jeweiligen Registrars außerhalb der Chain nach, dass Ihnen die angegebenen Konten gehören. Sobald der Registrar `Reasonable` oder `KnownGood` auf die Chain schreibt, wechselt das Symbol zu einem grünen Punkt. Um eine ausstehende Anfrage abzubrechen und die hinterlegte Registrar-Gebühr vor der Bewertung zurückzuholen, öffnen Sie das Menü `⋮` Ihrer Karte, klicken Sie auf **Withdraw the request** und anschließend auf **Withdraw it**.
+
+## Identität ohne Verifizierung festlegen
+
+Wenn Sie lediglich einen öffentlichen Anzeigenamen oder eine Biografie in der Wallet und im Explorer anzeigen möchten, ohne die Anforderungen für Governance oder Validatoren zu erfüllen, speichern Sie Ihre Identität ohne Anfrage an einen Registrar. Dadurch sparen Sie die Verifizierungsgebühr und hinterlegen nur die erstattungsfähige Identitätskaution.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü Ihrer Kontokarte den Identitätsdialog.
+
+<Steps>
+
+1. Öffnen Sie die Wallet unter **Accounts** und klicken Sie oben rechts auf Ihrer Numen-Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Set an on chain identity** (wird als **Edit the on chain identity** angezeigt, falls das Konto bereits einen Eintrag besitzt).
+
+</Steps>
+
+![Menü der Kontokarte öffnen und Set an on chain identity auswählen](../../../../assets/screenshots/wallet-identity-open.png)
+
+Wechseln Sie als Nächstes zu **Manual**, füllen Sie Ihr öffentliches Profil aus, deaktivieren Sie die Registrar-Prüfung und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Klicken Sie oben rechts im Dialog auf den Reiter **Manual**.
+2. Geben Sie in **Display name** einen öffentlichen Namen ein (Pflichtfeld, bis zu 32 Byte) und ergänzen Sie nach Wunsch Avatar, Biografie oder Kontaktfelder.
+3. Deaktivieren Sie unter **Checking** das Kontrollkästchen **Ask this registrar to check it in the same signature**. Der Hinweis wechselt zu `No request goes on chain`, sodass ausschließlich die Identität gespeichert wird (dieses Kontrollkästchen fehlt, falls im Netzwerk noch kein manueller Registrar existiert).
+4. Geben Sie unten in **Account password** Ihr Passwort ein (bei Erweiterungskonten entfällt dieses Feld).
+5. Prüfen Sie unten links die geschätzte Gebühr und die erstattungsfähige Identitätskaution und klicken Sie anschließend auf **Sign and send**.
+
+</Steps>
+
+![Zu Manual wechseln, Display name ausfüllen, Registrar-Prüfung deaktivieren und auf Sign and send klicken](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Sobald der Block aufgenommen wurde, schließt sich der Dialog und Ihr Anzeigename erscheint auf Ihrer Karte sowie im Explorer mit einem grauen Symbol für eine nicht verifizierte Identität. Eine nicht verifizierte Identität berechtigt weder zum Einreichen von Referenden noch zum Beitritt zum Validator-Set. Um später eine manuelle Verifizierung anzufordern, ohne Ihre Felder zu ändern, öffnen Sie das Menü `⋮` Ihrer Karte und klicken Sie auf **Ask a registrar**. Möchten Sie stattdessen den automatisierten Bot nutzen, klicken Sie auf **Edit the on chain identity**, wechseln Sie zurück zu **Automatic** und melden Sie sich dort an.
+
+## On-Chain-Identität löschen und Kaution zurückholen
+
+Nutzen Sie diesen Abschnitt, wenn Sie keine On-Chain-Identität mehr benötigen und Ihre gesperrte Kaution (**Reserve**) zurück in Ihr frei übertragbares Guthaben holen möchten.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü Ihrer Kontokarte den Dialog zum Löschen der Identität.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Kontokarte auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Clear on chain identity**.
+
+</Steps>
+
+![Menü der Kontokarte öffnen und auf Clear on chain identity klicken](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Signieren Sie als Nächstes den Bestätigungsdialog, um den Eintrag zu löschen und Ihre Kaution freizugeben.
+
+<Steps>
+
+1. Geben Sie unten in **Account password** Ihr Passwort ein (bei Erweiterungskonten entfällt dieses Feld).
+2. Klicken Sie unten rechts auf die rote Schaltfläche **Clear it**. Sobald der Block aufgenommen wurde, schließt sich der Dialog und die gesamte Identitätskaution fließt zurück in Ihr frei übertragbares Guthaben.
+
+</Steps>
+
+![Account password eingeben und auf Clear it klicken](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Unterkonten hinzufügen, die Ihre Identität teilen
+
+Ein verifiziertes Hauptkonto kann Adressen von Unterkonten unter seinem Namen verknüpfen und so seine Registrar-Verifizierung an jedes Unterkonto weitergeben. Für jedes Unterkonto wird auf dem Hauptkonto eine Kaution gesperrt, um Spam zu verhindern, wobei ein Unterkonto die Verknüpfung einseitig ablehnen und diese Kaution einbehalten kann.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü der verifizierten Hauptkarte den Bereich **Sub accounts**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte des verifizierten Hauptkontos auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Sub accounts**.
+
+</Steps>
+
+![Menü der Hauptkontokarte öffnen und auf Sub accounts klicken](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Fügen Sie als Nächstes jedes Unterkonto zur Liste hinzu und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Wählen Sie in **Add an account** die Numen-`nu…`-Adresse oder die EVM-`0x`-Adresse des Unterkontos aus oder fügen Sie sie ein.
+2. Geben Sie in **Called** einen Namenszusatz für dieses Unterkonto ein (etwa `Payouts`, bis zu 32 Byte).
+3. Klicken Sie auf **Add**, um das Unterkonto in die Liste oben aufzunehmen (Sie müssen vor dem Signieren auf **Add** klicken und können diesen Vorgang wiederholen, um mehrere Unterkonten auf einmal hinzuzufügen).
+4. Geben Sie unten in **Account password** das Passwort des Hauptkontos ein (bei Erweiterungskonten entfällt dieses Feld).
+5. Prüfen Sie unten links die geschätzte Gebühr sowie die gesamte Kaution für die Unterkonten und klicken Sie anschließend auf **Sign and send**.
+
+</Steps>
+
+![Adresse und Namenszusatz des Unterkontos ausfüllen, auf Add klicken und mit Sign and send absenden](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Sobald der Block aufgenommen wurde, schließt sich der Dialog und die Karte des Unterkontos zeigt `MainName/Suffix` zusammen mit dem vom Hauptkonto übernommenen grünen Verifizierungsabzeichen an.
+
+## Unteridentität entfernen
+
+Eine Unteridentität lässt sich auf zwei Arten entfernen. Wird sie über das Hauptkonto entfernt, erhält das Hauptkonto die Kaution vollständig zurück. Lehnt hingegen das Unterkonto die Verknüpfung ab, verfällt die Kaution des Hauptkontos zugunsten des Unterkontos.
+
+### Unterkonto über das Hauptkonto entfernen und Kaution zurückholen
+
+Nutzen Sie diesen Abschnitt als Inhaber des Hauptkontos, um ein Unterkonto zu trennen und Ihre Kaution für das Unterkonto zurückzuerhalten.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü der Hauptkontokarte den Bereich **Sub accounts**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte des Hauptkontos auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Sub accounts**.
+
+</Steps>
+
+![Menü der Hauptkontokarte öffnen und auf Sub accounts klicken](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Löschen Sie als Nächstes das Unterkonto aus der Liste und senden Sie die Transaktion ab.
+
+<Steps>
+
+1. Suchen Sie das Unterkonto oben in der Liste und klicken Sie rechts daneben auf das Papierkorb-Symbol, um es aus der Liste zu entfernen.
+2. Geben Sie unten in **Account password** das Passwort des Hauptkontos ein (bei Erweiterungskonten entfällt dieses Feld).
+3. Klicken Sie auf **Sign and send**. Sobald der Block aufgenommen wurde, schließt sich der Dialog, das Unterkonto verliert den Namen des Hauptkontos und die Kaution kehrt vollständig in das frei übertragbare Guthaben des Hauptkontos zurück.
+
+</Steps>
+
+![In der Zeile des Unterkontos auf das Papierkorb-Symbol klicken, Passwort eingeben und auf Sign and send klicken](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Übergeordnete Identität über das Unterkonto ablehnen
+
+Falls jemand Ihr Konto ohne Ihre Zustimmung als Unterkonto verknüpft hat oder Sie die Verknüpfung vom Unterkonto aus eigenständig ohne Signatur des Hauptkontos trennen möchten, gehen Sie wie hier beschrieben vor.
+
+Öffnen Sie zunächst unter **Accounts** über das Menü der Karte des Unterkontos den Ablehnungsdialog.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte des Unterkontos auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Identity** auf **Reject the parent identity**.
+
+</Steps>
+
+![Menü der Unterkontokarte öffnen und auf Reject the parent identity klicken](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Signieren Sie als Nächstes den Bestätigungsdialog, um die Verknüpfung abzulehnen und die Kaution des Hauptkontos einzufordern.
+
+<Steps>
+
+1. Geben Sie unten in **Account password** das Passwort des Unterkontos ein (bei Erweiterungskonten entfällt dieses Feld).
+2. Klicken Sie unten rechts auf die rote Schaltfläche **Reject it**. Sobald der Block aufgenommen wurde, schließt sich der Dialog und die Kennzeichnung des Hauptkontos verschwindet von der Karte des Unterkontos. Die vom Hauptkonto hinterlegte Kaution geht als Vertragsstrafe direkt an das Unterkonto über.
+
+</Steps>
+
+![Passwort des Unterkontos eingeben und auf Reject it klicken](../../../../assets/screenshots/wallet-identity-quit-sub.png)

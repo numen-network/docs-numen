@@ -1,0 +1,46 @@
+---
+title: Tokeny
+description: Zarządzanie tokenami w portfelu internetowym.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tokeny ERC-20 w sieci Numen są przypisane do adresów EVM `0x`. Zarówno natywne karty Numen `nu…`, jak i podłączone karty portfeli EVM posiadają adres `0x`, dzięki czemu obie mogą odbierać i wysyłać tokeny bezpośrednio w portfelu internetowym.
+
+## Dodawanie i wyświetlanie tokenów ERC-20
+
+Najpierw kliknij **Tokens** u dołu dowolnej karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij **Tokens** w prawym dolnym rogu karty konta.
+
+</Steps>
+
+![Kliknij Tokens w prawym dolnym rogu karty konta](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Następnie kliknij **Manage tokens** w prawym górnym rogu okna.
+
+<Steps>
+
+1. W prawym górnym rogu okna **Token balances** kliknij **Manage tokens**.
+
+</Steps>
+
+![Kliknij Manage tokens w prawym górnym rogu okna Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Na koniec wyszukaj kontrakt i włącz przełącznik wyświetlania.
+
+<Steps>
+
+1. W polu **Search** wpisz symbol tokena, jego nazwę lub adres kontraktu `0x`.
+2. Przestaw przełącznik po prawej stronie wiersza tokena, aby go włączyć.
+3. Kliknij **Done**. Włączone tokeny pojawią się na każdej karcie konta w bieżącej sieci.
+
+</Steps>
+
+![Wyszukaj kontrakt tokena, włącz jego przełącznik i kliknij Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Każdy może wdrożyć kontrakt tokena o takiej samej nazwie i symbolu. Najpierw zweryfikuj adres kontraktu w [eksploratorze](https://explorer.numen-network.org) i włączaj tylko te kontrakty, którym ufasz.</Aside>

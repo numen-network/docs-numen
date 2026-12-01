@@ -1,0 +1,16 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: '404',
+		template: 'splash',
+		editUrl: false,
+		pagefind: false,
+		hero: {
+			title: '404',
+			tagline: 'Nothing lives at this address. Check the URL or search the docs.',
+		},
+	}}
+/>

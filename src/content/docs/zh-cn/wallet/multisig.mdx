@@ -1,0 +1,96 @@
+---
+title: 多签
+description: 在网页钱包中创建多签账户、发起并复制多签调用数据、作为共管人核验并签名执行。
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+多签账户是一种多账户权限协作方式，每笔调用需集齐 M-of-N 把密钥批准才能执行。
+
+## 创建多签账户卡片
+
+第一步，在 **Accounts** 页点击工具栏的 **Multisig**。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击上方工具栏的 **Multisig** 按钮。
+
+</Steps>
+
+![点击工具栏的 Multisig 按钮](../../../../assets/screenshots/wallet-multisig-open.png)
+
+第二步，填写共管成员地址与签名门槛。
+
+<Steps>
+
+1. 在 **Name** 输入多签卡片名称（如 `示例多签`）。
+2. 在 **Signatories** 逐行选择或粘贴每位共管成员的 Numen 地址（点 **Add signatory** 增加成员行，支持 2 到 100 个不同地址）。
+3. 在 **Threshold** 输入生效所需的最少签名人数。
+4. 核对底部算出的 `nu…` 多签地址，点击 **Add** 添加到看板。
+
+</Steps>
+
+![填写名称、成员地址与签名门槛并点击 Add](../../../../assets/screenshots/wallet-multisig.png)
+
+创建多签卡片不发链上交易。让每位共管人在各自钱包里填入完全相同的成员地址与门槛，就能看到同一个多签账户。发起调用前请先往该多签地址转入 NUMN。
+
+## 发起多签交易并复制调用数据发给共管人
+
+当你作为第一位签名人从多签卡片发起一笔操作时，按本章走完。
+
+先像普通卡片一样点击多签卡片上的 **Send**、**Vote** 或 **Tokens** 提交操作（若钱包里同时持有多个成员密钥，在 **Sign with** 选择先用哪把密钥签，这会在发起人账户上锁定 5 NUMN 外加按签名门槛人数每人 0.32 NUMN 的可退押金）。
+
+接着打开多签卡片的待审批窗口导出调用数据。
+
+<Steps>
+
+1. 在 **Accounts** 页点击多签卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Account** 分组下点击 **Multisig approvals**。
+
+    ![打开多签卡片右上角菜单并选择 Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. 在待签卡片中点击 **Copy the call data**，把复制出的 `0x…` 十六进制串发给其他共管成员（如果发起人想中途撤单拿回押金，点击左侧的 **Call it off**）。
+
+    ![在 Multisig approvals 窗口点击 Copy the call data](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## 共管人核验调用数据并完成签名执行
+
+当其他成员发起了多签调用并把 `0x…` 调用数据发给你审批时，按本章操作。
+
+第一步，在你自己的钱包里打开多签卡片的 **Multisig approvals**。
+
+<Steps>
+
+1. 在 **Accounts** 页点击多签卡片右上角的 `⋮` 菜单按钮。
+2. 在菜单 **Account** 分组下点击 **Multisig approvals**。
+
+</Steps>
+
+![打开多签卡片右上角菜单并选择 Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+第二步，粘贴收到的 `0x…` 数据并解码核对参数。
+
+<Steps>
+
+1. 把发起人发来的 `0x…` 字符串粘贴进 **Call data**。
+2. 点击 **Read it**。钱包会将其与链上登记的调用哈希比对校验，并展开完整的调用类型与收款参数，方便你确认内容无误后再签名。
+
+</Steps>
+
+![粘贴十六进制调用数据并点击 Read it 解码校验](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+第三步，选定你的成员账户、输入密码并签名执行。
+
+<Steps>
+
+1. 先在窗口下方的 **Signing as** 确认选中的是你自己的成员账户。
+2. 浏览器本地账户在下方 **Account password** 输入密码。
+3. 点击上方卡片里的 **Sign and run it** 完成最后一签并立即执行（尚未凑满门槛时按钮为 **Add my signature**）。调用从多签账户扣款执行后，发起人锁定的押金会自动退回。
+
+</Steps>
+
+![先选定下方签名成员并输入密码，再点击上方 Sign and run it](../../../../assets/screenshots/wallet-multisig-run.png)

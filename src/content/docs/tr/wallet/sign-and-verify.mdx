@@ -1,0 +1,65 @@
+---
+title: İmzalama ve doğrulama
+description: Hesabınızla mesaj imzalayın ve başkalarından gelen imzaları doğrulayın.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Mesaj imzalama ve doğrulama işlemlerinin her ikisi de hiçbir zincir üstü işlem göndermeden ve hiçbir ücret ödemeden zincir dışında çalışır.
+
+## Hesabınızla mesaj imzalama
+
+Önce **Accounts** sayfasında imzalama ve doğrulama penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında üst araç çubuğundaki **Sign/Verify** düğmesine tıklayın (veya bir hesap kartının `⋮` menüsü içindeki **Sign a message** seçeneğine tıklayın).
+
+</Steps>
+
+![Araç çubuğundaki Sign/Verify düğmesine tıklayın](../../../../assets/screenshots/wallet-sign-open.png)
+
+İkinci olarak mesajı girin, imzalayın ve imzayı alıcı için kopyalayın.
+
+<Steps>
+
+1. **Sign** sekmesinde kalın ve **Signed by** alanında imzalayan hesabı seçin.
+2. **Message** alanına mesaj metnini birebir yazın.
+3. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
+4. İmzayı üretmek için **Sign it** düğmesine tıklayın.
+5. `0x…` onaltılık imzasını kopyalamak için **Signature** alanının sağ üst köşesindeki **Copy the signature** düğmesine tıklayın ve bunu hesap adresiniz ve birebir mesaj metniyle birlikte gönderin.
+
+</Steps>
+
+![Signed by seçin, Message ve Account password alanlarını doldurun ve Sign it düğmesine tıklayın](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Onaltılık imzayı kopyalamak için Copy the signature düğmesine tıklayın](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Size gönderilen bir mesaj imzasını doğrulama
+
+Önce **Accounts** sayfasında imzalama ve doğrulama penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında üst araç çubuğundaki **Sign/Verify** düğmesine tıklayın.
+
+</Steps>
+
+![Araç çubuğundaki Sign/Verify düğmesine tıklayın](../../../../assets/screenshots/wallet-sign-open.png)
+
+İkinci olarak **Verify** sekmesine geçin ve adresi, mesajı ve imzayı yapıştırın.
+
+<Steps>
+
+1. Pencerenin sağ üst köşesindeki **Verify** sekmesine tıklayın.
+2. **Signed by** alanından imzaladığı iddia edilen kişinin adresini seçin veya yapıştırın.
+3. **Message** alanına mesaj metnini birebir yapıştırın (her karakter önemlidir, fazladan bir boşluk veya satır sonu doğrulamanın başarısız olmasına yol açar).
+4. **Signature** alanına `0x…` onaltılık imzasını yapıştırın.
+5. Doğrulamak için **Check it** düğmesine tıklayın.
+6. En alttaki sonucu okuyun. Yeşil renkli `That address signed that message` ifadesi geçerli bir imzayı doğrularken kırmızı renk imzanın eşleşmediğini gösterir.
+
+</Steps>
+
+![Verify sekmesine geçin, adresi, mesajı ve imzayı doldurun ve sonucu kontrol edin](../../../../assets/screenshots/wallet-verify-message.png)

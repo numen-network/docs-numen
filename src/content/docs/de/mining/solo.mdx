@@ -1,0 +1,50 @@
+---
+title: Solo-Mining
+description: NUMN eigenständig auf dem eigenen Rig schürfen und Synchronisation sowie Blockbelohnungen im Log prüfen.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Auszahlungsadresse vorbereiten
+
+[Erstelle ein Numen-Konto in der Web-Wallet](/de/wallet/create-an-account/) und klicke auf der Kontokarte auf **Copy**, um die `nu…`-Adresse zu kopieren, oder [erzeuge ein Konto offline per Node-CLI](/de/node/run-a-node/#wallet-erstellung-und-schlüsselverwaltung-per-cli). Bewahre deine 12-Wort-Seed-Phrase offline auf einem persönlichen Gerät auf und übergib nur die öffentliche `nu…`-Adresse an `--miner`.
+
+## Node starten
+
+Vor dem Mining musst du einen eigenen Node betreiben, der Mining-Aufgaben verteilt, Blöcke produziert und Blockbelohnungen gutschreibt. Wenn du dich stattdessen mit einem Mining-Pool verbindest, übernimmt der Pool den Node-Betrieb und du kannst diesen Abschnitt überspringen.
+
+[Lade ein Release-Archiv herunter und entpacke es](/de/node/run-a-node/#download) oder [kompiliere den Node aus dem Quellcode](/de/node/build-from-source/) und starte anschließend `numen` mit dem Flag `--miner`. Für das Mining wird lediglich deine öffentliche `nu…`-Auszahlungsadresse benötigt. Speichere niemals deinen privaten Schlüssel oder deine Seed-Phrase auf einem Mining-Rig.
+
+```bash
+./numen --chain mainnet-raw.json --miner <DEINE_NU_ADRESSE>
+```
+
+<Aside type="caution">Blockbelohnungen gehen immer an die Adresse, die beim Start des Nodes über `--miner` festgelegt wurde. Das Miner-Programm kann Auszahlungen nicht umleiten. Verbinde dein Rig daher niemals mit einem fremden Node, sonst schürfst du für jemand anderen.</Aside>
+
+| Parameter | Funktion |
+| --- | --- |
+| `--miner <SS58>` | Legt die Auszahlungsadresse für Mining-Erträge fest und aktiviert den lokalen [Mining-RPC](/de/developers/mining-rpc/) |
+| `--node-miner` | Führt die integrierte CPU-Mining-Schleife auf allen Kernen aus |
+| `--node-miner <Threads>` | Begrenzt das integrierte CPU-Mining auf die angegebene Thread-Anzahl |
+
+`--node-miner` dient ausschließlich zu Testzwecken. Die Hashrate ist für produktives Mining viel zu gering.
+
+## Miner starten
+
+Die benötigten Startparameter findest du in der Anleitung deines Miner-Programms. Eine Übersicht gängiger Programme bietet der Abschnitt [Ausgewählte Miner für Numen](/de/start/resources/#ausgewählte-miner).
+
+## Logs überprüfen
+
+Prüfe nach dem Start diese drei Punkte der Reihe nach in deiner Terminal-Ausgabe.
+
+<Steps>
+
+1. Stelle beim Start sicher, dass in der Zeile `Miner` deine eigene `nu…`-Auszahlungsadresse ausgegeben wird.
+2. Warte, bis die Blocksynchronisation abgeschlossen ist und statt `Syncing` nur noch `Idle`-Zeilen auf der aktuellen Blockhöhe erscheinen. Blöcke, die vor dem Erreichen der Chain-Spitze gefunden werden, sind verwaiste Blöcke (Orphans) und bringen keine Belohnung.
+3. Sobald dein Rig einen gültigen Block findet, gibt das Log `Successfully mined block` gefolgt von `Imported #<Höhe>` aus und die Belohnung wird direkt deiner Auszahlungsadresse gutgeschrieben.
+
+</Steps>
+
+![Auszahlungsadresse des Miners, synchronisierten Idle-Status und gefundene Blöcke im Log prüfen](../../../../assets/screenshots/mining-node-logs.png)

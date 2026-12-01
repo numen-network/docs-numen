@@ -1,0 +1,533 @@
+---
+title: إدارة المدقق
+description: نشر عقدة مدقق وتسجيل مفاتيح الجلسة وقفل الرهن والمشاركة في تصويت النهائية GRANDPA لشبكة Numen.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## قبل البدء
+
+| العنصر | المتطلبات |
+| --- | --- |
+| الخادم | معالج بنواتين، وذاكرة عشوائية 4 GB، وقرص 10 GB SSD، واتصال عام مستقر، وفتح المنفذ TCP 30333، وفتح المنفذ UDP 123 للاتصالات الواردة والصادرة لمزامنة الوقت NTP |
+| الموقع | مركز بيانات مخصص، وليس اتصال إنترنت منزلي أو موقع طرفي صغير. اختر مركز ربط شبكي رئيسي (فرانكفورت أو أمستردام أو لندن أو آشبورن أو نيويورك أو لوس أنجلوس أو طوكيو أو سنغافورة أو هونغ كونغ). يفضل اختيار مزود سحابي وقارة تضم عدداً أقل من المدققين النشطين |
+| الحساب | حساب Numen يحمل [هوية موثقة على السلسلة](/ar/wallet/on-chain-identity/) بتقييم `Reasonable` أو `KnownGood` |
+| الدعوة | مقاعد المدققين متاحة بالدعوة فقط. تواصل مع `@numen_motoz` عبر [Telegram](https://t.me/numen_motoz) أو [Discord](https://discord.gg/ajPKdvrvJK) وأرسل موقع الخادم المقترح وعنوان حساب المدقق قبل البدء |
+
+## افصل بين نوعي المفاتيح
+
+- **مفتاح الحساب (دون اتصال).** يحتفظ بالأموال ويقفل الرهن ويوقع المعاملات الإدارية النادرة (الهوية ومفاتيح الجلسة والانضمام والمغادرة). احتفظ به على حاسوبك الشخصي أو محفظتك، و**لا تضعه أبداً** على خادم المدقق.
+- **مفاتيح الجلسة (على الخادم).** مفاتيح عمل محلية لبروتوكولي `grandpa` و`im_online` تُولّد على الخادم لإرسال أصوات النهائية ونبضات الاتصال دون انقطاع. لا ترسل أي عملات إليها، وتعامل معها كمفاتيح مؤقتة لا تحتاج إلى نسخ احتياطي. استخدم زوجاً واحداً لكل خادم ولا تعد استخدام المفاتيح نفسها عبر عدة خوادم حتى لا تتعرض لخطر التوقيع المزدوج.
+
+## إعداد عقدة المدقق ومزامنتها
+
+نزّل أرشيف الإصدار الخاص بنظام تشغيلك من صفحة [تشغيل عقدة](/ar/node/run-a-node/). افتح المنفذ TCP 30333 للإنترنت العام في جدار الحماية، وأبقِ منفذ JSON-RPC مقيداً بالعنوان المحلي `127.0.0.1` لمنع أي طرف خارجي من استدعاء دوال توليد المفاتيح.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+ضع `numen` و`mainnet-raw.json` داخل المجلد `/numen` على خادمك، ثم أعد خدمة `systemd` وشغّلها كما يلي. استبدل `<path>` بمسار مطلق لمجلد البيانات مثل `/numen/data`.
+
+<Steps>
+
+1. **ولّد مفتاح شبكة دائم للعقدة عند الإعداد لأول مرة.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **أنشئ ملف الخدمة `/etc/systemd/system/numen.service` مع تفعيل الخيار `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **شغّل الخدمة وتابع سجلها.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+ضع الملف التنفيذي `numen` (بعد فك الضغط وإزالة الحجر الأمني عنه) وملف `mainnet-raw.json` في `/usr/local/numen`، ثم أعد خدمة `launchd` وحمّلها كما يلي. استبدل `<path>` بمسار مطلق لمجلد البيانات مثل `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **ولّد مفتاح شبكة دائم للعقدة عند الإعداد لأول مرة.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **أنشئ الملف `/Library/LaunchDaemons/org.numen.node.plist` مع تفعيل الخيار `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **اضبط صلاحيات الملف وحمّل الخدمة وتابع سجلها.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+افتح PowerShell بصلاحيات المسؤول، وضع `numen.exe` و`mainnet-raw.json` في `C:\numen`، وثبّت أداة [NSSM](https://nssm.cc/) عبر `winget`. افتح نافذة PowerShell جديدة بصلاحيات المسؤول حتى تصبح أداة `nssm` ضمن المسار `PATH`، ثم سجّل الخدمة وشغّلها كما يلي. استبدل `<path>` بمسار مطلق لمجلد البيانات مثل `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **ولّد مفتاح شبكة دائم للعقدة عند الإعداد لأول مرة.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **سجّل خدمة `numen` مع تفعيل الخيار `--validator`.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **شغّل الخدمة وتابع سجلها.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+قبل تسجيل المفاتيح على السلسلة، تحقق من هذه الأسطر الثلاثة في سجل العقدة.
+
+<Steps>
+
+1. تأكد من أن الحقل `Role` يطبع `AUTHORITY` (ما يثبت تفعيل الخيار `--validator`).
+2. تأكد من أن `Running JSON-RPC server` مرتبط فقط بالعنوانين المحليين `127.0.0.1:9944` و`[::1]:9944`.
+3. انتظر حتى تكتمل المزامنة `Syncing` مع الشبكة وتطبع العقدة `Idle` عند أحدث ارتفاع للكتل.
+
+</Steps>
+
+![تحقق من دور AUTHORITY وارتباط RPC بالعنوان المحلي وحالة المزامنة Idle في سجل المدقق](../../../../assets/screenshots/validator-node-logs.png)
+
+## الشروط الستة التي تتحقق منها السلسلة
+
+تتحقق السلسلة عند الانضمام من استيفاء جميع الشروط الستة معاً.
+
+1. ألا يكون حسابك ضمن مجموعة المدققين النشطين ولا في قائمة الانتظار
+2. أن يكون مجموع المدققين النشطين والمنتظرين أقل من 1,000 مدقق
+3. أن تكون مفاتيح الجلسة مسجلة على السلسلة تحت حسابك
+4. أن تحمل هويتك على السلسلة تقييم `Reasonable` أو `KnownGood` مع حساب تواصل اجتماعي
+5. أن تكون فترة الانتظار البالغة يوماً واحداً بعد أي استبعاد سابق قد انتهت
+6. أن يغطي رصيدك الحر قيمة الرهن المطلوب (الحسابات المعفاة لا تحتاج إلى رهن)
+
+## تسجيل مفاتيح الجلسة والانضمام إلى مجموعة المدققين
+
+اختر **Wallet** أو **Node.js** أدناه ونفّذ الخطوات بالترتيب.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+أولاً، افتح نافذة **Seat and session keys** من بطاقة حساب المدقق في تبويب **Accounts**.
+
+<Steps>
+
+1. في تبويب **Accounts** داخل المحفظة، انقر على زر القائمة `⋮` في أعلى يمين بطاقة حساب المدقق.
+2. انقر على **Seat and session keys** ضمن قسم **Validator**.
+
+</Steps>
+
+![افتح قائمة بطاقة حساب المدقق واختر Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+ثانياً، انتقل إلى تبويب **Session keys** وولّد المفاتيح على خادمك ثم سجّلها على السلسلة.
+
+<Steps>
+
+1. انقر على تبويب **Session keys** في أعلى يمين النافذة.
+2. ولّد مفاتيح الجلسة على خادم المدقق بحسب نظام تشغيله. يظهر نموذج للمخرجات أدناه.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   انسخ أمر `curl` الجاهز تحت قسم **Run on the validator node** ونفّذه عبر SSH على خادم المدقق.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   انسخ أمر `curl` الجاهز تحت قسم **Run on the validator node** ونفّذه في الطرفية على خادم المدقق.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   انسخ المفتاح العام `0x…` الجاهز تحت قسم **Run on the validator node** وضعه في الأمر أدناه ثم نفّذه في PowerShell على خادم المدقق.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![توليد مفاتيح الجلسة على خادم المدقق ونسخ قيمتي keys وproof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. الصق السلسلة الست عشرية `"keys"` من رد الخادم في حقل **Keys**.
+4. الصق السلسلة الست عشرية `"proof"` من رد الخادم في حقل **Proof**.
+5. تأكد من تطابق المفتاحين العامين المفكوكين (`grandpa` و`im_online`) تحت قسم **Pasted**.
+6. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
+7. انقر على **Sign and send** وانتظر حتى تُعتمد المعاملة على السلسلة.
+
+</Steps>
+
+![انتقل إلى Session keys وولّد المفاتيح على الخادم والصق Keys وProof وأدخل كلمة المرور وانقر Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+ثالثاً، أعد فتح تبويب **Seat** وتحقق من الشروط الستة واقفل رهنك.
+
+<Steps>
+
+1. انقر على قائمة `⋮` في بطاقة المدقق واختر **Seat and session keys** مجدداً (تفتح على تبويب **Seat** افتراضياً). تأكد من استيفاء جميع صفوف الشروط الستة (`membership` و`seats` و`session keys` و`identity` و`cooldown` و`balance`) دون أي أخطاء حمراء.
+2. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
+3. انقر على **Join the set** وانتظر حتى تُعتمد المعاملة على السلسلة.
+4. انتظر جلستين، ثم أعد فتح **Seat and session keys**. تأكد من تحول الزر إلى **Leave the set** مع ظهور نبضة اتصال حديثة، ما يدل على أن مقعدك يصوت بنشاط.
+
+</Steps>
+
+![تحقق من الشروط الستة في تبويب Seat وأدخل كلمة المرور وانقر Join the set](../../../../assets/screenshots/validator-seat.png)
+
+![أعد فتح Seat and session keys بعد جلستين للتأكد من ظهور Leave the set واستلام نبضة الاتصال](../../../../assets/screenshots/validator-seat-active.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+أولاً، استخرج المفتاح العام لحسابك بالصيغة الست عشرية وولّد مفاتيح الجلسة على خادم المدقق.
+
+<Steps>
+
+1. شغّل الأمر `key inspect` على جهازك المحلي وانسخ القيمة `0x…` الموجودة في سطر `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![تشغيل numen key inspect ونسخ قيمة المفتاح العام بالصيغة الست عشرية](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. ضع ذلك المفتاح العام `0x…` داخل حقل `params` للدالة `author_rotateKeysWithOwner` واستدعِ العنوان `http://localhost:9944` على خادم المدقق.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![توليد مفاتيح الجلسة على خادم المدقق ونسخ قيمتي keys وproof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. انسخ السلسلتين الست عشريتين `"keys"` و`"proof"` من رد JSON لاستخدامهما في السكربت أدناه.
+
+</Steps>
+
+ثانياً، شغّل سكربت [Polkadot-API](/ar/developers/polkadot-api/) على **حاسوبك الشخصي** (وليس على خادم المدقق أبداً) لتسجيل المفاتيح وقفل الرهن والانتظار حتى يبدأ مقعدك في التصويت.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+احفظ الشيفرة التالية في ملف باسم `join.js`، واملأ قيم `MNEMONIC` و`KEYS` و`PROOF`، ثم شغّل `node join.js`.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+const KEYS = "0x…"
+const PROOF = "0x…"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+const address = ss58Address(keypair.publicKey, 14240)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+console.log("signing as", address)
+
+const registered = await api.tx.Session.set_keys({
+  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
+  proof: fromHex(PROOF),
+}).createAndSubmit(signer)
+if (!registered.ok) throw registered.dispatchError
+
+const locked = await api.tx.Validator.lock().createAndSubmit(signer)
+if (!locked.ok) throw locked.dispatchError
+
+console.log("stake locked, waiting for the handover, 2 sessions")
+
+while (!(await api.query.Session.Validators.getValue()).includes(address)) {
+  await new Promise((wake) => setTimeout(wake, 30_000))
+}
+
+console.log("voting as", address)
+client.destroy()
+```
+
+<Aside type="caution">احذف الملف `join.js` فور طباعة `voting as` في الطرفية، فوجود العبارة الاستذكارية كنص صريح على القرص يمنح أي شخص يقرأ الملف سيطرة كاملة على حسابك.</Aside>
+
+</TabItem>
+
+</Tabs>
+
+## توقيت الانتقال والعقوبات ونقل الخادم
+
+- **متى يبدأ التصويت.** يمكنك رصد الحدث `validator.ValidatorLocked` على [المستكشف](https://explorer.numen-network.org) فور قفل الرهن. يدخل حسابك إلى المجموعة عند بداية الجلسة التالية ويبدأ التصويت في الجلسة التي تليها.
+- **عقوبات التوقف والتوقيع المزدوج.** لا تصادر شبكة Numen أصل الرهن أبداً. يؤدي غياب نبضة الاتصال خلال الجلسة أو التوقيع المزدوج في جولة GRANDPA إلى استبعاد المقعد من المجموعة مع فترة انتظار لمدة يوم واحد. ويبقى رهنك مقفلاً داخل حسابك حتى تنتهي فترة قفله البالغة 180 يوماً.
+- **نقل الخادم وتدوير المفاتيح.** أعد عقدة مدقق على الخادم الجديد وامنحها الوقت للمزامنة الكاملة، ثم ولّد مفاتيح جلسة جديدة هناك وسجّلها على السلسلة. أبقِ الخادم القديم متصلاً طوال فترة الانتقال الممتدة لجلستين لضمان تبديل سلس. يجب أن تكون عقدتك الجديدة متزامنة ومتصلة قبل اكتمال الانتقال، وإلا فإن تفويت نبضة الاتصال في الجلسة الأولى سيؤدي إلى استبعاد مقعدك.
+
+## مغادرة مجموعة المدققين
+
+تؤدي المغادرة إلى إيقاف التجديد اليومي لقفل الرهن وإسقاط مقعدك عند نهاية الجلسة الثانية. أبقِ عقدتك متصلة حتى ذلك الحين. أما الرهن القائم فيظل مقفلاً حتى كتلة انتهاء مدة الـ 180 يوماً ثم يتحرر تلقائياً، دون فك قفل مبكر ودون فترة انتظار إضافية.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+أولاً، افتح نافذة **Seat and session keys** من بطاقة حساب المدقق في تبويب **Accounts**.
+
+<Steps>
+
+1. في تبويب **Accounts**، انقر على زر القائمة `⋮` في أعلى يمين بطاقة حساب المدقق.
+2. انقر على **Seat and session keys** ضمن قسم **Validator**.
+
+</Steps>
+
+![افتح قائمة بطاقة المدقق وانقر على Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+ثانياً، أرسل طلب المغادرة وانتظر جلستين قبل إيقاف تشغيل العقدة.
+
+<Steps>
+
+1. ابقَ في تبويب **Seat** ولاحظ رقم الكتلة في حقل `leaving takes effect` داخل البطاقة (تعرض الحسابات غير المعفاة أيضاً رقم كتلة فك القفل `unlocks`).
+2. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
+3. انقر على **Leave the set** وانتظر حتى تُعتمد المعاملة على السلسلة.
+4. أبقِ عقدتك متصلة لمدة جلستين كاملتين حتى يتجاوز ارتفاع السلسلة كتلة `leaving takes effect` المسجلة في الخطوة `1`. أعد فتح **Seat and session keys** وتأكد من أن حالة `membership` أصبحت `not in the set` وأن الزر يعرض **Join the set** قبل إيقاف تشغيل العقدة.
+
+</Steps>
+
+![تحقق من كتلة سريان المغادرة وأدخل كلمة المرور وانقر Leave the set](../../../../assets/screenshots/validator-leave.png)
+
+![أعد فتح Seat and session keys بعد تجاوز كتلة سريان المغادرة للتأكد من أن حالة العضوية أصبحت خارج المجموعة](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+احفظ الشيفرة التالية في ملف باسم `exit.js` داخل المجلد `numen-validator` وشغّل `node exit.js`. أوقف تشغيل العقدة بعد اكتمال فترة الانتقال الممتدة لجلستين، واحذف الملف `exit.js` على الفور.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
+if (!done.ok) throw done.dispatchError
+
+console.log("leaving the set, seat stops voting within 2 sessions")
+client.destroy()
+```
+
+</TabItem>
+
+</Tabs>
+
+بمجرد خروج مقعدك من المجموعة، أوقف خدمة الخلفية وأزلها من خادم المدقق.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

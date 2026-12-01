@@ -1,0 +1,731 @@
+---
+title: ノードの実行
+description: ビルド済みバイナリで Numen チェーンを同期し、eth-rpc と組み合わせてバックグラウンドサービスとして常駐させる手順。
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen の通常ノードはアカウントやステーキング、事前登録なしで稼働でき、チェーンの同期、ローカル RPC の提供、ピアへのブロック中継を行います。
+
+## 動作要件
+
+| 構成 | CPU | RAM | ディスク |
+| --- | --- | --- | --- |
+| 最小構成 | 1 コア | 1 GB | 5 GB |
+| 推奨構成 | 4 コア | 4 GB | 20 GB |
+
+ファイアウォールで TCP 30333 を開放してピアからの接続を受け入れ、NTP による時刻同期を維持するため UDP 123 の送受信も許可してください。ランタイムはシステム時刻とのずれが 2 秒を超えるブロックを拒否するため、時計がずれるとノードが孤立したフォークに取り残されます。
+
+## ダウンロード
+
+[リリースページ](https://github.com/numen-network/numen/releases)から Linux `x86_64`、macOS `arm64`、または Windows `x86_64` 向けのアーカイブをダウンロードしてください。それ以外の環境では[ソースからビルド](/ja/node/build-from-source/)できます。各アーカイブにはノードバイナリ、`eth-rpc`、`mainnet-raw.json` が同梱されています。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+アーカイブを展開し、ブラウザが付与した隔離属性を解除して、未署名バイナリが Gatekeeper にブロックされないようにします。
+
+</TabItem>
+<TabItem label="Windows">
+
+先に [Microsoft Visual C++ 再頒布可能パッケージ (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) をインストールしてからアーカイブを展開してください。
+
+</TabItem>
+</Tabs>
+
+## 実行
+
+RPC はデフォルトで `ws://127.0.0.1:9944` をリッスンします。データの保存先を変更する場合は `--base-path <dir>` を指定してください。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+デフォルト設定でメインネットの同期を開始します。チェーンデータは `~/.local/share/numen/` に保存されます。
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[エクスプローラー](https://github.com/numen-network/explorer)の運用や過去の EVM ステート参照で全履歴を保持する場合は、`--state-pruning archive` を追加してアーカイブモードで起動します。
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+テストネットを同期する場合は、同じフォルダに [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) をダウンロードして `--chain` に渡してください。
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+デフォルト設定でメインネットの同期を開始します。チェーンデータは `~/Library/Application Support/numen/` に保存されます。
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[エクスプローラー](https://github.com/numen-network/explorer)の運用や過去の EVM ステート参照で全履歴を保持する場合は、`--state-pruning archive` を追加してアーカイブモードで起動します。
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+テストネットを同期する場合は、同じフォルダに [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) をダウンロードして `--chain` に渡してください。
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+デフォルト設定でメインネットの同期を開始します。チェーンデータは `%LOCALAPPDATA%\numen.exe\data\` に保存されます。
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[エクスプローラー](https://github.com/numen-network/explorer)の運用や過去の EVM ステート参照で全履歴を保持する場合は、`--state-pruning archive` を追加してアーカイブモードで起動します。
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+テストネットを同期する場合は、同じフォルダに [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) をダウンロードして `--chain` に渡してください。
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC の提供
+
+同じリリースアーカイブに含まれる `eth-rpc` をノードと組み合わせて起動すると、`eth_*`、`net_*`、`web3_*` メソッドを提供できます。1 つ目のターミナルで `--state-pruning archive` と `--eth-rpc` を付けてノードを起動し、2 つ目のターミナルでノードの WebSocket ポートに向けて `eth-rpc` を起動します。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Ethereum ツールから全ブロック履歴を参照する場合は `http://127.0.0.1:9944` に接続し、`eth-rpc` に直接アクセスする場合は `http://127.0.0.1:8545` に接続してください。アップグレード時は必ず同じリリースのノードバイナリと `eth-rpc` をセットで更新してください。
+
+## バックグラウンドサービスとして実行
+
+OS 起動時の自動起動とクラッシュ時の自動再起動を有効にするため、ノードと `eth-rpc` をバックグラウンドサービスとして登録します。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`、`eth-rpc`、`mainnet-raw.json` を `/numen` に配置し、`/etc/systemd/system/numen.service` を保存します（Ethereum RPC が不要な場合は `--state-pruning archive` と `--eth-rpc` を外してください）。
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ethereum RPC も提供する場合は、`/etc/systemd/system/numen-eth-rpc.service` も保存します。
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+サービスを有効化してログを確認します。
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`、`eth-rpc`、`mainnet-raw.json` を `/usr/local/numen` にコピーします。
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` を保存します（Ethereum RPC が不要な場合は `--state-pruning`、`archive`、`--eth-rpc`、`http://127.0.0.1:8545` の行を外してください）。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ethereum RPC も提供する場合は、`/Library/LaunchDaemons/org.numen.eth-rpc.plist` も保存します。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist の権限を設定し、デーモンを読み込んでログを追跡します。
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+管理者として PowerShell を開き、`numen.exe`、`eth-rpc.exe`、`mainnet-raw.json` を `C:\numen` にコピーして、`winget` で [NSSM](https://nssm.cc/) をインストールします。
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+`nssm` を `PATH` に反映するため管理者 PowerShell を新しく開き、`numen` サービスを登録します（Ethereum RPC が不要な場合は `--state-pruning archive` と `--eth-rpc` の行を外してください）。
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ethereum RPC も提供する場合は、`numen-eth-rpc` も登録します。
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+サービスを起動してノードのログを監視します（`eth-rpc` のログを見る場合は `C:\numen\eth-rpc.log` を指定してください）。
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+ログ出力で次の 4 つのステップを確認します。
+
+<Steps>
+
+1. `numen` が `127.0.0.1:9944` で JSON-RPC サーバーを起動していることを確認します。
+2. ブロックの取り込みに伴い、`Syncing` 行の `best` が `target` に向かって進むことを確認します。
+3. チェーン先端に追いつき、同期完了を示す `Idle` 行が出力されるまで待ちます。
+4. `eth-rpc` を併用している場合は、`eth-rpc` が `127.0.0.1:8545` で JSON-RPC サーバーを起動していることを確認します。
+
+</Steps>
+
+![ノードのポート 9944、Syncing の進行状況、同期完了後の Idle 状態、eth-rpc のポート 8545 を確認](../../../../assets/screenshots/node-sync-logs.png)
+
+## バイナリのアップグレード
+
+サービスを停止し、新しいリリースアーカイブのバイナリに置き換えてから再起動します（既存のチェーンデータはそのまま引き継がれます）。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## 公開 RPC の安全な提供
+
+デフォルトの localhost 用 RPC ポートには管理用メソッドも含まれるため、そのままインターネットに公開しないでください。外部クライアントに公開する場合は `--rpc-external --rpc-methods safe --rpc-cors all` を指定し、`--rpc-rate-limit <calls-per-min>` と `--rpc-max-connections <n>` でレート制限をかけた上で、前段の Caddy や Nginx で TLS（`wss://`）を終端してください。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## CLI オプション
+
+`numen` のすべての起動フラグとサブコマンドは、役割ごとに以下の 11 グループに分類されます。組み合わせて使うフラグや排他関係にあるフラグについては、各セクションの冒頭に代表的な組み合わせをまとめています。
+
+### チェーンスペック、ロール、データパス
+
+メインネットやテストネットに接続する際は、`--chain` に JSON ファイルパス（`mainnet-raw.json` または `testnet-raw.json`）を渡してください。組み込み名の `mainnet` や `testnet` を指定すると、現在のバイナリから新しいジェネシスが生成され、ピアが 0 台の孤立したプライベートチェーンになってしまいます。
+
+`--dev` はローカル単一ノード用のショートカットです。`--chain dev`、`--alice`（`--name Alice --validator` に加え、Alice のセッションキーをキーストアに事前登録）、`--rpc-cors all`、`--tmp`（`--base-path` 未指定時）、`--no-mdns`、`--discover-local`、`--allow-private-ip` をまとめて有効化します。
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--chain <SPEC>` | 必須（`--dev` 使用時を除く） | チェーンスペック JSON のパス、または組み込み開発プリセット（`dev`、`local`、`integration`）。本番のメインネットやテストネットでは組み込み名の `mainnet` や `testnet` ではなく、必ず `mainnet-raw.json` または `testnet-raw.json` を指定してください |
+| `--dev` | オフ | ローカル単一ノードの開発チェーンプリセットで起動します |
+| `-d, --base-path <PATH>` | OS 標準データディレクトリ | チェーン DB、ネットワーク鍵、キーストアを格納するカスタムルートフォルダ |
+| `--tmp` | オフ（`--base-path` なしの `--dev` で自動有効化） | ランダムな一時フォルダを使用し、終了時に DB、ネットワーク鍵、キーストアを削除します |
+| `--name <NAME>` | ランダム名 | ピアやテレメトリに表示されるノード名（最大 64 文字） |
+| `--validator` | オフ | GRANDPA ファイナリティ投票を行う `AUTHORITY` ロールで起動し、デフォルトの P2P リスナーを生の TCP に切り替え、オフチェーンワーカーを有効化します |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | オフ | 開発用バリデータのショートカット。該当テストアカウントのセッションキーをキーストアに読み込んだ状態で `--name <Role> --validator` を指定するのと同等です |
+| `-h, --help` | なし | 簡易ヘルプ（`-h`）または詳細ヘルプ（`--help`）を表示して終了します |
+| `-V, --version` | なし | バイナリのバージョンを表示して終了します |
+
+### CLI ウォレット作成と鍵管理
+
+`numen key` はノードを起動せずに、オフラインでのアカウント作成、アドレスの確認、キーストアへのセッションキー書き込み、P2P ネットワーク識別鍵の管理を行います。バイナリのデフォルト SS58 プレフィックスは `14240` に設定されているため、`generate` を実行するだけでそのまま使える `nu…` アドレスが出力されます。ヘッドレスサーバー上で `--miner` に渡すマイニング報酬受取アドレスを作成する際に便利です。後から送金したくなった場合は、[アカウントの作成](/ja/wallet/create-an-account/)の手順で 12 単語を Web ウォレットにインポートしてください。
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` と `key inspect` はシークレットをターミナルに表示するだけで、たとえ `--keystore-path` を渡してもディスクには一切書き込みません。ウィンドウを閉じる前に必ずオフラインでフレーズをバックアップしてください。また、両コマンドの `--password` は BIP39 導出パスフレーズ（`seed///password`）を追加するため、導出される `nu…` アドレス自体が変わります。ここでパスワードを設定した場合は、Web ウォレットの **From seed** からインポートする際にも 12 単語の直後に続けて `///password` を入力してください。省略すると別の空のアドレスが導出されます。</Aside>
+
+| サブコマンド | 用途 |
+| --- | --- |
+| `key generate` | オフラインでランダムなウォレットアカウントを作成し、ニーモニック、16 進シード、公開鍵、`nu…` アドレスを表示します |
+| `key inspect [URI]` | ニーモニック（任意の `//hard`、`/soft`、`///password` 付き）、16 進シード、`nu…` アドレス、公開鍵、またはファイルパスから公開鍵と `nu…` アドレスを導出します。`[URI]` を省略すると対話入力を求めます |
+| `key insert` | 指定したセッションキー種別でノードのディスク上のキーストアに秘密鍵を保存します（`key` サブコマンドの中で唯一キーストアに書き込みます） |
+| `key generate-node-key` | ノードの `PeerId` を決定する `ed25519` P2P ネットワーク鍵を生成します。残高を保持するウォレットアカウントではありません |
+| `key inspect-node-key` | P2P ネットワーク鍵を読み取り、対応する `PeerId` を表示します |
+
+`numen key` サブコマンドのフラグは以下のとおりです。`key insert` ではチェーンフォルダを特定するために `--chain`、`--dev`、`--base-path`、およびログ関連フラグも指定できます。
+
+| フラグ | 対象サブコマンド | デフォルト | 用途 |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | ニーモニックの単語数（12、15、18、21、24） |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | 署名方式（`insert` では必須）。`sr25519`、`ed25519`、`ecdsa` から選択 |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | 出力形式（`text` または `json`） |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | SS58 アドレスプレフィックスの上書き（`inspect-node-key` では非推奨かつ無効） |
+| `--public` | `inspect` | オフ | `[URI]` をシークレットフレーズやシードではなく `0x…` 形式の 16 進公開鍵として扱います |
+| `--expect-public <KEY>` | `inspect` | オフ | 導出パスを除いたベースのニーモニックが指定の公開鍵またはアドレスと一致するか検証します。`--public` とは併用できません |
+| `--key-type <TYPE>` | `insert` | 必須 | GRANDPA 用の `gran` やハートビート用の `imon` など、4 文字のキーストア識別子 |
+| `--suri <SURI>` | `insert` | 対話入力 | 登録するシークレットフレーズ、16 進シード、またはファイルパス |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | なし | CLI 引数、ファイル、または対話入力で渡す鍵導出パスフレーズ（導出される鍵とアドレスが変わります） |
+| `--keystore-path <PATH>` | `insert` | チェーンのキーストア | `insert` の保存先カスタムキーストアフォルダ（デフォルトは `<chain-dir>/keystore`、`generate` と `inspect` では無視されます） |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | 標準入出力 | P2P ノード鍵のファイルパス。未指定かつベースパス指定もない場合、生成時は秘密鍵を標準出力へ、`PeerId` を標準エラー出力へ書き出し、確認時は標準入力から読み取ります |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | オフ | P2P ノード鍵を生の 32 バイトバイナリとして読み書きします（デフォルトは 16 進テキスト） |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | オフ | `--chain <SPEC>` と併用し、対象データフォルダ配下の `network` サブディレクトリにノード鍵を書き込みます。既存の鍵がある場合は上書きを拒否します |
+
+### マイニングフラグの組み合わせ
+
+`--miner` と `--node-miner` は、ブロックテンプレートの構築、外部マイニング RPC、およびプロセス内の CPU スキャンスレッドを制御します。`--miner` なしで `--node-miner` だけを渡すと起動時にエラー終了します。
+
+| モード | 組み合わせ | ノードの動作 |
+| --- | --- | --- |
+| 通常の同期ノード | どちらも指定しない | ブロックの同期と中継のみを行います。ブロックテンプレートは構築せず、`mining_*` RPC も公開しません |
+| 外部マイナーまたはプール接続 | `--miner <SS58>` | ブロック報酬を指定の `nu…` アドレスに紐付け、`numen-miner` 向けに `mining_getTask`、`mining_subscribeTask`、`mining_submitSeal` を公開します（ローカルスキャンスレッドは `0`） |
+| 内蔵 CPU フルマイニング | `--miner <SS58> --node-miner` | すべての論理 CPU コアでローカルスキャンスレッドを実行しつつ（`--node-miner 0` と同じ）、`mining_*` も公開します |
+| 内蔵 CPU コア数制限マイニング | `--miner <SS58> --node-miner <N>` | `<N>` 本のローカルスキャンスレッドを実行しつつ、`mining_*` も公開します |
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--miner <SS58>` | オフ | `nu…` 形式の SS58 ブロック報酬アドレスを設定し、外部マイニング用 JSON-RPC を公開します |
+| `--node-miner [<THREADS>]` | オフ | `--miner` が必須です。全コア（値なしまたは `0`）または `<THREADS>` コアでプロセス内の PoScan ループを開始します |
+
+### Ethereum RPC 転送の組み合わせ
+
+`--eth-rpc` を指定すると、ノード自身の JSON-RPC ポート（デフォルトは `9944`）に `eth_*`、`net_*`、`web3_*`、`eth_subscribe` が直接マウントされます。アーカイブプルーニングと組み合わせることで、同じポートから初期ブロックの履歴も参照できるようになります。
+
+| モード | 組み合わせ | クエリ対象範囲 |
+| --- | --- | --- |
+| 直近および新ランタイムのブロック | `--eth-rpc http://127.0.0.1:8545` | すべての Ethereum 呼び出しを `eth-rpc` に転送します。`pallet-revive` 移行前の古いブロックは参照できません |
+| ジェネシスから最新までの全履歴 | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | 移行前の Frontier ブロックをノード内部でインデックス化して応答し、移行後のブロックとサブスクリプションは `eth-rpc` に引き継ぎます。`--runtime-cache-size` を増やすことで、複数世代の過去ランタイムをまたぐクエリでのキャッシュ入れ替わりを防げます |
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | オフ | 上流 `eth-rpc` サーバーの URL（`http://`、`https://`、`ws://`、`wss://`） |
+
+### ステートプルーニング、データベース、同期の組み合わせ
+
+ステートプルーニングのモードは初回起動時にデータベースへ固定されます。既存の DB を後から再起動でプルーニングモードとアーカイブモードの間で切り替えることはできません（保持ブロック数の数値変更のみ可能で、数値を増やしても削除済みブロックは戻りません）。モードを切り替える前には `purge-chain` を実行してください。
+
+| プロファイル | 組み合わせ | 同期とディスクの動作 |
+| --- | --- | --- |
+| デフォルトのプルーニングフルノード | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | 全ブロックを再実行し、直近 256 個のファイナライズ済みブロックのステートと正規チェーンのブロックボディを保持します。ディスク使用量が最小になります |
+| 高速同期フルノード | `--state-pruning 256`<br />`--sync fast` | 過去ブロックの実行をスキップし、メルクル証明付きの最新ステートをダウンロードして素早く追いつきます |
+| フルアーカイブノード | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | エクスプローラー、過去の EVM 呼び出し、メッシュエクスポート向けにジェネシス以降の全ステートとブロックボディを保持します。`fast` および `fast-unsafe` 同期は使用できません |
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | ステート保持モード（全ブロック保持の `archive`、正規チェーンのファイナライズ済みブロックのみ保持する `archive-canonical`、またはファイナライズ済み `<N>` ブロック） |
+| `--blocks-pruning <MODE>` | `archive-canonical` | ブロックボディとファイナリティ証明の保持モード（`archive`、`archive-canonical`、または `<N>`） |
+| `--sync <MODE>` | `full` | 同期モード（全ブロック実行の `full`、プルーニングノードで証明付きステートをダウンロードする `fast`、証明なしの `fast-unsafe`）。Numen は warp プロバイダを構成していないため、`warp` を指定すると起動時にエラーになります |
+| `--database <DB>` | `rocksdb` | ストレージエンジン（`rocksdb`、`paritydb`、または既存 DB を維持し新規作成時は ParityDb を使う `auto`。`paritydb-experimental` は `paritydb` の非推奨エイリアス） |
+| `--db-cache <MiB>` | `1024` | データベースのメモリキャッシュ上限（MiB 単位、RocksDB に適用） |
+| `--trie-cache-size <BYTES>` | `1073741824`（1 GiB） | ステートトライキャッシュのサイズ（バイト単位）。`0` で無効化します |
+| `--warm-up-trie-cache [<MODE>]` | オフ | 起動後にトライキャッシュをウォームアップします。値なしでは `non-blocking` が選択され、`non-blocking` または `blocking` を指定できます（本番環境では `blocking` を避けてください） |
+
+### JSON-RPC、外部公開、レート制限
+
+デフォルトでは、ノードは localhost のポート `9944` のみをリッスンし、管理メソッドを有効にしています。公開エンドポイントの提供、リバースプロキシとの連携、管理ポートと公開ポートの分離には以下の組み合わせを使用します。
+
+| 構成 | 組み合わせ | 効果 |
+| --- | --- | --- |
+| 安全な公開 RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | 全インターフェースにバインドし、危険な鍵操作や管理メソッドを遮断した上で、あらゆるオリジンからのブラウザリクエストを許可します |
+| プロキシ背後の IP レート制限 | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy や Nginx の背後でプロキシ IP ヘッダーを使って毎分の呼び出し上限を適用しつつ、内部インデクサーのサブネットを制限対象から除外します |
+| ポート分離 | `--experimental-rpc-endpoint <KV>` を複数指定 | 1 つのプロセス内で、制限なしの localhost 用 RPC と、レート制限付きの安全な外部公開エンドポイントを別ポートで同時に提供します |
+
+以下の例では、1 つのプロセス内でローカル管理ポートとレート制限付き公開ポートを同時に開きます。カンマ区切りの各文字列には `listen-addr=<ip:port>` が必須で、任意キーとして `methods`、`cors`、`max-connections`、`max-request-size`、`max-response-size`、`max-subscriptions-per-connection`、`max-buffer-capacity-per-connection`、`disable-batch-requests`、`max-batch-request-len`、`rate-limit`、`rate-limit-trust-proxy-headers`、`rate-limit-whitelisted-ips`、`optional`、`retry-random-port` を指定できます。
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` を有効にする前に、ファイアウォールでノードの RPC ポートを保護し、ローカルのリバースプロキシからのみ到達できるようにしてください。直接接続できる状態のままにすると、外部から `X-Forwarded-For` や `X-Real-IP` を偽装してレート制限や IP ホワイトリストを回避される恐れがあります。</Aside>
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP および WebSocket JSON-RPC の TCP ポート |
+| `--rpc-external` | オフ | 全インターフェースでリッスンし、セキュリティ警告をログ出力します |
+| `--unsafe-rpc-external` | オフ | `--rpc-external` と同じ動作で、警告ログを抑制します |
+| `--rpc-methods <SET>` | `auto` | 公開メソッドセット（localhost では全メソッド、外部公開時は `safe` に自動設定する `auto`、または `safe`、`unsafe`） |
+| `--rpc-cors <ORIGINS>` | Localhost | 許可する `Origin` リスト（デフォルトは localhost と `https://polkadot.js.org`、`--dev` では `all`）。チェックを省略するには `all` を渡します |
+| `--rpc-max-connections <N>` | `100` | 同時 RPC 接続数の上限 |
+| `--rpc-max-request-size <MB>` | `15` | HTTP および WS リクエストペイロードの最大サイズ（MB） |
+| `--rpc-max-response-size <MB>` | `15` | HTTP および WS レスポンスペイロードの最大サイズ（MB、`--eth-rpc` と共有） |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | 1 接続あたりの最大アクティブサブスクリプション数 |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | 読み取りを一時停止するまでの 1 接続あたりの待機メッセージ上限 |
+| `--rpc-disable-batch-requests` | オフ | JSON-RPC バッチ配列リクエストを拒否します |
+| `--rpc-max-batch-request-len <N>` | 無制限 | 1 回の JSON-RPC バッチ内に含められる最大呼び出し数 |
+| `--rpc-rate-limit <N>` | オフ | 1 接続あたりの毎分最大呼び出し回数 |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | 空 | レート制限の対象外とする CIDR 範囲 |
+| `--rpc-rate-limit-trust-proxy-headers` | オフ | クライアント IP とホワイトリスト判定でプロキシの転送ヘッダーを信頼します |
+| `--experimental-rpc-endpoint <KV>...` | オフ | 単一ポート用フラグを置き換える複数エンドポイント設定（複数回指定可、利用可能なキーは上記参照） |
+
+### P2P ネットワークとピア接続
+
+P2P ネットワークはデフォルトで `litep2p` バックエンドのポート `30333` で動作します。セントリーノード構成、NAT 越えの外部アドレス公開、Bitswap 配信では以下の組み合わせを使用します。
+
+| 構成 | 組み合わせ | 効果 |
+| --- | --- | --- |
+| セントリーまたはプライベートピア接続 | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT によるピア探索を無効化し、予約済みピアとのみブロックを同期します（バリデータ同士は引き続き接続する場合があります） |
+| NAT 背後での公開アドレス通知 | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | ローカルソケットにバインドしつつ、ピアが接続すべき外部 Multiaddr をネットワークへ通知します |
+| IPFS Bitswap トランザクション配信 | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | インデックス化されたトランザクションを Bitswap 経由で配信します。デフォルトの `--network-backend litep2p` が必須です（`libp2p` では起動時に失敗します） |
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P TCP リッスンポート |
+| `--listen-addr <ADDR>...` | バリデータは生の TCP、それ以外は WS と WebRTC | カスタムのリッスン Multiaddr（複数指定可）。末尾の `/p2p/<PeerId>` や `/certhash/<Hash>` はローカルノード鍵と照合されます |
+| `--public-addr <ADDR>...` | 空 | ピアへ通知する外部 Multiaddr（複数指定可） |
+| `--bootnodes <ADDR>...` | チェーンスペックのリスト | 追加のブートストラップピア Multiaddr |
+| `--reserved-nodes <ADDR>...` | 空 | 常時接続を優先維持する予約済みピア |
+| `--reserved-only` | オフ | `--reserved-nodes` とのみ同期し、自動ピア探索を無効化します |
+| `--out-peers <N>` | `8` | 維持するアウトバウンドピア接続数 |
+| `--in-peers <N>` | `32` | 受け入れるインバウンドフルノードピアの最大数 |
+| `--in-peers-light <N>` | `500` | 受け入れるインバウンドライトクライアントピアの最大数 |
+| `--no-private-ip` | メインネットとテストネットでオン | RFC1918 プライベート IP への接続を遮断します（`--bootnodes` と `--reserved-nodes` には影響しません） |
+| `--allow-private-ip` | `local` チェーンと `--dev` でオン | プライベート IPv4 および IPv6 アドレスへの接続を許可します |
+| `--no-mdns` | オフ（`--dev` で自動有効化） | LAN 内の mDNS ピア探索を無効化します |
+| `--discover-local` | 本番ネットではオフ（`local` と `--dev` でオン） | DHT 経由でプライベート LAN ピアを探索します |
+| `--force-enable-webrtc` | オフ | `--validator` 指定時でも UDP WebRTC リスナーを維持します（`litep2p` かつカスタム `--listen-addr` 未指定時のみ有効） |
+| `--network-backend <BACKEND>` | `litep2p` | P2P スタック（低 CPU 負荷で WebRTC と IPFS に対応する `litep2p`、または旧式の `libp2p`） |
+| `--max-parallel-downloads <N>` | `5` | 同じ通知済みブロックに対して並列に問い合わせる最大ピア数 |
+| `--max-blocks-per-request <N>` | `64` | 1 回の同期リクエストで取得する最大ブロック数。低速回線でタイムアウトする場合は下げてください |
+| `--kademlia-disjoint-query-paths` | オフ | 悪意あるルーティングへの耐性を高めるため、互いに素な S/Kademlia 探索パスを使用します |
+| `--kademlia-replication-factor <N>` | `20` | DHT レコードを複製する最近傍ピア数 |
+| `--ipfs-server` | オフ | IPFS に参加し、インデックス化されたトランザクションを Bitswap 経由で配信します（`litep2p` 専用） |
+| `--ipfs-bootnodes <ADDR>...` | 空 | IPFS 用のブートストラップ Multiaddr |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | ライトクライアントのランタイム呼び出し 1 回あたりの実時間上限（ミリ秒、`0` で無効化、タイムアウト時は空の証明を返します） |
+| `--light-request-call-workers <N>` | CPU コア数の半分（最大 `4`） | ライトクライアント呼び出しを並列処理するワーカースレッド数（1 ワーカーあたり約 128 MiB の RAM を使用） |
+
+### ノードネットワーク鍵とキーストアの組み合わせ
+
+起動時には 2 種類のローカル鍵セットが使われます。`--node-key*` は P2P の `PeerId` を決定します（優先順位は `--node-key`、`--node-key-file`、`<chain-dir>/network/secret_ed25519` の順）。`--keystore-path` と 3 つのパスワードフラグは、ディスク上のバリデータ用 `grandpa` および `im_online` セッションキーを復号します。本番バリデータでは、マウント不備などで意図せず `PeerId` が変わるのを防ぐため、`--unsafe-force-node-key-generation` を残さないでください。
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P 識別鍵の暗号方式（`ed25519`） |
+| `--node-key <HEX>` | オフ | 64 文字の 16 進 Ed25519 ノード秘密鍵をコマンドラインで直接渡します（プロセス一覧から見えるため開発およびテスト専用、`--node-key-file` より優先） |
+| `--node-key-file <FILE>` | チェーンの network ディレクトリ | 生の 32 バイトまたは 16 進ファイルから P2P ノード秘密鍵を読み取ります（デフォルトは `<chain-dir>/network/secret_ed25519`、非バリデータでは未存在時に自動生成） |
+| `--unsafe-force-node-key-generation` | オフ | バリデータで `--node-key-file` が見つからない場合にエラー終了せず新しいノード鍵を生成します。次回以降の再起動前に必ず外してください |
+| `--keystore-path <PATH>` | チェーンのキーストア | バリデータのセッションキーを格納するカスタムフォルダ（デフォルトは `<chain-dir>/keystore`） |
+| `--password <PWD>` | なし | キーストア導出パスワードを CLI 引数で直接渡します |
+| `--password-filename <PATH>` | なし | キーストア導出パスワードをファイルから読み取ります |
+| `--password-interactive` | オフ | 起動時にキーストアのパスワードを対話入力で求めます |
+
+### トランザクションプール、WASM エグゼキュータ、オフチェーンワーカー
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | トランザクションプールに保持する最大トランザクション数 |
+| `--pool-kbytes <KB>` | `20480` | プール内トランザクションの合計メモリ上限（KB） |
+| `--tx-ban-seconds <SEC>` | `1800` | 無効なトランザクションを禁止する秒数 |
+| `--pool-type <TYPE>` | `fork-aware` | プール実装（`fork-aware` または旧式の `single-state`） |
+| `--pool-best-blocks-only` | オフ | `fork-aware` プールをベストブロック上でのみ維持し、サイドフォークを無視します（緊急退避用でフォーク時の性能は低下、`single-state` では無視されます） |
+| `--wasm-execution <METHOD>` | `compiled` | WASM エンジン（Wasmtime による `compiled`、または非推奨で低速な `interpreted-i-know-what-i-do`） |
+| `--wasmtime-instantiation-strategy <STRAT>` | Pooled CoW | Wasmtime のインスタンス化戦略。デフォルトは最速の `pooling-copy-on-write`（Linux で CoW 利用）、ほかに `recreate-instance-copy-on-write`、`pooling`、`recreate-instance` を選択可能 |
+| `--max-runtime-instances <N>` | `8` | キャッシュされた各ランタイムあたりのプール済み WASM インスタンス数（最大 `32`） |
+| `--runtime-cache-size <N>` | `2` | メモリ上に保持する異なるランタイムバージョンの数（複数回のアップグレードをまたぐアーカイブ RPC ノードでは `4` を推奨） |
+| `--wasm-runtime-overrides <PATH>` | オフ | オンチェーンの同一 `spec_version` ランタイムを上書きするローカル WASM ファイルのフォルダ（ローカルデバッグ専用、本番コンセンサスノードでは絶対に使用しないでください） |
+| `--offchain-worker <MODE>` | `when-authority` | オフチェーンワーカーの実行ポリシー（`--validator` 時のみ実行する `when-authority`、常時実行の `always`、無効の `never`） |
+| `--enable-offchain-indexing <BOOL>` | `false` | ブロック取り込み時にランタイムからローカルオフチェーンストレージへの書き込みを許可します（`true` または `false`） |
+
+### ログ、トレース、Prometheus、テレメトリ
+
+| フラグ | デフォルト | 用途 |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | グローバルまたはターゲット別のログフィルタ（例 `-l error,pow=debug`）。レベルは `error`、`warn`、`info`、`debug`、`trace` |
+| `--detailed-log-output` | オフ | 各ログ行にターゲット、レベル、スレッド名を含めます（`info` より詳細なレベルでは自動有効化） |
+| `--disable-log-color` | オフ | ログ出力から ANSI カラーコードを除去します |
+| `--enable-log-reloading` | オフ | `system_addLogFilter` および `system_resetLogFilter` RPC によるフィルタの動的更新を有効化します（スループットが大きく低下します） |
+| `--tracing-targets <TARGETS>` | オフ | `<target>=<level>` 構文によるプロファイリングフィルタ |
+| `--tracing-receiver <RECEIVER>` | `log` | プロファイリング出力先（`log`） |
+| `--prometheus-port <PORT>` | `9615` | Prometheus メトリクスエクスポーターの TCP ポート |
+| `--prometheus-external` | オフ | Prometheus エクスポーターを全インターフェースにバインドします（デフォルトは localhost） |
+| `--no-prometheus` | オフ | デフォルトの Prometheus メトリクスエンドポイントを無効化します |
+| `--no-telemetry` | オフ | チェーンスペックに記載されたテレメトリエンドポイントへの送信を無効化します |
+| `--telemetry-url <SPEC>` | チェーンスペックのリスト | カスタムテレメトリエンドポイントと詳細度 `0` から `9` の指定（例 `'wss://example.com/submit 0'`、複数指定可） |
+
+### 継承された無効フラグとメンテナンス用サブコマンド
+
+以下の 8 つのフラグは共通の Polkadot SDK CLI 構造体から継承されていますが、Numen では効果がありません。
+
+| フラグ | Numen での動作 |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | ネイティブランタイム実行は上流で廃止され、すべてのブロックが WASM で実行されます。これら 6 つのフラグは非推奨の警告を表示するだけです |
+| `--no-grandpa` | Numen では未接続です。ノードは常に GRANDPA の投票または監視タスクを起動します |
+| `--force-authoring` | スロット型コンセンサス向けのフラグです。Numen の PoW マイニングは大規模同期中のみ一時停止し、このフラグなしでもオフラインでブロックを生成します |
+
+`key` のほかにも、`numen` にはデータベース保守、ブロックのインポートおよびエクスポート、ハードウェア検証用の 9 つのサブコマンドが用意されています。`export-chain-spec` を除くすべてのサブコマンドで、対象データベースを指定するための `--chain`、`--dev`、`--base-path`、`--database`、`--db-cache`、およびログ関連フラグを共通して使用できます。各サブコマンド固有のフラグと位置引数は以下のとおりです。
+
+| サブコマンド | 固有の引数とフラグ | 用途 |
+| --- | --- | --- |
+| `purge-chain` | `-y` | チェーンのブロックデータベースを削除します（キーストアとネットワーク鍵は残ります）。確認を省略するには `-y` を付けます。`--state-pruning` を変更する前の初期化に便利です |
+| `revert [NUM]` | `[NUM]`（デフォルト `256`） | データベース先端から未ファイナライズのブロックをロールバックします |
+| `chain-info` | 追加フラグなし | チェーンデータベースのカラムメタデータ統計を表示します |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | ローカルデータベース内の 1 ブロックをハッシュまたはブロック高で指定して再実行し、検証します |
+| `export-blocks [OUTPUT]` | `[OUTPUT]`（デフォルトは標準出力）<br />`--from <BLOCK>`（デフォルト `1`）<br />`--to <BLOCK>`（デフォルトはベストブロック）<br />`--binary` | 指定範囲のブロックを JSON またはバイナリ（`--binary`）としてエクスポートします |
+| `import-blocks [INPUT]` | `[INPUT]`（デフォルトは標準入力）<br />`--binary`<br />`--default-heap-pages <N>` | JSON またはバイナリ（`--binary`）からブロックをインポートして検証します |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]`（デフォルトはベストブロック） | 指定ブロック時点のステートをチェーンスペック JSON としてダンプします |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | チェーンスペック JSON をエクスポートします（`--raw` で生のジェネシスストレージキーを出力、`--output` 省略時は標準出力へ表示） |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | ベンチマークスイート。リリースバイナリでそのまま `numen benchmark machine --chain mainnet-raw.json` を実行し、CPU、RAM、ディスクを参照ハードウェアと比較検証できます（`--tolerance`、`--verify-duration`、`--hash-duration`、`--memory-duration`、`--disk-duration`、`--allow-fail` に対応）。`pallet` と `storage` の実行には `--features runtime-benchmarks` を付けたソースビルドが必要です |

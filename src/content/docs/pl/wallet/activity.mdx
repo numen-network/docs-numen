@@ -1,0 +1,57 @@
+---
+title: Aktywność
+description: Przeglądaj ostatnie transakcje oraz edytuj i ponawiaj nieudane wywołania.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Każda transakcja wysłana z bieżącej karty przeglądarki pojawia się na pasku bocznym **Activity** w prawym górnym rogu. Zamknięcie karty czyści tę listę, natomiast pełna, trwała historia jest zawsze dostępna w [eksploratorze](https://explorer.numen-network.org).
+
+## Przeglądanie historii transakcji
+
+Najpierw kliknij **Activity** w prawym górnym rogu strony.
+
+<Steps>
+
+1. Kliknij **Activity** na samym prawym końcu górnego paska nawigacji.
+
+</Steps>
+
+![Kliknij Activity w prawym górnym rogu portfela](../../../../assets/screenshots/wallet-activity-open.png)
+
+Następnie sprawdź potwierdzony przelew w sekcji **History**.
+
+<Steps>
+
+1. W sekcji **History** sprawdź na karcie **Transfer** odznakę statusu, odbiorcę, kwotę oraz skrót transakcji (możesz skopiować skrót lub kliknąć go, aby otworzyć eksplorator).
+
+</Steps>
+
+![Sprawdź sfinalizowany wpis przelewu w sekcji History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Edycja i ponowienie nieudanej transakcji
+
+Gdy transakcja zakończy się niepowodzeniem z powodu błędnego hasła lub niewystarczającego salda, na przycisku **Activity** w prawym górnym rogu pojawi się czerwona odznaka z licznikiem.
+
+Najpierw kliknij **Activity** w prawym górnym rogu strony.
+
+<Steps>
+
+1. Kliknij przycisk **Activity** z czerwoną odznaką licznika w prawym górnym rogu nagłówka.
+
+</Steps>
+
+![Kliknij Activity z czerwoną odznaką w prawym górnym rogu](../../../../assets/screenshots/wallet-activity-open.png)
+
+Następnie sprawdź przyczynę błędu i ponownie otwórz formularz z zachowanymi wcześniejszymi danymi.
+
+<Steps>
+
+1. Przeczytaj czerwony komunikat błędu w sekcji **Needs attention**.
+2. Kliknij **Edit and retry**, aby ponownie otworzyć formularz z zachowanym odbiorcą i kwotą, poprawić błąd i wysłać transakcję ponownie (albo kliknij **Dismiss**, aby usunąć powiadomienie).
+
+</Steps>
+
+![Przeczytaj czerwony komunikat błędu w sekcji Needs attention i kliknij Edit and retry](../../../../assets/screenshots/wallet-activity.png)

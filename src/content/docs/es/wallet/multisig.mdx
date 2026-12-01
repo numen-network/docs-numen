@@ -1,0 +1,96 @@
+---
+title: Multifirma (Multisig)
+description: Crea una cuenta multifirma, inicia y copia datos de llamada multifirma, y verifica y ejecuta llamadas como cofirmante en la billetera web.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Una cuenta multifirma comparte el control entre varias claves para que cada llamada requiera M de N aprobaciones antes de ejecutarse.
+
+## Crear una tarjeta de cuenta multifirma
+
+Primero, haz clic en **Multisig** en la barra de herramientas de **Accounts**.
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en **Multisig** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Multisig en la barra de herramientas](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Segundo, introduce las direcciones de los firmantes y el umbral.
+
+<Steps>
+
+1. Introduce una etiqueta para la tarjeta en **Name** (como `Example Multisig`).
+2. Selecciona o pega la dirección de Numen de cada cofirmante en una fila bajo **Signatories** (haz clic en **Add signatory** para añadir filas, desde 2 hasta 100 direcciones distintas).
+3. Introduce el mínimo de aprobaciones necesarias en **Threshold**.
+4. Revisa la dirección multifirma `nu…` derivada en la parte inferior y haz clic en **Add** para colocarla en tu panel.
+
+</Steps>
+
+![Completa Name, Signatories y Threshold, y luego haz clic en Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Añadir una tarjeta multifirma no envía ninguna transacción a la cadena. Pide a cada cofirmante que introduzca exactamente los mismos firmantes y el mismo umbral en su propia billetera para ver la misma cuenta multifirma, y envía NUMN a esa dirección multifirma antes de iniciar llamadas.
+
+## Iniciar una llamada multifirma y copiar los datos de llamada para los cofirmantes
+
+Sigue esta sección cuando seas el primer firmante que inicia una operación desde la tarjeta multifirma.
+
+Inicia la acción en la tarjeta multifirma igual que en una tarjeta normal, como **Send**, **Vote** o **Tokens**. Si tu billetera contiene varias claves firmantes, elige qué clave firma primero en **Sign with**. Iniciar una llamada bloquea un depósito reembolsable de 5 NUMN más 0.32 NUMN por unidad de umbral en la cuenta de quien la inicia.
+
+A continuación, abre el diálogo de aprobaciones de la tarjeta multifirma para copiar los datos de la llamada.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta multifirma.
+2. Haz clic en **Multisig approvals** bajo **Account**.
+
+    ![Abre el menú de la tarjeta multifirma y selecciona Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Haz clic en **Copy the call data** dentro de la tarjeta pendiente y envía esa cadena hexadecimal `0x…` a los demás firmantes. Si prefieres cancelar la llamada y recuperar tu depósito, haz clic en **Call it off** a la izquierda.
+
+    ![Haz clic en Copy the call data dentro de Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Verificar los datos de llamada y ejecutar como cofirmante
+
+Sigue esta sección cuando otro miembro haya iniciado una llamada multifirma y te haya enviado los datos de llamada `0x…` para aprobarla.
+
+Primero, abre **Multisig approvals** en la tarjeta multifirma de tu propia billetera.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta multifirma.
+2. Haz clic en **Multisig approvals** bajo **Account**.
+
+</Steps>
+
+![Abre el menú de la tarjeta multifirma y selecciona Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Segundo, pega la cadena `0x…` y decodifica sus argumentos.
+
+<Steps>
+
+1. Pega la cadena `0x…` que te envió quien inició la llamada en **Call data**.
+2. Haz clic en **Read it**. La billetera comprueba los bytes contra el hash de la llamada en cadena y despliega el tipo de llamada completo y los argumentos de destino para que puedas verificarlo todo antes de firmar.
+
+</Steps>
+
+![Pega los datos hexadecimales de la llamada y haz clic en Read it para decodificar y verificar](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Tercero, elige tu cuenta firmante, introduce tu contraseña y firma para ejecutarla.
+
+<Steps>
+
+1. Confirma que tu propia cuenta firmante esté seleccionada en **Signing as** cerca de la parte inferior.
+2. Introduce tu contraseña en **Account password** debajo en las cuentas locales del navegador.
+3. Haz clic en **Sign and run it** en la tarjeta superior para completar la aprobación final y ejecutarla de inmediato (el botón muestra **Add my signature** cuando aún faltan más aprobaciones). Una vez ejecutada con cargo al saldo de la multifirma, el depósito de quien inició la llamada se devuelve automáticamente.
+
+</Steps>
+
+![Elige Signing as e introduce Account password debajo, y luego haz clic en Sign and run it arriba](../../../../assets/screenshots/wallet-multisig-run.png)

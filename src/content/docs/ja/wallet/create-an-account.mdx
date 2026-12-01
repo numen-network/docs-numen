@@ -1,0 +1,177 @@
+---
+title: アカウントの作成、インポート、バックアップ
+description: Numen ウェブウォレットでのローカルアカウント作成、ブラウザ拡張機能の接続、シードや JSON バックアップからのインポート、バックアップのエクスポート、子アカウントの派生方法。
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## アカウントの作成またはインポート
+
+### ローカルアカウントの作成
+
+まず、**Accounts** でアカウント追加ダイアログを開きます。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、上部ツールバーの **Account** をクリックします。
+
+</Steps>
+
+![上部ツールバーの Account をクリック](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+次に、**New account** を選択し、名前とパスワードを設定します。
+
+<Steps>
+
+1. **Source** で **New account** を選択します。
+2. **Name** にアカウント名を入力します。
+3. **Password** と **Repeat password** に暗号化パスワードを入力して確認します。
+4. **Create** をクリックしてシードバックアップ画面へ進みます。
+
+</Steps>
+
+![New account を選択し、Name と Password を入力して Create をクリック](../../../../assets/screenshots/wallet-add-account.png)
+
+最後に、ニーモニックをオフラインで控え、アカウントを保存します。
+
+<Steps>
+
+1. **Mnemonic seed** 内の 12 個の英単語を、左上から右下へ順番どおりに紙またはオフライン媒体へ書き留めます。
+2. **I have written the seed down somewhere safe** にチェックを入れます。
+3. **Done** をクリックします。暗号化されたアカウントカードが **Accounts** に表示されます。
+
+</Steps>
+
+![ニーモニックをオフラインで書き留め、チェックボックスにチェックを入れて Done をクリック](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">パスワードとニーモニックの両方を紛失すると、資産は永久に復元できなくなります。</Aside>
+
+### ブラウザ拡張機能ウォレットからのアカウントのインポート
+
+ウェブウォレットは `substrate` および `EIP-6963` 対応のウォレット拡張機能からアカウントをインポートできます。
+
+まず、**Accounts** でアカウント追加ダイアログを開きます。
+
+<Steps>
+
+1. **Accounts** で上部ツールバーの **Account** をクリックします。
+
+</Steps>
+
+![ツールバーの Account をクリック](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+次に、ウォレット拡張機能を選択し、接続を承認します。
+
+<Steps>
+
+1. **Source** で **Browser extension** を選択したままにします。
+2. 複数のウォレット拡張機能がインストールされている場合は、**Extension** で接続する拡張機能を選択します。
+3. **Connect** をクリックし、拡張機能のポップアップでアクセスを承認します。
+
+</Steps>
+
+![Browser extension を選択したまま、ウォレット拡張機能を選んで Connect をクリック](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### MetaMask などの EVM ウォレットへの Numen の追加
+
+EVM ウォレット拡張機能を接続した後は、2 クリックで Numen ネットワークを追加するか、ウォレットの設定画面からネットワーク情報を手動で入力できます。
+
+<Steps>
+
+1. **Accounts** で、接続済み EVM ウォレットカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Add Numen to MetaMask**（接続中のウォレット名が表示されます）をクリックし、ポップアップでネットワークの追加を確認します。
+
+</Steps>
+
+![EVM ウォレットカードのメニューを開き Add Numen to MetaMask をクリック](../../../../assets/screenshots/evm-connect-wallet.png)
+
+EVM ウォレットの設定から手動でネットワークを追加する場合は、以下の値を入力してください。
+
+| 項目 | メインネット | テストネット |
+| --- | --- | --- |
+| ネットワーク名 | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| チェーン ID | `32026` | `320261` |
+| 通貨記号 | `NUMN` | `tNUMN` |
+| ブロックエクスプローラー | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### シードフレーズからのアカウントのインポート
+
+まず、**Accounts** でアカウント追加ダイアログを開きます。
+
+<Steps>
+
+1. **Accounts** で上部ツールバーの **Account** をクリックします。
+
+</Steps>
+
+![ツールバーの Account をクリック](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+次に、シードフレーズを貼り付け、ローカル暗号化パスワードを設定します。
+
+<Steps>
+
+1. **Source** で **From seed** を選択します。
+2. **Seed** にニーモニックまたはシークレットシードを貼り付けます（任意の `//path` の付加にも対応しています）。
+3. **Name** にアカウント名を入力します。
+4. **Password** と **Repeat password** にローカル暗号化パスワードを設定します。
+5. **Add** をクリックしてカードを **Accounts** に追加します。
+
+</Steps>
+
+![From seed を選択し、フレーズを貼り付け、パスワードを設定して Add をクリック](../../../../assets/screenshots/wallet-import-seed.png)
+
+## アカウントのバックアップと復元
+
+### ローカルアカウントの暗号化バックアップファイルのエクスポート
+
+拡張機能アカウントはここではバックアップできません。各拡張機能の内部でバックアップしてください。
+
+<Steps>
+
+1. **Accounts** で、ブラウザ保存（`LOCAL`）アカウントカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Create a backup file** をクリックし、アカウントパスワードを入力して `.json` ファイルをダウンロードし、ニーモニックとは別の場所に保管します。
+
+</Steps>
+
+![ローカルアカウントカードのメニューを開き Create a backup file をクリック](../../../../assets/screenshots/wallet-backup-open.png)
+
+### バックアップファイルからのアカウントの復元
+
+<Steps>
+
+1. **Accounts** でツールバーの **From JSON** をクリックし、このウォレットまたは polkadot-js からエクスポートした `.json` バックアップファイルを選択し、そのファイルのパスワードを入力して復元します。
+
+</Steps>
+
+![ツールバーの From JSON をクリックしてバックアップファイルを復元](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## ローカルメインアカウントからの子アカウントの派生
+
+まず、メインカードのメニューから派生ダイアログを開きます。
+
+<Steps>
+
+1. **Accounts** で、ローカルメインアカウントカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Derive an account** をクリックします。
+
+</Steps>
+
+![メインアカウントカードのメニューを開き Derive an account をクリック](../../../../assets/screenshots/wallet-derive-open.png)
+
+次に、派生パスとパスワードを入力します。
+
+<Steps>
+
+1. **Derivation path** に `//0` などの派生パスを入力します。
+2. **Name** に子アカウント名を入力します。
+3. メインアカウントのパスワード（**Password for**）を入力し、続いて子アカウントのパスワードを 2 回（**New account password** と **Repeat**）入力します。
+4. **Derive** をクリックします。
+
+</Steps>
+
+![Derivation path、Name、パスワードを入力して Derive をクリック](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">派生パスは必ず控えておいてください。後から子アカウントを復元する際に必要になります。</Aside>

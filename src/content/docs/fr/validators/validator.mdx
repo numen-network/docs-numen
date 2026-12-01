@@ -1,0 +1,533 @@
+---
+title: Gestion des validateurs
+description: Déployez un nœud validateur, enregistrez vos clés de session, verrouillez votre staking et participez aux votes de finalité GRANDPA sur Numen.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Avant de commencer
+
+| Élément | Prérequis |
+| --- | --- |
+| Serveur | 2 cœurs CPU, 4 Go de RAM, 10 Go de SSD, connexion publique stable, port TCP 30333 ouvert et port UDP 123 ouvert en entrée et en sortie pour NTP |
+| Emplacement | Un centre de données, jamais une connexion domestique ni un petit site périphérique. Privilégiez un grand nœud d'interconnexion (Francfort, Amsterdam, Londres, Ashburn, New York, Los Angeles, Tokyo, Singapour, Hong Kong). Choisissez un hébergeur cloud et un continent comptant moins de validateurs actifs |
+| Compte | Un compte Numen doté d'une [identité sur la chaîne vérifiée](/fr/wallet/on-chain-identity/) ayant reçu le jugement `Reasonable` ou `KnownGood` |
+| Invitation | Les sièges de validateur sont attribués sur invitation. Avant de commencer, contactez `@numen_motoz` sur [Telegram](https://t.me/numen_motoz) ou [Discord](https://discord.gg/ajPKdvrvJK) en indiquant l'emplacement prévu de votre serveur et l'adresse de votre compte validateur |
+
+## Séparer strictement vos deux types de clés
+
+- **Clé de compte (hors ligne).** Détient les fonds, verrouille le staking et signe les rares transactions d'administration (identité, clés de session, entrée et sortie de l'ensemble). Conservez-la sur votre ordinateur personnel ou dans votre portefeuille, et ne la placez **jamais** sur le serveur validateur.
+- **Clés de session (sur le serveur).** Clés de travail locales `grandpa` et `im_online` générées sur le serveur pour signer en continu les votes de finalité et les battements de cœur. N'envoyez aucun jeton dessus. Traitez-les comme des clés jetables qui n'ont besoin d'aucune sauvegarde. Utilisez une seule paire par machine et ne réutilisez jamais les mêmes clés sur plusieurs serveurs, sous peine de double signature.
+
+## Installer et synchroniser le nœud validateur
+
+Téléchargez l'archive officielle correspondant à votre plateforme depuis la page [Faire tourner un nœud](/fr/node/run-a-node/). Ouvrez le port TCP 30333 vers Internet sur votre pare-feu et laissez le serveur JSON-RPC attaché uniquement à `127.0.0.1` afin d'empêcher tout appel externe aux méthodes de génération de clés.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Placez `numen` et `mainnet-raw.json` dans `/numen` sur votre serveur, puis configurez et démarrez le service `systemd` ci-dessous. Remplacez `<chemin>` par le chemin absolu du dossier de données, par exemple `/numen/data`.
+
+<Steps>
+
+1. **Générez une clé réseau persistante lors de la première installation.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <chemin>
+   ```
+
+2. **Créez `/etc/systemd/system/numen.service` avec l'option `--validator` activée.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <chemin> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Démarrez le service et suivez son journal.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Placez le binaire `numen` extrait et sorti de quarantaine ainsi que `mainnet-raw.json` dans `/usr/local/numen`, puis configurez et chargez le démon `launchd` ci-dessous. Remplacez `<chemin>` par le chemin absolu du dossier de données, par exemple `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Générez une clé réseau persistante lors de la première installation.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <chemin>
+   ```
+
+2. **Créez `/Library/LaunchDaemons/org.numen.node.plist` avec l'option `--validator` activée.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><chemin></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Définissez les permissions, chargez le démon et suivez son journal.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Ouvrez PowerShell en tant qu'administrateur, placez `numen.exe` et `mainnet-raw.json` dans `C:\numen`, puis installez [NSSM](https://nssm.cc/) avec `winget`. Ouvrez une nouvelle fenêtre PowerShell administrateur pour que `nssm` soit dans le `PATH`, puis enregistrez et démarrez le service ci-dessous. Remplacez `<chemin>` par le chemin absolu du dossier de données, par exemple `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Générez une clé réseau persistante lors de la première installation.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <chemin>
+   ```
+
+2. **Enregistrez le service `numen` avec l'option `--validator` activée.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <chemin> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Démarrez le service et suivez son journal.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Avant d'enregistrer vos clés sur la chaîne, vérifiez ces trois lignes dans le journal de votre nœud.
+
+<Steps>
+
+1. Vérifiez que `Role` affiche `AUTHORITY` (ce qui confirme que `--validator` est actif).
+2. Vérifiez que `Running JSON-RPC server` écoute uniquement sur `127.0.0.1:9944` et `[::1]:9944`.
+3. Attendez que `Syncing` rattrape le réseau et affiche `Idle` à la dernière hauteur de bloc.
+
+</Steps>
+
+![Vérifier le rôle AUTHORITY, le RPC sur localhost et l'état synchronisé Idle dans le journal du validateur](../../../../assets/screenshots/validator-node-logs.png)
+
+## Six conditions vérifiées par la chaîne
+
+L'entrée dans l'ensemble des validateurs vérifie simultanément six conditions.
+
+1. Votre compte ne figure ni dans l'ensemble des validateurs actifs ni dans la file d'attente
+2. Le total des validateurs actifs et en file d'attente est inférieur à 1 000
+3. Des clés de session sont enregistrées sur la chaîne sous votre compte
+4. Votre identité sur la chaîne dispose d'un jugement `Reasonable` ou `KnownGood` accompagné d'un identifiant de réseau social
+5. Tout délai de refroidissement d'un jour lié à une expulsion précédente est écoulé
+6. Votre solde disponible couvre le montant de staking requis (les comptes exemptés n'ont pas besoin de staking)
+
+## Enregistrer les clés de session et rejoindre l'ensemble des validateurs
+
+Choisissez **Wallet** ou **Node.js** ci-dessous et suivez les étapes dans l'ordre.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Commencez par ouvrir **Seat and session keys** depuis la carte de votre compte validateur dans **Accounts**.
+
+<Steps>
+
+1. Dans l'onglet **Accounts** du portefeuille, cliquez sur le bouton de menu `⋮` en haut à droite de la carte de votre compte validateur.
+2. Cliquez sur **Seat and session keys** sous **Validator**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte validateur et sélectionner Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Passez ensuite sur l'onglet **Session keys**, générez les clés sur votre serveur et enregistrez-les sur la chaîne.
+
+<Steps>
+
+1. Cliquez sur l'onglet **Session keys** en haut à droite de la boîte de dialogue.
+2. Générez les clés de session sur votre serveur validateur selon son système d'exploitation. Un exemple de sortie figure ci-dessous.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Copiez la commande `curl` préremplie sous **Run on the validator node** et exécutez-la via SSH sur votre serveur validateur.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Copiez la commande `curl` préremplie sous **Run on the validator node** et exécutez-la dans le Terminal sur votre serveur validateur.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Copiez la clé publique `0x…` préremplie sous **Run on the validator node**, insérez-la dans la commande ci-dessous et exécutez-la dans PowerShell sur votre serveur validateur.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<clé publique de la fenêtre>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Générer les clés de session sur le serveur validateur et copier keys et proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Collez la chaîne hexadécimale `"keys"` renvoyée par le serveur dans le champ **Keys**.
+4. Collez la chaîne hexadécimale `"proof"` renvoyée par le serveur dans le champ **Proof**.
+5. Vérifiez que les deux clés publiques décodées (`grandpa` et `im_online`) correspondent sous **Pasted**.
+6. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent directement dans l'extension et n'affichent pas ce champ).
+7. Cliquez sur **Sign and send** et attendez que la transaction soit incluse sur la chaîne.
+
+</Steps>
+
+![Passer à Session keys, générer les clés sur le serveur, coller Keys et Proof, saisir le mot de passe et cliquer sur Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Enfin, rouvrez **Seat**, vérifiez les six conditions et verrouillez votre staking.
+
+<Steps>
+
+1. Cliquez de nouveau sur le menu `⋮` de votre carte validateur et sélectionnez **Seat and session keys** (la fenêtre s'ouvre par défaut sur **Seat**). Vérifiez que les six lignes de contrôle (`membership`, `seats`, `session keys`, `identity`, `cooldown`, `balance`) sont validées sans aucune erreur en rouge.
+2. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent directement dans l'extension et n'affichent pas ce champ).
+3. Cliquez sur **Join the set** et attendez que la transaction soit incluse sur la chaîne.
+4. Patientez 2 sessions, puis rouvrez **Seat and session keys**. Vérifiez que le bouton affiche désormais **Leave the set** avec un battement de cœur récent, confirmant que votre siège vote activement.
+
+</Steps>
+
+![Vérifier les six conditions dans Seat, saisir le mot de passe et cliquer sur Join the set](../../../../assets/screenshots/validator-seat.png)
+
+![Rouvrir Seat and session keys après 2 sessions pour confirmer le bouton Leave the set et la réception du battement de cœur](../../../../assets/screenshots/validator-seat-active.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Commencez par récupérer la clé publique hexadécimale de votre compte et générez les clés de session sur votre serveur validateur.
+
+<Steps>
+
+1. Exécutez `key inspect` sur votre machine locale et copiez la valeur `0x…` de la ligne `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <adresse>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <adresse>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <adresse>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Exécuter numen key inspect et copier la valeur hexadécimale de la clé publique](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Insérez cette clé publique `0x…` dans le tableau `params` de `author_rotateKeysWithOwner` et appelez `http://localhost:9944` sur votre serveur validateur.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<clé publique du compte>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<clé publique du compte>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<clé publique du compte>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Générer les clés de session sur le serveur validateur et copier keys et proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Copiez les chaînes hexadécimales `"keys"` et `"proof"` de la réponse JSON pour le script ci-dessous.
+
+</Steps>
+
+Ensuite, exécutez un script [Polkadot-API](/fr/developers/polkadot-api/) sur **votre propre ordinateur** (jamais sur le serveur validateur) pour enregistrer les clés, verrouiller le staking et attendre que votre siège commence à voter.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Enregistrez ce script sous le nom `join.js`, renseignez `MNEMONIC`, `KEYS` et `PROOF`, puis lancez `node join.js`.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+const KEYS = "0x…"
+const PROOF = "0x…"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+const address = ss58Address(keypair.publicKey, 14240)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+console.log("signing as", address)
+
+const registered = await api.tx.Session.set_keys({
+  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
+  proof: fromHex(PROOF),
+}).createAndSubmit(signer)
+if (!registered.ok) throw registered.dispatchError
+
+const locked = await api.tx.Validator.lock().createAndSubmit(signer)
+if (!locked.ok) throw locked.dispatchError
+
+console.log("stake locked, waiting for the handover, 2 sessions")
+
+while (!(await api.query.Session.Validators.getValue()).includes(address)) {
+  await new Promise((wake) => setTimeout(wake, 30_000))
+}
+
+console.log("voting as", address)
+client.destroy()
+```
+
+<Aside type="caution">Supprimez `join.js` dès que le terminal affiche `voting as`. Une phrase mnémonique en clair sur le disque donne le contrôle total du compte à quiconque lit ce fichier.</Aside>
+
+</TabItem>
+
+</Tabs>
+
+## Délai de prise d'effet, pénalités et migration de serveur
+
+- **Début des votes.** Vous pouvez observer l'événement `validator.ValidatorLocked` sur l'[explorateur](https://explorer.numen-network.org) juste après le verrouillage. Votre compte intègre l'ensemble à la frontière de session suivante et commence à voter une session plus tard.
+- **Pénalités d'inactivité et de double signature.** Numen ne confisque jamais le capital mis en staking. L'absence de battement de cœur sur une session ou une double signature lors d'un tour GRANDPA expulse le siège de l'ensemble avec un délai de refroidissement d'un jour. Votre staking reste verrouillé sur votre propre compte jusqu'à la fin de sa période de blocage de 180 jours.
+- **Migration de serveur et rotation des clés.** Installez et synchronisez un nœud validateur sur la nouvelle machine, générez-y une nouvelle paire de clés de session et enregistrez-la sur la chaîne. Gardez l'ancienne machine en ligne pendant les 2 sessions de transition pour assurer un passage de relais sans coupure. Votre nouveau nœud doit être synchronisé et en ligne avant la bascule, sinon l'absence de battement de cœur dès la première session entraînera l'expulsion du siège.
+
+## Quitter l'ensemble des validateurs
+
+La sortie volontaire interrompt le renouvellement quotidien du verrouillage et retire votre siège à la deuxième frontière de session. Gardez votre nœud en ligne jusque-là. Le staking existant reste bloqué jusqu'à son bloc d'expiration à 180 jours puis se libère automatiquement, sans déblocage anticipé ni délai de refroidissement.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Commencez par ouvrir **Seat and session keys** depuis la carte de votre compte validateur dans **Accounts**.
+
+<Steps>
+
+1. Dans **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte de votre compte validateur.
+2. Cliquez sur **Seat and session keys** sous **Validator**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte validateur et cliquer sur Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Ensuite, soumettez votre demande de sortie et attendez 2 sessions avant d'éteindre le nœud.
+
+<Steps>
+
+1. Restez sur l'onglet **Seat** et notez la hauteur de bloc `leaving takes effect` affichée sur la carte (les comptes non exemptés affichent également la hauteur de bloc `unlocks`).
+2. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent directement dans l'extension et n'affichent pas ce champ).
+3. Cliquez sur **Leave the set** et attendez que la transaction soit incluse sur la chaîne.
+4. Gardez votre nœud en ligne pendant 2 sessions complètes jusqu'à ce que la hauteur de la chaîne dépasse le bloc `leaving takes effect` noté à l'étape `1`. Rouvrez **Seat and session keys** et vérifiez que `membership` indique `not in the set` et que le bouton affiche **Join the set** avant d'arrêter le nœud.
+
+</Steps>
+
+![Vérifier la hauteur leaving takes effect, saisir le mot de passe et cliquer sur Leave the set](../../../../assets/screenshots/validator-leave.png)
+
+![Rouvrir Seat and session keys après avoir dépassé la hauteur leaving takes effect pour confirmer que membership indique not in the set](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Enregistrez ce script sous le nom `exit.js` dans le dossier `numen-validator` et exécutez `node exit.js`. Éteignez le nœud une fois la transition de 2 sessions terminée et supprimez aussitôt `exit.js`.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
+if (!done.ok) throw done.dispatchError
+
+console.log("leaving the set, seat stops voting within 2 sessions")
+client.destroy()
+```
+
+</TabItem>
+
+</Tabs>
+
+Une fois votre siège sorti de l'ensemble, arrêtez et supprimez le service d'arrière-plan sur votre serveur validateur.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

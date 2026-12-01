@@ -1,0 +1,50 @@
+---
+title: Köprü
+description: Web cüzdanında Hyperlane üzerinden NUMN varlıklarını Numen ile Base arasında iki yönlü köprüleyin.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">Token köprüleme henüz desteklenmemektedir.</Aside>
+
+Cüzdan üst bilgisindeki **Bridge** sekmesi, Hyperlane üzerinden Numen ile Base arasında (veya test ağı cüzdanında Numen Testnet ile Base Sepolia arasında) iki yönlü NUMN aktarımı sağlar. Dışarı köprüleme işlemi Numen üzerinde yerel NUMN kilitler ve Base üzerinde 18 ondalıklı ERC-20 NUMN basar. Geri köprüleme işlemi ise Base üzerindeki tokenı yakar ve Numen üzerinde yerel NUMN kilidini açar.
+
+## Başlamadan önce
+
+- Tarayıcınızda bir EVM cüzdan uzantısının (MetaMask, Rabby veya SubWallet gibi) kilidini açın. Her köprü işlemi bir EVM cüzdanıyla imzalanır.
+- NUMN bakiyeniz hala bir Numen `nu…` hesabında duruyorsa önce bunu [EVM cüzdanınızın `0x` adresine gönderin](/tr/wallet/transfer/#tek-bir-adrese-numn-gönderme).
+- Base ağına köprüleme yaparken köprü ücreti ve Numen gas ücreti için gönderici `0x` adresinizde fazladan NUMN bulundurun. Numen ağına geri köprüleme yaparken ise Base gas ücreti ve köprü ücreti için aynı `0x` adresinde az miktarda Base ETH bulundurun.
+
+## Numen ağından Base ağına köprüleme
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Bridge** sekmesine tıklayın ve **From** alanını **Numen**, **To** alanını **Base** olarak bırakın (cüzdanınız henüz bağlı değilse **Signer** alanından EVM cüzdanınızı seçip **Connect** düğmesine tıklayın).
+2. **Recipient on Base** alanına kontrolünüz altındaki kişisel bir Base `0x` adresi girin (gönderici `0x` adresinizi otomatik doldurmak için sağdaki **Self** düğmesine tıklayın).
+3. **Amount** alanına transfer tutarını girin (**MAX** köprü ücreti ve tahmini gas düşüldükten sonra gönderilebilecek azami tutarı doldurur) ve aşağıdaki **You receive**, **Bridge fee** ile **Total debited** satırlarını kontrol edin.
+4. **Bridge to Base** düğmesine tıklayın (cüzdanınız henüz Numen ağında değilse ağ değiştirmek için önce **Use Numen** düğmesine tıklayın) ve EVM cüzdanınızın açılır penceresinde imzayı onaylayın.
+
+</Steps>
+
+![Üst bilgideki Bridge sekmesine tıklayın, Recipient on Base ve Amount alanlarını doldurun ve Bridge to Base düğmesine tıklayın](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">**Recipient on Base** alanına asla bir borsa yatırma adresi veya bir Numen `nu…` hesabından türetilmiş `0x` adresi girmeyin. Yerel Numen anahtarları Base üzerinde imza atamaz, bu nedenle cüzdan fonların kilitlenmesini önlemek için türetilmiş adresleri engeller.</Aside>
+
+Numen bloğu GRANDPA kesinliğine ulaştığında (yaklaşık 1 dakika) Hyperlane aktarıcısı Base üzerinde otomatik olarak ERC-20 NUMN basar.
+
+Base ağını tek tıklamayla cüzdanınıza eklemek için sağdaki **Route** kartı içinde bulunan **Add Base** düğmesine, token bakiyenizi görüntülemek için de **Import Base NUMN** düğmesine tıklayın.
+
+## Base ağından Numen ağına geri köprüleme
+
+<Steps>
+
+1. Üst gezinme çubuğundaki **Bridge** sekmesine tıklayın, ardından **From** alanı **Base** ve **To** alanı **Numen** olacak şekilde iki alan arasındaki yön değiştirme düğmesine (`⇄`) tıklayın.
+2. **Recipient on Numen** alanına alıcı Numen `0x` adresinizi girin (kendi EVM adresiniz için **Self** düğmesine tıklayın veya etkinleştirilmiş bir Numen hesabının `0x` adresini yapıştırın, asla `nu…` dizgesi veya borsa yatırma adresi girmeyin).
+3. **Amount** alanına geri köprülemek istediğiniz tutarı girin.
+4. EVM cüzdanınız henüz Base ağında değilse ağ değiştirmek için alttaki **Use Base** düğmesine tıklayın, ardından **Bridge to Numen** düğmesine tıklayıp cüzdanınızın açılır penceresinde imzayı onaylayın. Base işlemi kesinleştiğinde ilgili `0x` adresi altındaki yerel NUMN kilidi açılır.
+
+</Steps>
+
+![Base ile Numen yönüne geçmek için yön değiştirme düğmesine tıklayın, Recipient on Numen ve Amount alanlarını doldurun ve göndermek için ağı değiştirin](../../../../assets/screenshots/wallet-bridge-reverse.png)

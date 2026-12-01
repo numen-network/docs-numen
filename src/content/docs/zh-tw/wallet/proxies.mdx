@@ -1,0 +1,71 @@
+---
+title: 代理
+description: 授予和使用鏈上代理。
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+鏈上代理（Proxy）讓冷錢包把限定範圍的操作權交給日常熱金鑰代簽（每個主帳戶最多登記 32 個代理）。
+
+## 主帳戶授予鏈上代理權限
+
+第一步，在主帳戶卡片選單打開 **Add proxy**。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊主帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Delegate** 分組下點擊 **Add proxy**。
+
+</Steps>
+
+![打開主帳戶卡片選單並點擊 Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+第二步，指定受託熱帳戶地址與授權範圍。
+
+<Steps>
+
+1. 在 **Proxy account** 選擇或貼上受託熱帳戶的 Numen 地址。
+2. 在 **Allowed to do** 選擇允許該代理執行的權限範圍。
+3. 在 **Account password** 輸入主帳戶密碼。
+4. 點擊 **Sign and send**（在主帳戶鎖定可退押金，首個代理 5.37 NUMN，每增一個加 0.37 NUMN。日後撤銷代理時打開主帳戶卡片 `⋮` 選單選 **Remove proxy** 即可退回押金）。
+
+</Steps>
+
+![選擇代理地址與權限範圍、輸入主帳戶密碼並點擊 Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## 受託人新增並使用被代理卡片
+
+主帳戶在鏈上完成代理授權後，持有熱金鑰的受託人在自己的錢包裡按本章新增被代理卡片。
+
+第一步，點擊工具列的 **Proxied**。
+
+<Steps>
+
+1. 在持有受託熱金鑰的錢包 **Accounts** 頁，點擊上方工具列的 **Proxied** 按鈕。
+
+</Steps>
+
+![點擊工具列的 Proxied 按鈕](../../../../assets/screenshots/wallet-proxied-open.png)
+
+第二步，綁定主帳戶地址與本機熱金鑰。
+
+<Steps>
+
+1. 在 **Name** 填寫卡片備註名。
+2. 在 **Acting for** 貼上主帳戶的 `nu…` 地址。
+3. 在 **Acting through** 選擇當前錢包裡持有的那把受託熱金鑰。
+4. 點擊 **Add**。此後在該卡片上點任何操作都會由熱金鑰簽名、以主帳戶身份上鏈執行（超出授權範圍的操作會被鏈拒絕）。
+
+</Steps>
+
+![填寫名稱、主帳戶地址與代簽熱金鑰並點擊 Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## 代理權限範圍對照
+
+| 權限範圍 | 允許代簽的操作 |
+| --- | --- |
+| **Any, the whole account** | 全部呼叫，包含轉帳與智慧合約呼叫 |
+| **Everything but moving funds** | 鏈上身份、驗證者席位、治理及解鎖到期線性鎖倉（禁止轉帳、合約呼叫與發放新鎖倉） |
+| **Governance only** | 投票、委託票權、公投、國庫支出與賞金操作 |

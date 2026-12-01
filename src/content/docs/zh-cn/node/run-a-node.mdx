@@ -1,0 +1,731 @@
+---
+title: 运行节点
+description: 使用预编译二进制同步 Numen 链、配对启动 eth-rpc 并配置后台守护服务。
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+运行 Numen 普通节点无需私钥、无需质押也无需注册，启动即可同步区块、提供本机 RPC 并向全网转发区块。
+
+## 硬件与网络要求
+
+| 档位 | CPU | 内存 | 磁盘 |
+| --- | --- | --- | --- |
+| 最低配置 | 1 核 | 1 GB | 5 GB |
+| 推荐配置 | 4 核 | 4 GB | 20 GB |
+
+在防火墙放行 TCP 30333 供对等节点连接，同时双向放行 UDP 123 保证 NTP 自动校时畅通。链上运行时拒绝时间戳偏差超过 2 秒的区块，系统时钟失准会让节点掉到孤立分叉上。
+
+## 下载发布包
+
+从 [GitHub Releases](https://github.com/numen-network/numen/releases) 下载对应平台的压缩包（提供 Linux `x86_64`、macOS `arm64` 与 Windows `x86_64`，其他平台见[从源码构建](/zh-cn/node/build-from-source/)）。每个压缩包内已包含节点程序、`eth-rpc` 和 `mainnet-raw.json`。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+解压后清除浏览器下载附加的隔离属性，避免 Gatekeeper 拦截未签名二进制。
+
+</TabItem>
+<TabItem label="Windows">
+
+先安装 [Microsoft Visual C++ 运行库 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)，再解压压缩包。
+
+</TabItem>
+</Tabs>
+
+## 运行
+
+启动后 RPC 默认监听本机 `ws://127.0.0.1:9944`，可通过 `--base-path <目录>` 自定义链数据存放目录。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+按默认参数启动主网同步，链数据默认存放在 `~/.local/share/numen/`。
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+如果要跑[区块浏览器](https://github.com/numen-network/explorer)或查询完整历史 EVM 状态，加上 `--state-pruning archive` 以归档模式启动。
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+接入测试网时把 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) 下载到当前目录，传给 `--chain`。
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+按默认参数启动主网同步，链数据默认存放在 `~/Library/Application Support/numen/`。
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+如果要跑[区块浏览器](https://github.com/numen-network/explorer)或查询完整历史 EVM 状态，加上 `--state-pruning archive` 以归档模式启动。
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+接入测试网时把 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) 下载到当前目录，传给 `--chain`。
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+按默认参数启动主网同步，链数据默认存放在 `%LOCALAPPDATA%\numen.exe\data\`。
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+如果要跑[区块浏览器](https://github.com/numen-network/explorer)或查询完整历史 EVM 状态，加上 `--state-pruning archive` 以归档模式启动。
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+接入测试网时把 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) 下载到当前目录，传给 `--chain`。
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## 提供 Ethereum JSON-RPC
+
+把同一发布包里的 `eth-rpc` 与节点配对启动，即可对外提供 `eth_*`、`net_*` 和 `web3_*` 接口。先在第一个终端窗口带 `--state-pruning archive` 和 `--eth-rpc` 启动节点，再打开第二个终端窗口把 `eth-rpc` 指向节点的 WebSocket 端口。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+以太坊工具连 `http://127.0.0.1:9944` 可查全量历史区块，连 `http://127.0.0.1:8545` 则直连本机 `eth-rpc`。每次版本升级请同时替换同一发布包内的节点程序和 `eth-rpc`。
+
+## 配置后台服务
+
+将节点和 `eth-rpc` 注册为系统后台服务，实现开机自启与异常退出后自动拉起。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+将 `numen`、`eth-rpc` 与 `mainnet-raw.json` 放入 `/numen`，创建 `/etc/systemd/system/numen.service`（不需要以太坊 RPC 时去掉 `--state-pruning archive` 与 `--eth-rpc` 两行）。
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+同时需要以太坊 RPC 时，再创建 `/etc/systemd/system/numen-eth-rpc.service`。
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+启用服务并查看实时日志。
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+将 `numen`、`eth-rpc` 与 `mainnet-raw.json` 放入 `/usr/local/numen`。
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+创建 `/Library/LaunchDaemons/org.numen.node.plist`（不需要以太坊 RPC 时去掉 `--state-pruning`、`archive`、`--eth-rpc` 与 `http://127.0.0.1:8545` 四行）。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+同时需要以太坊 RPC 时，再创建 `/Library/LaunchDaemons/org.numen.eth-rpc.plist`。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+设置配置文件权限，加载守护服务并查看实时日志。
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+以管理员身份打开 PowerShell，将 `numen.exe`、`eth-rpc.exe` 与 `mainnet-raw.json` 放入 `C:\numen`，并用 `winget` 安装 [NSSM](https://nssm.cc/) 服务托管工具。
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+重新以管理员身份打开一个 PowerShell 窗口使 `nssm` 进入 `PATH`，注册 `numen` 服务（不需要以太坊 RPC 时去掉 `--state-pruning archive` 与 `--eth-rpc` 两行）。
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+同时需要以太坊 RPC 时，继续注册 `numen-eth-rpc` 服务。
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+启动服务并查看节点实时日志（查看 `eth-rpc` 日志可将路径换为 `C:\numen\eth-rpc.log`）。
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+对照日志依次核验以下四步。
+
+<Steps>
+
+1. 确认 `numen` 已在本机 `127.0.0.1:9944` 启动 JSON-RPC 服务。
+2. 观察 `Syncing` 行中的 `best` 高度不断追向全网 `target` 高度。
+3. 等日志转为打印最新区块高度的 `Idle` 行，代表节点已完成同步。
+4. 启用了 `eth-rpc` 时，确认 `eth-rpc` 已在本机 `127.0.0.1:8545` 正常监听。
+
+</Steps>
+
+![对照日志核验 9944 端口、Syncing 同步进度、Idle 追平状态与 eth-rpc 8545 端口](../../../../assets/screenshots/node-sync-logs.png)
+
+## 升级节点版本
+
+停掉服务，换入新发布包里的二进制并重新启动即可，原有区块数据库直接沿用。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## 安全对外开放公共 RPC
+
+默认本机 RPC 端口包含管理接口，绝不能直接裸露到公网。对外提供公共 RPC 时必须加上 `--rpc-external --rpc-methods safe --rpc-cors all` 只放行安全方法集，配合 `--rpc-rate-limit <每分钟次数>` 与 `--rpc-max-connections <连接数>` 限流，并在前端套一层 Caddy 或 Nginx 提供 `wss://` 证书。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## 命令行参数
+
+节点的全部启动参数与子命令按职责分为以下 11 组。存在联动依赖或互斥约束的参数已在对应小节开头列出标准组合。
+
+### 链规格、角色与数据目录
+
+连接真实主网或测试网必须给 `--chain` 传入链规格 JSON 文件路径（`mainnet-raw.json` 或 `testnet-raw.json`）。内置标识 `mainnet` 与 `testnet` 会按当前程序重新拼出创世块，启动后会落到没有对等节点的独立私链上。
+
+`--dev` 是本地单机开发组合开关，一次展开 `--chain dev`、`--alice`（即 `--name Alice --validator` 并向 keystore 注入 Alice 会话密钥）、`--rpc-cors all`、`--tmp`（显式传了 `--base-path` 时保留指定目录）、`--no-mdns`、`--discover-local` 与 `--allow-private-ip`。
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--chain <SPEC>` | 必填（`--dev` 除外） | 链规格 JSON 文件路径，或内置开发预设 `dev`、`local`、`integration`（连接真网必须传 `mainnet-raw.json` 或 `testnet-raw.json`，不要传内置的 `mainnet` 或 `testnet`） |
+| `--dev` | 关闭 | 启动本地单节点开发链组合模式 |
+| `-d, --base-path <PATH>` | 平台默认目录 | 自定义链数据库、网络密钥与 keystore 的存放根目录 |
+| `--tmp` | 关闭（`--dev` 未传 `--base-path` 时自动开启） | 使用随机临时目录运行，进程退出后自动清空数据库、网络密钥与 keystore |
+| `--name <NAME>` | 随机生成 | 节点在 P2P 网络与遥测中显示的名称，最长 64 个字符 |
+| `--validator` | 关闭 | 以 `AUTHORITY` 验证者角色启动，参与 GRANDPA 终局投票，默认 P2P 监听切为纯 TCP 并按默认策略启用链下工作线程 |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | 关闭 | 本地开发测试快捷参数，等价于 `--name <角色名> --validator` 并将对应内置测试账户的会话密钥写入 keystore |
+| `-h, --help` | 无 | 打印简版帮助（`-h`）或完整帮助（`--help`）并退出 |
+| `-V, --version` | 无 | 打印节点版本号并退出 |
+
+### 命令行创建钱包与密钥管理
+
+`numen key` 子命令无需启动节点即可离线创建钱包账户、反查地址、向节点 keystore 写入会话密钥或管理 P2P 网络身份密钥。节点已内置默认地址前缀 `14240`，直接执行 `generate` 即可得到 `nu…` 收款地址，适合在无桌面服务器上先创建挖矿收款账户传给 `--miner`，后续需要发交易时再按[创建账户](/zh-cn/wallet/create-an-account/)把助记词导入网页钱包。
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` 与 `key inspect` 只把助记词和私钥打印到终端，不会写入磁盘（传入 `--keystore-path` 也不会落盘），关闭终端前必须离线抄写备份。这两条命令的 `--password` 是拼入助记词派生的附加口令（等价于 `助记词///密码`），会直接改变派生出的 `nu…` 地址；若创建时带了密码，后续在网页钱包 **From seed** 导入时必须在 12 个单词末尾紧贴补上 `///密码`，只填 12 个单词会进入另一个空地址。</Aside>
+
+| 子命令 | 用途 |
+| --- | --- |
+| `key generate` | 离线随机创建钱包账户，打印助记词、十六进制私钥种子、公钥与 `nu…` 地址 |
+| `key inspect [URI]` | 从助记词（可附带 `//硬派生`、`/软派生`、`///口令`）、十六进制种子、`nu…` 地址、公钥或密钥文件反查公钥与 `nu…` 地址；省略 `[URI]` 时交互提示输入 |
+| `key insert` | 将指定密钥按会话密钥类型写入节点磁盘 keystore 目录（唯一会写 keystore 的子命令） |
+| `key generate-node-key` | 生成节点 P2P 通信密钥（`ed25519`），决定网络 `PeerId`，不持币也不是钱包账户 |
+| `key inspect-node-key` | 读取节点 P2P 通信密钥并打印对应的 `PeerId` |
+
+下表列出 `numen key` 各子命令的参数。其中 `key insert` 还会接收 `--chain`、`--dev`、`--base-path` 与日志追踪参数来定位目标链目录。
+
+| 参数 | 适用子命令 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | 助记词单词个数，支持 12、15、18、21 或 24 |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | 签名算法（`insert` 必填），可选 `sr25519`、`ed25519` 或 `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | 输出格式，可选 `text` 或 `json` |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | 覆盖输出的 SS58 地址前缀格式（在 `inspect-node-key` 中已弃用无效果） |
+| `--public` | `inspect` | 关闭 | 声明传入的 `[URI]` 是 `0x…` 十六进制公钥而非助记词或私钥 |
+| `--expect-public <KEY>` | `inspect` | 关闭 | 校验不含派生路径的基础助记词是否匹配给定公钥或地址，不匹配则报错退出（与 `--public` 互斥） |
+| `--key-type <TYPE>` | `insert` | 必填 | 写入 keystore 的四字符密钥类型标识，如 GRANDPA 填 `gran`、在线心跳填 `imon` |
+| `--suri <SURI>` | `insert` | 交互输入 | 待写入的助记词、私钥种子或存有密钥的文件路径 |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | 无 | 通过命令行直传、读取文件或终端交互输入助记词派生口令（会改变派生出的密钥与地址） |
+| `--keystore-path <PATH>` | `insert` | 链目录 keystore | 指定 `insert` 写入的自定义 keystore 目录（默认 `<链目录>/keystore`，在 `generate` 与 `inspect` 中不生效） |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | 标准流 | 读写节点网络密钥的文件路径；未传该参数及目录参数时，生成命令将密钥写入 stdout、`PeerId` 写入 stderr，读取命令从 stdin 读入 |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | 关闭 | 按 32 字节原始二进制格式读写节点网络密钥（默认十六进制文本） |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | 关闭 | 配合 `--chain <SPEC>` 将节点网络密钥写入指定目录或平台默认目录的 `network` 子目录，已存在同名密钥时拒绝覆盖 |
+
+### 挖矿参数组合
+
+`--miner` 与 `--node-miner` 共同控制区块模板组装、外置挖矿接口与进程内扫描线程。单独传入 `--node-miner` 而不传 `--miner` 会在启动时直接报错退出。
+
+| 模式 | 参数组合 | 节点行为 |
+| --- | --- | --- |
+| 普通同步节点 | 不传两者 | 仅同步与转发区块，不组装挖矿任务，不开放 `mining_*` 接口 |
+| 外置矿机或矿池接入 | `--miner <SS58>` | 将出块奖励绑定到该 `nu…` 地址，开放 `mining_getTask`、`mining_subscribeTask` 与 `mining_submitSeal` 供 `numen-miner` 连接，节点自身运行 `0` 个扫描线程 |
+| 内置满核挖矿 | `--miner <SS58> --node-miner` | 按全部可用逻辑核心数启动进程内扫描线程（传 `--node-miner 0` 效果相同），同时继续开放外置 `mining_*` 接口 |
+| 内置限核挖矿 | `--miner <SS58> --node-miner <N>` | 启动 `<N>` 个进程内扫描线程，同时继续开放外置 `mining_*` 接口 |
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--miner <SS58>` | 关闭 | 指定出块奖励接收地址（`nu…` SS58 格式）并启用外置挖矿 JSON-RPC |
+| `--node-miner [<THREADS>]` | 关闭 | 依赖 `--miner`，开启节点进程内 PoScan 扫描循环；省略数值或传 `0` 使用全部核心，传正整数限制扫描线程数 |
+
+### 以太坊 RPC 转发组合
+
+`--eth-rpc` 让节点在自身 JSON-RPC 端口（默认 `9944`）挂载 `eth_*`、`net_*`、`web3_*` 与 `eth_subscribe` 接口。搭配归档参数后，同一端口还可查询早期历史区块。
+
+| 模式 | 参数组合 | 可查询范围 |
+| --- | --- | --- |
+| 近期与新运行时转发 | `--eth-rpc http://127.0.0.1:8545` | 全部以太坊请求转发给配对的 `eth-rpc` 处理，无法查询 `pallet-revive` 切换前的早期 Frontier 区块 |
+| 创世至今全量历史归档 | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | 节点自动建立内置 Frontier 历史索引并回答早期区块查询，近期区块与实时订阅交由 `eth-rpc` 处理，在 `9944` 端口提供完整全链历史；调大 `--runtime-cache-size` 可减少跨多个历史运行时版本查询时的缓存驱逐 |
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | 关闭 | 配对 `eth-rpc` 服务的地址，支持 `http://`、`https://`、`ws://`、`wss://` |
+
+### 状态裁剪、数据库与同步组合
+
+状态裁剪模式在首次建库时固化进数据库，后续重启不能在裁剪模式与归档模式之间直接切换（仅保留区块数可调，调大数字不会恢复已被删掉的历史状态）。更换裁剪模式前需先执行 `purge-chain` 清库重跑。
+
+| 场景 | 参数组合 | 同步与磁盘表现 |
+| --- | --- | --- |
+| 默认轻量全节点 | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | 逐块下载校验，只留最近 256 个已终局块的状态与主链区块体，磁盘占用最小 |
+| 快速同步全节点 | `--state-pruning 256`<br />`--sync fast` | 跳过历史区块执行，直接下载最新状态并校验状态证明，适合新节点快速追平链头 |
+| 全量归档节点 | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | 保留从创世块起的全部状态与区块体，供区块浏览器、完整历史 EVM 查询及历史区块三维模型导出使用（归档节点不可搭配 `fast` 或 `fast-unsafe`） |
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | 状态存储裁剪模式，可选 `archive`（保留全部块）、`archive-canonical`（仅保留已终局主链块）或正整数 `<N>`（保留最近 N 个已终局块） |
+| `--blocks-pruning <MODE>` | `archive-canonical` | 区块体与终局证明裁剪模式，可选 `archive`、`archive-canonical` 或正整数 `<N>` |
+| `--sync <MODE>` | `full` | 区块同步模式，可选 `full`（逐块重放验证）、`fast`（下载最新状态并验证证明，仅限裁剪节点）、`fast-unsafe`（下载最新状态不验证证明，仅限裁剪节点）；Numen 未启用 warp 同步，传入 `warp` 会在启动时报错 |
+| `--database <DB>` | `rocksdb` | 数据库后端，可选 `rocksdb`、`paritydb`、`auto`（沿用已有库，新建时采用 ParityDb）；`paritydb-experimental` 已弃用，等同于 `paritydb` |
+| `--db-cache <MiB>` | `1024` | 数据库内存缓存上限（MiB），对 RocksDB 生效 |
+| `--trie-cache-size <BYTES>` | `1073741824`（1 GiB） | 状态树内存缓存字节数，传 `0` 关闭状态缓存 |
+| `--warm-up-trie-cache [<MODE>]` | 关闭 | 启动后预热状态树缓存，不带值默认 `non-blocking`，可选 `non-blocking`、`blocking`（阻塞式不建议用于生产） |
+
+### JSON-RPC、安全暴露与限流组合
+
+节点默认仅监听本机回环地址 `9944` 端口并开放管理接口。对外开放公共节点、接入反向代理限流或在同一进程拆分内外网接口时，按以下组合配置。
+
+| 场景 | 参数组合 | 作用 |
+| --- | --- | --- |
+| 公网只读开放 | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | 监听全网卡，屏蔽密钥注入与节点管理等危险调用，放行浏览器跨域访问 |
+| 反代真实 IP 限流 | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | 在 Caddy 或 Nginx 后按客户端真实 IP 统计每分钟调用上限，并对内网索引器等白名单网段免除限流 |
+| 单进程双端口分流 | 重复传入 `--experimental-rpc-endpoint <KV>` | 在同一进程内为本机保留全权限接口，同时在另一端口对外提供带限流的只读安全接口 |
+
+单进程同时开放本机管理端口与公网安全限流端口的示例命令如下。逗号分隔子键必填 `listen-addr=<ip:port>`，可选子键支持 `methods`、`cors`、`max-connections`、`max-request-size`、`max-response-size`、`max-subscriptions-per-connection`、`max-buffer-capacity-per-connection`、`disable-batch-requests`、`max-batch-request-len`、`rate-limit`、`rate-limit-trust-proxy-headers`、`rate-limit-whitelisted-ips`、`optional` 与 `retry-random-port`。
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">启用 `--rpc-rate-limit-trust-proxy-headers` 前必须用防火墙封死外部直接访问节点的 RPC 端口，仅允许本机反向代理转发连接，否则外部客户端可直连伪造 `X-Forwarded-For` 或 `X-Real-IP` 请求头绕过限流与白名单。</Aside>
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | JSON-RPC 监听端口（承载 HTTP 与 WebSocket） |
+| `--rpc-external` | 关闭 | 在全部网卡上监听 RPC 并打印安全提示 |
+| `--unsafe-rpc-external` | 关闭 | 在全部网卡上监听 RPC 并隐藏警告日志 |
+| `--rpc-methods <SET>` | `auto` | 暴露方法集，`auto` 监听本机开放全部、外网切安全集，另可选 `safe` 或 `unsafe` |
+| `--rpc-cors <ORIGINS>` | 本机来源 | 允许跨域的 `Origin` 列表（默认含本机与 `https://polkadot.js.org`，`--dev` 下为 `all`），传 `all` 不校验 |
+| `--rpc-max-connections <N>` | `100` | 最大并发连接数 |
+| `--rpc-max-request-size <MB>` | `15` | 请求载荷上限（MB） |
+| `--rpc-max-response-size <MB>` | `15` | 响应载荷上限（MB），`--eth-rpc` 同步沿用 |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | 单连接最大并发订阅数 |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | 单连接待消费消息队列上限，满后暂停读新消息 |
+| `--rpc-disable-batch-requests` | 关闭 | 禁用批量请求 |
+| `--rpc-max-batch-request-len <N>` | 不限 | 单次批量请求最大子调用数 |
+| `--rpc-rate-limit <N>` | 关闭 | 单连接每分钟最大调用次数 |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | 空 | 免除限流的 CIDR 网段列表 |
+| `--rpc-rate-limit-trust-proxy-headers` | 关闭 | 信任反代设置的转发头识别真实 IP 与白名单 |
+| `--experimental-rpc-endpoint <KV>...` | 关闭 | 实验性多端点配置，可传多次替代单端口参数，子键见上方说明 |
+
+### P2P 网络与对等连接
+
+P2P 网络默认运行在 `litep2p` 后端的 `30333` 端口上。涉及专用对等互联、反代地址宣告与 Bitswap 分发时按以下组合搭配。
+
+| 场景 | 参数组合 | 作用 |
+| --- | --- | --- |
+| 哨兵或私有对等同步 | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | 关闭自动发现，仅向指定的保留节点列表同步区块（验证者角色下仍可能直连其他验证者） |
+| NAT 或代理后宣告外部地址 | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | 指定本机实际绑定的监听地址，同时向全网宣告可供外部拨入的公网 Multiaddr |
+| IPFS Bitswap 交易服务 | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | 通过 Bitswap 协议对外提供区块内索引交易，必须保持默认的 `--network-backend litep2p`（搭配 `libp2p` 启动会报错） |
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P 网络监听端口 |
+| `--listen-addr <ADDR>...` | 验证者为纯 TCP，普通节点含 WS 与 WebRTC | 自定义监听 Multiaddr，可传多次；地址内若附带 `/p2p/<PeerId>` 或 `/certhash/<Hash>` 会与本机网络密钥比对，不一致则拒绝启动 |
+| `--public-addr <ADDR>...` | 空 | 向其他节点广播的本机公网可达 Multiaddr，可传多次 |
+| `--bootnodes <ADDR>...` | 链规格内置列表 | 追加引导节点 Multiaddr 列表 |
+| `--reserved-nodes <ADDR>...` | 空 | 优先保持长连接的保留节点 Multiaddr 列表 |
+| `--reserved-only` | 关闭 | 仅从 `--reserved-nodes` 同步区块并关闭 DHT 自动节点发现 |
+| `--out-peers <N>` | `8` | 节点主动维持的出站对等连接数 |
+| `--in-peers <N>` | `32` | 允许连入的入站全节点数量上限 |
+| `--in-peers-light <N>` | `500` | 允许连入的入站轻客户端数量上限 |
+| `--no-private-ip` | 主网与测试网默认开启 | 禁止连接 RFC1918 私有网段 IPv4/IPv6 地址（不影响 `--bootnodes` 与 `--reserved-nodes` 显式指定的地址） |
+| `--allow-private-ip` | `local` 链与 `--dev` 默认开启 | 允许连接私有网段 IPv4/IPv6 地址 |
+| `--no-mdns` | 关闭（`--dev` 下自动开启） | 禁用局域网 mDNS 广播发现 |
+| `--discover-local` | 主网与测试网默认关闭（`local` 与 `--dev` 开启） | 允许通过 DHT 发现局域网内的私有地址节点 |
+| `--force-enable-webrtc` | 关闭 | 在 `--validator` 模式下仍启用 UDP WebRTC 监听（仅在未传 `--listen-addr` 且使用 `litep2p` 时有效） |
+| `--network-backend <BACKEND>` | `litep2p` | P2P 网络实现，可选 `litep2p`（默认，低 CPU 开销且支持 WebRTC 与 IPFS）或旧版 `libp2p` |
+| `--max-parallel-downloads <N>` | `5` | 同时向多少个对等节点并行拉取同一批已广播区块 |
+| `--max-blocks-per-request <N>` | `64` | 单次同步请求拉取的最大区块数，慢速连接频繁超时时可调低 |
+| `--kademlia-disjoint-query-paths` | 关闭 | 要求 Kademlia DHT 查询走互不相交路由路径以提升抗恶意节点干扰能力 |
+| `--kademlia-replication-factor <N>` | `20` | Kademlia DHT 记录写入时需成功复制到的最近邻节点数 |
+| `--ipfs-server` | 关闭 | 加入 IPFS 网络并通过 Bitswap 协议服务交易数据（仅限 `litep2p`） |
+| `--ipfs-bootnodes <ADDR>...` | 空 | 指定 IPFS 引导节点 Multiaddr 列表 |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | 单次执行轻客户端运行时请求的时间上限（毫秒），传 `0` 关闭限制，超时中断并返回空证明 |
+| `--light-request-call-workers <N>` | 可用核心数一半（上限 `4`） | 并行处理轻客户端调用请求的工作线程数，每线程约占最多 128 MiB 内存 |
+
+### 节点网络身份与密钥库组合
+
+启动参数中涉及两套本地密钥。`--node-key*` 控制 P2P 层的节点网络身份（`PeerId`），按 `--node-key` 优先于 `--node-key-file` 优先于 `<链目录>/network/secret_ed25519` 的顺序读取；`--keystore-path` 与三项密码参数则控制验证者存放 `grandpa`、`im_online` 会话密钥的磁盘密钥库。生产验证者不要长期保留 `--unsafe-force-node-key-generation`，以免挂载路径异常时自动换掉 `PeerId`。
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | 节点 P2P 网络身份密钥类型，支持 `ed25519` |
+| `--node-key <HEX>` | 关闭 | 在命令行直接传入 64 位十六进制 Ed25519 网络私钥（易在系统进程列表中泄露，仅限测试环境，优先级高于 `--node-key-file`） |
+| `--node-key-file <FILE>` | 链目录自动生成 | 从指定文件加载 P2P 网络私钥（默认 `<链目录>/network/secret_ed25519`，支持 32 字节二进制或十六进制文本），普通节点下不存在会自动生成 |
+| `--unsafe-force-node-key-generation` | 关闭 | 验证者模式下当 `--node-key-file` 目标文件不存在时强制生成新密钥而非报错终止，首次生成后重启前务必移除 |
+| `--keystore-path <PATH>` | 链目录 keystore | 自定义验证者会话密钥库目录（默认 `<链目录>/keystore`） |
+| `--password <PWD>` | 无 | 在命令行直传 keystore 会话密钥的派生解锁口令 |
+| `--password-filename <PATH>` | 无 | 从指定文件读取 keystore 会话密钥的派生解锁口令 |
+| `--password-interactive` | 关闭 | 启动时通过交互式终端输入 keystore 会话密钥口令 |
+
+### 交易池、WASM 执行器与链下工作线程
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | 交易池容纳的最大待打包交易笔数 |
+| `--pool-kbytes <KB>` | `20480` | 交易池全部交易占用的总体积上限（KB） |
+| `--tx-ban-seconds <SEC>` | `1800` | 被判定无效的交易在交易池中封禁的秒数 |
+| `--pool-type <TYPE>` | `fork-aware` | 交易池类型，可选 `fork-aware`（分叉感知池）或旧版单状态池 `single-state` |
+| `--pool-best-blocks-only` | 关闭 | 在 `fork-aware` 池中仅在最佳链块上维护交易池、忽略分叉块（应急回退开关，分叉下会降低性能，对 `single-state` 无效） |
+| `--wasm-execution <METHOD>` | `compiled` | WASM 执行方式，`compiled` 编译执行，或已弃用的慢速解释模式 `interpreted-i-know-what-i-do` |
+| `--wasmtime-instantiation-strategy <STRAT>` | 默认池化 | Wasmtime 实例策略，默认 `pooling-copy-on-write`（最快，Linux 启用写时复制），另支持 `recreate-instance-copy-on-write`、非写时复制的 `pooling` 及慢速重建模式 `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | 单个运行时版本的并发 WASM 实例缓存上限，最大合法值为 `32` |
+| `--runtime-cache-size <N>` | `2` | 同时缓存在内存中的不同运行时版本个数（跨多次升级的归档 RPC 节点建议设为 `4`） |
+| `--wasm-runtime-overrides <PATH>` | 关闭 | 加载指定目录中的本地 WASM 文件覆盖链上同版本运行时（仅限本地开发调试，严禁用于生产节点） |
+| `--offchain-worker <MODE>` | `when-authority` | 链下工作线程开关，可选 `when-authority`（仅验证者运行）、常开的 `always` 或关闭的 `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | 导入区块时是否允许运行时向本地链下存储写入索引数据，可选 `true` 或 `false` |
+
+### 日志、追踪、监控与遥测
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | 全局或按模块设置日志级别（如 `-l error,pow=debug`），级别支持 `error`、`warn`、默认的 `info`、调试 `debug` 与最详细的 `trace` |
+| `--detailed-log-output` | 关闭 | 在日志行中额外打印日志模块、级别与线程名称（高于 `info` 时自动开启） |
+| `--disable-log-color` | 关闭 | 禁用终端日志的 ANSI 颜色输出 |
+| `--enable-log-reloading` | 关闭 | 允许通过 `system_addLogFilter` 与 `system_resetLogFilter` RPC 动态重载日志过滤规则（开启后会带来显著性能下降） |
+| `--tracing-targets <TARGETS>` | 关闭 | 按 `<target>=<level>` 语法启用性能剖析追踪目标 |
+| `--tracing-receiver <RECEIVER>` | `log` | 追踪消息输出端，支持 `log` |
+| `--prometheus-port <PORT>` | `9615` | Prometheus 指标导出器的 TCP 监听端口 |
+| `--prometheus-external` | 关闭 | 在所有网卡接口上暴露 Prometheus 指标端口（默认仅本机） |
+| `--no-prometheus` | 关闭 | 关闭默认启用的 Prometheus 指标导出服务 |
+| `--no-telemetry` | 关闭 | 禁止向链规格内配置的遥测服务器上报节点状态 |
+| `--telemetry-url <SPEC>` | 内置列表 | 自定义遥测端点与 `0` 至 `9` 级别，格式为 `'URL 级别'`（如 `'wss://example.com/submit 0'`），可传多次 |
+
+### 框架保留的无作用参数与链维护子命令
+
+以下 8 个启动参数继承自底层 Polkadot SDK 通用命令行定义，在 Numen 节点中不产生实际作用。
+
+| 参数 | 现状说明 |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | 底层框架已移除原生运行时执行器，所有区块统一通过 WASM 执行；传入这 6 个参数只会打印弃用提示，无任何效果 |
+| `--no-grandpa` | Numen 节点启动时始终拉起 GRANDPA 投票或观察任务，该参数未接线生效 |
+| `--force-authoring` | 面向槽位出块共识设计的离线出块开关；Numen 采用 PoW 挖矿，仅在主同步期间暂停组装模板，单机离线状态无需该参数即可出块 |
+
+除 `key` 以外，`numen` 还内置以下 9 个链数据维护、区块导入导出与硬件基准测试子命令。除 `export-chain-spec` 外，各子命令均复用上文的 `--chain`、`--dev`、`--base-path`、`--database`、`--db-cache` 与日志参数定位目标数据库，下表列出各子命令的用途与独有参数。
+
+| 子命令 | 独有参数与位置参数 | 说明 |
+| --- | --- | --- |
+| `purge-chain` | `-y` | 删除目标链的整个区块数据库（保留 keystore 与网络密钥）；加 `-y` 跳过交互确认，更换 `--state-pruning` 模式重跑前使用 |
+| `revert [NUM]` | `[NUM]`（默认 `256`） | 将数据库向前回退指定数量的未终局区块 |
+| `chain-info` | 无额外独有参数 | 输出目标链数据库的底层列存储元数据信息 |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | 重新执行并校验本地数据库中指定哈希或高度的单个区块 |
+| `export-blocks [OUTPUT]` | `[OUTPUT]`（默认 stdout）<br />`--from <BLOCK>`（默认 `1`）<br />`--to <BLOCK>`（默认最佳块）<br />`--binary` | 将指定高度区间的区块导出为 JSON 或二进制格式（`--binary`） |
+| `import-blocks [INPUT]` | `[INPUT]`（默认 stdin）<br />`--binary`<br />`--default-heap-pages <N>` | 从文件或标准输入导入并校验 JSON 或二进制格式（`--binary`）的区块 |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]`（默认最佳块） | 将指定高度或哈希处的状态导出为新的链规格 JSON |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | 导出链规格 JSON，加 `--raw` 输出原始存储键值格式，省略 `--output` 时打印到 stdout |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | 基准测试工具集；预编译发布包可直接运行 `numen benchmark machine --chain mainnet-raw.json` 自检服务器 CPU、内存与磁盘是否达标（支持 `--tolerance`、`--verify-duration`、`--hash-duration`、`--memory-duration`、`--disk-duration`、`--allow-fail`），而 `pallet` 与 `storage` 需在源码编译时开启 `--features runtime-benchmarks` |

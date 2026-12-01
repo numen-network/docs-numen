@@ -1,0 +1,260 @@
+---
+title: 送金と受取
+description: ウェブウォレットで Numen ネットワーク上の資産を受け取る方法と送金する方法。
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">このページでは Numen ネットワーク内の送金を扱います。クロスチェーン送金については[ブリッジ](/ja/wallet/bridge/)を参照してください。送金前に受取先ネットワークを必ず確認してください。誤ったネットワークへ送ると資産は永久に失われます。</Aside>
+
+## NUMN の受取
+
+### `nu…` アドレスでの NUMN 受取
+
+他の Numen ウェブウォレット、マイナー、フォーセット、またはネイティブ Numen に対応した取引所から受け取る場合は、`nu…` アドレスを使用します。
+
+まず、受取用アカウントカードの **Receive** をクリックします。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、受け取るカードを見つけて下部の **Receive** をクリックします。
+
+</Steps>
+
+![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
+
+次に、左側の **Numen address** をコピーします。
+
+<Steps>
+
+1. 左側の **Numen address** の下にある **Copy** をクリックし（または送金者に QR コードをスキャンしてもらい）、その `nu…` アドレスを共有します。
+2. **Done** をクリックしてダイアログを閉じます。着金がブロックに取り込まれると、カードの残高に直接反映されます。
+
+</Steps>
+
+![左側の Numen address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### `0x` アドレスでの EVM ウォレットからの NUMN 受取
+
+送金者が MetaMask など `0x` アドレスのみを受け付ける EVM ウォレットから送金する場合は、右側の **EVM address** を使用します。
+
+まず、受取用アカウントカードの **Receive** をクリックします。
+
+<Steps>
+
+1. **Accounts** で受け取るカードを見つけ、下部の **Receive** をクリックします。
+
+</Steps>
+
+![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
+
+次に、右側の **EVM address** をコピーします。
+
+<Steps>
+
+1. 右側の **EVM address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。**Not activated** と表示されている場合、そのアカウントはまだオンチェーンに存在しません。先に `nu…` アドレスへ任意の数量の NUMN を送金すると自動的に有効化されます。有効化前に誰かがその `0x` アドレスへ NUMN を送金していた場合は、カードに赤字で **You have NUMN to claim** という通知が表示されます。下の[有効化前に派生 0x アドレスへ送られた NUMN の請求](/ja/wallet/transfer/#有効化前に派生-0x-アドレスへ送られた-numn-の請求)の手順で回収してください。
+2. **Done** をクリックしてダイアログを閉じます。
+
+</Steps>
+
+![右側の EVM address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### 有効化前に派生 `0x` アドレスへ送られた NUMN の請求
+
+新規アカウントの `nu…` アドレスがオンチェーンに存在する前に、その派生 `0x` アドレスへネイティブ NUMN が送金された場合、カードに赤字で **You have NUMN to claim** と表示されます。
+
+<Aside type="note">その `nu…` アドレスの送金可能残高が現在ゼロの場合は、請求手数料を賄うため、先に `nu…` アドレスへごく少量の NUMN を直接送金してください。</Aside>
+
+まず、アカウントカードの赤字通知の横にある **Claim** をクリックします。
+
+<Steps>
+
+1. **Accounts** で赤字通知が表示されている Numen カードを見つけ、右側の **Claim** をクリックします。
+
+</Steps>
+
+![Numen アカウントカードの赤字通知横にある Claim をクリック](../../../../assets/screenshots/evm-claim-open.png)
+
+次に、金額を確認し、署名して請求します。
+
+<Steps>
+
+1. サマリーカードで派生 **EVM address**、一時保管先アカウント（**held at**）、および金額（**amount**）を確認します。
+2. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+3. **Sign and claim** をクリックします。ブロックに取り込まれると、資金が送金可能残高へ移動すると同時に `0x` アドレスのマッピングも有効化されます。
+
+</Steps>
+
+![請求内容を確認し、Account password を入力して Sign and claim をクリック](../../../../assets/screenshots/evm-claim-funds.png)
+
+## NUMN の送金
+
+### 単一アドレスへの NUMN 送金
+
+まず、**Accounts** で送金元アカウントカードの **Send** をクリックします。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、送金元カード左下の **Send** をクリックします。
+
+</Steps>
+
+![送金元カード左下の Send をクリック](../../../../assets/screenshots/wallet-send-open.png)
+
+次に、宛先、金額、パスワードを入力して送信します。
+
+<Steps>
+
+1. **Address** に受取人の `nu…` アドレスまたは Numen EVM の `0x` アドレスを選択または貼り付けます。
+2. **Amount** に送金数量を入力します（**MAX** をクリックすると手数料が自動的に差し引かれ、**Send the full balance, closing this account** にチェックを入れると残高を全額送金します）。
+3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+4. **Sign and send** をクリックします。ダイアログが閉じた後、画面端の通知でブロック取り込み状況が追跡され、GRANDPA ファイナリティに達すると **Transfer confirmed** が表示されます（**Activity** サイドバー内では **FINAL** と表示されます）。
+
+</Steps>
+
+![受取先 Address、Amount、Account password を入力し Sign and send をクリック](../../../../assets/screenshots/wallet-send-numn.png)
+
+### 複数アドレスへの NUMN の一括送金
+
+一括送金を使うと、1 回の署名で複数の受取人へアトミックなバッチとして送金できます（全員への送金が成立するか、すべて不成立になるかのどちらかになります）。
+
+まず、**Accounts** で送金元アカウントカードの **Send** をクリックします。
+
+<Steps>
+
+1. **Accounts** で送金元カード左下の **Send** をクリックします。
+
+</Steps>
+
+![送金元カード左下の Send をクリック](../../../../assets/screenshots/wallet-send-open.png)
+
+次に、**Batch** に切り替え、各受取人の行を入力して送信します。
+
+<Steps>
+
+1. ダイアログ右上の **Batch** タブをクリックします。
+2. 各行に **Address** と **Amount** を入力し、受取人を追加するごとに **Add** をクリックして、リスト右下の合計金額を確認します。
+3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+4. **Sign and send** をクリックします。
+
+</Steps>
+
+![Batch に切り替え、受取人の各行を入力して送信](../../../../assets/screenshots/wallet-send-batch.png)
+
+### EVM 拡張機能アカウントからの NUMN 送金
+
+接続済みの MetaMask などの EVM 拡張機能カードから、有効化済みかどうかにかかわらず任意の `nu…` アカウントへ直接 NUMN を移動する場合は、この手順を使用します。EVM ウォレットから別の `0x` アドレスへ送金する場合は、EVM ウォレット拡張機能の中で直接送金してください。
+
+まず、**Accounts** で接続済み EVM ウォレットカードの **Send** をクリックします。
+
+<Steps>
+
+1. **Accounts** で `EXTENSION` と表示された EVM ウォレットカードを見つけ、左下の **Send** をクリックします。
+
+</Steps>
+
+![接続済み EVM ウォレットカード左下の Send をクリック](../../../../assets/screenshots/evm-move-open.png)
+
+次に、受取先の `nu…` アカウントを選択し、ウォレット拡張機能で確認します。
+
+<Steps>
+
+1. **Token** は **NUMN**（テストネットでは `tNUMN`）のままにします。
+2. **Into** で一覧上の受取先 `nu…` アカウントを選択します（宛先アドレスがまだ一覧にない場合は、先にツールバーの **Account** をクリックし、**Watch only** で追加してください）。
+3. **Amount** に送金数量を入力します（**MAX** をクリックするとガス代が自動的に残されます）。
+4. **Ask MetaMask**（接続中のウォレット名が表示されます）をクリックし、ウォレットのポップアップで署名を確認します。
+
+</Steps>
+
+![Token を NUMN のままにし、Into で受取アカウントを選択し、Amount を入力して Ask MetaMask をクリック](../../../../assets/screenshots/evm-move-funds.png)
+
+## ERC-20 トークンの受取
+
+まず、受取用アカウントカードの **Receive** をクリックします。
+
+<Steps>
+
+1. **Accounts** で受け取るカードを見つけ、下部の **Receive** をクリックします。
+
+</Steps>
+
+![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
+
+次に、右側の **EVM address** をコピーします。
+
+<Steps>
+
+1. 右側の **EVM address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。新規 Numen アカウントでここに **Not activated** と表示されていても、届いたトークンはコントラクト台帳に安全に記録されます。後からそのトークンを送金したくなった時点で、`nu…` アドレスへごく少量の NUMN を送金してください。
+2. **Done** をクリックしてダイアログを閉じます。
+
+</Steps>
+
+![右側の EVM address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## ERC-20 トークンの送金
+
+トークンの送金手数料は NUMN で支払われるため、送金元アカウントに十分な NUMN を用意しておいてください。
+
+### Numen アカウントからの ERC-20 トークン送金
+
+まず、**Accounts** で Numen アカウントカードの **Tokens** をクリックします。
+
+<Steps>
+
+1. **Accounts** で Numen アカウントカード右下の **Tokens** をクリックします。
+
+</Steps>
+
+![Numen アカウントカード右下の Tokens をクリック](../../../../assets/screenshots/wallet-tokens-open.png)
+
+次に、トークン行の送金アイコンをクリックします。
+
+<Steps>
+
+1. **Token balances** 内で送金するトークンを見つけ、右側の紙飛行機アイコンをクリックします。
+
+</Steps>
+
+![Token balances 内のトークン行にある送金アイコンをクリック](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">目的のトークンがまだ一覧に表示されていない場合は、[ERC-20 トークンの追加と表示](/ja/wallet/tokens/#erc-20-トークンの追加と表示)の手順に従って表示を有効にしてください。</Aside>
+
+最後に、受取人の `0x` アドレス、数量、パスワードを入力して送信します。
+
+<Steps>
+
+1. **To** に受取人の EVM `0x` アドレスを選択または貼り付けます（一覧にあるアカウントはその `0x` アドレスで候補に表示されます）。
+2. **Amount** に送金するトークン数量を入力します（**MAX** をクリックするとトークン残高の全額が入力されます）。
+3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+4. **Sign and send** をクリックします。
+
+</Steps>
+
+![受取人の 0x アドレス、Amount、Account password を入力し Sign and send をクリック](../../../../assets/screenshots/wallet-token-send.png)
+
+### EVM 拡張機能アカウントからの ERC-20 トークン送金
+
+まず、**Accounts** で接続済み EVM ウォレットカードの **Send** をクリックします。
+
+<Steps>
+
+1. **Accounts** で `EXTENSION` と表示された EVM ウォレットカードを見つけ、左下の **Send** をクリックします（または右下の **Tokens** をクリックし、トークン行の送金アイコンをクリックします）。
+
+</Steps>
+
+![接続済み EVM ウォレットカード左下の Send をクリック](../../../../assets/screenshots/evm-move-open.png)
+
+次に、トークンを選択し、受取人の `0x` アドレスを入力してウォレット拡張機能で確認します。
+
+<Steps>
+
+1. **Token** をクリックし、送金する ERC-20 トークンを選択します。
+2. **To** に受取人の EVM `0x` アドレスを選択または貼り付けます。
+3. **Amount** に送金するトークン数量を入力します（**MAX** をクリックするとトークン残高の全額が入力されます）。
+4. **Ask MetaMask**（接続中のウォレット名が表示されます）をクリックし、ウォレットのポップアップで署名を確認します。
+
+</Steps>
+
+![ERC-20 トークンを選択し、受取人の 0x アドレスと Amount を入力して Ask MetaMask をクリック](../../../../assets/screenshots/wallet-evm-token-send.png)

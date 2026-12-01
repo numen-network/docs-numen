@@ -1,0 +1,65 @@
+---
+title: 서명 및 검증
+description: 본인 계정으로 메시지에 서명하고 다른 사람이 보낸 서명을 검증합니다.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+메시지 서명과 검증은 모두 온체인 트랜잭션이나 수수료 없이 오프체인에서 실행됩니다.
+
+## 본인 계정으로 메시지에 서명
+
+먼저 **Accounts** 화면에서 서명 및 검증 창을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면의 상단 툴바에서 **Sign/Verify**를 클릭합니다(또는 계정 카드의 `⋮` 메뉴에서 **Sign a message** 클릭).
+
+</Steps>
+
+![툴바에서 Sign/Verify 클릭](../../../../assets/screenshots/wallet-sign-open.png)
+
+다음으로 메시지를 입력하고 서명한 뒤 상대방에게 전달할 서명을 복사합니다.
+
+<Steps>
+
+1. **Sign** 탭에 머문 상태에서 **Signed by**에서 서명할 계정을 선택합니다.
+2. **Message**에 서명할 정확한 메시지 텍스트를 입력합니다.
+3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
+4. **Sign it**을 클릭하여 서명을 생성합니다.
+5. **Signature** 오른쪽 위의 **Copy the signature**를 클릭하여 `0x…` 16진수 서명을 복사한 뒤 본인 계정 주소 및 정확한 원본 메시지 텍스트와 함께 상대방에게 전달합니다.
+
+</Steps>
+
+![Signed by를 선택하고 Message와 Account password를 입력한 뒤 Sign it 클릭](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Copy the signature를 클릭하여 16진수 서명 복사](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## 다른 사람이 보낸 메시지 서명 검증
+
+먼저 **Accounts** 화면에서 서명 및 검증 창을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면의 상단 툴바에서 **Sign/Verify**를 클릭합니다.
+
+</Steps>
+
+![툴바에서 Sign/Verify 클릭](../../../../assets/screenshots/wallet-sign-open.png)
+
+다음으로 **Verify**로 전환하고 주소, 메시지 및 서명을 붙여넣습니다.
+
+<Steps>
+
+1. 창 오른쪽 위의 **Verify** 탭을 클릭합니다.
+2. **Signed by**에서 서명자라고 주장하는 주소를 선택하거나 붙여넣습니다.
+3. **Message**에 정확한 메시지 텍스트를 붙여넣습니다(모든 문자가 일치해야 하며 공백이나 줄바꿈이 하나라도 다르면 검증에 실패함).
+4. **Signature**에 `0x…` 16진수 서명을 붙여넣습니다.
+5. **Check it**을 클릭하여 검증합니다.
+6. 하단에서 결과를 확인합니다. 초록색 `That address signed that message`가 표시되면 유효한 서명이며 빨간색이 표시되면 일치하지 않는 서명입니다.
+
+</Steps>
+
+![Verify로 전환하고 주소, 메시지, 서명을 입력한 뒤 결과 확인](../../../../assets/screenshots/wallet-verify-message.png)

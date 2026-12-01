@@ -1,0 +1,71 @@
+---
+title: Proxys
+description: On-Chain-Proxys in der Web-Wallet einrichten und verwenden.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Mit einem On-Chain-Proxy kann eine Cold-Wallet klar abgegrenzte Signaturberechtigungen an einen im Alltag genutzten Hot-Key vergeben (bis zu 32 Proxys pro Hauptkonto).
+
+## On-Chain-Proxy-Zugriff über das Hauptkonto erteilen
+
+Öffnen Sie zunächst über das Menü der Hauptkontokarte den Bereich **Add proxy**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** oben rechts auf der Karte des Hauptkontos auf die Menüschaltfläche `⋮`.
+2. Klicken Sie unter **Delegate** auf **Add proxy**.
+
+</Steps>
+
+![Menü der Hauptkontokarte öffnen und auf Add proxy klicken](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Wählen Sie als Nächstes das bevollmächtigte Hot-Konto und den Berechtigungsumfang aus.
+
+<Steps>
+
+1. Wählen Sie in **Proxy account** die Numen-Adresse des bevollmächtigten Hot-Kontos aus oder fügen Sie sie ein.
+2. Wählen Sie unter **Allowed to do** aus, welche Aktionen der Proxy ausführen darf.
+3. Geben Sie in **Account password** das Passwort des Hauptkontos ein.
+4. Klicken Sie auf **Sign and send**. Das Hauptkonto sperrt eine erstattungsfähige Kaution von 5.37 NUMN für den ersten Proxy sowie 0.37 NUMN für jeden weiteren. Um einen Proxy später zu widerrufen und die Kaution zurückzuholen, öffnen Sie das Menü `⋮` der Hauptkarte und wählen Sie **Remove proxy**.
+
+</Steps>
+
+![Proxy account und Allowed to do auswählen, Passwort des Hauptkontos eingeben und auf Sign and send klicken](../../../../assets/screenshots/wallet-proxies.png)
+
+## Proxy-Karte in der Wallet des Bevollmächtigten hinzufügen und nutzen
+
+Sobald das Hauptkonto den Proxy auf der Chain eingerichtet hat, fügen Sie in der Wallet, die den bevollmächtigten Hot-Key hält, eine Proxy-Karte hinzu.
+
+Klicken Sie zunächst in der Werkzeugleiste auf **Proxied**.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der Wallet, die den bevollmächtigten Hot-Key enthält, in der oberen Werkzeugleiste auf **Proxied**.
+
+</Steps>
+
+![In der Werkzeugleiste auf Proxied klicken](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Verknüpfen Sie als Nächstes die Adresse des Hauptkontos mit Ihrem lokalen Hot-Key.
+
+<Steps>
+
+1. Geben Sie in **Name** eine Bezeichnung für die Karte ein.
+2. Fügen Sie in **Acting for** die `nu…`-Adresse des Hauptkontos ein.
+3. Wählen Sie unter **Acting through** den in dieser Wallet gespeicherten bevollmächtigten Hot-Key aus.
+4. Klicken Sie auf **Add**. Jede über diese Karte gestartete Aktion wird nun mit Ihrem Hot-Key signiert und auf der Chain im Namen des Hauptkontos ausgeführt (Aufrufe außerhalb des erteilten Berechtigungsumfangs werden von der Chain abgewiesen).
+
+</Steps>
+
+![Name, Acting for und Acting through ausfüllen und auf Add klicken](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Berechtigungsumfänge für Proxys
+
+| Umfang | Erlaubte Aufrufe |
+| --- | --- |
+| **Any, the whole account** | Jeder Aufruf, einschließlich Überweisungen und Smart-Contract-Aufrufen |
+| **Everything but moving funds** | On-Chain-Identität, Validator-Platz, Governance und das Freischalten fälliger Vesting-Anteile (blockiert Überweisungen, Contract-Aufrufe und neue Vesting-Zuweisungen) |
+| **Governance only** | Abstimmungen, Stimmrechtsdelegation, Referenden, Treasury-Auszahlungen und Bounties |

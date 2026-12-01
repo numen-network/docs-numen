@@ -1,0 +1,559 @@
+---
+title: Governance and voting
+description: Understand Aye, Nay, Abstain and conviction multipliers, cast single or batch votes, delegate votes, open referenda on every track, claim treasury spends, and reclaim deposits in the web wallet.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The web wallet focuses on signing governance actions and keeps on-screen stats brief. For full on-chain records and charts, check the [explorer](https://explorer.numen-network.org/governance).
+
+## How to vote on referenda
+
+### Vote on a single referendum
+
+First, switch to **Governance** and find the referendum card you want to vote on.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar. Under the default **Referenda** tab, each wide card represents one active referendum with its ID, title, requested spend or call, and live **Approval** and **Support** figures.
+2. Click **Vote** at the bottom left of the referendum card.
+
+</Steps>
+
+![Click Governance in the header and click Vote at the bottom left of a referendum card](../../../../assets/screenshots/wallet-governance-board.png)
+
+Second, choose your voting account, vote direction, conviction multiplier and amount.
+
+<Steps>
+
+1. Pick which account casts the vote in **Voting as**.
+2. Select **Aye**, **Nay** or **Abstain** under **VOTE**.
+3. Pick a lockup multiplier in **Conviction** (hidden when **Abstain** is selected).
+4. Enter how much NUMN to put behind the vote in **Amount** (**MAX** fills your full votable balance).
+5. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+6. Click **Sign and send**. To pull back an existing vote later, click **Take back** on that referendum card and sign.
+
+</Steps>
+
+![Choose Voting as, select Aye, Nay or Abstain, set Conviction and Amount, and click Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Batch vote
+
+When two or more referenda are running at the same time, **Batch vote** casts votes across multiple referenda in one signature, locking a shared NUMN amount just once across all of them.
+
+First, open **Governance** and click **Batch vote**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Batch vote** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Batch vote in the toolbar](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Second, pick your voting account, set a vote on each row, and choose a shared conviction and amount.
+
+<Steps>
+
+1. Pick which account casts the batch in **Voting as**.
+2. Change the dropdown on the right of each referendum you want to vote on from **Skip** to **Aye**, **Nay** or **Abstain** (rows left on **Skip** aren't voted on).
+3. Pick a lockup multiplier in **Conviction** at the bottom left (applies to every **Aye** and **Nay** in this batch).
+4. Enter how much NUMN to put on each referendum in **Amount** at the bottom right.
+5. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+6. Click **Sign and send** to submit every vote at once.
+
+</Steps>
+
+![Choose Voting as, pick directions per row, set Conviction and Amount, and click Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Delegate votes
+
+If you want your balance represented in referenda without reviewing every proposal yourself, delegate your voting power to another account so your votes follow theirs.
+
+### Delegate your voting power
+
+First, open **Delegate votes** from your account card menu on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click the `⋮` menu button in the top right of your account card.
+2. Click **Delegate votes** under **Delegate**.
+
+</Steps>
+
+![Open the account card menu and click Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Second, tick tracks, choose your representative, and submit.
+
+<Steps>
+
+1. Tick the governance tracks you want to delegate inside **Tracks** (unticked tracks don't follow the delegate).
+2. Select or paste your representative's Numen address in **Delegate to**.
+3. Pick a lockup multiplier in **Conviction**.
+4. Enter how much voting power to delegate in **Amount**.
+5. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+6. Click **Sign and send**.
+
+</Steps>
+
+![Tick Tracks, choose Delegate to, set Conviction and Amount, and click Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Take a delegation back
+
+First, open **Take a delegation back** from your account card menu.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of your account card.
+2. Click **Take a delegation back** under **Delegate**.
+
+</Steps>
+
+![Open the account card menu and click Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Second, tick the tracks to reclaim and sign.
+
+<Steps>
+
+1. Tick the governance tracks you want to stop delegating inside **TRACKS**.
+2. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+3. Click **Sign and send** (the balance still serves out the lockup period of its original conviction multiplier, and unlocks via [Unlock expired vote locks](/en/wallet/governance/#unlock-expired-vote-locks) once expired).
+
+</Steps>
+
+![Tick governance tracks, enter Account password and click Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## How to open a governance referendum
+
+Only a Numen account holding a [qualified on-chain identity](/en/wallet/on-chain-identity/) can open the governance referenda below. Verify your identity before starting.
+
+<Aside type="caution">Submitting a referendum **doesn't** start vote counting yet. Someone must click **Place decision deposit** on the referendum card within 14 days to start the decision period, or the proposal times out automatically.</Aside>
+
+### Open a treasury spend referendum
+
+Use this section to request a single or milestone-split payout from the treasury.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** on the left of the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, fill in the title, case summary and payout schedule, then submit on chain.
+
+<Steps>
+
+1. Keep **Track** on the default **Spender** (the wallet matches `Small spender`, `Medium spender` or `Big spender` automatically from the total requested).
+2. Enter a proposal title up to 120 characters in **Title**.
+3. Write the scope, milestones and budget breakdown in **Description** (stored on chain with a refundable deposit of 5 NUMN plus 0.01 NUMN per byte).
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Fill **Address**, **Amount** and **Release** date on each payout row. Click **Add** for extra milestone rows, or leave **Release** blank so funds are claimable right after enactment. Release dates are calendar dates, not offsets from approval, and voting takes up to 28 days, so pad future milestone dates.
+6. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+7. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Keep Track on Spender, fill Title and Description, choose Voting as, fill payout rows and click Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Third, place the decision deposit on the new referendum card to start vote counting.
+
+<Steps>
+
+1. Find your newly posted card under **Referenda**, click **Place decision deposit** at the bottom, and sign (anyone can place it).
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open an on-chain signaling referendum
+
+Use **Wish for change** to put a network roadmap, community stance or governance rule to a binding public vote without moving funds or changing permissions. Any general poll that belongs on the chain record fits this track.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Wish for change**, write the motion text, and submit.
+
+<Steps>
+
+1. Click **Track** and select **Wish for change**.
+2. Enter a title up to 120 characters in **Title**.
+3. Write the full proposal text in **Description**. This track embeds the title and body in an on-chain remark call that can't be edited once signed, so proofread before submitting.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+6. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Wish for change, fill Title and Description, choose Voting as and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find the new referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to add an identity registrar
+
+Use this section to propose appointing a new on-chain identity registrar.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Identity admin** and name the candidate registrar account.
+
+<Steps>
+
+1. Click **Track** and select **Identity admin**.
+2. Enter a proposal title in **Title**.
+3. Describe the candidate registrar's verification process, service terms and fee schedule in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Keep **Change** on **Add a registrar**.
+6. Select or paste the candidate registrar's Numen `nu…` address in **Account**.
+7. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+8. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Identity admin, choose Voting as, keep Add a registrar, pick Account and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find the new referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to remove an identity registrar
+
+Use this section to propose retiring an inactive or negligent identity registrar.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Identity admin** and pick the registrar to remove.
+
+<Steps>
+
+1. Click **Track** and select **Identity admin**.
+2. Enter a proposal title in **Title**.
+3. State the grounds and evidence for removal in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Click **Change** and select **Remove a registrar**.
+6. Click **Registrar** and pick the registrar index and address to remove.
+7. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+8. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Identity admin, choose Voting as, select Remove a registrar and target Registrar, and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find the new referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to add a username authority
+
+Use this section to authorize an account to hand out on-chain usernames under a chosen suffix and allocation cap.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Identity admin** and fill in the authority address, suffix and allocation.
+
+<Steps>
+
+1. Click **Track** and select **Identity admin**.
+2. Enter a proposal title in **Title**.
+3. Explain the suffix purpose and allocation rules in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Click **Change** and select **Add a username authority**.
+6. Select or paste the authority's Numen `nu…` address in **Account**.
+7. Enter a lowercase alphanumeric suffix without dots in **Suffix** (the max character count appears on the right).
+8. Enter the total number of usernames this authority may issue in **Allocation**.
+9. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+10. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Identity admin, choose Voting as, fill Account, Suffix and Allocation, and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find the new referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to remove a username authority
+
+Use this section to propose revoking an existing username authority.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Identity admin** and pick the authority to revoke.
+
+<Steps>
+
+1. Click **Track** and select **Identity admin**.
+2. Enter a proposal title in **Title**.
+3. State why the authority is being revoked in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Click **Change** and select **Remove a username authority**.
+6. Click **Authority** and select the suffix and authority address to remove.
+7. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+8. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Identity admin, choose Voting as, select Remove a username authority and target Authority, and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find the new referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to cancel a referendum
+
+Use **Referendum canceller** when an active referendum has a param mistake, duplicates another motion, or is no longer needed and should stop without punishing the proposer. It uses a 7-day decision period, and passing leaves both the submission and decision deposits refundable.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Referendum canceller** and select the running referendum to cancel.
+
+<Steps>
+
+1. Click **Track** and select **Referendum canceller**.
+2. Enter a cancellation title in **Title**.
+3. Explain why that referendum should be cancelled in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Click **Referendum** and choose the ID and title of the running referendum to stop.
+6. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+7. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Referendum canceller, choose Voting as, pick the target Referendum and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find your new cancellation referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 1,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Open a referendum to kill a malicious referendum
+
+Use **Referendum killer** when an active referendum is fraud, phishing or spam. Passing stops the target referendum right away and slashes both its submission and decision deposits into the treasury.
+
+First, open **Governance** and click **Referendum**.
+
+<Steps>
+
+1. Click **Governance** in the top navigation bar.
+2. Click **Referendum** in the toolbar.
+
+</Steps>
+
+![Click Governance in the header and click Referendum in the toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Second, switch to **Referendum killer** and select the malicious referendum to kill.
+
+<Steps>
+
+1. Click **Track** and select **Referendum killer**.
+2. Enter a kill-motion title in **Title**.
+3. Lay out the evidence of abuse in **Description**.
+4. Pick your identity-verified proposer account in **Voting as** (holds the submission and text deposits).
+5. Click **Referendum** and choose the ID and title of the running referendum to kill.
+6. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+7. Click **Sign and send** (locks a 5 NUMN submission deposit).
+
+</Steps>
+
+![Select Referendum killer, choose Voting as, pick the target malicious Referendum and click Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Third, place the decision deposit to start vote counting.
+
+<Steps>
+
+1. Find your new kill referendum card under **Referenda** and click **Place decision deposit** within 14 days to lock the 10,000 NUMN decision deposit and start voting.
+
+</Steps>
+
+![Click Place decision deposit at the bottom of the new referendum card](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## How to claim an approved treasury spend
+
+Passed treasury spends don't pay out on their own. Anyone can submit the payout call, and spends left unclaimed past 30 days expire.
+
+<Steps>
+
+1. On **Governance**, click the **Approved spends** tab.
+2. Click **Pay out** at the bottom left of a `READY` spend card (or click **Claim every ready spend** in the toolbar) and sign to send the funds to the beneficiary named in the referendum.
+
+</Steps>
+
+![Switch to Approved spends and click Pay out or Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## How to unlock governance locks
+
+### Unlock expired vote locks
+
+Once a referendum settles or a delegation ends and its conviction lockup days finish, release the locked amount back into your transferable balance.
+
+First, open **Release vote locks** from your account card menu.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of your account card.
+2. Click **Release vote locks** under **Account**.
+
+</Steps>
+
+![Open the account card menu and click Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Second, check the releasable amount and sign.
+
+<Steps>
+
+1. Confirm or pick the account whose vote locks you want to release in **For** (you can also trigger expired unlocks for another account).
+2. Check the per-track lock breakdown and the total returning to transferable balance below.
+3. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
+4. Click **Sign and send**.
+
+</Steps>
+
+![Confirm the target account in For, check the unlock total, enter password and click Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Reclaim referendum deposits
+
+<Steps>
+
+1. On **Governance**, click the **Deposits to return** tab.
+2. Click **Return every deposit** in the toolbar to sweep all refundable deposits at once (or click **Return it** or **Clear it** on a single card).
+
+</Steps>
+
+![Switch to Deposits to return and click Return every deposit in the toolbar](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Decision deposit.** Refunded in full whether the referendum passes, fails, times out or gets cancelled, and slashed only if killed via `Referendum killer`.
+- **Submission deposit (5 NUMN).** Refunded when a referendum passes or gets cancelled, and kept if rejected, timed out without a decision deposit, or killed via `Referendum killer`.
+- **Text and call preimage deposits (5 NUMN plus 0.01 NUMN per byte).** Refunded once cleared after the referendum settles.
+
+## FAQ
+
+### What do Aye, Nay and Abstain mean
+
+Every referendum has to clear both **Approval** and **Support** thresholds throughout its confirmation period to pass. Approval measures conviction-weighted Aye votes against Nay votes, while Support measures raw participating capital as a share of active network issuance. The three vote choices affect those two bars differently.
+
+| Choice | Effect on Approval | Effect on Support | When to use |
+| --- | --- | --- | --- |
+| **Aye** | Adds conviction-weighted Aye votes (amount times Conviction) and raises Approval | Adds raw NUMN principal (unmultiplied) to Support | Back the referendum |
+| **Nay** | Adds conviction-weighted Nay votes (amount times Conviction) and lowers Approval | Excluded from Support so voting against a thin motion never helps it clear quorum | Oppose the referendum |
+| **Abstain** | Excluded from both Aye and Nay, leaving Approval unchanged | Adds raw NUMN principal to Support, with no multiplier and zero lock after settlement | Help a referendum clear Support without shifting Approval |
+
+### What does Conviction mean
+
+**Conviction** trades post-referendum lockup time for heavier voting weight. Longer lockups give the same NUMN balance more weight toward **Approval**.
+
+| Option | Vote weight | Lock after referendum ends |
+| --- | --- | --- |
+| `0.1x` | 0.1x | No lock |
+| `1x` | 1x | 7 days |
+| `2x` | 2x | 14 days |
+| `3x` | 3x | 28 days |
+| `4x` | 4x | 56 days |
+| `5x` | 5x | 112 days |
+| `6x` | 6x | 224 days |
+
+- Multipliers scale **Aye** and **Nay** weight in **Approval** only. **Support** always counts raw NUMN principal, and **Abstain** has no conviction selector.
+- Voted NUMN stays inside your own account, and already-locked balances (such as vesting balances) can vote too.
+- Voting across several referenda from one account locks only the largest single vote rather than summing them.
+- Lockup days count from the day a referendum ends (or from the moment you withdraw a `1x` or higher vote via **Take back**). Once expired, run [Unlock expired vote locks](/en/wallet/governance/#unlock-expired-vote-locks) once to move the locked balance back to transferable.
+
+### How long are my coins locked
+
+Your coins stay locked for as long as the referendum is running. Once the referendum ends or you pull your vote back, they stay locked for the duration set by your chosen Conviction multiplier.

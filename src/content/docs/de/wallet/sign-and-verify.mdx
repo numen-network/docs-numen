@@ -1,0 +1,65 @@
+---
+title: Signieren und Überprüfen
+description: Nachrichten mit Ihrem Konto signieren und Signaturen anderer überprüfen.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Sowohl das Signieren als auch das Überprüfen von Nachrichten erfolgt vollständig außerhalb der Chain, ohne Transaktionen und ohne Gebühren.
+
+## Nachricht mit Ihrem Konto signieren
+
+Öffnen Sie zunächst unter **Accounts** den Dialog zum Signieren und Überprüfen.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der oberen Werkzeugleiste auf **Sign/Verify** (oder klicken Sie im Menü `⋮` einer Kontokarte auf **Sign a message**).
+
+</Steps>
+
+![In der Werkzeugleiste auf Sign/Verify klicken](../../../../assets/screenshots/wallet-sign-open.png)
+
+Geben Sie als Nächstes die Nachricht ein, signieren Sie sie und kopieren Sie die Signatur für den Empfänger.
+
+<Steps>
+
+1. Bleiben Sie auf dem Reiter **Sign** und wählen Sie unter **Signed by** das signierende Konto aus.
+2. Geben Sie in **Message** den exakten Nachrichtentext ein.
+3. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
+4. Klicken Sie auf **Sign it**, um die Signatur zu erzeugen.
+5. Klicken Sie oben rechts im Feld **Signature** auf **Copy the signature**, um die `0x…`-Hex-Signatur zu kopieren, und senden Sie diese zusammen mit Ihrer Kontoadresse und dem exakten Nachrichtentext an den Empfänger.
+
+</Steps>
+
+![Signed by auswählen, Message und Account password eingeben und auf Sign it klicken](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Auf Copy the signature klicken, um die Hex-Signatur zu kopieren](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Empfangene Nachrichtensignatur überprüfen
+
+Öffnen Sie zunächst unter **Accounts** den Dialog zum Signieren und Überprüfen.
+
+<Steps>
+
+1. Klicken Sie unter **Accounts** in der oberen Werkzeugleiste auf **Sign/Verify**.
+
+</Steps>
+
+![In der Werkzeugleiste auf Sign/Verify klicken](../../../../assets/screenshots/wallet-sign-open.png)
+
+Wechseln Sie als Nächstes zu **Verify** und fügen Sie Adresse, Nachricht und Signatur ein.
+
+<Steps>
+
+1. Klicken Sie oben rechts im Dialog auf den Reiter **Verify**.
+2. Wählen Sie in **Signed by** die Adresse des angeblichen Unterzeichners aus oder fügen Sie sie ein.
+3. Fügen Sie den exakten Nachrichtentext in **Message** ein (jedes Zeichen zählt, und schon ein zusätzliches Leerzeichen oder ein Zeilenumbruch lässt die Überprüfung fehlschlagen).
+4. Fügen Sie die `0x…`-Hex-Signatur in **Signature** ein.
+5. Klicken Sie zur Überprüfung auf **Check it**.
+6. Lesen Sie unten das Ergebnis ab. Die grüne Meldung `That address signed that message` bestätigt eine gültige Signatur, während eine rote Anzeige bedeutet, dass die Signatur nicht übereinstimmt.
+
+</Steps>
+
+![Zu Verify wechseln, Adresse, Nachricht und Signatur einfügen und das Ergebnis prüfen](../../../../assets/screenshots/wallet-verify-message.png)

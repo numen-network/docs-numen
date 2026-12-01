@@ -1,0 +1,177 @@
+---
+title: Création, importation et sauvegarde de compte
+description: Créer un compte local, connecter une extension de navigateur, importer une phrase secrète ou une sauvegarde JSON, exporter des sauvegardes et dériver des comptes enfants dans le portefeuille web Numen.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Créer ou importer un compte
+
+### Créer un compte local
+
+Ouvrez d'abord la boîte de dialogue d'ajout de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur **Account** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Account dans la barre d'outils supérieure](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Sélectionnez ensuite **New account** et définissez un nom ainsi qu'un mot de passe.
+
+<Steps>
+
+1. Sélectionnez **New account** sous **Source**.
+2. Saisissez un libellé de compte dans **Name**.
+3. Saisissez et confirmez un mot de passe de chiffrement dans **Password** et **Repeat password**.
+4. Cliquez sur **Create** pour passer à l'écran de sauvegarde de la phrase secrète.
+
+</Steps>
+
+![Sélectionner New account, remplir Name et Password, puis cliquer sur Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Notez enfin la phrase mnémonique hors ligne et enregistrez le compte.
+
+<Steps>
+
+1. Notez les 12 mots anglais affichés dans **Mnemonic seed** de gauche à droite et de haut en bas sur du papier ou un support hors ligne.
+2. Cochez **I have written the seed down somewhere safe**.
+3. Cliquez sur **Done**. Votre carte de compte chiffrée apparaît maintenant sur **Accounts**.
+
+</Steps>
+
+![Noter la phrase mnémonique hors ligne, cocher la case et cliquer sur Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Si vous perdez à la fois votre mot de passe et votre phrase mnémonique, vos fonds seront définitivement perdus.</Aside>
+
+### Importer un compte depuis une extension de portefeuille navigateur
+
+Le portefeuille web importe les comptes depuis les extensions de portefeuille `substrate` et `EIP-6963`.
+
+Ouvrez d'abord la boîte de dialogue d'ajout de compte sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur **Account** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Account dans la barre d'outils](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Sélectionnez ensuite votre extension de portefeuille et autorisez l'accès.
+
+<Steps>
+
+1. Gardez **Browser extension** sélectionné sous **Source**.
+2. Choisissez votre extension dans **Extension** si plusieurs extensions de portefeuille sont installées.
+3. Cliquez sur **Connect** et approuvez l'accès dans la fenêtre contextuelle de l'extension.
+
+</Steps>
+
+![Garder Browser extension sélectionné, choisir l'extension de portefeuille et cliquer sur Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Ajouter Numen à MetaMask ou à un autre portefeuille EVM
+
+Une fois une extension de portefeuille EVM connectée, ajoutez le réseau Numen en deux clics ou saisissez les paramètres réseau manuellement dans votre portefeuille.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte de votre portefeuille EVM connecté.
+2. Cliquez sur **Add Numen to MetaMask** (nommé selon votre portefeuille connecté) et confirmez l'ajout du réseau dans la fenêtre contextuelle.
+
+</Steps>
+
+![Ouvrir le menu de la carte du portefeuille EVM et cliquer sur Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Pour ajouter le réseau manuellement dans les paramètres de votre portefeuille EVM, utilisez les valeurs ci-dessous.
+
+| Champ | Mainnet | Testnet |
+| --- | --- | --- |
+| Nom du réseau | `Numen` | `Numen Testnet` |
+| URL RPC | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| ID de chaîne | `32026` | `320261` |
+| Symbole de la devise | `NUMN` | `tNUMN` |
+| Explorateur de blocs | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Importer un compte depuis une phrase secrète
+
+Ouvrez d'abord la boîte de dialogue d'ajout de compte sur **Accounts**.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur **Account** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Account dans la barre d'outils](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Collez ensuite votre phrase secrète et définissez un mot de passe de chiffrement local.
+
+<Steps>
+
+1. Sélectionnez **From seed** sous **Source**.
+2. Collez votre phrase mnémonique ou votre graine secrète dans **Seed** (un chemin optionnel `//path` est pris en charge).
+3. Saisissez un libellé de compte dans **Name**.
+4. Définissez un mot de passe de chiffrement local dans **Password** et **Repeat password**.
+5. Cliquez sur **Add** pour ajouter la carte sur **Accounts**.
+
+</Steps>
+
+![Sélectionner From seed, coller la phrase secrète, définir un mot de passe et cliquer sur Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Sauvegarder et restaurer des comptes
+
+### Exporter un fichier de sauvegarde chiffré pour un compte local
+
+Les comptes d'extension ne peuvent pas être sauvegardés ici. Sauvegardez-les directement dans l'extension.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite d'une carte de compte stockée dans le navigateur (`LOCAL`).
+2. Cliquez sur **Create a backup file**, saisissez le mot de passe de votre compte pour télécharger le fichier `.json` et conservez-le séparément de votre phrase mnémonique.
+
+</Steps>
+
+![Ouvrir le menu de la carte de compte local et cliquer sur Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Restaurer un compte depuis un fichier de sauvegarde
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur **From JSON** dans la barre d'outils, sélectionnez un fichier de sauvegarde `.json` exporté depuis ce portefeuille ou depuis polkadot-js, puis saisissez le mot de passe de ce fichier pour le restaurer.
+
+</Steps>
+
+![Cliquer sur From JSON dans la barre d'outils pour restaurer un fichier de sauvegarde](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Dériver un compte enfant depuis un compte principal local
+
+Ouvrez d'abord la boîte de dialogue de dérivation depuis le menu de la carte principale.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte de votre compte principal local.
+2. Cliquez sur **Derive an account**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte principal et cliquer sur Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Renseignez ensuite le chemin de dérivation et les mots de passe.
+
+<Steps>
+
+1. Saisissez un chemin tel que `//0` dans **Derivation path**.
+2. Saisissez un libellé de compte enfant dans **Name**.
+3. Saisissez le mot de passe du compte principal (**Password for**), puis tapez deux fois le mot de passe du compte enfant (**New account password** et **Repeat**).
+4. Cliquez sur **Derive**.
+
+</Steps>
+
+![Remplir Derivation path, Name et les mots de passe, puis cliquer sur Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Conservez une copie du chemin de dérivation. Il est indispensable pour restaurer un compte enfant ultérieurement.</Aside>

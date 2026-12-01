@@ -1,0 +1,177 @@
+---
+title: Hesap oluşturma, içe aktarma ve yedekleme
+description: Numen web cüzdanında yerel bir hesap oluşturun, tarayıcı uzantısı bağlayın, tohum ifadesi veya JSON yedeği içe aktarın, yedek dışa aktarın ve alt hesaplar türetin.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Hesap oluşturma veya içe aktarma
+
+### Yerel hesap oluşturma
+
+Önce **Accounts** sayfasında hesap ekleme penceresini açın.
+
+<Steps>
+
+1. Cüzdanı **Accounts** sayfasında açın ve üst araç çubuğundaki **Account** düğmesine tıklayın.
+
+</Steps>
+
+![Üst araç çubuğundaki Account düğmesine tıklayın](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+İkinci olarak **New account** seçeneğini belirleyin, ardından bir ad ve parola belirleyin.
+
+<Steps>
+
+1. **Source** altında **New account** seçeneğini seçin.
+2. **Name** alanına bir hesap adı girin.
+3. **Password** ve **Repeat password** alanlarına bir şifreleme parolası girip onaylayın.
+4. Tohum ifadesi yedekleme ekranına geçmek için **Create** düğmesine tıklayın.
+
+</Steps>
+
+![New account seçeneğini seçin, Name ve Password alanlarını doldurun ve Create düğmesine tıklayın](../../../../assets/screenshots/wallet-add-account.png)
+
+Üçüncü olarak kurtarma ifadesini çevrimdışı bir yere kopyalayın ve hesabı kaydedin.
+
+<Steps>
+
+1. **Mnemonic seed** içindeki 12 İngilizce kelimeyi soldan sağa ve yukarıdan aşağıya doğru kağıda veya çevrimdışı bir ortama not edin.
+2. **I have written the seed down somewhere safe** kutusunu işaretleyin.
+3. **Done** düğmesine tıklayın. Şifrelenmiş hesap kartınız artık **Accounts** sayfasında görünür.
+
+</Steps>
+
+![Kurtarma ifadesini çevrimdışı not edin, onay kutusunu işaretleyin ve Done düğmesine tıklayın](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Hem parolanızı hem de kurtarma ifadenizi kaybederseniz fonlarınız kalıcı olarak kaybolur.</Aside>
+
+### Tarayıcı cüzdan uzantısından hesap içe aktarma
+
+Web cüzdanı `substrate` ve `EIP-6963` cüzdan uzantılarından hesap içe aktarır.
+
+Önce **Accounts** sayfasında hesap ekleme penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında üst araç çubuğundaki **Account** düğmesine tıklayın.
+
+</Steps>
+
+![Araç çubuğundaki Account düğmesine tıklayın](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+İkinci olarak cüzdan uzantınızı seçin ve erişimi onaylayın.
+
+<Steps>
+
+1. **Source** altında **Browser extension** seçimini koruyun.
+2. Birden fazla cüzdan uzantısı kuruluyorsa **Extension** alanında uzantınızı seçin.
+3. **Connect** düğmesine tıklayın ve açılan uzantı penceresinde erişimi onaylayın.
+
+</Steps>
+
+![Browser extension seçimini koruyun, cüzdan uzantınızı seçin ve Connect düğmesine tıklayın](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### MetaMask veya başka bir EVM cüzdanına Numen ağını ekleme
+
+Bir EVM cüzdan uzantısı bağlandıktan sonra Numen ağını iki tıklamayla ekleyebilir veya ağ bilgilerini cüzdan ayarlarınıza elle girebilirsiniz.
+
+<Steps>
+
+1. **Accounts** sayfasında bağlı EVM cüzdan kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Add Numen to MetaMask** (bağlı cüzdanınızın adını taşır) seçeneğine tıklayın ve açılan pencerede ağ ekleme işlemini onaylayın.
+
+</Steps>
+
+![EVM cüzdan kartı menüsünü açın ve Add Numen to MetaMask seçeneğine tıklayın](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Ağı EVM cüzdan ayarlarınızdan elle eklemek için aşağıdaki değerleri kullanın.
+
+| Alan | Ana Ağ | Test Ağı |
+| --- | --- | --- |
+| Ağ adı | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Zincir kimliği | `32026` | `320261` |
+| Para birimi sembolü | `NUMN` | `tNUMN` |
+| Blok gezgini | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Tohum ifadesiyle hesap içe aktarma
+
+Önce **Accounts** sayfasında hesap ekleme penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında üst araç çubuğundaki **Account** düğmesine tıklayın.
+
+</Steps>
+
+![Araç çubuğundaki Account düğmesine tıklayın](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+İkinci olarak tohum ifadenizi yapıştırın ve yerel bir şifreleme parolası belirleyin.
+
+<Steps>
+
+1. **Source** altında **From seed** seçeneğini seçin.
+2. Kurtarma ifadenizi veya gizli tohumunuzu **Seed** alanına yapıştırın (isteğe bağlı `//path` türetme yolu desteklenir).
+3. **Name** alanına bir hesap adı girin.
+4. **Password** ve **Repeat password** alanlarında yerel bir şifreleme parolası belirleyin.
+5. Kartı **Accounts** sayfasına yerleştirmek için **Add** düğmesine tıklayın.
+
+</Steps>
+
+![From seed seçeneğini seçin, ifadenizi yapıştırın, parola belirleyin ve Add düğmesine tıklayın](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Hesapları yedekleme ve geri yükleme
+
+### Yerel hesap için şifreli yedek dosyası dışa aktarma
+
+Uzantı hesapları buradan yedeklenemez. Bunları doğrudan uzantının kendi içinden yedekleyin.
+
+<Steps>
+
+1. **Accounts** sayfasında tarayıcıda saklanan (`LOCAL`) bir hesap kartının sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Create a backup file** seçeneğine tıklayın, `.json` dosyasını indirmek için hesap parolanızı girin ve dosyayı kurtarma ifadenizden ayrı bir yerde saklayın.
+
+</Steps>
+
+![Yerel hesap kartı menüsünü açın ve Create a backup file seçeneğine tıklayın](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Yedek dosyasından hesap geri yükleme
+
+<Steps>
+
+1. **Accounts** sayfasında araç çubuğundaki **From JSON** düğmesine tıklayın, bu cüzdandan veya polkadot-js üzerinden dışa aktarılmış bir `.json` yedek dosyası seçin ve hesabı geri yüklemek için dosyanın parolasını girin.
+
+</Steps>
+
+![Bir yedek dosyasını geri yüklemek için araç çubuğundaki From JSON düğmesine tıklayın](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Yerel ana hesaptan alt hesap türetme
+
+Önce ana kartın menüsünden türetme penceresini açın.
+
+<Steps>
+
+1. **Accounts** sayfasında yerel ana hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Derive an account** seçeneğine tıklayın.
+
+</Steps>
+
+![Ana hesap kartı menüsünü açın ve Derive an account seçeneğine tıklayın](../../../../assets/screenshots/wallet-derive-open.png)
+
+İkinci olarak türetme yolunu ve parolaları doldurun.
+
+<Steps>
+
+1. **Derivation path** alanına `//0` gibi bir yol girin.
+2. **Name** alanına alt hesap için bir ad girin.
+3. Ana hesap parolasını (**Password for**) girin, ardından alt hesap parolasını iki kez (**New account password** ve **Repeat**) yazın.
+4. **Derive** düğmesine tıklayın.
+
+</Steps>
+
+![Derivation path, Name ve parola alanlarını doldurun, ardından Derive düğmesine tıklayın](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Türetme yolunun bir kopyasını saklayın. Alt hesabı daha sonra geri yüklemek için bu yola ihtiyacınız olacaktır.</Aside>

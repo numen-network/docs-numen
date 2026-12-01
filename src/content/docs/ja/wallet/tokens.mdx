@@ -1,0 +1,46 @@
+---
+title: トークン
+description: ウェブウォレットでのトークン管理と ERC-20 トークンの追加表示。
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Numen 上の ERC-20 トークンは EVM の `0x` アドレスに紐づいて管理されます。ネイティブの Numen `nu…` カードと接続済みの EVM ウォレットカードはいずれも `0x` アドレスを持っているため、どちらのカードでもウェブウォレット内で直接トークンを送受信できます。
+
+## ERC-20 トークンの追加と表示
+
+まず、**Accounts** で任意のアカウントカード下部の **Tokens** をクリックします。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、アカウントカード右下の **Tokens** をクリックします。
+
+</Steps>
+
+![アカウントカード右下の Tokens をクリック](../../../../assets/screenshots/wallet-tokens-open.png)
+
+次に、ダイアログ右上の **Manage tokens** をクリックします。
+
+<Steps>
+
+1. **Token balances** の右上にある **Manage tokens** をクリックします。
+
+</Steps>
+
+![Token balances 右上の Manage tokens をクリック](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+最後に、コントラクトを検索し、表示スイッチをオンにします。
+
+<Steps>
+
+1. **Search** にトークンシンボル、名前、または `0x` コントラクトアドレスを入力します。
+2. トークン行の右側にあるスイッチを切り替えて有効にします。
+3. **Done** をクリックします。有効にしたトークンは、現在のネットワーク上のすべてのアカウントカードに表示されます。
+
+</Steps>
+
+![トークンコントラクトを検索し、スイッチをオンにして Done をクリック](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">同じ名前やシンボルを持つトークンコントラクトは誰でもデプロイできます。有効にする前に[エクスプローラー](https://explorer.numen-network.org)でコントラクトアドレスを確認し、信頼できるコントラクトのみを有効にしてください。</Aside>

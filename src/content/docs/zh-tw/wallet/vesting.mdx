@@ -1,0 +1,71 @@
+---
+title: 線性鎖倉（Vesting）
+description: 在網頁錢包中解鎖自己的到期份額、代無手續費的鎖倉帳戶解鎖，或向他人發放線性鎖倉。
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+線性鎖倉是一種鎖定 NUMN 的機制，被鎖定的 NUMN 不可交易，且按比例逐塊釋放。已經到期的份額仍然處於鎖定狀態，不會自動解鎖，需要發一筆解鎖交易才會解鎖。
+
+## 發放線性鎖倉
+
+你可以向他人發放線性鎖倉，讓轉出的幣按鎖倉計畫逐步解鎖，也可以發給自己來按期鎖定自身餘額。
+
+<Aside type="caution">線性鎖倉一經上鏈無法撤銷或追回，請謹慎操作。</Aside>
+
+第一步，在付款帳戶卡片上打開 **Vesting** 視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁找到要轉出資金的帳戶卡片，點擊該卡片右上角的 `⋮` 選單按鈕。
+2. 在彈出的選單中點擊 **Vesting**。
+
+</Steps>
+
+![點擊付款帳戶卡片右上角選單並選擇 Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+第二步，切到 **Grant** 分頁填寫收款地址與釋放天數。
+
+<Steps>
+
+1. 點擊視窗右上角的 **Grant** 分頁。
+2. 在 **To** 選擇或貼上收款方的 Numen `nu…` 地址或 EVM `0x` 地址（填自己的地址就是鎖定自己的幣）。
+3. 在 **Amount** 輸入發放總額（最低 1 NUMN，單個收款帳戶最多同時持有 28 條鎖倉計畫）。
+4. 在 **Unlocks over** 輸入分多少天線性釋放完畢。
+5. 在 **Starts at block** 輸入起算區塊號，可以是未來也可以是過去，如打算當下起算請留空不填，按交易上鏈時間起算。
+6. 核對摘要卡片顯示的每日釋放量與結束區塊。
+7. 在 **Account password** 輸入密碼，點擊 **Sign and send**。
+
+</Steps>
+
+![切到 Grant 分頁、填寫收款地址與釋放天數並提交](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## 解鎖到期份額
+
+你可以為自己解鎖到期份額，也可以為他人解鎖到期份額。解鎖需要發一筆交易，發交易就要付手續費，如果鎖倉帳上沒有可用 NUMN，則無法自己發起解鎖，需要由他人轉入一些 NUMN 作交易手續費，或從其他有餘額的帳戶卡片代為解鎖。
+
+第一步，在 **Accounts** 頁打開支付手續費帳戶（給自己解鎖即點鎖倉帳戶本身）的 **Vesting** 視窗。
+
+<Steps>
+
+1. 打開錢包切到 **Accounts** 頁，點擊支付手續費的帳戶卡片（給自己解鎖就點自己的卡片）右上角的 `⋮` 選單按鈕。
+2. 在彈出的選單中點擊 **Vesting**。
+
+</Steps>
+
+![點擊付款或鎖倉帳戶卡片右上角選單並選擇 Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+第二步，核對可解鎖金額並提交解鎖。
+
+<Steps>
+
+1. 保持右上角在 **Unlock**，點擊 **For** 一欄選擇或貼上需要解鎖的鎖倉帳戶 `nu…` 地址（預設為當前卡片帳戶）。
+2. 查看 **Unlockable** 確認當前可解鎖金額大於零。
+3. 瀏覽器本機帳戶在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶無此輸入框）。
+4. 點擊 **Sign and send**。區塊打包後，**Unlockable** 中的金額即刻轉入該鎖倉帳戶的可用餘額。
+
+</Steps>
+
+![在 For 選擇被代解鎖的帳戶、核對可解鎖金額並用代付帳戶簽名](../../../../assets/screenshots/wallet-vesting-other.png)

@@ -1,0 +1,216 @@
+---
+title: Tożsamość on-chain
+description: Zweryfikuj tożsamość on-chain automatycznie lub ręcznie, wyczyść tożsamość, aby odzyskać depozyt, lub zarządzaj subkontami współdzielącymi Twoją tożsamość.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tożsamość on-chain przypisuje do konta Numen publiczną nazwę wyświetlaną oraz zweryfikowany identyfikator społecznościowy. Zarówno otwarcie referendum w systemie zarządzania, jak i dołączenie do grona walidatorów wymaga kwalifikowanej tożsamości (oceny rejestratora `Reasonable` lub `KnownGood` oraz zweryfikowanego konta Telegram, Discord lub X).
+
+## Weryfikacja tożsamości on-chain za pomocą automatycznego bota
+
+Najpierw otwórz okno tożsamości z menu karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij przycisk menu `⋮` w prawym górnym rogu karty konta Numen.
+2. W sekcji **Identity** kliknij **Set an on chain identity** (jeśli konto ma już zapisaną tożsamość, pozycja nosi nazwę **Edit the on chain identity**).
+
+</Steps>
+
+![Otwórz menu karty konta i wybierz Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Następnie wpisz nazwę wyświetlaną, zaloguj się kontem społecznościowym i wyślij dane on-chain.
+
+<Steps>
+
+1. Pozostaw przełącznik w prawym górnym rogu na **Automatic** i wpisz publiczną nazwę w polu **Display name** (na przykład `Example`). Pola **Avatar** (link do obrazu `https://`) oraz **Bio** są opcjonalne.
+2. Na lokalnym koncie przeglądarkowym **najpierw** wpisz u dołu hasło w polu **Account password**. Kliknięcie przycisku weryfikacji w kolejnym kroku od razu podpisuje tym hasłem żądanie logowania (konta z rozszerzeń pomijają to pole).
+3. Kliknij **Verify with Telegram** lub **Verify with Discord** i zaloguj się w wyskakującym oknie. Gdy okno zamknie się automatycznie, w wierszu pojawi się zweryfikowana nazwa użytkownika oraz 60-minutowe odliczanie.
+4. Sprawdź trzy pozycje rozliczenia (**Sign fee**, **Judgement** oraz zwrotny depozyt **Reserve**) i kliknij **Sign and send** przed końcem odliczania.
+
+</Steps>
+
+![Wpisz Display name, podaj najpierw Account password, zweryfikuj Telegram i kliknij Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+W ciągu kilku bloków automatyczny rejestrator zapisuje on-chain ocenę `Reasonable`, a obok nazwy Twojego konta zapala się zielona kropka.
+
+<Aside type="caution">Późniejsza zmiana dowolnego pola tożsamości usuwa dotychczasową ocenę on-chain i wymaga ponownej weryfikacji. Jeśli zmienisz wyłącznie nazwę wyświetlaną, awatar lub bio, pozostawiając wcześniej zweryfikowany identyfikator Telegram lub Discord bez zmian, ten identyfikator jest zwolniony z opłaty 10 NUMN za logowanie.</Aside>
+
+## Złożenie wniosku o ręczną weryfikację tożsamości
+
+Automatyczny bot sprawdza wyłącznie konta Telegram oraz Discord i nie przyjmuje dodatkowych pól kontaktowych. Skorzystaj z tej sekcji, jeśli chcesz zweryfikować konto **X** albo zapisać on-chain stronę internetową, adres e-mail, konto GitHub lub Matrix wraz z wnioskiem do ręcznego rejestratora.
+
+Najpierw otwórz okno tożsamości z menu karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij przycisk menu `⋮` w prawym górnym rogu karty konta Numen.
+2. W sekcji **Identity** kliknij **Set an on chain identity** (lub **Edit the on chain identity**, jeśli konto ma już wpis).
+
+</Steps>
+
+![Otwórz menu karty konta i wybierz Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Następnie przełącz na kartę **Manual**, uzupełnij profil, pozostaw zaznaczone pole sprawdzenia przez rejestratora i wyślij transakcję on-chain.
+
+<Steps>
+
+1. Kliknij kartę **Manual** w prawym górnym rogu okna.
+2. W polu **Display name** wpisz publiczną nazwę (wymagana, maksymalnie 32 bajty) oraz dowolne opcjonalne pola profilu. Aby spełnić wymogi otwierania referendów lub zostania walidatorem, uzupełnij co najmniej jedno z pól **X**, **Telegram** lub **Discord**.
+3. W sekcji **Checking** wybierz ręcznego rejestratora w polu **Registrar**. Pozostaw zaznaczone pole **Ask this registrar to check it in the same signature**, aby ustawienie tożsamości i opłacenie weryfikacji trafiły do jednej transakcji. Jeśli w sieci nie ma jeszcze ręcznego rejestratora, formularz poinformuje o jego braku i możesz skorzystać z automatycznego bota opisanego wyżej.
+4. U dołu wpisz hasło w polu **Account password** (konta z rozszerzeń pomijają to pole).
+5. W lewym dolnym rogu sprawdź szacowaną opłatę oraz zwrotny depozyt za tożsamość, a następnie kliknij **Sign and send**.
+
+</Steps>
+
+![Przełącz na kartę Manual, uzupełnij Display name oraz konta społecznościowe, pozostaw zaznaczoną weryfikację rejestratora i kliknij Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Po zatwierdzeniu bloku okno się zamknie, a obok nazwy konta pojawi się ikona oczekiwania. Potwierdź własność podanych kont poza łańcuchem zgodnie z instrukcjami wybranego rejestratora. Gdy rejestrator zapisze on-chain ocenę `Reasonable` lub `KnownGood`, ikona zmieni się w zieloną kropkę. Aby anulować oczekujący wniosek i odzyskać zatrzymaną opłatę rejestratora przed wydaniem oceny, otwórz menu `⋮` na karcie konta, kliknij **Withdraw the request**, a następnie **Withdraw it**.
+
+## Ustawienie tożsamości bez weryfikacji
+
+Jeśli zależy Ci tylko na publicznej nazwie wyświetlanej lub opisie bio w portfelu i eksploratorze bez spełniania wymogów zarządzania czy walidacji, możesz zapisać tożsamość bez wniosku do rejestratora. Omijasz wtedy opłatę weryfikacyjną i blokujesz jedynie zwrotny depozyt za tożsamość.
+
+Najpierw otwórz okno tożsamości z menu karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij przycisk menu `⋮` w prawym górnym rogu karty konta Numen.
+2. W sekcji **Identity** kliknij **Set an on chain identity** (lub **Edit the on chain identity**, jeśli konto ma już wpis).
+
+</Steps>
+
+![Otwórz menu karty konta i wybierz Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Następnie przełącz na kartę **Manual**, uzupełnij publiczny profil, odznacz weryfikację przez rejestratora i wyślij dane on-chain.
+
+<Steps>
+
+1. Kliknij kartę **Manual** w prawym górnym rogu okna.
+2. W polu **Display name** wpisz publiczną nazwę (wymagana, maksymalnie 32 bajty) oraz dowolne opcjonalne pola awatara, bio lub kontaktu.
+3. W sekcji **Checking** odznacz pole **Ask this registrar to check it in the same signature**. Komunikat zmieni się na `No request goes on chain`, dzięki czemu zapisana zostanie sama tożsamość (pole wyboru nie jest widoczne, jeśli w sieci nie ma jeszcze ręcznego rejestratora).
+4. U dołu wpisz hasło w polu **Account password** (konta z rozszerzeń pomijają to pole).
+5. W lewym dolnym rogu sprawdź szacowaną opłatę oraz zwrotny depozyt za tożsamość, a następnie kliknij **Sign and send**.
+
+</Steps>
+
+![Przełącz na kartę Manual, uzupełnij Display name, odznacz weryfikację rejestratora i kliknij Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Po zatwierdzeniu bloku okno się zamknie, a Twoja nazwa wyświetlana pojawi się na karcie oraz w eksploratorze z szarą ikoną braku weryfikacji. Niezweryfikowana tożsamość nie uprawnia do otwierania referendów ani dołączenia do grona walidatorów. Aby później poprosić o ręczną weryfikację bez edycji pól, otwórz menu `⋮` na karcie i kliknij **Ask a registrar**. Aby zamiast tego zweryfikować konto automatycznym botem, kliknij **Edit the on chain identity**, przełącz z powrotem na **Automatic** i zaloguj się tam.
+
+## Wyczyszczenie tożsamości on-chain i odzyskanie depozytu
+
+Skorzystaj z tej sekcji, gdy nie potrzebujesz już tożsamości on-chain i chcesz odzyskać zablokowany depozyt **Reserve** z powrotem do salda dostępnego do przelewu.
+
+Najpierw otwórz okno czyszczenia tożsamości z menu karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta.
+2. W sekcji **Identity** kliknij **Clear on chain identity**.
+
+</Steps>
+
+![Otwórz menu karty konta i kliknij Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Następnie podpisz okno potwierdzenia, aby usunąć wpis i zwolnić depozyt.
+
+<Steps>
+
+1. U dołu wpisz hasło w polu **Account password** (konta z rozszerzeń pomijają to pole).
+2. Kliknij czerwony przycisk **Clear it** w prawym dolnym rogu. Po zatwierdzeniu bloku okno się zamknie, a pełny depozyt za tożsamość wróci do salda dostępnego do przelewu.
+
+</Steps>
+
+![Wpisz Account password i kliknij Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Dodawanie subkont współdzielących Twoją tożsamość
+
+Zweryfikowane konto główne może przypisać pod swoją nazwą adresy subkont, przekazując im weryfikację rejestratora. Każde subkonto blokuje na koncie głównym depozyt chroniący przed spamem, przy czym subkonto może jednostronnie odrzucić powiązanie i przejąć ten depozyt.
+
+Najpierw otwórz **Sub accounts** z menu karty zweryfikowanego konta głównego na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty zweryfikowanego konta głównego.
+2. W sekcji **Identity** kliknij **Sub accounts**.
+
+</Steps>
+
+![Otwórz menu karty konta głównego i kliknij Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Następnie dodaj poszczególne subkonta do listy i wyślij zmiany on-chain.
+
+<Steps>
+
+1. W polu **Add an account** wybierz lub wklej adres Numen `nu…` albo adres EVM `0x` subkonta.
+2. W polu **Called** wpisz przyrostek nazwy dla tego subkonta (na przykład `Payouts`, maksymalnie 32 bajty).
+3. Kliknij **Add**, aby dopisać subkonto do listy powyżej (przed podpisaniem musisz kliknąć **Add**, a czynność możesz powtórzyć, aby dodać kilka subkont naraz).
+4. U dołu wpisz hasło konta głównego w polu **Account password** (konta z rozszerzeń pomijają to pole).
+5. W lewym dolnym rogu sprawdź szacowaną opłatę oraz łączny depozyt za subkonta, a następnie kliknij **Sign and send**.
+
+</Steps>
+
+![Uzupełnij adres subkonta oraz przyrostek, kliknij Add, aby dodać do kolejki, i kliknij Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Po zatwierdzeniu bloku okno się zamknie, a karta subkonta wyświetli nazwę `NazwaGłówna/Przyrostek` wraz z zieloną odznaką weryfikacji odziedziczoną po koncie nadrzędnym.
+
+## Usunięcie tożsamości subkonta
+
+Usunięcie tożsamości subkonta działa na dwa sposoby. Odłączenie go z poziomu konta głównego zwraca depozyt w całości, natomiast odrzucenie powiązania z poziomu subkonta powoduje przepadek depozytu konta głównego na rzecz subkonta.
+
+### Odłączenie subkonta z poziomu konta głównego i odzyskanie depozytu
+
+Skorzystaj z tej sekcji jako właściciel konta głównego, aby odłączyć subkonto i odzyskać depozyt za subkonto.
+
+Najpierw otwórz **Sub accounts** z menu karty konta głównego na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta głównego.
+2. W sekcji **Identity** kliknij **Sub accounts**.
+
+</Steps>
+
+![Otwórz menu karty konta głównego i kliknij Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Następnie usuń subkonto z listy i wyślij zmiany on-chain.
+
+<Steps>
+
+1. Znajdź subkonto na liście u góry i kliknij ikonę kosza po jego prawej stronie, aby usunąć je z listy.
+2. U dołu wpisz hasło konta głównego w polu **Account password** (konta z rozszerzeń pomijają to pole).
+3. Kliknij **Sign and send**. Po zatwierdzeniu bloku okno się zamknie, subkonto straci nazwę nadrzędną, a depozyt w całości wróci do salda dostępnego do przelewu na koncie głównym.
+
+</Steps>
+
+![Kliknij ikonę kosza w wierszu subkonta, wpisz hasło i kliknij Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Odrzucenie tożsamości nadrzędnej z poziomu subkonta
+
+Jeśli ktoś przypisał Twoje konto jako subkonto bez Twojej zgody albo chcesz samodzielnie zerwać powiązanie z poziomu subkonta bez podpisu konta głównego, wykonaj poniższe kroki.
+
+Najpierw otwórz okno odrzucenia z menu karty subkonta na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty subkonta.
+2. W sekcji **Identity** kliknij **Reject the parent identity**.
+
+</Steps>
+
+![Otwórz menu karty subkonta i kliknij Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Następnie podpisz okno potwierdzenia, aby odrzucić powiązanie i przejąć depozyt konta nadrzędnego.
+
+<Steps>
+
+1. U dołu wpisz hasło subkonta w polu **Account password** (konta z rozszerzeń pomijają to pole).
+2. Kliknij czerwony przycisk **Reject it** w prawym dolnym rogu. Po zatwierdzeniu bloku okno się zamknie, a oznaczenie konta nadrzędnego zniknie z karty subkonta. Depozyt zablokowany przez konto główne trafi bezpośrednio na subkonto jako kara.
+
+</Steps>
+
+![Wpisz hasło subkonta i kliknij Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

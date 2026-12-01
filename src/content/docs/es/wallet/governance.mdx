@@ -1,0 +1,559 @@
+---
+title: Gobernanza y votación
+description: Comprende Aye, Nay, Abstain y los multiplicadores de convicción, emite votos individuales o en lote, delega votos, abre referéndums en cada vía, reclama gastos de tesorería y recupera depósitos en la billetera web.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+La billetera web se centra en firmar acciones de gobernanza y mantiene breves las estadísticas en pantalla. Para consultar los registros completos en la cadena y los gráficos, visita el [explorador](https://explorer.numen-network.org/governance).
+
+## Cómo votar en referéndums
+
+### Votar en un solo referéndum
+
+Primero, cambia a **Governance** y busca la tarjeta del referéndum en el que quieres votar.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior. Bajo la pestaña predeterminada **Referenda**, cada tarjeta ancha representa un referéndum activo con su ID, título, gasto o llamada solicitada y las cifras en tiempo real de **Approval** y **Support**.
+2. Haz clic en **Vote** abajo a la izquierda de la tarjeta del referéndum.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Vote abajo a la izquierda de la tarjeta de un referéndum](../../../../assets/screenshots/wallet-governance-board.png)
+
+Segundo, elige tu cuenta de votación, el sentido del voto, el multiplicador de convicción y el importe.
+
+<Steps>
+
+1. Elige qué cuenta emite el voto en **Voting as**.
+2. Selecciona **Aye**, **Nay** o **Abstain** bajo **VOTE**.
+3. Elige un multiplicador de bloqueo en **Conviction** (oculto cuando se selecciona **Abstain**).
+4. Introduce cuántos NUMN respaldarán el voto en **Amount** (**MAX** completa todo tu saldo disponible para votar).
+5. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+6. Haz clic en **Sign and send**. Para retirar un voto más adelante, haz clic en **Take back** en la tarjeta de ese referéndum y firma.
+
+</Steps>
+
+![Elige Voting as, selecciona Aye, Nay o Abstain, configura Conviction y Amount, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Votación en lote
+
+Cuando hay dos o más referéndums activos al mismo tiempo, **Batch vote** emite votos en varios referéndums con una sola firma, bloqueando un importe compartido de NUMN una única vez para todos ellos.
+
+Primero, abre **Governance** y haz clic en **Batch vote**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Batch vote** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Batch vote en la barra de herramientas](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Segundo, elige tu cuenta de votación, define un voto en cada fila y selecciona una convicción y un importe compartidos.
+
+<Steps>
+
+1. Elige qué cuenta emite el lote en **Voting as**.
+2. Cambia el menú desplegable a la derecha de cada referéndum en el que quieras votar de **Skip** a **Aye**, **Nay** o **Abstain** (las filas que queden en **Skip** no reciben voto).
+3. Elige un multiplicador de bloqueo en **Conviction** abajo a la izquierda (se aplica a todos los votos **Aye** y **Nay** de este lote).
+4. Introduce cuántos NUMN asignar a cada referéndum en **Amount** abajo a la derecha.
+5. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+6. Haz clic en **Sign and send** para enviar todos los votos de una vez.
+
+</Steps>
+
+![Elige Voting as, selecciona el sentido en cada fila, configura Conviction y Amount, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Delegar votos
+
+Si quieres que tu saldo esté representado en los referéndums sin revisar cada propuesta por tu cuenta, delega tu poder de voto en otra cuenta para que tus votos sigan los suyos.
+
+### Delegar tu poder de voto
+
+Primero, abre **Delegate votes** desde el menú de la tarjeta de tu cuenta en **Accounts**.
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de tu cuenta.
+2. Haz clic en **Delegate votes** bajo **Delegate**.
+
+</Steps>
+
+![Abre el menú de la tarjeta de cuenta y haz clic en Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Segundo, marca las vías, elige a tu representante y envía.
+
+<Steps>
+
+1. Marca las vías de gobernanza que quieras delegar dentro de **Tracks** (las vías no marcadas no siguen al delegado).
+2. Selecciona o pega la dirección de Numen de tu representante en **Delegate to**.
+3. Elige un multiplicador de bloqueo en **Conviction**.
+4. Introduce cuánto poder de voto quieres delegar en **Amount**.
+5. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+6. Haz clic en **Sign and send**.
+
+</Steps>
+
+![Marca Tracks, elige Delegate to, configura Conviction y Amount, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Retirar una delegación
+
+Primero, abre **Take a delegation back** desde el menú de la tarjeta de tu cuenta.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de tu cuenta.
+2. Haz clic en **Take a delegation back** bajo **Delegate**.
+
+</Steps>
+
+![Abre el menú de la tarjeta de cuenta y haz clic en Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Segundo, marca las vías que quieres recuperar y firma.
+
+<Steps>
+
+1. Marca las vías de gobernanza que quieras dejar de delegar dentro de **TRACKS**.
+2. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+3. Haz clic en **Sign and send** (el saldo sigue cumpliendo el periodo de bloqueo de su multiplicador de convicción original y se desbloquea mediante [Desbloquear votos vencidos](/es/wallet/governance/#desbloquear-votos-vencidos) una vez vencido).
+
+</Steps>
+
+![Marca las vías de gobernanza, introduce Account password y haz clic en Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Cómo abrir un referéndum de gobernanza
+
+Solo una cuenta de Numen con una [identidad en cadena calificada](/es/wallet/on-chain-identity/) puede abrir los referéndums de gobernanza que se muestran a continuación. Verifica tu identidad antes de empezar.
+
+<Aside type="caution">Enviar un referéndum **no** inicia todavía el recuento de votos. Alguien debe hacer clic en **Place decision deposit** en la tarjeta del referéndum dentro de los 14 días siguientes para iniciar el periodo de decisión, o la propuesta expirará automáticamente.</Aside>
+
+### Abrir un referéndum de gasto de tesorería
+
+Usa esta sección para solicitar un pago único o dividido por hitos con cargo a la tesorería.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** a la izquierda de la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, completa el título, el resumen de la propuesta y el calendario de pagos, y envíalo a la cadena.
+
+<Steps>
+
+1. Mantén **Track** en la opción predeterminada **Spender** (la billetera asigna `Small spender`, `Medium spender` o `Big spender` automáticamente según el total solicitado).
+2. Introduce un título para la propuesta de hasta 120 caracteres en **Title**.
+3. Escribe el alcance, los hitos y el desglose del presupuesto en **Description** (se guarda en la cadena con un depósito reembolsable de 5 NUMN más 0.01 NUMN por byte).
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Completa **Address**, **Amount** y la fecha de **Release** en cada fila de pago. Haz clic en **Add** para añadir filas de hitos adicionales, o deja **Release** en blanco para que los fondos puedan reclamarse justo después de la ejecución. Las fechas de liberación son fechas de calendario, no plazos contados desde la aprobación, y la votación dura hasta 28 días, así que deja margen suficiente en las fechas de los hitos futuros.
+6. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+7. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Mantén Track en Spender, completa Title y Description, elige Voting as, rellena las filas de pago y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Tercero, deposita el depósito de decisión en la nueva tarjeta del referéndum para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca tu tarjeta recién publicada bajo **Referenda**, haz clic en **Place decision deposit** en la parte inferior y firma (cualquiera puede depositarlo).
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum de señalización en cadena
+
+Usa **Wish for change** para someter a una votación pública vinculante una hoja de ruta de la red, una postura de la comunidad o una norma de gobernanza sin mover fondos ni cambiar permisos. Cualquier consulta general que deba constar en el registro de la cadena encaja en esta vía.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Wish for change**, redacta el texto de la moción y envíala.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Wish for change**.
+2. Introduce un título de hasta 120 caracteres en **Title**.
+3. Escribe el texto completo de la propuesta en **Description**. Esta vía incrusta el título y el cuerpo en una llamada remark en la cadena que no se puede editar una vez firmada, así que revisa bien el texto antes de enviar.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+6. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Wish for change, completa Title y Description, elige Voting as y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca la nueva tarjeta de referéndum bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para añadir un registrador de identidad
+
+Usa esta sección para proponer el nombramiento de un nuevo registrador de identidad en cadena.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Identity admin** e indica la cuenta del registrador candidato.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Identity admin**.
+2. Introduce un título para la propuesta en **Title**.
+3. Describe el proceso de verificación, las condiciones del servicio y la tabla de comisiones del registrador candidato en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Mantén **Change** en **Add a registrar**.
+6. Selecciona o pega la dirección `nu…` de Numen del registrador candidato en **Account**.
+7. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+8. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Identity admin, elige Voting as, mantén Add a registrar, selecciona Account y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca la nueva tarjeta de referéndum bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para eliminar un registrador de identidad
+
+Usa esta sección para proponer la baja de un registrador de identidad inactivo o negligente.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Identity admin** y elige el registrador que se va a eliminar.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Identity admin**.
+2. Introduce un título para la propuesta en **Title**.
+3. Expón los motivos y las pruebas para la eliminación en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Haz clic en **Change** y selecciona **Remove a registrar**.
+6. Haz clic en **Registrar** y elige el índice y la dirección del registrador a eliminar.
+7. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+8. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Identity admin, elige Voting as, selecciona Remove a registrar y el Registrar objetivo, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca la nueva tarjeta de referéndum bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para añadir una autoridad de nombres de usuario
+
+Usa esta sección para autorizar a una cuenta a emitir nombres de usuario en cadena bajo un sufijo elegido y un límite de asignación.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Identity admin** y completa la dirección de la autoridad, el sufijo y la asignación.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Identity admin**.
+2. Introduce un título para la propuesta en **Title**.
+3. Explica el propósito del sufijo y las reglas de asignación en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Haz clic en **Change** y selecciona **Add a username authority**.
+6. Selecciona o pega la dirección `nu…` de Numen de la autoridad en **Account**.
+7. Introduce un sufijo alfanumérico en minúsculas y sin puntos en **Suffix** (el número máximo de caracteres aparece a la derecha).
+8. Introduce el número total de nombres de usuario que esta autoridad podrá emitir en **Allocation**.
+9. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+10. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Identity admin, elige Voting as, completa Account, Suffix y Allocation, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca la nueva tarjeta de referéndum bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para eliminar una autoridad de nombres de usuario
+
+Usa esta sección para proponer la revocación de una autoridad de nombres de usuario existente.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Identity admin** y elige la autoridad que se va a revocar.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Identity admin**.
+2. Introduce un título para la propuesta en **Title**.
+3. Expón por qué se revoca la autoridad en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Haz clic en **Change** y selecciona **Remove a username authority**.
+6. Haz clic en **Authority** y selecciona el sufijo y la dirección de la autoridad a eliminar.
+7. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+8. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Identity admin, elige Voting as, selecciona Remove a username authority y la Authority objetivo, y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca la nueva tarjeta de referéndum bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para cancelar un referéndum
+
+Usa **Referendum canceller** cuando un referéndum activo contenga un error en los parámetros, duplique otra moción o ya no sea necesario y deba detenerse sin penalizar al proponente. Tiene un periodo de decisión de 7 días y, si se aprueba, tanto el depósito de envío como el de decisión siguen siendo reembolsables.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Referendum canceller** y selecciona el referéndum en curso que se va a cancelar.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Referendum canceller**.
+2. Introduce un título de cancelación en **Title**.
+3. Explica por qué debe cancelarse ese referéndum en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Haz clic en **Referendum** y elige el ID y el título del referéndum en curso que quieres detener.
+6. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+7. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Referendum canceller, elige Voting as, selecciona el Referendum objetivo y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca tu nueva tarjeta de referéndum de cancelación bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 1,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Abrir un referéndum para anular un referéndum malicioso
+
+Usa **Referendum killer** cuando un referéndum activo sea fraudulento, phishing o spam. Si se aprueba, detiene de inmediato el referéndum objetivo y confisca tanto su depósito de envío como su depósito de decisión a favor de la tesorería.
+
+Primero, abre **Governance** y haz clic en **Referendum**.
+
+<Steps>
+
+1. Haz clic en **Governance** en la barra de navegación superior.
+2. Haz clic en **Referendum** en la barra de herramientas.
+
+</Steps>
+
+![Haz clic en Governance en el encabezado y pulsa Referendum en la barra de herramientas](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Segundo, cambia a **Referendum killer** y selecciona el referéndum malicioso que se va a anular.
+
+<Steps>
+
+1. Haz clic en **Track** y selecciona **Referendum killer**.
+2. Introduce un título para la moción de anulación en **Title**.
+3. Expón las pruebas del abuso en **Description**.
+4. Elige tu cuenta proponente con identidad verificada en **Voting as** (asume el depósito de envío y el depósito de texto).
+5. Haz clic en **Referendum** y elige el ID y el título del referéndum en curso que quieres anular.
+6. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+7. Haz clic en **Sign and send** (bloquea un depósito de envío de 5 NUMN).
+
+</Steps>
+
+![Selecciona Referendum killer, elige Voting as, selecciona el Referendum malicioso objetivo y haz clic en Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Tercero, deposita el depósito de decisión para iniciar el recuento de votos.
+
+<Steps>
+
+1. Busca tu nueva tarjeta de referéndum de anulación bajo **Referenda** y haz clic en **Place decision deposit** dentro de los 14 días siguientes para bloquear el depósito de decisión de 10,000 NUMN e iniciar la votación.
+
+</Steps>
+
+![Haz clic en Place decision deposit en la parte inferior de la nueva tarjeta de referéndum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Cómo reclamar un gasto de tesorería aprobado
+
+Los gastos de tesorería aprobados no se pagan solos. Cualquiera puede enviar la llamada de pago, y los gastos que no se reclamen pasados 30 días caducan.
+
+<Steps>
+
+1. En **Governance**, haz clic en la pestaña **Approved spends**.
+2. Haz clic en **Pay out** abajo a la izquierda de una tarjeta de gasto `READY` (o pulsa **Claim every ready spend** en la barra de herramientas) y firma para enviar los fondos al beneficiario indicado en el referéndum.
+
+</Steps>
+
+![Cambia a Approved spends y haz clic en Pay out o en Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Cómo liberar bloqueos de gobernanza
+
+### Desbloquear votos vencidos
+
+Una vez que un referéndum finaliza o termina una delegación y se cumplen los días de bloqueo por convicción, libera el importe bloqueado de vuelta a tu saldo transferible.
+
+Primero, abre **Release vote locks** desde el menú de la tarjeta de tu cuenta.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de tu cuenta.
+2. Haz clic en **Release vote locks** bajo **Account**.
+
+</Steps>
+
+![Abre el menú de la tarjeta de cuenta y haz clic en Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Segundo, revisa el importe liberable y firma.
+
+<Steps>
+
+1. Confirma o elige la cuenta cuyos bloqueos de voto quieres liberar en **For** (también puedes ejecutar desbloqueos vencidos para otra cuenta).
+2. Revisa el desglose de bloqueos por vía y el total que regresa al saldo transferible debajo.
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+4. Haz clic en **Sign and send**.
+
+</Steps>
+
+![Confirma la cuenta objetivo en For, revisa el total a desbloquear, introduce la contraseña y haz clic en Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Recuperar depósitos de referéndums
+
+<Steps>
+
+1. En **Governance**, haz clic en la pestaña **Deposits to return**.
+2. Haz clic en **Return every deposit** en la barra de herramientas para recuperar todos los depósitos reembolsables de una vez (o haz clic en **Return it** o **Clear it** en una tarjeta individual).
+
+</Steps>
+
+![Cambia a Deposits to return y haz clic en Return every deposit en la barra de herramientas](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Depósito de decisión.** Se reembolsa íntegramente tanto si el referéndum se aprueba como si se rechaza, expira o se cancela, y solo se confisca si se anula mediante `Referendum killer`.
+- **Depósito de envío (5 NUMN).** Se reembolsa cuando un referéndum se aprueba o se cancela, y se retiene si es rechazado, si expira sin depósito de decisión o si se anula mediante `Referendum killer`.
+- **Depósitos de texto y preimagen de llamada (5 NUMN más 0.01 NUMN por byte).** Se reembolsan una vez borrados tras finalizar el referéndum.
+
+## Preguntas frecuentes
+
+### Qué significan Aye, Nay y Abstain
+
+Todo referéndum debe superar tanto el umbral de **Approval** como el de **Support** durante todo su periodo de confirmación para aprobarse. Approval mide los votos Aye ponderados por convicción frente a los votos Nay, mientras que Support mide el capital bruto participante como proporción de la emisión activa de la red. Las tres opciones de voto afectan de forma distinta a estas dos barras.
+
+| Opción | Efecto en Approval | Efecto en Support | Cuándo usarla |
+| --- | --- | --- | --- |
+| **Aye** | Suma votos Aye ponderados por convicción (importe multiplicado por Conviction) y sube Approval | Suma el capital bruto en NUMN (sin multiplicar) a Support | Apoyar el referéndum |
+| **Nay** | Suma votos Nay ponderados por convicción (importe multiplicado por Conviction) y baja Approval | Se excluye de Support para que votar en contra de una moción con poca participación nunca le ayude a alcanzar el quórum | Oponerse al referéndum |
+| **Abstain** | Se excluye tanto de Aye como de Nay, dejando Approval sin cambios | Suma el capital bruto en NUMN a Support, sin multiplicador y con bloqueo cero tras finalizar | Ayudar a que un referéndum supere Support sin inclinar Approval |
+
+### Qué significa Conviction
+
+**Conviction** intercambia tiempo de bloqueo posterior al referéndum por un mayor peso de voto. Los bloqueos más largos otorgan al mismo saldo de NUMN más peso en **Approval**.
+
+| Opción | Peso de voto | Bloqueo tras finalizar el referéndum |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Sin bloqueo |
+| `1x` | 1x | 7 días |
+| `2x` | 2x | 14 días |
+| `3x` | 3x | 28 días |
+| `4x` | 4x | 56 días |
+| `5x` | 5x | 112 días |
+| `6x` | 6x | 224 días |
+
+- Los multiplicadores escalan el peso de **Aye** y **Nay** únicamente en **Approval**. **Support** siempre contabiliza el capital bruto en NUMN, y **Abstain** no tiene selector de convicción.
+- Los NUMN utilizados para votar permanecen en tu propia cuenta, y los saldos que ya están bloqueados (como los saldos en adquisición lineal) también pueden votar.
+- Votar en varios referéndums desde una misma cuenta solo bloquea el importe del voto individual más grande en lugar de sumarlos.
+- Los días de bloqueo cuentan desde el día en que termina un referéndum (o desde el momento en que retiras un voto `1x` o superior mediante **Take back**). Una vez vencido el plazo, ejecuta [Desbloquear votos vencidos](/es/wallet/governance/#desbloquear-votos-vencidos) una vez para devolver el saldo bloqueado al saldo transferible.
+
+### Cuánto tiempo permanecen bloqueadas mis monedas
+
+Tus monedas permanecen bloqueadas mientras el referéndum esté en curso. Una vez que el referéndum termina o retiras tu voto, siguen bloqueadas durante el plazo establecido por el multiplicador de Conviction que hayas elegido.

@@ -1,0 +1,57 @@
+---
+title: Activité
+description: Consulter les transactions récentes, modifier et relancer les appels échoués.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Chaque transaction envoyée depuis l'onglet actuel du navigateur apparaît dans le panneau latéral **Activity** en haut à droite. Fermer l'onglet vide cette liste, tandis que l'historique permanent complet reste disponible sur l'[explorateur](https://explorer.numen-network.org).
+
+## Consulter l'historique des transactions
+
+Cliquez d'abord sur **Activity** en haut à droite de la page.
+
+<Steps>
+
+1. Cliquez sur **Activity** tout à droite de la barre de navigation supérieure.
+
+</Steps>
+
+![Cliquer sur Activity en haut à droite du portefeuille](../../../../assets/screenshots/wallet-activity-open.png)
+
+Examinez ensuite votre transfert confirmé sous **History**.
+
+<Steps>
+
+1. Sous **History**, vérifiez sur la carte **Transfer** le badge d'état, le destinataire, le montant et le hachage de transaction (copiez le hachage ou cliquez dessus pour ouvrir l'explorateur).
+
+</Steps>
+
+![Vérifier une entrée de transfert finalisée sous History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Modifier et relancer une transaction échouée
+
+Lorsqu'une transaction échoue en raison d'un mot de passe erroné ou d'un solde insuffisant, un badge rouge de compteur s'affiche sur **Activity** en haut à droite.
+
+Cliquez d'abord sur **Activity** en haut à droite de la page.
+
+<Steps>
+
+1. Cliquez sur **Activity** portant le badge rouge de compteur dans l'en-tête supérieur droit.
+
+</Steps>
+
+![Cliquer sur Activity avec le badge rouge en haut à droite](../../../../assets/screenshots/wallet-activity-open.png)
+
+Vérifiez ensuite le motif de l'erreur et rouvrez le formulaire avec vos saisies précédentes conservées.
+
+<Steps>
+
+1. Lisez le message d'échec rouge sous **Needs attention**.
+2. Cliquez sur **Edit and retry** pour rouvrir le formulaire avec votre destinataire et votre montant préremplis afin de corriger le problème et de renvoyer la transaction (ou cliquez sur **Dismiss** pour effacer l'avis).
+
+</Steps>
+
+![Lire le message d'échec rouge sous Needs attention et cliquer sur Edit and retry](../../../../assets/screenshots/wallet-activity.png)

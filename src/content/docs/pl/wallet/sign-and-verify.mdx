@@ -1,0 +1,65 @@
+---
+title: Podpisywanie i weryfikacja
+description: Podpisuj wiadomości swoim kontem i weryfikuj podpisy otrzymane od innych.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Zarówno podpisywanie wiadomości, jak i weryfikacja podpisów odbywają się poza łańcuchem, bez wysyłania transakcji i bez żadnych opłat.
+
+## Podpisanie wiadomości swoim kontem
+
+Najpierw otwórz okno podpisywania i weryfikacji na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij **Sign/Verify** na górnym pasku narzędzi (albo kliknij **Sign a message** w menu `⋮` na karcie konta).
+
+</Steps>
+
+![Kliknij Sign/Verify na pasku narzędzi](../../../../assets/screenshots/wallet-sign-open.png)
+
+Następnie wpisz wiadomość, podpisz ją i skopiuj podpis dla odbiorcy.
+
+<Steps>
+
+1. Pozostań na karcie **Sign** i wybierz konto podpisujące w polu **Signed by**.
+2. W polu **Message** wpisz dokładną treść wiadomości.
+3. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+4. Kliknij **Sign it**, aby wygenerować podpis.
+5. Kliknij **Copy the signature** w prawym górnym rogu pola **Signature**, aby skopiować szesnastkowy podpis `0x…`, i przekaż go odbiorcy wraz z adresem swojego konta oraz dokładną treścią wiadomości.
+
+</Steps>
+
+![Wybierz Signed by, wpisz Message oraz Account password i kliknij Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Kliknij Copy the signature, aby skopiować podpis szesnastkowy](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Weryfikacja podpisu wiadomości otrzymanego od innej osoby
+
+Najpierw otwórz okno podpisywania i weryfikacji na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij **Sign/Verify** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Sign/Verify na pasku narzędzi](../../../../assets/screenshots/wallet-sign-open.png)
+
+Następnie przełącz na kartę **Verify** i wklej adres, wiadomość oraz podpis.
+
+<Steps>
+
+1. Kliknij kartę **Verify** w prawym górnym rogu okna.
+2. W polu **Signed by** wybierz lub wklej adres rzekomego nadawcy podpisu.
+3. W polu **Message** wklej dokładną treść wiadomości (liczy się każdy znak, a dodatkowa spacja lub znak nowej linii spowoduje niepowodzenie weryfikacji).
+4. W polu **Signature** wklej szesnastkowy podpis `0x…`.
+5. Kliknij **Check it**, aby zweryfikować podpis.
+6. Odczytaj wynik u dołu okna. Zielony komunikat `That address signed that message` potwierdza prawidłowy podpis, natomiast kolor czerwony oznacza brak zgodności.
+
+</Steps>
+
+![Przełącz na kartę Verify, uzupełnij adres, wiadomość oraz podpis i sprawdź wynik](../../../../assets/screenshots/wallet-verify-message.png)

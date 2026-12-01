@@ -1,0 +1,47 @@
+---
+title: 代币
+description: 在网页钱包中添加并显示 ERC-20 代币。
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Numen 上的 ERC-20 代币存放在 EVM `0x` 地址名下。原生 Numen `nu…` 账户卡片和已连接的 EVM 钱包卡片都拥有对应的 `0x` 地址，两类卡片都能直接在网页钱包里收发代币。
+
+## 添加并显示 ERC-20 代币
+
+第一步，在 **Accounts** 页点击任意账户卡片底部的 **Tokens**。
+
+<Steps>
+
+1. 打开钱包切到 **Accounts** 页，点击账户卡片右下角的 **Tokens** 按钮。
+
+</Steps>
+
+![点击账户卡片右下角的 Tokens 按钮](../../../../assets/screenshots/wallet-tokens-open.png)
+
+第二步，点击弹窗右上角的 **Manage tokens**。
+
+<Steps>
+
+1. 在弹出的 **Token balances** 窗口右上角点击 **Manage tokens**。
+
+</Steps>
+
+![在 Token balances 右上角点击 Manage tokens](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+第三步，搜索合约并打开显示开关。
+
+<Steps>
+
+1. 在 **Search** 输入代币符号、名称或 `0x` 合约地址。
+2. 打开目标代币行右侧的开关将其启用。
+3. 点击 **Done**。启用后的代币会同步显示在当前网络的所有账户卡片下。
+
+</Steps>
+
+![搜索代币合约、打开右侧开关并点击 Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">任何人都能部署同名同符号的代币合约。开启前请先去[区块浏览器](https://explorer.numen-network.org)核对合约地址，只开启你信任的合约。</Aside>
+

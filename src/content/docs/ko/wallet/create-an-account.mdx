@@ -1,0 +1,177 @@
+---
+title: 계정 생성, 가져오기 및 백업
+description: Numen 웹 지갑에서 로컬 계정을 생성하고, 브라우저 확장 지갑을 연결하고, 시드 구문 또는 JSON 백업을 가져오고, 백업을 내보내며 하위 계정을 파생합니다.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## 계정 생성 또는 가져오기
+
+### 로컬 계정 생성
+
+먼저 **Accounts** 화면에서 계정 추가 창을 엽니다.
+
+<Steps>
+
+1. 지갑의 **Accounts** 화면을 열고 상단 툴바에서 **Account**를 클릭합니다.
+
+</Steps>
+
+![상단 툴바에서 Account 클릭](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+다음으로 **New account**를 선택하고 이름과 비밀번호를 설정합니다.
+
+<Steps>
+
+1. **Source**에서 **New account**를 선택합니다.
+2. **Name**에 계정 이름을 입력합니다.
+3. **Password**와 **Repeat password**에 암호화 비밀번호를 입력하고 확인합니다.
+4. **Create**를 클릭하여 시드 백업 화면으로 이동합니다.
+
+</Steps>
+
+![New account를 선택하고 Name과 Password를 입력한 뒤 Create 클릭](../../../../assets/screenshots/wallet-add-account.png)
+
+마지막으로 니모닉을 오프라인에 기록하고 계정을 저장합니다.
+
+<Steps>
+
+1. **Mnemonic seed** 안에 표시된 영어 단어 12개를 왼쪽에서 오른쪽, 위에서 아래 순서대로 종이나 오프라인 저장 매체에 적어 둡니다.
+2. **I have written the seed down somewhere safe**에 체크합니다.
+3. **Done**을 클릭합니다. 암호화된 계정 카드가 **Accounts** 보드에 나타납니다.
+
+</Steps>
+
+![니모닉을 오프라인에 적어 두고 체크박스에 체크한 뒤 Done 클릭](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">비밀번호와 니모닉을 모두 분실하면 자산을 영구히 복구할 수 없습니다.</Aside>
+
+### 브라우저 확장 지갑에서 계정 가져오기
+
+웹 지갑은 `substrate` 및 `EIP-6963` 브라우저 확장 지갑에서 계정을 가져올 수 있습니다.
+
+먼저 **Accounts** 화면에서 계정 추가 창을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면의 상단 툴바에서 **Account**를 클릭합니다.
+
+</Steps>
+
+![툴바에서 Account 클릭](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+다음으로 확장 지갑을 선택하고 연결을 승인합니다.
+
+<Steps>
+
+1. **Source**에서 **Browser extension** 선택 상태를 유지합니다.
+2. 설치된 확장 지갑이 여러 개인 경우 **Extension**에서 연결할 확장 프로그램을 선택합니다.
+3. **Connect**를 클릭하고 확장 지갑 팝업 창에서 접근을 승인합니다.
+
+</Steps>
+
+![Browser extension을 유지하고 확장 지갑을 선택한 뒤 Connect 클릭](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### MetaMask 또는 다른 EVM 지갑에 Numen 네트워크 추가
+
+EVM 확장 지갑을 연결한 뒤 클릭 두 번으로 Numen 네트워크를 추가하거나 지갑 설정에서 네트워크 정보를 직접 입력할 수 있습니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 연결된 EVM 지갑 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Add Numen to MetaMask**(연결된 지갑 이름이 표시됨)를 클릭하고 팝업 창에서 네트워크 추가를 승인합니다.
+
+</Steps>
+
+![EVM 지갑 카드 메뉴를 열고 Add Numen to MetaMask 클릭](../../../../assets/screenshots/evm-connect-wallet.png)
+
+EVM 지갑 설정에서 네트워크를 수동으로 추가하려면 아래 값을 사용하세요.
+
+| 항목 | 메인넷 | 테스트넷 |
+| --- | --- | --- |
+| 네트워크 이름 | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| 체인 ID | `32026` | `320261` |
+| 통화 기호 | `NUMN` | `tNUMN` |
+| 블록 익스플로러 | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### 시드 구문으로 계정 가져오기
+
+먼저 **Accounts** 화면에서 계정 추가 창을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면의 상단 툴바에서 **Account**를 클릭합니다.
+
+</Steps>
+
+![툴바에서 Account 클릭](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+다음으로 시드 구문을 붙여넣고 로컬 암호화 비밀번호를 설정합니다.
+
+<Steps>
+
+1. **Source**에서 **From seed**를 선택합니다.
+2. **Seed**에 니모닉이나 시크릿 시드를 붙여넣습니다(선택 사항으로 `//path` 파생 경로 첨부 가능).
+3. **Name**에 계정 이름을 입력합니다.
+4. **Password**와 **Repeat password**에 로컬 암호화 비밀번호를 설정합니다.
+5. **Add**를 클릭하여 **Accounts** 보드에 카드를 추가합니다.
+
+</Steps>
+
+![From seed를 선택하고 시드 구문과 비밀번호를 입력한 뒤 Add 클릭](../../../../assets/screenshots/wallet-import-seed.png)
+
+## 계정 백업 및 복원
+
+### 로컬 계정의 암호화된 백업 파일 내보내기
+
+확장 지갑 계정은 여기서 백업할 수 없으므로 해당 확장 프로그램 안에서 직접 백업해야 합니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 브라우저에 저장된(`LOCAL`) 계정 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Create a backup file**을 클릭하고 계정 비밀번호를 입력하여 `.json` 파일을 다운로드한 뒤 니모닉과 분리된 곳에 보관합니다.
+
+</Steps>
+
+![로컬 계정 카드 메뉴를 열고 Create a backup file 클릭](../../../../assets/screenshots/wallet-backup-open.png)
+
+### 백업 파일로 계정 복원
+
+<Steps>
+
+1. **Accounts** 화면의 툴바에서 **From JSON**을 클릭하고 이 지갑이나 polkadot-js에서 내보낸 `.json` 백업 파일을 선택한 뒤 해당 파일의 비밀번호를 입력하여 복원합니다.
+
+</Steps>
+
+![툴바에서 From JSON을 클릭하여 백업 파일 복원](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## 로컬 메인 계정에서 하위 계정 파생
+
+먼저 메인 계정 카드 메뉴에서 파생 창을 엽니다.
+
+<Steps>
+
+1. **Accounts** 화면에서 로컬 메인 계정 카드 오른쪽 위의 `⋮` 메뉴 버튼을 클릭합니다.
+2. **Derive an account**를 클릭합니다.
+
+</Steps>
+
+![메인 계정 카드 메뉴를 열고 Derive an account 클릭](../../../../assets/screenshots/wallet-derive-open.png)
+
+다음으로 파생 경로와 비밀번호를 입력합니다.
+
+<Steps>
+
+1. **Derivation path**에 `//0`과 같은 파생 경로를 입력합니다.
+2. **Name**에 하위 계정 이름을 입력합니다.
+3. 메인 계정 비밀번호(**Password for**)를 입력한 뒤 하위 계정 비밀번호를 두 번(**New account password** 및 **Repeat**) 입력합니다.
+4. **Derive**를 클릭합니다.
+
+</Steps>
+
+![Derivation path, Name, 비밀번호를 입력한 뒤 Derive 클릭](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">파생 경로를 반드시 기록해 두세요. 나중에 하위 계정을 복원할 때 파생 경로가 필요합니다.</Aside>

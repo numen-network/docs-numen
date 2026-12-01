@@ -1,0 +1,177 @@
+---
+title: Tworzenie, import i kopia zapasowa konta
+description: Utwórz konto lokalne, połącz rozszerzenie przeglądarki, zaimportuj frazę seed lub kopię JSON, wyeksportuj kopię zapasową i wyprowadź konta potomne w portfelu internetowym Numen.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Tworzenie lub import konta
+
+### Utworzenie konta lokalnego
+
+Najpierw otwórz okno dodawania konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij **Account** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Account na górnym pasku narzędzi](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Następnie wybierz **New account** oraz ustaw nazwę i hasło.
+
+<Steps>
+
+1. W sekcji **Source** wybierz **New account**.
+2. W polu **Name** wpisz etykietę konta.
+3. W polach **Password** oraz **Repeat password** wpisz i potwierdź hasło szyfrujące.
+4. Kliknij **Create**, aby przejść do ekranu kopii zapasowej frazy seed.
+
+</Steps>
+
+![Wybierz New account, uzupełnij Name i Password, a następnie kliknij Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Na koniec zapisz frazę mnemoniczną offline i zachowaj konto.
+
+<Steps>
+
+1. Zapisz 12 angielskich słów z pola **Mnemonic seed** od lewej do prawej i od góry do dołu na papierze lub nośniku offline.
+2. Zaznacz pole **I have written the seed down somewhere safe**.
+3. Kliknij **Done**. Zaszyfrowana karta konta pojawi się na stronie **Accounts**.
+
+</Steps>
+
+![Zapisz frazę mnemoniczną offline, zaznacz pole wyboru i kliknij Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Jeśli stracisz jednocześnie hasło i frazę mnemoniczną, Twoje środki przepadną bezpowrotnie.</Aside>
+
+### Import konta z rozszerzenia portfela w przeglądarce
+
+Portfel internetowy importuje konta z rozszerzeń obsługujących standardy `substrate` oraz `EIP-6963`.
+
+Najpierw otwórz okno dodawania konta na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij **Account** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Account na pasku narzędzi](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Następnie wybierz rozszerzenie portfela i zatwierdź dostęp.
+
+<Steps>
+
+1. W sekcji **Source** pozostaw zaznaczoną opcję **Browser extension**.
+2. Jeśli masz zainstalowane więcej niż jedno rozszerzenie portfela, wybierz odpowiednie w polu **Extension**.
+3. Kliknij **Connect** i zatwierdź dostęp w wyskakującym oknie rozszerzenia.
+
+</Steps>
+
+![Pozostaw wybraną opcję Browser extension, wskaż rozszerzenie portfela i kliknij Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Dodanie sieci Numen do MetaMask lub innego portfela EVM
+
+Po podłączeniu rozszerzenia portfela EVM możesz dodać sieć Numen dwoma kliknięciami albo wpisać parametry sieci ręcznie w ustawieniach portfela.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty podłączonego portfela EVM.
+2. Kliknij **Add Numen to MetaMask** (nazwa dopasowuje się do podłączonego portfela) i potwierdź dodanie sieci w wyskakującym oknie.
+
+</Steps>
+
+![Otwórz menu karty portfela EVM i kliknij Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Aby dodać sieć ręcznie w ustawieniach portfela EVM, użyj poniższych wartości.
+
+| Pole | Mainnet | Testnet |
+| --- | --- | --- |
+| Nazwa sieci | `Numen` | `Numen Testnet` |
+| Adres URL RPC | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Symbol waluty | `NUMN` | `tNUMN` |
+| Eksplorator bloków | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Import konta z frazy seed
+
+Najpierw otwórz okno dodawania konta na stronie **Accounts**.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij **Account** na górnym pasku narzędzi.
+
+</Steps>
+
+![Kliknij Account na pasku narzędzi](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Następnie wklej frazę seed i ustaw lokalne hasło szyfrujące.
+
+<Steps>
+
+1. W sekcji **Source** wybierz **From seed**.
+2. Wklej frazę mnemoniczną lub tajny klucz seed w polu **Seed** (obsługiwana jest też opcjonalna ścieżka `//path`).
+3. W polu **Name** wpisz etykietę konta.
+4. W polach **Password** i **Repeat password** ustaw lokalne hasło szyfrujące.
+5. Kliknij **Add**, aby dodać kartę na stronie **Accounts**.
+
+</Steps>
+
+![Wybierz From seed, wklej frazę, ustaw hasło i kliknij Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Kopia zapasowa i przywracanie kont
+
+### Eksport zaszyfrowanego pliku kopii zapasowej konta lokalnego
+
+Kont z rozszerzeń nie można tu wyeksportować. Ich kopię zapasową utworzysz bezpośrednio w samym rozszerzeniu.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta zapisanego w przeglądarce (`LOCAL`).
+2. Kliknij **Create a backup file**, podaj hasło do konta, aby pobrać plik `.json`, i przechowuj go osobno od frazy mnemonicznej.
+
+</Steps>
+
+![Otwórz menu karty konta lokalnego i kliknij Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Przywrócenie konta z pliku kopii zapasowej
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij **From JSON** na pasku narzędzi, wskaż plik kopii zapasowej `.json` wyeksportowany z tego portfela lub z polkadot-js i wpisz hasło tego pliku, aby przywrócić konto.
+
+</Steps>
+
+![Kliknij From JSON na pasku narzędzi, aby przywrócić plik kopii zapasowej](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Wyprowadzenie konta potomnego z lokalnego konta głównego
+
+Najpierw otwórz okno derywacji z menu karty konta głównego.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty lokalnego konta głównego.
+2. Kliknij **Derive an account**.
+
+</Steps>
+
+![Otwórz menu karty konta głównego i kliknij Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Następnie uzupełnij ścieżkę derywacji oraz hasła.
+
+<Steps>
+
+1. W polu **Derivation path** wpisz ścieżkę, na przykład `//0`.
+2. W polu **Name** wpisz etykietę konta potomnego.
+3. Wpisz hasło konta głównego (**Password for**), a potem dwukrotnie hasło konta potomnego (**New account password** oraz **Repeat**).
+4. Kliknij **Derive**.
+
+</Steps>
+
+![Uzupełnij Derivation path, Name oraz hasła, a następnie kliknij Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Zachowaj kopię ścieżki derywacji. Będzie niezbędna do późniejszego przywrócenia konta potomnego.</Aside>

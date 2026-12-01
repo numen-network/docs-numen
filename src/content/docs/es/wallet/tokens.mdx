@@ -1,0 +1,46 @@
+---
+title: Tokens
+description: Gestión de tokens en la billetera web.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Los tokens ERC-20 en Numen se alojan bajo direcciones EVM `0x`. Tanto las tarjetas nativas `nu…` de Numen como las tarjetas de billeteras EVM conectadas tienen una dirección `0x`, por lo que ambas pueden recibir y enviar tokens directamente en la billetera web.
+
+## Añadir y mostrar tokens ERC-20
+
+Primero, haz clic en **Tokens** en la parte inferior de cualquier tarjeta de cuenta en **Accounts**.
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en **Tokens** abajo a la derecha de una tarjeta de cuenta.
+
+</Steps>
+
+![Haz clic en Tokens abajo a la derecha de una tarjeta de cuenta](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Segundo, haz clic en **Manage tokens** arriba a la derecha del diálogo.
+
+<Steps>
+
+1. Haz clic en **Manage tokens** arriba a la derecha de **Token balances**.
+
+</Steps>
+
+![Haz clic en Manage tokens arriba a la derecha de Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Tercero, busca el contrato y activa su interruptor de visualización.
+
+<Steps>
+
+1. Introduce el símbolo, el nombre o la dirección `0x` del contrato del token en **Search**.
+2. Activa el interruptor a la derecha de la fila del token para habilitarlo.
+3. Haz clic en **Done**. Los tokens habilitados aparecen en todas las tarjetas de cuenta de la red actual.
+
+</Steps>
+
+![Busca el contrato del token, activa su interruptor y haz clic en Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Cualquiera puede desplegar un contrato de token con el mismo nombre y símbolo. Verifica primero la dirección del contrato en el [explorador](https://explorer.numen-network.org) y habilita solo contratos en los que confíes.</Aside>

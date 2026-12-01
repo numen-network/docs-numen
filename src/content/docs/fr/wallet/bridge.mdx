@@ -1,0 +1,50 @@
+---
+title: Pont
+description: Transférer des NUMN de Numen vers Base ou de Base vers Numen via Hyperlane dans le portefeuille web.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">Le transfert de jetons par pont n'est pas encore pris en charge.</Aside>
+
+L'onglet **Bridge** dans l'en-tête du portefeuille permet de transférer des NUMN dans les deux sens entre Numen et Base (ou entre Numen Testnet et Base Sepolia sur le portefeuille testnet) via Hyperlane. Le transfert sortant verrouille des NUMN natifs sur Numen et émet des NUMN ERC-20 à 18 décimales sur Base. Le transfert retour brûle le jeton sur Base et déverrouille les NUMN natifs sur Numen.
+
+## Avant de commencer
+
+- Déverrouillez une extension de portefeuille EVM dans votre navigateur (telle que MetaMask, Rabby ou SubWallet). Chaque transaction de pont est signée par un portefeuille EVM.
+- Si vos NUMN se trouvent encore sur un compte Numen `nu…`, [envoyez-les d'abord vers l'adresse `0x` de votre portefeuille EVM](/fr/wallet/transfer/#envoyer-des-numn-à-une-seule-adresse).
+- Conservez des NUMN supplémentaires sur votre adresse `0x` expéditrice pour couvrir les frais de pont et le gaz Numen lors d'un transfert vers Base. Conservez un peu d'ETH Base sur cette même adresse `0x` pour payer le gaz Base et les frais de pont lors du retour vers Numen.
+
+## Transférer de Numen vers Base
+
+<Steps>
+
+1. Cliquez sur **Bridge** dans la barre de navigation supérieure et gardez **From** sur **Numen** et **To** sur **Base** (si votre portefeuille n'est pas encore connecté, choisissez votre portefeuille EVM dans **Signer** et cliquez sur **Connect**).
+2. Saisissez une adresse Base `0x` non dépositaire que vous contrôlez dans **Recipient on Base** (cliquez sur **Self** à droite pour remplir votre adresse `0x` expéditrice).
+3. Saisissez le montant du transfert dans **Amount** (**MAX** remplit votre montant maximal transférable après déduction des frais de pont et du gaz estimé), puis vérifiez **You receive**, **Bridge fee** et **Total debited** ci-dessous.
+4. Cliquez sur **Bridge to Base** (si votre portefeuille n'est pas encore sur Numen, cliquez d'abord sur **Use Numen** pour changer de réseau) et confirmez la signature dans la fenêtre contextuelle de votre portefeuille EVM.
+
+</Steps>
+
+![Cliquer sur Bridge dans l'en-tête, remplir Recipient on Base et Amount, puis cliquer sur Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Ne saisissez jamais une adresse de dépôt de plateforme d'échange dans **Recipient on Base**, et ne saisissez pas une adresse `0x` dérivée d'un compte Numen `nu…`. Les clés natives Numen ne peuvent pas signer sur Base, c'est pourquoi le portefeuille bloque les adresses dérivées afin d'éviter tout blocage de fonds.</Aside>
+
+Dès que le bloc Numen atteint la finalité GRANDPA (environ 1 minute), le relayeur Hyperlane émet automatiquement les NUMN ERC-20 sur Base.
+
+Cliquez sur **Add Base** dans la carte **Route** à droite pour ajouter le réseau Base à votre portefeuille en un clic, puis cliquez sur **Import Base NUMN** pour afficher votre solde de jetons.
+
+## Revenir de Base vers Numen
+
+<Steps>
+
+1. Cliquez sur **Bridge** dans la barre de navigation supérieure, puis cliquez sur le bouton d'inversion (`⇄`) entre **From** et **To** pour que **From** passe sur **Base** et **To** sur **Numen**.
+2. Saisissez votre adresse de réception Numen `0x` dans **Recipient on Numen** (cliquez sur **Self** pour utiliser votre propre adresse EVM, ou collez l'adresse `0x` d'un compte Numen activé, sans jamais utiliser une chaîne `nu…` ni une adresse de dépôt de plateforme d'échange).
+3. Saisissez le montant à rapatrier dans **Amount**.
+4. Si votre portefeuille EVM n'est pas encore sur Base, cliquez sur **Use Base** en bas pour changer de réseau, puis cliquez sur **Bridge to Numen** et confirmez la signature dans la fenêtre contextuelle de votre portefeuille. Une fois la transaction Base finalisée, les NUMN natifs sont déverrouillés sous cette adresse `0x`.
+
+</Steps>
+
+![Cliquer sur le bouton d'inversion pour passer de Base à Numen, remplir Recipient on Numen et Amount, puis changer de réseau pour valider](../../../../assets/screenshots/wallet-bridge-reverse.png)

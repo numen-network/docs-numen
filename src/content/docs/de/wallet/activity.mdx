@@ -1,0 +1,57 @@
+---
+title: Aktivitäten
+description: Kürzlich gesendete Transaktionen einsehen sowie fehlgeschlagene Aufrufe bearbeiten und erneut senden.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Jede im aktuellen Browser-Tab gesendete Transaktion erscheint oben rechts in der Seitenleiste **Activity**. Beim Schließen des Tabs wird diese Liste geleert, während der vollständige dauerhafte Verlauf jederzeit im [Explorer](https://explorer.numen-network.org) abrufbar bleibt.
+
+## Transaktionsverlauf ansehen
+
+Klicken Sie zunächst oben rechts auf der Seite auf **Activity**.
+
+<Steps>
+
+1. Klicken Sie ganz rechts in der oberen Navigationsleiste auf **Activity**.
+
+</Steps>
+
+![Oben rechts in der Wallet auf Activity klicken](../../../../assets/screenshots/wallet-activity-open.png)
+
+Prüfen Sie als Nächstes unter **History** Ihre bestätigte Überweisung.
+
+<Steps>
+
+1. Sehen Sie sich unter **History** die Karte **Transfer** mit Statusabzeichen, Empfänger, Betrag und Transaktions-Hash an (kopieren Sie den Hash oder klicken Sie darauf, um den Explorer zu öffnen).
+
+</Steps>
+
+![Einen finalisierten Überweisungseintrag unter History prüfen](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Fehlgeschlagene Transaktion bearbeiten und erneut versuchen
+
+Schlägt eine Transaktion wegen eines falschen Passworts oder zu geringen Guthabens fehl, erscheint oben rechts auf **Activity** ein rotes Zählerabzeichen.
+
+Klicken Sie zunächst oben rechts auf der Seite auf **Activity**.
+
+<Steps>
+
+1. Klicken Sie oben rechts in der Kopfzeile auf die Schaltfläche **Activity** mit dem roten Zählerabzeichen.
+
+</Steps>
+
+![Oben rechts auf Activity mit dem roten Abzeichen klicken](../../../../assets/screenshots/wallet-activity-open.png)
+
+Prüfen Sie als Nächstes die Fehlerursache und öffnen Sie das Formular erneut mit Ihren bisherigen Eingaben.
+
+<Steps>
+
+1. Lesen Sie die rote Fehlermeldung unter **Needs attention**.
+2. Klicken Sie auf **Edit and retry**, um das Formular mit Ihrem bereits eingetragenen Empfänger und Betrag wieder zu öffnen, den Fehler zu korrigieren und die Transaktion erneut abzusenden (oder klicken Sie auf **Dismiss**, um den Hinweis zu entfernen).
+
+</Steps>
+
+![Rote Fehlermeldung unter Needs attention lesen und auf Edit and retry klicken](../../../../assets/screenshots/wallet-activity.png)

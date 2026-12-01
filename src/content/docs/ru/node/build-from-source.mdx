@@ -1,0 +1,253 @@
+---
+title: Сборка из исходников
+description: Компиляция бинарника numen с помощью Rust на Linux, macOS или Windows.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Сборка занимает от 20 до 60 минут и требует 6 ГБ оперативной памяти и 12 ГБ свободного места на диске.
+
+## Установка зависимостей для сборки
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+На чипах Apple Silicon для работы утилиты `protoc` требуется Rosetta 2, которая ставится командой `softwareupdate --install-rosetta`. Сама сборка ноды при этом остаётся нативной.
+
+</TabItem>
+<TabItem label="Windows">
+
+Установите [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) с рабочей нагрузкой Desktop development with C++. Затем через `winget` в PowerShell установите Git, LLVM, `protoc` и Strawberry Perl.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Откройте новое окно PowerShell, чтобы `git` и `protoc` появились в `PATH`. Перед клонированием отключите в Git преобразование переводов строк CRLF и проверку путей NTFS.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+Сборка в WSL2 по инструкции для Ubuntu / Debian тоже отлично работает.
+
+</TabItem>
+</Tabs>
+
+## Установка Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Откройте новое окно PowerShell, чтобы `rustup` и `cargo` подхватились из `PATH`, после чего добавьте тулчейн и целевую платформу `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+Команда `rustup show` должна выводить `wasm32v1-none` в списке установленных таргетов. Тулчейн nightly не требуется.
+
+## Сборка
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Готовый бинарник появится по пути `target/release/numen`. Запускайте его точно так же, как [готовый бинарник из релиза](/ru/node/run-a-node/#запуск).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Готовый бинарник появится по пути `target/release/numen`. Запускайте его точно так же, как [готовый бинарник из релиза](/ru/node/run-a-node/#запуск).
+
+</TabItem>
+<TabItem label="Windows">
+
+Задайте переменные окружения для сборки и склонируйте репозиторий. В `polkadot-sdk` есть каталог `aux`, имя которого зарезервировано в Windows, поэтому перед сборкой исключите этот тестовый путь при первом скачивании зависимостей.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Готовый бинарник появится по пути `target\release\numen.exe`. Запускайте его точно так же, как [готовый бинарник из релиза](/ru/node/run-a-node/#запуск).
+
+</TabItem>
+</Tabs>
+
+## Воспроизведение релизного бинарника
+
+Официальные релизы собираются с профилем `production` (полная оптимизация fat LTO, одна единица кодогенерации) и фичей `metadata-hash`. Эта фича вшивает хеш метаданных рантайма в WASM для проверки транзакций на аппаратных кошельках. На холодном кеше сборка займёт заметно больше часа.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Готовый бинарник появится по пути `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Готовый бинарник появится по пути `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Выполните команду в том же окне PowerShell, где уже заданы переменные окружения и скачаны зависимости из шага выше.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Готовый бинарник появится по пути `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Сборка eth-rpc
+
+Если ваша нода будет обслуживать запросы Ethereum JSON-RPC, соберите `eth-rpc` из того же коммита Polkadot SDK, который зафиксирован в `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Готовый бинарник появится по пути `target/eth-rpc/bin/eth-rpc`. Запускайте его в паре с `numen`, как показано в разделе [Запуск ноды](/ru/node/run-a-node/#запуск-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Готовый бинарник появится по пути `target/eth-rpc/bin/eth-rpc`. Запускайте его в паре с `numen`, как показано в разделе [Запуск ноды](/ru/node/run-a-node/#запуск-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+Запустите скрипт через Git Bash из того же окна PowerShell.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Готовый бинарник появится по пути `target\eth-rpc\bin\eth-rpc.exe`. Запускайте его в паре с `numen`, как показано в разделе [Запуск ноды](/ru/node/run-a-node/#запуск-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

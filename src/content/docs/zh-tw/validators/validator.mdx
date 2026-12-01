@@ -1,0 +1,533 @@
+---
+title: 驗證者管理
+description: 部署驗證者節點、登記會話金鑰、鎖定質押，為 Numen 執行 GRANDPA 終局投票。
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## 開始之前
+
+| 項目     | 要求                                                                                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 伺服器   | 2 核 CPU、4 GB 記憶體、10 GB SSD、穩定公網連線、開放 TCP 30333 與 NTP 校時所需的雙向 UDP 123                                                                          |
+| 選址     | 資料中心機房，禁用家用寬頻與邊緣小站。優先骨幹樞紐城市（法蘭克福、阿姆斯特丹、倫敦、阿什本、紐約、洛杉磯、東京、新加坡、香港），與現有活躍驗證者錯開雲端廠商與大洲    |
+| 帳戶     | 一個具備[合格鏈上身份](/zh-tw/wallet/on-chain-identity/)（註冊商判定 `Reasonable` 或 `KnownGood`）的 Numen 帳戶                                                       |
+| 入場邀請 | 驗證者席位採用邀請制。動工前先在 [Telegram](https://t.me/numen_motoz) 或 [Discord](https://discord.gg/ajPKdvrvJK) 聯繫 `@numen_motoz`，說明擬選機房位置與驗證帳戶地址 |
+
+## 嚴格隔離兩類金鑰
+
+- **帳戶金鑰（離線保管）。** 持有資金、鎖定質押並簽發少量管理交易（設身份、登記會話金鑰、入場、退出）。只留在你個人電腦或錢包裡，**絕不**放到驗證者伺服器上。
+- **會話金鑰（留在伺服器）。** 節點在伺服器本機產生的 `grandpa` 與 `im_online` 工作金鑰，用於全天候終局投票和發心跳。不要往這類金鑰轉幣，它們屬於用完即棄的臨時金鑰，無需備份。一機一金鑰，不要複用，防止誤雙簽。
+
+## 部署並同步驗證者節點
+
+先按[執行節點](/zh-tw/node/run-a-node/)下載對應平台的發佈包。在防火牆對公網開放 TCP 30333，同時讓 JSON-RPC 保持只監聽本機 `127.0.0.1`，防止外網陌生人呼叫節點的金鑰產生介面。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+把 `numen` 與 `mainnet-raw.json` 放到伺服器的 `/numen` 目錄，再按以下步驟設定並啟動 `systemd` 服務（將 `<路徑>` 替換為鏈資料存放目錄的絕對路徑，如 `/numen/data`）。
+
+<Steps>
+
+1. **首次部署產生固定的節點網路身份金鑰。**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <路徑>
+   ```
+
+2. **建立帶 `--validator` 參數的 `/etc/systemd/system/numen.service`。**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <路徑> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **啟動服務並即時查看日誌。**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+把解壓並清除隔離屬性後的 `numen` 與 `mainnet-raw.json` 放入 `/usr/local/numen` 目錄，再按以下步驟設定並啟動 `launchd` 背景守護服務（將 `<路徑>` 替換為鏈資料存放目錄的絕對路徑，如 `/usr/local/numen/data`）。
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **首次部署產生固定的節點網路身份金鑰。**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <路徑>
+   ```
+
+2. **建立帶 `--validator` 參數的 `/Library/LaunchDaemons/org.numen.node.plist`。**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><路徑></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **設定權限、載入背景守護服務並即時查看日誌。**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+以管理員身份打開 PowerShell，把 `numen.exe` 與 `mainnet-raw.json` 放入 `C:\numen` 目錄，並用 `winget` 安裝 [NSSM](https://nssm.cc/) 服務託管工具。安裝完成後重新以管理員身份打開一個 PowerShell 視窗使 `nssm` 進入 `PATH`，再按以下步驟註冊並啟動服務（將 `<路徑>` 替換為鏈資料存放目錄的絕對路徑，如 `C:\numen\data`）。
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **首次部署產生固定的節點網路身份金鑰。**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <路徑>
+   ```
+
+2. **用 `nssm` 註冊帶 `--validator` 參數的 `numen` 服務。**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <路徑> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **啟動服務並即時查看日誌。**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+往鏈上登記金鑰前，先在節點日誌輸出中逐條確認以下三項。
+
+<Steps>
+
+1. 核對 `Role` 顯示為 `AUTHORITY`（表明 `--validator` 已生效）。
+2. 核對 `Running JSON-RPC server` 僅綁定在本機 `127.0.0.1:9944` 與 `[::1]:9944`。
+3. 等待 `Syncing` 追上全網進度，直到日誌列印最新區塊高度的 `Idle` 行。
+
+</Steps>
+
+![核對驗證者日誌中的 AUTHORITY 角色、本機 RPC 地址與同步完成後的 Idle 行](../../../../assets/screenshots/validator-node-logs.png)
+
+## 鏈上入場檢查的六項條件
+
+提交入場時，鏈上會同時核驗以下六條，缺一不可。
+
+1. 當前既不在活躍驗證者集合內，也不在待入佇列中
+2. 在任加待入驗證者總數少於 1,000
+3. 該帳戶名下已登記會話金鑰
+4. 鏈上身份獲得 `Reasonable` 或 `KnownGood` 判定且填有社群管道
+5. 若此前被踢出過，1 天冷卻期已結束
+6. 可用餘額夠付質押（獲得豁免資格的帳戶無需質押）
+
+## 登記會話金鑰並加入驗證者集合
+
+在下方 **Wallet**（網頁錢包）或 **Node.js**（命令列腳本）任選一種方式，按順序走完。
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+第一步，在網頁錢包 **Accounts** 頁打開驗證帳戶的席位與金鑰視窗。
+
+<Steps>
+
+1. 在網頁錢包 **Accounts** 頁點擊驗證帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Validator** 分組下點擊 **Seat and session keys**。
+
+</Steps>
+
+![在網頁錢包 Accounts 頁打開驗證帳戶的席位與金鑰視窗](../../../../assets/screenshots/validator-open-menu.png)
+
+第二步，切到 **Session keys** 在伺服器產生並登記會話金鑰。
+
+<Steps>
+
+1. 點擊視窗右上角的 **Session keys** 分頁。
+2. 根據驗證者伺服器的作業系統產生會話金鑰，輸出如圖所示。
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   複製 **Run on the validator node** 框內預填好公鑰的 `curl` 命令，SSH 登入驗證者伺服器直接執行。
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   複製 **Run on the validator node** 框內預填好公鑰的 `curl` 命令，在驗證者伺服器終端機直接執行。
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   複製 **Run on the validator node** 框內預填的 `0x…` 公鑰填入下方命令，在驗證者伺服器的 PowerShell 中執行。
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<框內預填公鑰>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![在驗證者伺服器產生會話金鑰並複製 keys 與 proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. 把伺服器回傳的 `"keys"` 十六進位字串貼進 **Keys**。
+4. 把伺服器回傳的 `"proof"` 十六進位字串貼進 **Proof**。
+5. 核對下方 **Pasted** 解析出的 `grandpa` 與 `im_online` 公鑰無誤。
+6. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+7. 點擊 **Sign and send** 並等待上鏈完成。
+
+</Steps>
+
+![切到 Session keys 在伺服器產生並登記會話金鑰](../../../../assets/screenshots/validator-modal.png)
+
+第三步，重新打開 **Seat** 頁核對六項條件並鎖定質押入場。
+
+<Steps>
+
+1. 再次點擊驗證帳戶卡片右上角 `⋮` 選單選擇 **Seat and session keys**（預設落在 **Seat** 頁），確認六行准入檢查（`membership`、`seats`、`session keys`、`identity`、`cooldown`、`balance`）全部通過無紅字報錯。
+2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+3. 點擊 **Join the set** 並等待上鏈完成。
+4. 等待 2 個 session 完成，再打開 **Seat and session keys** 確認按鈕已變為 **Leave the set** 且顯示本輪心跳，即代表驗證者席位已正式投票。
+
+</Steps>
+
+![重新打開 Seat 頁核對六項條件並鎖定質押入場](../../../../assets/screenshots/validator-seat.png)
+
+![等待 2 個 session 後確認按鈕變為 Leave the set 且顯示本輪心跳](../../../../assets/screenshots/validator-seat-active.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+第一步，查出帳戶十六進位公鑰並在驗證者伺服器上產生會話金鑰。
+
+<Steps>
+
+1. 在本機電腦執行 `key inspect`，複製 `Public key (hex)` 行的 `0x…` 十六進位公鑰。
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <地址>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <地址>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <地址>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![執行 numen key inspect 複製十六進位公鑰](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. 把這串 `0x…` 公鑰填進 `author_rotateKeysWithOwner` 的 `params` 陣列，在驗證者伺服器上請求本機 `http://localhost:9944`。
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<帳戶公鑰>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<帳戶公鑰>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<帳戶公鑰>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![在驗證者伺服器產生會話金鑰並複製 keys 與 proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. 從回傳的 JSON 裡複製出 `"keys"` 與 `"proof"` 十六進位字串，供下一步腳本使用。
+
+</Steps>
+
+第二步，在**你自己的電腦**上（絕不要在驗證者伺服器上）用 [Polkadot-API](/zh-tw/developers/polkadot-api/) 腳本一次性完成登記金鑰、鎖定質押與等待入列。
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+將下面程式碼儲存為 `join.js`，填好 `MNEMONIC`、`KEYS` 與 `PROOF` 後執行 `node join.js`。
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+const KEYS = "0x…"
+const PROOF = "0x…"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+const address = ss58Address(keypair.publicKey, 14240)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+console.log("signing as", address)
+
+const registered = await api.tx.Session.set_keys({
+  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
+  proof: fromHex(PROOF),
+}).createAndSubmit(signer)
+if (!registered.ok) throw registered.dispatchError
+
+const locked = await api.tx.Validator.lock().createAndSubmit(signer)
+if (!locked.ok) throw locked.dispatchError
+
+console.log("stake locked, waiting for the handover, 2 sessions")
+
+while (!(await api.query.Session.Validators.getValue()).includes(address)) {
+  await new Promise((wake) => setTimeout(wake, 30_000))
+}
+
+console.log("voting as", address)
+client.destroy()
+```
+
+<Aside type="caution">終端機列印出 `voting as` 後立即刪除 `join.js`。檔案裡存著明文助記詞，任何讀到該檔案的人都能控制整個帳戶。</Aside>
+
+</TabItem>
+
+</Tabs>
+
+## 生效時間、掉線懲罰與更換伺服器
+
+- **何時開始投票。** 鎖定上鏈後可在[區塊瀏覽器](https://explorer.numen-network.org)立即看到 `validator.ValidatorLocked` 事件，帳戶在下一個 session 邊界進入集合，再過一個 session 正式投票。
+- **掉線與雙簽懲罰。** Numen 不罰沒質押本金。任一 session 心跳未達標或 GRANDPA 同輪雙簽會被踢出集合並冷卻 1 天，質押則繼續鎖在你自己帳戶裡直到 180 天期滿。
+- **遷移伺服器或更換會話金鑰。** 在新機器裝好並同步驗證者節點，在新機器上產生一副全新的會話金鑰登記上鏈，同時讓舊機器繼續在線撐完交接所需的 2 個 session 即可平滑切換。交接前節點必須在線並已同步，漏掉第一個 session 的心跳就會被踢出。
+
+## 退出驗證者集合
+
+主動退出會停止質押每日續期，並在第二個 session 邊界移出席位，期間請保持節點在線。已鎖定的質押會保留到當前 180 天到期高度後自動釋放，不可提前解鎖，主動退出不產生冷卻期。
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+第一步，在網頁錢包 **Accounts** 頁打開驗證帳戶的席位與金鑰視窗。
+
+<Steps>
+
+1. 在網頁錢包 **Accounts** 頁點擊驗證帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Validator** 分組下點擊 **Seat and session keys**。
+
+</Steps>
+
+![打開驗證帳戶卡片選單並點擊 Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+第二步，提交退出並等待 2 個 session 交接完成後關停節點。
+
+<Steps>
+
+1. 保持在 **Seat** 頁，記下卡片裡的停止投票高度 `leaving takes effect`（非豁免帳戶還會一併顯示質押解鎖高度 `unlocks`）。
+2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+3. 點擊 **Leave the set** 並等待上鏈完成。
+4. 保持節點繼續在線執行滿 2 個 session（直到鏈上區塊高度跨過第 `1` 步記下的 `leaving takes effect` 高度），再次打開 **Seat and session keys** 確認 `membership` 顯示 `not in the set` 且按鈕變回 **Join the set**，即可安全關停節點。
+
+</Steps>
+
+![核對停止投票高度、輸入密碼並點擊 Leave the set](../../../../assets/screenshots/validator-leave.png)
+
+![等待 2 個 session 跨過停止投票高度後確認脫離驗證者集合](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+在 `numen-validator` 目錄儲存以下 `exit.js` 並執行 `node exit.js`，等 2 個 session 交接完成後再關停節點，並立即刪除 `exit.js`。
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
+if (!done.ok) throw done.dispatchError
+
+console.log("leaving the set, seat stops voting within 2 sessions")
+client.destroy()
+```
+
+</TabItem>
+
+</Tabs>
+
+確認席位脫離集合後，在驗證者伺服器上停用背景服務。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

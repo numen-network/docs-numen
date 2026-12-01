@@ -1,0 +1,50 @@
+---
+title: Most
+description: Przenoś NUMN z sieci Numen do Base lub z powrotem z Base do Numen przez Hyperlane w portfelu internetowym.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">Przenoszenie innych tokenów przez most nie jest jeszcze obsługiwane.</Aside>
+
+Karta **Bridge** w nagłówku portfela pozwala przenosić NUMN w obie strony między sieciami Numen i Base (lub między Numen Testnet a Base Sepolia w portfelu sieci testowej) za pośrednictwem Hyperlane. Przeniesienie z Numen blokuje natywne NUMN w sieci Numen i wybija 18-miejscowy token ERC-20 NUMN w sieci Base. Przeniesienie powrotne spala token w sieci Base i odblokowuje natywne NUMN w sieci Numen.
+
+## Zanim zaczniesz
+
+- Odblokuj rozszerzenie portfela EVM w przeglądarce (na przykład MetaMask, Rabby lub SubWallet). Każda transakcja mostu jest podpisywana przez portfel EVM.
+- Jeśli Twoje NUMN znajdują się jeszcze na koncie Numen `nu…`, najpierw [wyślij je na adres `0x` swojego portfela EVM](/pl/wallet/transfer/#wysyłanie-numn-na-pojedynczy-adres).
+- Podczas przenoszenia do Base zachowaj na adresie wysyłającym `0x` zapas NUMN na opłatę mostu i gas w sieci Numen. Podczas powrotu do Numen zachowaj na tym samym adresie `0x` niewielką ilość ETH w sieci Base na pokrycie gasu Base oraz opłaty mostu.
+
+## Przeniesienie z Numen do Base
+
+<Steps>
+
+1. Kliknij **Bridge** na górnym pasku nawigacji i pozostaw pole **From** ustawione na **Numen**, a **To** na **Base** (jeśli portfel nie jest jeszcze podłączony, wybierz swój portfel EVM w polu **Signer** i kliknij **Connect**).
+2. W polu **Recipient on Base** wpisz kontrolowany przez siebie adres własnego portfela `0x` w sieci Base (kliknij **Self** po prawej stronie, aby wstawić własny adres wysyłający `0x`).
+3. W polu **Amount** wpisz kwotę transferu (przycisk **MAX** wstawia maksymalną kwotę możliwą do przesłania po odjęciu opłaty mostu i szacowanego gasu) oraz sprawdź poniżej pozycje **You receive**, **Bridge fee** i **Total debited**.
+4. Kliknij **Bridge to Base** (jeśli Twój portfel nie jest jeszcze przełączony na sieć Numen, kliknij najpierw **Use Numen**, aby zmienić sieć) i potwierdź podpis w wyskakującym oknie portfela EVM.
+
+</Steps>
+
+![Kliknij Bridge w nagłówku, uzupełnij Recipient on Base oraz Amount i kliknij Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Nigdy nie wpisuj w polu **Recipient on Base** adresu depozytowego giełdy ani adresu `0x` wyprowadzonego z konta Numen `nu…`. Natywne klucze Numen nie mogą podpisywać transakcji w sieci Base, dlatego portfel blokuje adresy pochodne, aby zapobiec utracie dostępu do środków.</Aside>
+
+Gdy blok Numen osiągnie finalizację GRANDPA (około 1 minuty), relayer Hyperlane automatycznie wybije tokeny ERC-20 NUMN w sieci Base.
+
+Kliknij **Add Base** na karcie **Route** po prawej stronie, aby jednym kliknięciem dodać sieć Base do portfela, a następnie kliknij **Import Base NUMN**, aby wyświetlić saldo tokena.
+
+## Powrót przez most z Base do Numen
+
+<Steps>
+
+1. Kliknij **Bridge** na górnym pasku nawigacji, a następnie kliknij przycisk zamiany (`⇄`) między polami **From** i **To**, tak aby w polu **From** pojawiło się **Base**, a w **To** pojawiło się **Numen**.
+2. W polu **Recipient on Numen** wpisz docelowy adres `0x` w sieci Numen (kliknij **Self**, aby użyć własnego adresu EVM, albo wklej adres `0x` aktywowanego konta Numen, nigdy ciąg `nu…` ani adres depozytowy giełdy).
+3. W polu **Amount** wpisz kwotę, którą chcesz przenieść z powrotem.
+4. Jeśli Twój portfel EVM nie jest jeszcze przełączony na sieć Base, kliknij u dołu **Use Base**, aby zmienić sieć, a następnie kliknij **Bridge to Numen** i potwierdź podpis w wyskakującym oknie portfela. Po sfinalizowaniu transakcji w sieci Base natywne NUMN zostaną odblokowane pod tym adresem `0x`.
+
+</Steps>
+
+![Kliknij przycisk zamiany, aby przełączyć kierunek z Base do Numen, uzupełnij Recipient on Numen oraz Amount i zmień sieć, aby wysłać](../../../../assets/screenshots/wallet-bridge-reverse.png)

@@ -1,0 +1,57 @@
+---
+title: 활동 내역
+description: 최근 트랜잭션을 확인하고 실패한 호출을 수정하여 다시 시도합니다.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+현재 브라우저 탭에서 전송한 모든 트랜잭션은 오른쪽 위의 **Activity** 사이드바에 표시됩니다. 탭을 닫으면 이 목록이 초기화되며 전체 영구 기록은 [익스플로러](https://explorer.numen-network.org)에 보관됩니다.
+
+## 트랜잭션 내역 확인
+
+먼저 페이지 오른쪽 위의 **Activity**를 클릭합니다.
+
+<Steps>
+
+1. 상단 내비게이션 바 맨 오른쪽의 **Activity**를 클릭합니다.
+
+</Steps>
+
+![지갑 오른쪽 위의 Activity 클릭](../../../../assets/screenshots/wallet-activity-open.png)
+
+다음으로 **History** 아래에서 확정된 전송 내역을 확인합니다.
+
+<Steps>
+
+1. **History** 아래의 **Transfer** 카드에서 상태 배지, 수령인, 수량 및 트랜잭션 해시를 확인합니다(해시를 복사하거나 클릭하여 익스플로러에서 열기 가능).
+
+</Steps>
+
+![History 아래에서 최종 확정된 전송 항목 확인](../../../../assets/screenshots/wallet-activity-history.png)
+
+## 실패한 트랜잭션 수정 및 재시도
+
+잘못된 비밀번호나 잔액 부족으로 트랜잭션이 실패하면 오른쪽 위 **Activity**에 빨간색 숫자 배지가 나타납니다.
+
+먼저 페이지 오른쪽 위의 **Activity**를 클릭합니다.
+
+<Steps>
+
+1. 오른쪽 위 헤더에서 빨간색 숫자 배지가 붙은 **Activity**를 클릭합니다.
+
+</Steps>
+
+![오른쪽 위에서 빨간색 배지가 붙은 Activity 클릭](../../../../assets/screenshots/wallet-activity-open.png)
+
+다음으로 오류 원인을 확인하고 이전 입력값이 유지된 상태로 양식을 다시 엽니다.
+
+<Steps>
+
+1. **Needs attention** 아래의 빨간색 실패 메시지를 확인합니다.
+2. **Edit and retry**를 클릭하여 수령인과 수량이 그대로 보존된 양식을 다시 열고 문제를 수정한 뒤 재전송합니다(알림을 지우려면 **Dismiss** 클릭).
+
+</Steps>
+
+![Needs attention 아래의 빨간색 실패 메시지를 확인하고 Edit and retry 클릭](../../../../assets/screenshots/wallet-activity.png)

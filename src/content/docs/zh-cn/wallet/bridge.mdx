@@ -1,0 +1,50 @@
+---
+title: 跨链转账
+description: 在网页钱包中通过 Hyperlane 将 NUMN 从 Numen 跨链到 Base，或从 Base 跨回 Numen。
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">暂不支持代币跨链转账。</Aside>
+
+钱包顶部的 **Bridge** 页签通过 Hyperlane 在 Numen 与 Base 之间（测试网钱包为 Numen Testnet 与 Base Sepolia 之间）双向跨链 NUMN。跨出时在 Numen 锁定原生 NUMN 并在 Base 铸造 18 位小数的 ERC-20 NUMN，跨回时在 Base 销毁代币并在 Numen 解锁原生 NUMN。
+
+## 开始之前
+
+- 解锁浏览器中的 EVM 钱包扩展（如 MetaMask、Rabby 或 SubWallet）。所有跨链交易均由 EVM 钱包签名。
+- 如果你的 NUMN 还在 Numen `nu…` 账户里，先把它[转到你 EVM 钱包的 `0x` 地址](/zh-cn/wallet/transfer/#向单个地址转账-numn)。
+- 从 Numen 跨往 Base 时，在付款 `0x` 地址多留一点 NUMN 支付跨链费与 Numen gas。从 Base 跨回 Numen 时，在同一 `0x` 地址准备少量 Base ETH 支付 Base gas 与跨链费。
+
+## 从 Numen 跨链到 Base
+
+<Steps>
+
+1. 点击顶部导航栏的 **Bridge**，保持 **From** 为 **Numen**、**To** 为 **Base**（若尚未连接钱包，先在 **Signer** 选择你的 EVM 钱包并点击 **Connect**）。
+2. 在 **Recipient on Base** 填入你在 Base 上自己掌握私钥的 `0x` 地址（点右侧 **Self** 可直接填入当前付款 `0x` 地址）。
+3. 在 **Amount** 输入跨链数量（点 **MAX** 自动填入扣除跨链费与预估 gas 后的最大可转数量），并在下方核对到账金额（**You receive**）、跨链费（**Bridge fee**）与总扣款（**Total debited**）。
+4. 点击 **Bridge to Base**（若钱包当前不在 Numen 网络，先点 **Use Numen** 切换网络），在弹出的 EVM 钱包窗口确认签名。
+
+</Steps>
+
+![点击顶部 Bridge、填写 Base 收款地址与金额并点击 Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">严禁在 **Recipient on Base** 填写交易所充值地址，也不要填写由 Numen `nu…` 账户派生出的 `0x` 地址。Numen 原生私钥无法在 Base 链上签名，钱包会主动拦截这类派生地址以防资金锁死。</Aside>
+
+等 Numen 区块完成 GRANDPA 终局（约 1 分钟），Hyperlane 中继器会自动在 Base 铸造 ERC-20 NUMN。
+
+点击右侧 **Route** 卡片里的 **Add Base** 可把 Base 网络一键加进钱包，点 **Import Base NUMN** 可导入代币合约显示余额。
+
+## 从 Base 跨回 Numen
+
+<Steps>
+
+1. 点击顶部导航栏的 **Bridge**，再点击 **From** 与 **To** 中间的双向切换按钮（`⇄`），使 **From** 变为 **Base**、**To** 变为 **Numen**。
+2. 在 **Recipient on Numen** 填入收款用的 Numen `0x` 地址（点 **Self** 填自己的 EVM 地址，或粘贴已激活 Numen 账户的 `0x` 地址，切勿填 `nu…` 字符串或交易所充值地址）。
+3. 在 **Amount** 输入跨回数量。
+4. 如果 EVM 钱包当前不在 Base 网络，先点击底部按钮 **Use Base** 批准切换网络，随后按钮变为 **Bridge to Numen**，点击并在钱包弹窗中确认签名。Base 交易终局后，原生 NUMN 即解锁到该 `0x` 地址名下。
+
+</Steps>
+
+![点击双向切换按钮切到 Base 转 Numen、填写收款 0x 地址与数量并切换网络提交](../../../../assets/screenshots/wallet-bridge-reverse.png)

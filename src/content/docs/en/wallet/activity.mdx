@@ -1,0 +1,57 @@
+---
+title: Activity
+description: View recent transactions and edit and retry failed calls.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Every transaction sent from the current browser tab appears in the **Activity** sidebar in the top right. Closing the tab clears this list, while full permanent history stays on the [explorer](https://explorer.numen-network.org).
+
+## View transaction history
+
+First, click **Activity** in the top right of the page.
+
+<Steps>
+
+1. Click **Activity** on the far right of the top navigation bar.
+
+</Steps>
+
+![Click Activity in the top right of the wallet](../../../../assets/screenshots/wallet-activity-open.png)
+
+Second, inspect your confirmed transfer under **History**.
+
+<Steps>
+
+1. Under **History**, check the **Transfer** card for its status badge, recipient, amount and transaction hash (copy the hash or click it to open the explorer).
+
+</Steps>
+
+![Check a finalized transfer entry under History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Edit and retry a failed transaction
+
+When a transaction fails from a wrong password or low balance, a red count badge shows up on **Activity** in the top right.
+
+First, click **Activity** in the top right of the page.
+
+<Steps>
+
+1. Click **Activity** with the red count badge in the top right header.
+
+</Steps>
+
+![Click Activity with the red badge in the top right](../../../../assets/screenshots/wallet-activity-open.png)
+
+Second, check the error reason and reopen the form with your previous inputs intact.
+
+<Steps>
+
+1. Read the red failure message under **Needs attention**.
+2. Click **Edit and retry** to reopen the form with your recipient and amount preserved so you can fix the problem and resend (or click **Dismiss** to clear the notice).
+
+</Steps>
+
+![Read the red failure message under Needs attention and click Edit and retry](../../../../assets/screenshots/wallet-activity.png)

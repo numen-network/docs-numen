@@ -1,0 +1,559 @@
+---
+title: Zarządzanie i głosowanie
+description: Poznaj głosy za (Aye), przeciw (Nay) i wstrzymujące się (Abstain) oraz mnożniki przekonania, oddawaj pojedyncze i zbiorcze głosy, deleguj głosy, otwieraj referenda na każdej ścieżce, odbieraj wypłaty ze skarbca i odzyskuj depozyty w portfelu internetowym.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Portfel internetowy skupia się na podpisywaniu operacji zarządzania i prezentuje skrócone statystyki. Pełną historię on-chain oraz wykresy znajdziesz w [eksploratorze](https://explorer.numen-network.org/governance).
+
+## Jak głosować w referendach
+
+### Głosowanie w pojedynczym referendum
+
+Najpierw przełącz na kartę **Governance** i znajdź kartę referendum, w którym chcesz zagłosować.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji. Na domyślnej karcie **Referenda** każda szeroka karta przedstawia jedno aktywne referendum wraz z jego identyfikatorem, tytułem, wnioskowaną kwotą lub wywołaniem oraz bieżącymi wskaźnikami **Approval** i **Support**.
+2. Kliknij **Vote** w lewym dolnym rogu karty referendum.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Vote w lewym dolnym rogu karty referendum](../../../../assets/screenshots/wallet-governance-board.png)
+
+Następnie wybierz konto głosujące, kierunek głosu, mnożnik przekonania oraz kwotę.
+
+<Steps>
+
+1. W polu **Voting as** wskaż konto oddające głos.
+2. W sekcji **VOTE** wybierz **Aye**, **Nay** lub **Abstain**.
+3. W polu **Conviction** wybierz mnożnik okresu blokady (ukryty po wybraniu **Abstain**).
+4. W polu **Amount** wpisz kwotę NUMN przeznaczoną na głos (przycisk **MAX** wstawia pełne saldo dostępne do głosowania).
+5. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+6. Kliknij **Sign and send**. Aby później wycofać oddany głos, kliknij **Take back** na karcie tego referendum i podpisz transakcję.
+
+</Steps>
+
+![Wybierz Voting as, zaznacz Aye, Nay lub Abstain, ustaw Conviction oraz Amount i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Głosowanie zbiorcze
+
+Gdy równocześnie trwa kilka referendów, funkcja **Batch vote** pozwala oddać głosy w wielu referendach jednym podpisem, blokując wspólną kwotę NUMN tylko raz dla nich wszystkich.
+
+Najpierw otwórz **Governance** i kliknij **Batch vote**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Batch vote** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Batch vote na pasku narzędzi](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Następnie wybierz konto głosujące, ustaw głos w poszczególnych wierszach oraz wskaż wspólny mnożnik przekonania i kwotę.
+
+<Steps>
+
+1. W polu **Voting as** wskaż konto oddające głosy zbiorcze.
+2. W wierszu każdego referendum, w którym chcesz zagłosować, zmień listę rozwijaną po prawej stronie z **Skip** na **Aye**, **Nay** lub **Abstain** (wiersze pozostawione na **Skip** zostaną pominięte).
+3. W lewym dolnym rogu w polu **Conviction** wybierz mnożnik okresu blokady (dotyczy każdego głosu **Aye** oraz **Nay** w tym pakiecie).
+4. W prawym dolnym rogu w polu **Amount** wpisz kwotę NUMN przypisaną do każdego referendum.
+5. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+6. Kliknij **Sign and send**, aby wysłać wszystkie głosy naraz.
+
+</Steps>
+
+![Wybierz Voting as, wskaż kierunek głosu w wierszach, ustaw Conviction oraz Amount i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Delegowanie głosów
+
+Jeśli chcesz, aby Twoje saldo było reprezentowane w referendach bez samodzielnego przeglądania każdego wniosku, możesz delegować swoją siłę głosu na inne konto, tak aby Twoje głosy podążały za jego głosami.
+
+### Delegowanie swojej siły głosu
+
+Najpierw otwórz **Delegate votes** z menu karty konta na stronie **Accounts**.
+
+<Steps>
+
+1. Otwórz portfel na stronie **Accounts** i kliknij przycisk menu `⋮` w prawym górnym rogu karty konta.
+2. W sekcji **Delegate** kliknij **Delegate votes**.
+
+</Steps>
+
+![Otwórz menu karty konta i kliknij Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Następnie zaznacz ścieżki, wskaż reprezentanta i wyślij transakcję.
+
+<Steps>
+
+1. W sekcji **Tracks** zaznacz ścieżki zarządzania, które chcesz delegować (niezaznaczone ścieżki nie podążają za reprezentantem).
+2. W polu **Delegate to** wybierz lub wklej adres Numen swojego reprezentanta.
+3. W polu **Conviction** wybierz mnożnik okresu blokady.
+4. W polu **Amount** wpisz kwotę siły głosu, którą chcesz delegować.
+5. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+6. Kliknij **Sign and send**.
+
+</Steps>
+
+![Zaznacz Tracks, wskaż Delegate to, ustaw Conviction oraz Amount i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Cofnięcie delegacji
+
+Najpierw otwórz **Take a delegation back** z menu karty konta.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta.
+2. W sekcji **Delegate** kliknij **Take a delegation back**.
+
+</Steps>
+
+![Otwórz menu karty konta i kliknij Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Następnie zaznacz ścieżki do wycofania i podpisz transakcję.
+
+<Steps>
+
+1. W sekcji **TRACKS** zaznacz ścieżki zarządzania, których delegowanie chcesz zakończyć.
+2. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+3. Kliknij **Sign and send** (saldo nadal musi odczekać okres blokady wynikający z pierwotnego mnożnika przekonania, a po jego upływie odblokujesz je zgodnie z sekcją [Odblokowanie wygasłych blokad głosowania](/pl/wallet/governance/#odblokowanie-wygasłych-blokad-głosowania)).
+
+</Steps>
+
+![Zaznacz ścieżki zarządzania, wpisz Account password i kliknij Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Jak otworzyć referendum w systemie zarządzania
+
+Otwieranie poniższych referendów jest dostępne wyłącznie dla kont Numen posiadających [kwalifikowaną tożsamość on-chain](/pl/wallet/on-chain-identity/). Zweryfikuj tożsamość przed rozpoczęciem.
+
+<Aside type="caution">Złożenie referendum **nie** uruchamia jeszcze liczenia głosów. Ktoś musi w ciągu 14 dni kliknąć **Place decision deposit** na karcie referendum, aby rozpocząć okres decyzyjny, w przeciwnym razie propozycja automatycznie wygaśnie.</Aside>
+
+### Otwarcie referendum o wypłatę ze skarbca
+
+Skorzystaj z tej sekcji, aby zawnioskować o jednorazową lub podzieloną na etapy wypłatę ze skarbca sieci.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Po lewej stronie paska narzędzi kliknij **Referendum**.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie uzupełnij tytuł, uzasadnienie wniosku oraz harmonogram wypłat i wyślij transakcję on-chain.
+
+<Steps>
+
+1. Pozostaw pole **Track** na domyślnej wartości **Spender** (portfel automatycznie dobiera ścieżkę `Small spender`, `Medium spender` lub `Big spender` na podstawie łącznej wnioskowanej kwoty).
+2. W polu **Title** wpisz tytuł propozycji o długości do 120 znaków.
+3. W polu **Description** opisz zakres prac, kamienie milowe oraz kosztorys (tekst jest zapisywany on-chain ze zwrotnym depozytem 5 NUMN plus 0.01 NUMN za każdy bajt).
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. W każdym wierszu wypłaty uzupełnij **Address**, **Amount** oraz datę **Release**. Kliknij **Add**, aby dodać kolejne etapy, albo pozostaw pole **Release** puste, aby środki były gotowe do odbioru od razu po wejściu wniosku w życie. Daty wypłaty są datami kalendarzowymi, a nie przesunięciem od momentu zatwierdzenia, natomiast samo głosowanie trwa do 28 dni, dlatego uwzględnij odpowiedni zapas czasu dla przyszłych etapów.
+6. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+7. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Pozostaw Track na Spender, uzupełnij Title i Description, wybierz Voting as, wypełnij wiersze wypłat i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Na koniec złóż depozyt decyzyjny na karcie nowego referendum, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź nowo utworzoną kartę na karcie **Referenda**, kliknij u dołu **Place decision deposit** i podpisz transakcję (depozyt może złożyć każdy).
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie sygnalizacyjnego referendum on-chain
+
+Ścieżka **Wish for change** służy do poddania planu rozwoju sieci, stanowiska społeczności lub zasady zarządzania pod wiążące głosowanie publiczne bez przesuwania środków i bez zmiany uprawnień. Na tę ścieżkę pasuje każde ogólne głosowanie, którego wynik powinien zostać trwale zapisany w łańcuchu.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Wish for change**, wpisz treść wniosku i wyślij transakcję.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Wish for change**.
+2. W polu **Title** wpisz tytuł o długości do 120 znaków.
+3. W polu **Description** wpisz pełną treść propozycji. Ta ścieżka osadza tytuł i treść w wywołaniu `remark` on-chain, którego po podpisaniu nie da się edytować, dlatego dokładnie sprawdź tekst przed wysłaniem.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+6. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Wish for change, uzupełnij Title i Description, wskaż Voting as i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o dodanie rejestratora tożsamości
+
+Skorzystaj z tej sekcji, aby zaproponować powołanie nowego rejestratora tożsamości on-chain.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Identity admin** i wskaż konto kandydata na rejestratora.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Identity admin**.
+2. W polu **Title** wpisz tytuł propozycji.
+3. W polu **Description** opisz proces weryfikacji prowadzony przez kandydata, warunki świadczenia usług oraz cennik opłat.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. W polu **Change** pozostaw opcję **Add a registrar**.
+6. W polu **Account** wybierz lub wklej adres Numen `nu…` kandydata na rejestratora.
+7. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+8. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Identity admin, wskaż Voting as, pozostaw Add a registrar, wybierz Account i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o usunięcie rejestratora tożsamości
+
+Skorzystaj z tej sekcji, aby zaproponować odwołanie nieaktywnego lub nierzetelnego rejestratora tożsamości.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Identity admin** i wskaż rejestratora do usunięcia.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Identity admin**.
+2. W polu **Title** wpisz tytuł propozycji.
+3. W polu **Description** przedstaw powody oraz dowody uzasadniające usunięcie.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Kliknij **Change** i wybierz **Remove a registrar**.
+6. Kliknij **Registrar** i wskaż indeks oraz adres rejestratora do usunięcia.
+7. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+8. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Identity admin, wskaż Voting as, wybierz Remove a registrar oraz docelowego Registrar i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o dodanie urzędu nazw użytkowników
+
+Skorzystaj z tej sekcji, aby upoważnić konto do przydzielania nazw użytkowników on-chain z wybranym przyrostkiem oraz limitem puli.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Identity admin** oraz uzupełnij adres urzędu, przyrostek i limit przydziału.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Identity admin**.
+2. W polu **Title** wpisz tytuł propozycji.
+3. W polu **Description** wyjaśnij przeznaczenie przyrostka oraz zasady przydzielania nazw.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Kliknij **Change** i wybierz **Add a username authority**.
+6. W polu **Account** wybierz lub wklej adres Numen `nu…` upoważnianego konta.
+7. W polu **Suffix** wpisz przyrostek złożony z małych liter i cyfr bez kropek (maksymalna liczba znaków widoczna jest po prawej stronie).
+8. W polu **Allocation** wpisz łączną liczbę nazw użytkowników, jaką ten urząd może wydać.
+9. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+10. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Identity admin, wskaż Voting as, uzupełnij Account, Suffix oraz Allocation i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o usunięcie urzędu nazw użytkowników
+
+Skorzystaj z tej sekcji, aby zaproponować cofnięcie uprawnień istniejącemu urzędowi nazw użytkowników.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Identity admin** i wskaż urząd do odwołania.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Identity admin**.
+2. W polu **Title** wpisz tytuł propozycji.
+3. W polu **Description** podaj powody cofnięcia uprawnień temu urzędowi.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Kliknij **Change** i wybierz **Remove a username authority**.
+6. Kliknij **Authority** i wskaż przyrostek oraz adres urzędu do usunięcia.
+7. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+8. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Identity admin, wskaż Voting as, wybierz Remove a username authority oraz docelowe Authority i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o anulowanie trwającego referendum
+
+Ścieżka **Referendum canceller** przydaje się wtedy, gdy aktywne referendum zawiera błąd w parametrach, powiela inny wniosek lub przestało być potrzebne i powinno zostać zatrzymane bez karania wnioskodawcy. Korzysta z 7-dniowego okresu decyzyjnego, a jej przyjęcie pozostawia zarówno depozyt zgłoszeniowy, jak i decyzyjny do zwrotu.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Referendum canceller** i wskaż trwające referendum do anulowania.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Referendum canceller**.
+2. W polu **Title** wpisz tytuł wniosku o anulowanie.
+3. W polu **Description** wyjaśnij, dlaczego wskazane referendum powinno zostać anulowane.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Kliknij **Referendum** i wybierz identyfikator oraz tytuł trwającego referendum, które ma zostać zatrzymane.
+6. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+7. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Referendum canceller, wskaż Voting as, wybierz docelowe Referendum i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum anulującego na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 1,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Otwarcie referendum o karne odrzucenie szkodliwego referendum
+
+Ścieżka **Referendum killer** służy do zatrzymywania aktywnych referendów będących oszustwem, próbą wyłudzenia lub spamem. Jej przyjęcie natychmiast zatrzymuje wskazane referendum i konfiskuje zarówno jego depozyt zgłoszeniowy, jak i decyzyjny na rzecz skarbca.
+
+Najpierw otwórz **Governance** i kliknij **Referendum**.
+
+<Steps>
+
+1. Kliknij **Governance** na górnym pasku nawigacji.
+2. Kliknij **Referendum** na pasku narzędzi.
+
+</Steps>
+
+![Kliknij Governance w nagłówku i kliknij Referendum na pasku narzędzi](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Następnie przełącz ścieżkę na **Referendum killer** i wskaż szkodliwe referendum do karnego odrzucenia.
+
+<Steps>
+
+1. Kliknij **Track** i wybierz **Referendum killer**.
+2. W polu **Title** wpisz tytuł wniosku o karne odrzucenie.
+3. W polu **Description** przedstaw dowody nadużycia.
+4. W polu **Voting as** wybierz swoje konto wnioskodawcy ze zweryfikowaną tożsamością (na nim blokowany jest depozyt zgłoszeniowy i depozyt za tekst).
+5. Kliknij **Referendum** i wybierz identyfikator oraz tytuł trwającego referendum, które ma zostać odrzucone.
+6. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+7. Kliknij **Sign and send** (blokuje depozyt zgłoszeniowy w wysokości 5 NUMN).
+
+</Steps>
+
+![Wybierz Referendum killer, wskaż Voting as, wybierz docelowe szkodliwe Referendum i kliknij Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Na koniec złóż depozyt decyzyjny, aby rozpocząć liczenie głosów.
+
+<Steps>
+
+1. Znajdź kartę nowego referendum na karcie **Referenda** i w ciągu 14 dni kliknij **Place decision deposit**, aby zablokować depozyt decyzyjny w wysokości 10,000 NUMN i uruchomić głosowanie.
+
+</Steps>
+
+![Kliknij Place decision deposit u dołu nowej karty referendum](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Jak odebrać zatwierdzoną wypłatę ze skarbca
+
+Przyjęte wypłaty ze skarbca nie są przelewane samoczynnie. Wywołanie wypłaty może wysłać każdy, a wypłaty nieodebrane w ciągu 30 dni wygasają.
+
+<Steps>
+
+1. Na stronie **Governance** kliknij kartę **Approved spends**.
+2. Kliknij **Pay out** w lewym dolnym rogu karty wypłaty oznaczonej jako `READY` (albo kliknij **Claim every ready spend** na pasku narzędzi) i podpisz transakcję, aby przesłać środki do beneficjenta wskazanego w referendum.
+
+</Steps>
+
+![Przełącz na kartę Approved spends i kliknij Pay out lub Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Jak odblokować środki po głosowaniu
+
+### Odblokowanie wygasłych blokad głosowania
+
+Po rozstrzygnięciu referendum lub zakończeniu delegacji i upływie dni blokady wynikających z mnożnika przekonania możesz zwolnić zablokowaną kwotę z powrotem do salda dostępnego do przelewu.
+
+Najpierw otwórz **Release vote locks** z menu karty konta.
+
+<Steps>
+
+1. Na stronie **Accounts** kliknij przycisk menu `⋮` w prawym górnym rogu karty konta.
+2. W sekcji **Account** kliknij **Release vote locks**.
+
+</Steps>
+
+![Otwórz menu karty konta i kliknij Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Następnie sprawdź kwotę możliwą do zwolnienia i podpisz transakcję.
+
+<Steps>
+
+1. W polu **For** potwierdź lub wybierz konto, którego blokady głosowania chcesz zwolnić (możesz też wyzwolić odblokowanie wygasłych blokad dla innego konta).
+2. Poniżej sprawdź zestawienie blokad według ścieżek oraz łączną kwotę wracającą do salda dostępnego do przelewu.
+3. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
+4. Kliknij **Sign and send**.
+
+</Steps>
+
+![Potwierdź docelowe konto w polu For, sprawdź sumę do odblokowania, wpisz hasło i kliknij Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Odzyskanie depozytów referendalnych
+
+<Steps>
+
+1. Na stronie **Governance** kliknij kartę **Deposits to return**.
+2. Kliknij **Return every deposit** na pasku narzędzi, aby odebrać wszystkie podlegające zwrotowi depozyty naraz (albo kliknij **Return it** lub **Clear it** na pojedynczej karcie).
+
+</Steps>
+
+![Przełącz na kartę Deposits to return i kliknij Return every deposit na pasku narzędzi](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Depozyt decyzyjny.** Zwracany w całości niezależnie od tego, czy referendum zostanie przyjęte, odrzucone, wygaśnie czy zostanie anulowane. Przepada wyłącznie w razie karnego odrzucenia ścieżką `Referendum killer`.
+- **Depozyt zgłoszeniowy (5 NUMN).** Zwracany, gdy referendum zostanie przyjęte lub anulowane. Zostaje zatrzymany, jeśli referendum zostanie odrzucone, wygaśnie bez złożenia depozytu decyzyjnego lub zostanie karnie odrzucone ścieżką `Referendum killer`.
+- **Depozyty za tekst oraz preimage wywołania (5 NUMN plus 0.01 NUMN za bajt).** Zwracane po ich wyczyszczeniu po ostatecznym rozstrzygnięciu referendum.
+
+## Najczęściej zadawane pytania (FAQ)
+
+### Co oznaczają głosy Aye, Nay oraz Abstain
+
+Aby referendum zostało przyjęte, musi przez cały okres potwierdzania utrzymywać się powyżej progów **Approval** (poparcie) oraz **Support** (frekwencja kapitałowa). Wskaźnik Approval mierzy stosunek ważonych przekonaniem głosów Aye do głosów Nay, natomiast Support mierzy udział czystego zaangażowanego kapitału w aktywnej podaży sieci. Trzy opcje głosu wpływają na te dwa wskaźniki w odmienny sposób.
+
+| Opcja | Wpływ na Approval | Wpływ na Support | Kiedy używać |
+| --- | --- | --- | --- |
+| **Aye** | Dodaje głosy Aye ważone mnożnikiem przekonania (kwota razy Conviction) i podnosi Approval | Dodaje czystą kwotę NUMN (bez mnożnika) do Support | Gdy popierasz referendum |
+| **Nay** | Dodaje głosy Nay ważone mnożnikiem przekonania (kwota razy Conviction) i obniża Approval | Nie wlicza się do Support, dzięki czemu głos przeciwko słabemu wnioskowi nigdy nie pomaga mu osiągnąć kworum | Gdy sprzeciwiasz się referendum |
+| **Abstain** | Nie wlicza się ani do Aye, ani do Nay, pozostawiając Approval bez zmian | Dodaje czystą kwotę NUMN do Support bez mnożnika i z zerową blokadą po rozstrzygnięciu | Gdy chcesz pomóc referendum osiągnąć próg Support bez zmiany wskaźnika Approval |
+
+### Co oznacza mnożnik przekonania (Conviction)
+
+Parametr **Conviction** zamienia czas blokady środków po zakończeniu referendum na większą wagę głosu. Dłuższa blokada daje tej samej kwocie NUMN większą wagę we wskaźniku **Approval**.
+
+| Opcja | Waga głosu | Blokada po zakończeniu referendum |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Brak blokady |
+| `1x` | 1x | 7 dni |
+| `2x` | 2x | 14 dni |
+| `3x` | 3x | 28 dni |
+| `4x` | 4x | 56 dni |
+| `5x` | 5x | 112 dni |
+| `6x` | 6x | 224 dni |
+
+- Mnożniki skalują wagę głosów **Aye** oraz **Nay** wyłącznie we wskaźniku **Approval**. Wskaźnik **Support** zawsze liczy czystą kwotę kapitału NUMN, a przy głosie **Abstain** wybór mnożnika nie występuje.
+- NUMN użyte do głosowania pozostają na Twoim koncie, a salda już zablokowane (na przykład objęte vestingiem) również mogą głosować.
+- Głosowanie w kilku referendach z jednego konta blokuje wyłącznie najwyższą pojedynczą kwotę głosu, a nie ich sumę.
+- Dni blokady liczą się od dnia zakończenia referendum (albo od chwili wycofania głosu z mnożnikiem `1x` lub wyższym za pomocą **Take back**). Po upływie tego czasu wykonaj raz procedurę [Odblokowanie wygasłych blokad głosowania](/pl/wallet/governance/#odblokowanie-wygasłych-blokad-głosowania), aby przenieść zablokowane środki z powrotem do salda dostępnego do przelewu.
+
+### Jak długo moje monety pozostają zablokowane
+
+Monety pozostają zablokowane przez cały czas trwania referendum. Po zakończeniu referendum lub wycofaniu głosu pozostają zablokowane jeszcze przez okres odpowiadający wybranemu mnożnikowi Conviction.

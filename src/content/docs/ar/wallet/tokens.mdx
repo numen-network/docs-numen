@@ -1,0 +1,46 @@
+---
+title: الرموز
+description: إدارة الرموز في محفظة الويب.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ترتبط رموز ERC-20 على شبكة Numen بعناوين EVM التي تبدأ بالبادئة `0x`. وتحمل كل من بطاقات حسابات Numen الأصلية `nu…` وبطاقات محافظ EVM المتصلة عنوان `0x`، مما يتيح لكليهما استلام الرموز وإرسالها مباشرة في محفظة الويب.
+
+## إضافة وعرض رموز ERC-20
+
+أولاً، انقر على **Tokens** في أسفل أي بطاقة حساب ضمن صفحة **Accounts**.
+
+<Steps>
+
+1. افتح المحفظة على صفحة **Accounts** وانقر على **Tokens** في أسفل يمين بطاقة الحساب.
+
+</Steps>
+
+![انقر على Tokens في أسفل يمين بطاقة الحساب](../../../../assets/screenshots/wallet-tokens-open.png)
+
+ثانياً، انقر على **Manage tokens** في أعلى يمين النافذة.
+
+<Steps>
+
+1. انقر على **Manage tokens** في أعلى يمين نافذة **Token balances**.
+
+</Steps>
+
+![انقر على Manage tokens في أعلى يمين Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+ثالثاً، ابحث عن عقد الرمز وفعّل مفتاح عرضه.
+
+<Steps>
+
+1. أدخل رمز العملة أو اسمها أو عنوان عقدها بصيغة `0x` في حقل **Search**.
+2. فعّل المفتاح الموجود على يمين صف الرمز لتمكينه.
+3. انقر على **Done**. تظهر الرموز الممكّنة في جميع بطاقات الحسابات على الشبكة الحالية.
+
+</Steps>
+
+![ابحث عن عقد الرمز وفعّل مفتاحه ثم انقر على Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">يمكن لأي شخص نشر عقد رمز يحمل الاسم والرمز نفسيهما. تحقق من عنوان العقد في [مستكشف الكتل](https://explorer.numen-network.org) أولاً، ولا تمكّن سوى العقود التي تثق بها.</Aside>

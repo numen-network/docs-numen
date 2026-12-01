@@ -1,0 +1,57 @@
+---
+title: アクティビティ
+description: 最近のトランザクション履歴の確認と、失敗したトランザクションの編集および再送信。
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+現在のブラウザタブから送信されたすべてのトランザクションは、右上の **Activity** サイドバーに表示されます。タブを閉じるとこのリストは消去されますが、恒久的な全履歴はいつでも[エクスプローラー](https://explorer.numen-network.org)で確認できます。
+
+## トランザクション履歴の確認
+
+まず、ページ右上の **Activity** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバー右端の **Activity** をクリックします。
+
+</Steps>
+
+![ウォレット右上の Activity をクリック](../../../../assets/screenshots/wallet-activity-open.png)
+
+次に、**History** の下で確定済みの送金を確認します。
+
+<Steps>
+
+1. **History** の下にある **Transfer** カードで、ステータスバッジ、受取人、金額、トランザクションハッシュを確認します（ハッシュをコピーするか、クリックしてエクスプローラーを開けます）。
+
+</Steps>
+
+![History の下でファイナライズ済みの送金履歴を確認](../../../../assets/screenshots/wallet-activity-history.png)
+
+## 失敗したトランザクションの編集と再送信
+
+パスワードの入力ミスや残高不足などでトランザクションが失敗すると、右上の **Activity** に赤い件数バッジが表示されます。
+
+まず、ページ右上の **Activity** をクリックします。
+
+<Steps>
+
+1. 右上ヘッダーの赤い件数バッジが付いた **Activity** をクリックします。
+
+</Steps>
+
+![右上の赤いバッジが付いた Activity をクリック](../../../../assets/screenshots/wallet-activity-open.png)
+
+次に、エラーの原因を確認し、前回の入力内容を保持したままフォームを再度開きます。
+
+<Steps>
+
+1. **Needs attention** の下に表示されている赤字の失敗メッセージを確認します。
+2. **Edit and retry** をクリックすると、受取人と金額が保持された状態でフォームが再度開くため、問題を修正して再送信できます（通知を消す場合は **Dismiss** をクリックします）。
+
+</Steps>
+
+![Needs attention の下で赤字の失敗メッセージを確認し Edit and retry をクリック](../../../../assets/screenshots/wallet-activity.png)

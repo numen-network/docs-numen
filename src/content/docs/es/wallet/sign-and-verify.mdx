@@ -1,0 +1,65 @@
+---
+title: Firmar y verificar
+description: Firma mensajes con tu cuenta y verifica firmas de otros.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Tanto la firma como la verificación de mensajes se ejecutan fuera de la cadena, sin transacciones y sin comisiones.
+
+## Firmar un mensaje con tu cuenta
+
+Primero, abre el diálogo de firma y verificación en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Sign/Verify** en la barra de herramientas superior (o haz clic en **Sign a message** dentro del menú `⋮` de una tarjeta de cuenta).
+
+</Steps>
+
+![Haz clic en Sign/Verify en la barra de herramientas](../../../../assets/screenshots/wallet-sign-open.png)
+
+Segundo, escribe el mensaje, fírmalo y copia la firma para el destinatario.
+
+<Steps>
+
+1. Quédate en la pestaña **Sign** y elige la cuenta firmante en **Signed by**.
+2. Escribe el texto exacto del mensaje en **Message**.
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+4. Haz clic en **Sign it** para generar la firma.
+5. Haz clic en **Copy the signature** arriba a la derecha de **Signature** para copiar la firma hexadecimal `0x…`, y envíala junto con la dirección de tu cuenta y el texto exacto del mensaje.
+
+</Steps>
+
+![Elige Signed by, introduce Message y Account password, y haz clic en Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Haz clic en Copy the signature para copiar la firma hexadecimal](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Verificar la firma de un mensaje que te enviaron
+
+Primero, abre el diálogo de firma y verificación en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Sign/Verify** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Sign/Verify en la barra de herramientas](../../../../assets/screenshots/wallet-sign-open.png)
+
+Segundo, cambia a **Verify** y pega la dirección, el mensaje y la firma.
+
+<Steps>
+
+1. Haz clic en la pestaña **Verify** arriba a la derecha del diálogo.
+2. Selecciona o pega la dirección del supuesto firmante en **Signed by**.
+3. Pega el texto exacto del mensaje en **Message** (cada carácter cuenta, y un espacio o salto de línea adicional hará que falle la verificación).
+4. Pega la firma hexadecimal `0x…` en **Signature**.
+5. Haz clic en **Check it** para verificar.
+6. Lee el resultado en la parte inferior. El mensaje en verde `That address signed that message` confirma que la firma es válida, mientras que en rojo indica que no coincide.
+
+</Steps>
+
+![Cambia a Verify, completa la dirección, el mensaje y la firma, y comprueba el resultado](../../../../assets/screenshots/wallet-verify-message.png)

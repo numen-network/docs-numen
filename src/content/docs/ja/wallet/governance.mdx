@@ -1,0 +1,559 @@
+---
+title: ガバナンスと投票
+description: 賛成（Aye）、反対（Nay）、棄権（Abstain）およびコンビクション倍率の仕組みと、ウェブウォレットでの単一投票・一括投票、投票権の委任、各トラックでのレファレンダム発議、トレジャリー支出の請求、デポジットの回収方法。
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ウェブウォレットはガバナンス操作の署名に特化しており、画面上の統計表示は簡潔にまとめられています。完全なオンチェーン記録やチャートについては[エクスプローラー](https://explorer.numen-network.org/governance)を確認してください。
+
+## レファレンダムへの投票方法
+
+### 単一のレファレンダムへの投票
+
+まず、**Governance** に切り替え、投票したいレファレンダムのカードを見つけます。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。デフォルトの **Referenda** タブでは、横長の各カードが進行中のレファレンダム 1 件を表しており、ID、タイトル、要求支出額またはコール内容、およびリアルタイムの **Approval**（賛成率）と **Support**（支持率）が表示されています。
+2. レファレンダムカード左下の **Vote** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、レファレンダムカード左下の Vote をクリック](../../../../assets/screenshots/wallet-governance-board.png)
+
+次に、投票アカウント、投票の選択肢、コンビクション倍率、数量を選択します。
+
+<Steps>
+
+1. **Voting as** で投票に使用するアカウントを選択します。
+2. **VOTE** で **Aye**（賛成）、**Nay**（反対）、または **Abstain**（棄権）を選択します。
+3. **Conviction** でロックアップ倍率を選択します（**Abstain** を選んだ場合は非表示になります）。
+4. **Amount** に投票に充てる NUMN の数量を入力します（**MAX** をクリックすると投票可能残高の全額が入力されます）。
+5. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+6. **Sign and send** をクリックします。後から既存の投票を撤回するには、そのレファレンダムカードの **Take back** をクリックして署名します。
+
+</Steps>
+
+![Voting as を選び、Aye、Nay、Abstain のいずれかを選択し、Conviction と Amount を設定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### 一括投票
+
+2 件以上のレファレンダムが同時に進行している場合、**Batch vote** を使うと 1 回の署名で複数のレファレンダムにまとめて投票でき、共通の NUMN 数量をすべての投票に対して 1 回分だけロックできます。
+
+まず、**Governance** を開いて **Batch vote** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Batch vote** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Batch vote をクリック](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+次に、投票アカウントを選択し、各行の投票内容と共通のコンビクション倍率および数量を設定します。
+
+<Steps>
+
+1. **Voting as** で一括投票を行うアカウントを選択します。
+2. 投票したい各レファレンダムの右側にあるドロップダウンを **Skip** から **Aye**、**Nay**、または **Abstain** に変更します（**Skip** のままにした行には投票されません）。
+3. 左下の **Conviction** でロックアップ倍率を選択します（この一括投票内のすべての **Aye** と **Nay** に適用されます）。
+4. 右下の **Amount** に各レファレンダムへ充てる NUMN の数量を入力します。
+5. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+6. **Sign and send** をクリックして、すべての投票を一度に送信します。
+
+</Steps>
+
+![Voting as を選び、各行の投票内容を選択し、Conviction と Amount を設定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## 投票権の委任
+
+すべての提案を自分で確認せずに保有残高をレファレンダムの表決に反映させたい場合は、投票権を別のアカウントへ委任し、相手の投票に追従させることができます。
+
+### 投票権を他者へ委任する
+
+まず、**Accounts** でアカウントカードのメニューから **Delegate votes** を開きます。
+
+<Steps>
+
+1. ウォレットの **Accounts** を開き、アカウントカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Delegate** の下にある **Delegate votes** をクリックします。
+
+</Steps>
+
+![アカウントカードのメニューを開き Delegate votes をクリック](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+次に、トラックにチェックを入れ、委任先を選択して送信します。
+
+<Steps>
+
+1. **Tracks** 内で委任したいガバナンストラックにチェックを入れます（チェックを外したトラックは委任先に追従しません）。
+2. **Delegate to** に委任先の Numen アドレスを選択または貼り付けます。
+3. **Conviction** でロックアップ倍率を選択します。
+4. **Amount** に委任する投票権の数量を入力します。
+5. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+6. **Sign and send** をクリックします。
+
+</Steps>
+
+![Tracks にチェックを入れ、Delegate to を選び、Conviction と Amount を設定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### 投票権の委任を解除する
+
+まず、アカウントカードのメニューから **Take a delegation back** を開きます。
+
+<Steps>
+
+1. **Accounts** でアカウントカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Delegate** の下にある **Take a delegation back** をクリックします。
+
+</Steps>
+
+![アカウントカードのメニューを開き Take a delegation back をクリック](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+次に、委任を解除するトラックにチェックを入れて署名します。
+
+<Steps>
+
+1. **TRACKS** 内で委任を停止したいガバナンストラックにチェックを入れます。
+2. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+3. **Sign and send** をクリックします（解除後も元のコンビクション倍率で定められたロックアップ期間は継続し、期間満了後に[期限切れの投票ロックの解除](/ja/wallet/governance/#期限切れの投票ロックの解除)の手順でロックを解除できます）。
+
+</Steps>
+
+![ガバナンストラックにチェックを入れ、Account password を入力して Sign and send をクリック](../../../../assets/screenshots/wallet-undelegate.png)
+
+## ガバナンスのレファレンダムを発議する方法
+
+以下のガバナンスレファレンダムを発議できるのは、[適格なオンチェーンID](/ja/wallet/on-chain-identity/)を持つ Numen アカウントのみです。開始する前にIDを認証しておいてください。
+
+<Aside type="caution">レファレンダムを提出しただけでは、まだ票の集計は**始まりません**。14 日以内に誰かがレファレンダムカードの **Place decision deposit** をクリックして決定期間を開始させる必要があり、期限内に置かれなければ提案は自動的にタイムアウトとなります。</Aside>
+
+### トレジャリー支出レファレンダムの発議
+
+トレジャリーから一括またはマイルストーン分割での支払いを要求する場合は、このセクションの手順を使用します。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバー左側の **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、タイトル、提案内容、支払いスケジュールを入力してオンチェーンに送信します。
+
+<Steps>
+
+1. **Track** はデフォルトの **Spender** のままにします（要求総額に応じて、ウォレットが自動的に `Small spender`、`Medium spender`、`Big spender` のいずれかを割り当てます）。
+2. **Title** に 120 文字以内で提案タイトルを入力します。
+3. **Description** に業務範囲、マイルストーン、予算内訳を記述します（オンチェーンに保存され、5 NUMN に加え 1 バイトあたり 0.01 NUMN の返金可能なデポジットがロックされます）。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. 各支払い行に受取人の **Address**、**Amount**、および **Release**（支払日）を入力します。マイルストーン行を追加するには **Add** をクリックします。可決・執行後すぐに請求可能にする場合は **Release** を空欄のままにします。支払日は可決日からの経過日数ではなくカレンダー上の日付であり、投票には最長 28 日かかるため、将来のマイルストーン日付には余裕を持たせてください。
+6. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+7. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Track を Spender のままにし、Title と Description を入力し、Voting as を選び、支払い行を入力して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose.png)
+
+最後に、新しいレファレンダムカードで決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下にある新規投稿カードを見つけ、下部の **Place decision deposit** をクリックして署名します（誰でも置くことができます）。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### オンチェーン意思表示レファレンダムの発議
+
+資金の移動や権限の変更を伴わずに、ネットワークのロードマップ、コミュニティの方針、またはガバナンスルールを拘束力のある公開投票にかけるには **Wish for change** を使用します。チェーン上の記録に残すべき全般的な投票はこのトラックに適しています。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Wish for change** に切り替え、動議の本文を記述して送信します。
+
+<Steps>
+
+1. **Track** をクリックし、**Wish for change** を選択します。
+2. **Title** に 120 文字以内でタイトルを入力します。
+3. **Description** に提案の全文を記述します。このトラックではタイトルと本文がオンチェーンの remark コールにも埋め込まれ、署名後は編集できなくなるため、送信前に内容をよく確認してください。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+6. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Wish for change を選択し、Title と Description を入力し、Voting as を選んで Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しいレファレンダムカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### IDレジストラ追加のレファレンダムの発議
+
+新しいオンチェーンIDレジストラの任命を提案する場合は、このセクションの手順を使用します。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Identity admin** に切り替え、候補レジストラのアカウントを指定します。
+
+<Steps>
+
+1. **Track** をクリックし、**Identity admin** を選択します。
+2. **Title** に提案タイトルを入力します。
+3. **Description** に候補レジストラの認証手順、利用条件、手数料体系を記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Change** は **Add a registrar** のままにします。
+6. **Account** に候補レジストラの Numen `nu…` アドレスを選択または貼り付けます。
+7. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+8. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Identity admin を選択し、Voting as を選び、Add a registrar のまま Account を指定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しいレファレンダムカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### IDレジストラ解任のレファレンダムの発議
+
+稼働していない、または職務を怠っているIDレジストラの解任を提案する場合は、このセクションの手順を使用します。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Identity admin** に切り替え、解任するレジストラを選択します。
+
+<Steps>
+
+1. **Track** をクリックし、**Identity admin** を選択します。
+2. **Title** に提案タイトルを入力します。
+3. **Description** に解任の理由と根拠を記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Change** をクリックし、**Remove a registrar** を選択します。
+6. **Registrar** をクリックし、解任するレジストラのインデックスとアドレスを選択します。
+7. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+8. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Identity admin を選択し、Voting as を選び、Remove a registrar と対象の Registrar を選択して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しいレファレンダムカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### ユーザー名発行機関追加のレファレンダムの発議
+
+指定したサフィックスと発行上限のもとで、オンチェーンユーザー名を発行する権限を特定のアカウントに付与する場合は、このセクションの手順を使用します。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Identity admin** に切り替え、発行機関のアドレス、サフィックス、発行上限数を入力します。
+
+<Steps>
+
+1. **Track** をクリックし、**Identity admin** を選択します。
+2. **Title** に提案タイトルを入力します。
+3. **Description** にサフィックスの用途と割り当てルールを記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Change** をクリックし、**Add a username authority** を選択します。
+6. **Account** に発行機関の Numen `nu…` アドレスを選択または貼り付けます。
+7. **Suffix** にドットを含まない小文字の英数字サフィックスを入力します（右側に最大文字数が表示されます）。
+8. **Allocation** にこの機関が発行できるユーザー名の総数を入力します。
+9. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+10. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Identity admin を選択し、Voting as を選び、Account、Suffix、Allocation を入力して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しいレファレンダムカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### ユーザー名発行機関解任のレファレンダムの発議
+
+既存のユーザー名発行機関の権限を取り消す提案を行う場合は、このセクションの手順を使用します。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Identity admin** に切り替え、権限を取り消す発行機関を選択します。
+
+<Steps>
+
+1. **Track** をクリックし、**Identity admin** を選択します。
+2. **Title** に提案タイトルを入力します。
+3. **Description** に発行機関の権限を取り消す理由を記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Change** をクリックし、**Remove a username authority** を選択します。
+6. **Authority** をクリックし、削除するサフィックスと発行機関アドレスを選択します。
+7. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+8. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Identity admin を選択し、Voting as を選び、Remove a username authority と対象の Authority を選択して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しいレファレンダムカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### レファレンダム取り消しのレファレンダムの発議
+
+進行中のレファレンダムにパラメータの誤りがある場合、別の動議と重複している場合、または不要になり提案者にペナルティを与えずに中止したい場合は、**Referendum canceller** を使用します。決定期間は 7 日間で、可決されても提出デポジットと決定デポジットの両方が返金可能なまま残ります。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Referendum canceller** に切り替え、取り消したい進行中のレファレンダムを選択します。
+
+<Steps>
+
+1. **Track** をクリックし、**Referendum canceller** を選択します。
+2. **Title** に取り消し提案のタイトルを入力します。
+3. **Description** にそのレファレンダムを取り消すべき理由を記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Referendum** をクリックし、中止させる進行中レファレンダムの ID とタイトルを選択します。
+6. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+7. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Referendum canceller を選択し、Voting as を選び、対象の Referendum を指定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しい取り消しレファレンダムのカードを見つけ、14 日以内に **Place decision deposit** をクリックして 1,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 悪質なレファレンダムを強制終了するレファレンダムの発議
+
+進行中のレファレンダムが詐欺、フィッシング、またはスパムである場合は、**Referendum killer** を使用します。可決されると対象のレファレンダムはただちに中止され、提出デポジットと決定デポジットの両方が没収されてトレジャリーに納められます。
+
+まず、**Governance** を開いて **Referendum** をクリックします。
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Governance** をクリックします。
+2. ツールバーの **Referendum** をクリックします。
+
+</Steps>
+
+![ヘッダーの Governance をクリックし、ツールバーの Referendum をクリック](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+次に、**Referendum killer** に切り替え、強制終了させる悪質なレファレンダムを選択します。
+
+<Steps>
+
+1. **Track** をクリックし、**Referendum killer** を選択します。
+2. **Title** に強制終了動議のタイトルを入力します。
+3. **Description** に不正行為の証拠を記述します。
+4. **Voting as** でID認証済みの提案者アカウントを選択します（提出デポジットと本文デポジットがこのアカウントでロックされます）。
+5. **Referendum** をクリックし、強制終了させる進行中レファレンダムの ID とタイトルを選択します。
+6. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+7. **Sign and send** をクリックします（5 NUMN の提出デポジットがロックされます）。
+
+</Steps>
+
+![Referendum killer を選択し、Voting as を選び、対象の悪質な Referendum を指定して Sign and send をクリック](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+最後に、決定デポジットを置いて票の集計を開始します。
+
+<Steps>
+
+1. **Referenda** の下で新しい強制終了レファレンダムのカードを見つけ、14 日以内に **Place decision deposit** をクリックして 10,000 NUMN の決定デポジットをロックし、投票を開始します。
+
+</Steps>
+
+![新しいレファレンダムカード下部の Place decision deposit をクリック](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## 承認されたトレジャリー支出の請求方法
+
+可決されたトレジャリー支出は自動的には送金されません。誰でも支払いコールを送信でき、請求されないまま 30 日を過ぎた支出は失効します。
+
+<Steps>
+
+1. **Governance** で **Approved spends** タブをクリックします。
+2. `READY` と表示された支出カード左下の **Pay out** をクリックし（またはツールバーの **Claim every ready spend** をクリックし）、署名してレファレンダムで指定された受取人へ資金を送金します。
+
+</Steps>
+
+![Approved spends に切り替え、Pay out または Claim every ready spend をクリック](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## ガバナンスロックの解除方法
+
+### 期限切れの投票ロックの解除
+
+レファレンダムが終了するか委任を解除し、コンビクションのロックアップ日数が満了したら、ロックされていた金額を送金可能残高へ解放します。
+
+まず、アカウントカードのメニューから **Release vote locks** を開きます。
+
+<Steps>
+
+1. **Accounts** でアカウントカードの右上にある `⋮` メニューボタンをクリックします。
+2. **Account** の下にある **Release vote locks** をクリックします。
+
+</Steps>
+
+![アカウントカードのメニューを開き Release vote locks をクリック](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+次に、解放可能な金額を確認して署名します。
+
+<Steps>
+
+1. **For** で投票ロックを解放するアカウントを確認または選択します（他のアカウントの期限切れロック解除を代わりに実行することも可能です）。
+2. トラックごとのロック内訳と、下に表示される送金可能残高へ戻る合計金額を確認します。
+3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
+4. **Sign and send** をクリックします。
+
+</Steps>
+
+![For で対象アカウントを確認し、ロック解除の合計額を確認してパスワードを入力し Sign and send をクリック](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### レファレンダムのデポジットの回収
+
+<Steps>
+
+1. **Governance** で **Deposits to return** タブをクリックします。
+2. ツールバーの **Return every deposit** をクリックして返金可能なデポジットを一括で回収します（または個別のカードで **Return it** や **Clear it** をクリックします）。
+
+</Steps>
+
+![Deposits to return に切り替え、ツールバーの Return every deposit をクリック](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **決定デポジット。** レファレンダムが可決、否決、タイムアウト、または取り消しになった場合のいずれも全額返金され、`Referendum killer` によって強制終了された場合のみ没収されます。
+- **提出デポジット（5 NUMN）。** レファレンダムが可決または取り消しになった場合に返金され、否決された場合、決定デポジットが置かれずにタイムアウトした場合、または `Referendum killer` によって強制終了された場合は返金されません。
+- **本文およびコールプリイメージのデポジット（5 NUMN に加え 1 バイトあたり 0.01 NUMN）。** レファレンダム決着後に消去すると返金されます。
+
+## よくある質問（FAQ）
+
+### Aye、Nay、Abstain の意味
+
+すべてのレファレンダムが可決されるには、確認期間を通じて **Approval**（賛成率）と **Support**（支持率）の両方の閾値をクリアし続ける必要があります。Approval は Nay 票に対するコンビクション加重後の Aye 票の割合を測り、Support はネットワークのアクティブ発行量に対する参加元本の割合を測ります。3 つの投票選択肢はこれら 2 つの指標にそれぞれ異なる影響を与えます。
+
+| 選択肢 | Approval（賛成率）への影響 | Support（支持率）への影響 | 使い分け |
+| --- | --- | --- | --- |
+| **Aye**（賛成） | コンビクション加重後の賛成票（数量 × Conviction）を増やし、Approval を引き上げる | 倍率なしの NUMN 元本を Support に加算する | レファレンダムを支持するとき |
+| **Nay**（反対） | コンビクション加重後の反対票（数量 × Conviction）を増やし、Approval を引き下げる | 参加の少ない動議に反対票を投じた結果かえって定足数クリアを助けてしまうことがないよう、Support からは除外される | レファレンダムに反対するとき |
+| **Abstain**（棄権） | Aye と Nay の両方から除外され、Approval は変化しない | 倍率なしで NUMN 元本を Support に加算し、決着後のロックもゼロになる | Approval を動かさずに Support のクリアを後押ししたいとき |
+
+### Conviction の意味
+
+**Conviction**（コンビクション倍率）は、レファレンダム終了後のロックアップ期間と引き換えに、より大きな投票ウェイトを得る仕組みです。ロックアップ期間を長くするほど、同じ NUMN 残高でも **Approval** に対する票の重みが増します。
+
+| 選択肢 | 投票ウェイト | レファレンダム終了後のロック期間 |
+| --- | --- | --- |
+| `0.1x` | 0.1倍 | ロックなし |
+| `1x` | 1倍 | 7 日間 |
+| `2x` | 2倍 | 14 日間 |
+| `3x` | 3倍 | 28 日間 |
+| `4x` | 4倍 | 56 日間 |
+| `5x` | 5倍 | 112 日間 |
+| `6x` | 6倍 | 224 日間 |
+
+- 倍率は **Approval** における **Aye** と **Nay** のウェイトのみを拡大します。**Support** は常に NUMN の元本のみで計算され、**Abstain** にはコンビクションの選択肢はありません。
+- 投票に使った NUMN はご自身のアカウント内に留まり、すでにロックされている残高（ベスティング残高など）も投票に使用できます。
+- 1 つのアカウントから複数のレファレンダムに投票した場合、ロックされるのはそれらの合計ではなく、単一の最大投票額のみです。
+- ロックアップ日数はレファレンダムが終了した日（または `1x` 以上の投票を **Take back** で撤回した時点）から起算されます。期限が切れたら、[期限切れの投票ロックの解除](/ja/wallet/governance/#期限切れの投票ロックの解除)を 1 回実行してロック残高を送金可能残高へ戻してください。
+
+### コインはどのくらいの期間ロックされますか
+
+レファレンダムが進行している間、投票に使ったコインはロックされ続けます。レファレンダムが終了するか投票を撤回した後は、選択した Conviction 倍率で定められた期間にわたってロックが継続します。

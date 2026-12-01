@@ -1,0 +1,15 @@
+:root {
+	--sl-color-accent-low: #083344;
+	--sl-color-accent: #0891b2;
+	--sl-color-accent-high: #22d3ee;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #cffafe;
+	--sl-color-accent: #0891b2;
+	--sl-color-accent-high: #155e75;
+}
+
+.sl-markdown-content :is(th, td):first-child {
+	white-space: nowrap;
+}

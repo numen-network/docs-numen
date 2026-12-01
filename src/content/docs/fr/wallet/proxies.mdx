@@ -1,0 +1,71 @@
+---
+title: Mandataires
+description: Accorder et utiliser des mandataires sur la chaîne dans le portefeuille web.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un mandataire sur la chaîne permet à un portefeuille froid de déléguer des droits de signature restreints à une clé chaude utilisée au quotidien (jusqu'à 32 mandataires par compte principal).
+
+## Accorder un accès mandataire sur la chaîne depuis le compte principal
+
+Ouvrez d'abord **Add proxy** depuis le menu de la carte du compte principal.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte du compte principal.
+2. Cliquez sur **Add proxy** sous **Delegate**.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte principal et cliquer sur Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Choisissez ensuite le compte chaud mandataire et l'étendue des autorisations.
+
+<Steps>
+
+1. Sélectionnez ou collez l'adresse Numen du compte chaud mandataire dans **Proxy account**.
+2. Choisissez les actions que le mandataire est autorisé à exécuter dans **Allowed to do**.
+3. Saisissez le mot de passe du compte principal dans **Account password**.
+4. Cliquez sur **Sign and send**. Le compte principal verrouille un dépôt remboursable de 5,37 NUMN pour le premier mandataire, plus 0,37 NUMN pour chaque mandataire supplémentaire. Pour révoquer un mandataire ultérieurement et récupérer le dépôt, ouvrez le menu `⋮` de la carte principale et choisissez **Remove proxy**.
+
+</Steps>
+
+![Sélectionner Proxy account et Allowed to do, saisir le mot de passe du compte principal et cliquer sur Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Ajouter et utiliser une carte mandatée dans le portefeuille du mandataire
+
+Une fois que le compte principal a accordé le mandat sur la chaîne, ajoutez une carte mandatée dans le portefeuille qui détient la clé chaude mandataire.
+
+Cliquez d'abord sur **Proxied** dans la barre d'outils.
+
+<Steps>
+
+1. Sur **Accounts** dans le portefeuille détenant la clé chaude mandataire, cliquez sur **Proxied** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Proxied dans la barre d'outils](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Associez ensuite l'adresse du compte principal à votre clé chaude locale.
+
+<Steps>
+
+1. Saisissez un libellé de carte dans **Name**.
+2. Collez l'adresse `nu…` du compte principal dans **Acting for**.
+3. Sélectionnez la clé chaude mandataire détenue dans ce portefeuille dans **Acting through**.
+4. Cliquez sur **Add**. Toute action lancée depuis cette carte est désormais signée avec votre clé chaude et exécutée sur la chaîne au nom du compte principal (les appels hors du périmètre autorisé sont rejetés par la chaîne).
+
+</Steps>
+
+![Remplir Name, Acting for et Acting through, puis cliquer sur Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Périmètres d'autorisation des mandataires
+
+| Périmètre | Appels autorisés |
+| --- | --- |
+| **Any, the whole account** | Tous les appels, y compris les transferts et les appels de contrats intelligents |
+| **Everything but moving funds** | Identité sur la chaîne, place de validateur, gouvernance et déverrouillage des parts d'acquisition linéaire échues (bloque les transferts, les appels de contrats et les nouvelles attributions d'acquisition linéaire) |
+| **Governance only** | Vote, délégation de vote, référendums, dépenses de trésorerie et primes |

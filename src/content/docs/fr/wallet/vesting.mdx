@@ -1,0 +1,71 @@
+---
+title: Acquisition linéaire
+description: Accorder des calendriers d'acquisition linéaire, déverrouiller vos parts échues ou déverrouiller au nom d'un compte bénéficiaire sans fonds dans le portefeuille web.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+L'acquisition linéaire verrouille des NUMN selon une courbe de libération linéaire bloc par bloc afin que les jetons verrouillés ne puissent pas être dépensés prématurément. Les parts arrivées à échéance restent marquées comme verrouillées sur la chaîne et ne sont pas libérées automatiquement tant qu'une transaction de déverrouillage n'est pas soumise.
+
+## Accorder un calendrier d'acquisition linéaire
+
+Accordez un calendrier d'acquisition linéaire pour envoyer des jetons à un tiers afin qu'ils se déverrouillent progressivement au fil du temps, ou accordez-en un à votre propre adresse pour verrouiller votre solde dans le temps.
+
+<Aside type="caution">Une fois enregistré sur la chaîne, un calendrier d'acquisition ne peut être ni annulé ni récupéré. Vérifiez attentivement chaque champ avant de valider.</Aside>
+
+Ouvrez d'abord **Vesting** sur la carte du compte expéditeur.
+
+<Steps>
+
+1. Sur **Accounts**, trouvez la carte qui envoie les fonds et cliquez sur son bouton de menu `⋮` en haut à droite.
+2. Cliquez sur **Vesting** dans le menu.
+
+</Steps>
+
+![Ouvrir le menu de la carte du compte expéditeur et sélectionner Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Passez ensuite à l'onglet **Grant** et renseignez le destinataire ainsi que le nombre de jours de libération.
+
+<Steps>
+
+1. Cliquez sur l'onglet **Grant** en haut à droite de la boîte de dialogue.
+2. Sélectionnez ou collez l'adresse Numen `nu…` ou l'adresse EVM `0x` du destinataire dans **To** (choisir votre propre adresse verrouille votre propre solde).
+3. Saisissez le montant total attribué dans **Amount** (minimum 1 NUMN, jusqu'à 28 calendriers actifs par destinataire).
+4. Saisissez le nombre de jours sur lesquels l'attribution est libérée dans **Unlocks over**.
+5. Saisissez un numéro de bloc de départ dans **Starts at block** (passé ou futur), ou laissez ce champ vide pour démarrer dès l'inclusion de la transaction sur la chaîne.
+6. Vérifiez le rythme de libération quotidien et le bloc de fin dans la carte récapitulative.
+7. Saisissez votre mot de passe dans **Account password** et cliquez sur **Sign and send**.
+
+</Steps>
+
+![Passer sur Grant, remplir le destinataire, le montant et les jours de libération, puis valider](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Déverrouiller les parts arrivées à échéance
+
+Vous pouvez déverrouiller les parts arrivées à échéance pour vous-même ou au nom d'un tiers. Le déverrouillage envoie une transaction sur la chaîne et entraîne des frais. Si un compte bénéficiaire ne dispose d'aucun NUMN transférable, envoyez-lui une infime quantité de NUMN pour couvrir le gaz ou déverrouillez en son nom depuis une carte approvisionnée.
+
+Ouvrez d'abord **Vesting** sur la carte du compte qui paie les frais (votre propre carte lorsque vous déverrouillez pour vous-même).
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur le bouton de menu `⋮` en haut à droite de la carte qui paie les frais (votre propre carte lorsque vous déverrouillez pour vous-même).
+2. Cliquez sur **Vesting** dans le menu.
+
+</Steps>
+
+![Ouvrir le menu de la carte payant les frais ou bénéficiaire et sélectionner Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Vérifiez ensuite le montant déverrouillable et validez.
+
+<Steps>
+
+1. Gardez le sélecteur en haut à droite sur **Unlock**, cliquez sur **For**, puis sélectionnez ou collez l'adresse `nu…` du compte bénéficiaire à déverrouiller (réglé par défaut sur le compte de la carte actuelle).
+2. Vérifiez **Unlockable** pour confirmer que le montant arrivé à échéance est supérieur à zéro.
+3. Saisissez votre mot de passe dans **Account password** pour les comptes locaux du navigateur (les comptes d'extension n'affichent pas ce champ).
+4. Cliquez sur **Sign and send**. Une fois la transaction minée, le montant **Unlockable** passe directement dans le solde transférable de ce compte bénéficiaire.
+
+</Steps>
+
+![Choisir le compte bénéficiaire dans For, vérifier Unlockable et signer](../../../../assets/screenshots/wallet-vesting-other.png)

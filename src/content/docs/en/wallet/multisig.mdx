@@ -1,0 +1,96 @@
+---
+title: Multisig
+description: Create a multisig account, start and copy multisig call data, and verify and execute calls as a co-signer in the web wallet.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A multisig account shares control across multiple keys so every call requires M-of-N approvals before it runs.
+
+## Create a multisig account card
+
+First, click **Multisig** in the toolbar on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click **Multisig** in the top toolbar.
+
+</Steps>
+
+![Click Multisig in the toolbar](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Second, enter the signatory addresses and threshold.
+
+<Steps>
+
+1. Enter a card label in **Name** (such as `Example Multisig`).
+2. Select or paste each co-signer's Numen address on a row under **Signatories** (click **Add signatory** to add rows, from 2 up to 100 distinct addresses).
+3. Enter the minimum approvals needed in **Threshold**.
+4. Check the derived `nu…` multisig address at the bottom and click **Add** to place it on your board.
+
+</Steps>
+
+![Fill Name, Signatories and Threshold, then click Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Adding a multisig card sends no on-chain transaction. Have each co-signer enter the exact same signatories and threshold in their own wallet to see the same multisig account, and fund that multisig address with NUMN before starting calls.
+
+## Start a multisig call and copy call data for co-signers
+
+Follow this section when you are the first signatory starting an operation from the multisig card.
+
+Start the action on the multisig card just like on a regular card, such as **Send**, **Vote** or **Tokens**. If your wallet holds multiple signatory keys, pick which key signs first in **Sign with**. Starting a call locks a refundable deposit of 5 NUMN plus 0.32 NUMN per threshold count on the starter's account.
+
+Next, open the multisig card's approvals dialog to copy the call data.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the multisig card.
+2. Click **Multisig approvals** under **Account**.
+
+    ![Open the multisig card menu and select Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Click **Copy the call data** inside the pending card and send that `0x…` hex string to the other signatories. To cancel the call and reclaim your deposit instead, click **Call it off** on the left.
+
+    ![Click Copy the call data inside Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Verify call data and execute as a co-signer
+
+Follow this section when another member started a multisig call and sent you the `0x…` call data to approve.
+
+First, open **Multisig approvals** on the multisig card in your own wallet.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of the multisig card.
+2. Click **Multisig approvals** under **Account**.
+
+</Steps>
+
+![Open the multisig card menu and select Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Second, paste the `0x…` string and decode its arguments.
+
+<Steps>
+
+1. Paste the `0x…` string from the starter into **Call data**.
+2. Click **Read it**. The wallet checks the bytes against the on-chain call hash and expands the full call type and recipient arguments so you can verify everything before signing.
+
+</Steps>
+
+![Paste the hex call data and click Read it to decode and verify](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Third, pick your signatory account, enter your password, and sign to run it.
+
+<Steps>
+
+1. Confirm your own signatory account is selected in **Signing as** near the bottom.
+2. Enter your password in **Account password** below on local browser accounts.
+3. Click **Sign and run it** in the card above to complete the final approval and execute right away (the button reads **Add my signature** when more approvals are still needed). Once executed from the multisig balance, the starter's deposit returns automatically.
+
+</Steps>
+
+![Pick Signing as and enter Account password below, then click Sign and run it above](../../../../assets/screenshots/wallet-multisig-run.png)

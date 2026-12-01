@@ -1,0 +1,65 @@
+---
+title: 簽名與驗證
+description: 使用帳戶對訊息簽名，或驗證他人發來的簽名。
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+訊息簽名與驗簽都在鏈下完成，不發交易也不扣手續費。
+
+## 用自己的帳戶簽名一條訊息
+
+第一步，在 **Accounts** 頁打開訊息簽名與驗證視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊上方工具列的 **Sign/Verify**（或點擊帳戶卡片右上角 `⋮` 選單中的 **Sign a message**）。
+
+</Steps>
+
+![點擊工具列的 Sign/Verify 按鈕](../../../../assets/screenshots/wallet-sign-open.png)
+
+第二步，填寫訊息原文、產生簽名並複製發給對方。
+
+<Steps>
+
+1. 保持在 **Sign** 分頁，在 **Signed by** 選擇用來簽名的帳戶。
+2. 在 **Message** 輸入要簽名的訊息原文。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點擊 **Sign it** 產生簽名。
+5. 點擊 **Signature** 右上角的 **Copy the signature** 複製產生的 `0x…` 十六進位簽名，連同你的帳戶地址和完整訊息原文一併發給對方。
+
+</Steps>
+
+![選擇簽名帳戶、填寫訊息原文與密碼並點擊 Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![點擊 Copy the signature 複製產生的十六進位簽名](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## 驗證他人發來的訊息簽名
+
+第一步，在 **Accounts** 頁打開訊息簽名與驗證視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊上方工具列的 **Sign/Verify**。
+
+</Steps>
+
+![點擊工具列的 Sign/Verify 按鈕](../../../../assets/screenshots/wallet-sign-open.png)
+
+第二步，切到 **Verify** 分頁填入地址、原文與簽名進行核驗。
+
+<Steps>
+
+1. 點擊視窗右上角的 **Verify** 分頁。
+2. 在 **Signed by** 選擇或貼上對方聲稱簽名的帳戶地址。
+3. 在 **Message** 原樣貼上對方發來的訊息原文（必須是原文，多一個空格或換行都會驗簽失敗）。
+4. 在 **Signature** 貼上對方發來的 `0x…` 十六進位簽名。
+5. 點擊 **Check it** 執行核驗。
+6. 查看視窗下方的核驗結論，綠色 `That address signed that message` 代表簽名真實有效，紅色提示則代表簽名不符。
+
+</Steps>
+
+![切到 Verify 分頁填入地址、訊息與簽名並核驗結果](../../../../assets/screenshots/wallet-verify-message.png)

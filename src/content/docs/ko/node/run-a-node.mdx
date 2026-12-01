@@ -1,0 +1,731 @@
+---
+title: 노드 실행
+description: 사전 빌드된 바이너리로 Numen 체인을 동기화하고 eth-rpc를 연동하여 백그라운드 서비스로 실행합니다.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen 노드는 계정, 스테이킹, 별도 등록 없이 체인을 동기화하고 로컬 RPC를 제공하며 피어에 블록을 전파합니다.
+
+## 요구 사항
+
+| 사양 | CPU | RAM | 디스크 |
+| --- | --- | --- | --- |
+| 최소 | 1 코어 | 1 GB | 5 GB |
+| 권장 | 4 코어 | 4 GB | 20 GB |
+
+피어가 연결할 수 있도록 방화벽에서 TCP 30333 포트를 열고, NTP가 시스템 시간을 정확하게 유지할 수 있도록 인바운드 및 아웃바운드 UDP 123 포트를 허용하세요. 런타임은 시스템 시간과 타임스탬프가 2초 이상 차이 나는 블록을 거부하므로 시간이 어긋나면 노드가 고립된 포크에 머물게 됩니다.
+
+## 다운로드
+
+[릴리스 페이지](https://github.com/numen-network/numen/releases)에서 Linux `x86_64`, macOS `arm64`, Windows `x86_64`용 압축 파일을 다운로드하거나 다른 플랫폼에서는 [소스에서 빌드](/ko/node/build-from-source/)하세요. 모든 압축 파일에는 노드 바이너리, `eth-rpc`, `mainnet-raw.json`이 포함되어 있습니다.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+압축을 풀고 브라우저 격리 속성을 제거하여 Gatekeeper가 서명되지 않은 바이너리 실행을 차단하지 않도록 합니다.
+
+</TabItem>
+<TabItem label="Windows">
+
+먼저 [Microsoft Visual C++ 재배포 가능 패키지 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)를 설치한 뒤 압축을 해제합니다.
+
+</TabItem>
+</Tabs>
+
+## 실행
+
+RPC는 기본적으로 `ws://127.0.0.1:9944`에서 대기합니다. 데이터 저장 폴더를 직접 지정하려면 `--base-path <디렉터리>`를 전달하세요.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+기본 설정으로 메인넷 동기화를 시작합니다. 체인 데이터는 `~/.local/share/numen/`에 저장됩니다.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[익스플로러](https://github.com/numen-network/explorer)를 운영하거나 과거 EVM 상태를 조회하려면 `--state-pruning archive`를 추가하여 아카이브 모드로 전체 과거 상태를 보관하세요.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+테스트넷을 동기화하려면 같은 폴더에 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json)을 다운로드한 뒤 `--chain`에 전달하세요.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+기본 설정으로 메인넷 동기화를 시작합니다. 체인 데이터는 `~/Library/Application Support/numen/`에 저장됩니다.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[익스플로러](https://github.com/numen-network/explorer)를 운영하거나 과거 EVM 상태를 조회하려면 `--state-pruning archive`를 추가하여 아카이브 모드로 전체 과거 상태를 보관하세요.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+테스트넷을 동기화하려면 같은 폴더에 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json)을 다운로드한 뒤 `--chain`에 전달하세요.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+기본 설정으로 메인넷 동기화를 시작합니다. 체인 데이터는 `%LOCALAPPDATA%\numen.exe\data\`에 저장됩니다.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[익스플로러](https://github.com/numen-network/explorer)를 운영하거나 과거 EVM 상태를 조회하려면 `--state-pruning archive`를 추가하여 아카이브 모드로 전체 과거 상태를 보관하세요.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+테스트넷을 동기화하려면 같은 폴더에 [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json)을 다운로드한 뒤 `--chain`에 전달하세요.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC 제공
+
+같은 릴리스 압축 파일에 들어 있는 `eth-rpc`를 노드와 함께 실행하면 `eth_*`, `net_*`, `web3_*` 메서드를 제공할 수 있습니다. 첫 번째 터미널에서 `--state-pruning archive`와 `--eth-rpc`를 붙여 노드를 시작한 뒤 두 번째 터미널을 열어 `eth-rpc`가 노드의 WebSocket 포트를 바라보도록 실행하세요.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+이더리움 도구를 `http://127.0.0.1:9944`에 연결하면 전체 블록 이력을 조회할 수 있고, `http://127.0.0.1:8545`에 연결하면 `eth-rpc`에 직접 요청합니다. 버전을 업그레이드할 때는 항상 같은 릴리스의 노드 바이너리와 `eth-rpc`를 함께 교체하세요.
+
+## 백그라운드 서비스로 실행
+
+부팅 시 자동으로 시작되고 비정상 종료 시 자동으로 재시작되도록 노드와 `eth-rpc`를 백그라운드 서비스로 등록합니다.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`, `eth-rpc`, `mainnet-raw.json`을 `/numen`에 배치한 뒤 `/etc/systemd/system/numen.service`를 저장합니다 (이더리움 RPC가 필요하지 않다면 `--state-pruning archive`와 `--eth-rpc` 줄을 제외하세요).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+이더리움 RPC를 함께 제공하는 경우 `/etc/systemd/system/numen-eth-rpc.service`도 저장합니다.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+서비스를 활성화하고 실시간 로그를 확인합니다.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`, `eth-rpc`, `mainnet-raw.json`을 `/usr/local/numen`에 복사합니다.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist`를 저장합니다 (이더리움 RPC가 필요하지 않다면 `--state-pruning`, `archive`, `--eth-rpc`, `http://127.0.0.1:8545` 줄을 제외하세요).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+이더리움 RPC를 함께 제공하는 경우 `/Library/LaunchDaemons/org.numen.eth-rpc.plist`도 저장합니다.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist 파일 권한을 설정하고 데몬을 로드한 뒤 실시간 로그를 확인합니다.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+관리자 권한으로 PowerShell을 열고 `numen.exe`, `eth-rpc.exe`, `mainnet-raw.json`을 `C:\numen`에 복사한 뒤 `winget`으로 [NSSM](https://nssm.cc/)을 설치합니다.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+`nssm`이 `PATH`에 반영되도록 관리자 권한 PowerShell 창을 새로 열고 `numen` 서비스를 등록합니다 (이더리움 RPC가 필요하지 않다면 `--state-pruning archive`와 `--eth-rpc` 줄을 제외하세요).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+이더리움 RPC를 함께 제공하는 경우 `numen-eth-rpc` 서비스도 등록합니다.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+서비스를 시작하고 노드 실시간 로그를 확인합니다 (`eth-rpc` 로그를 확인하려면 경로를 `C:\numen\eth-rpc.log`로 바꾸세요).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+로그 출력에서 다음 네 단계를 차례대로 확인합니다.
+
+<Steps>
+
+1. `numen`이 `127.0.0.1:9944`에서 JSON-RPC 서버를 열었는지 확인합니다.
+2. 블록을 가져오는 동안 `Syncing` 로그의 `best`가 `target`을 향해 올라가는지 확인합니다.
+3. 최신 체인 높이에서 `Idle` 로그가 출력될 때까지 기다립니다. 이 상태가 되면 노드 동기화가 완료된 것입니다.
+4. `eth-rpc`를 실행 중인 경우 `eth-rpc`가 `127.0.0.1:8545`에서 JSON-RPC 서버를 열었는지 확인합니다.
+
+</Steps>
+
+![노드 9944 포트, Syncing 진행 상태, 동기화 완료 후 Idle 상태 및 eth-rpc 8545 포트 확인](../../../../assets/screenshots/node-sync-logs.png)
+
+## 바이너리 업그레이드
+
+서비스를 중지하고 새 릴리스 압축 파일의 바이너리로 교체한 뒤 다시 시작합니다 (기존 체인 데이터는 그대로 유지됩니다).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## 퍼블릭 RPC 안전하게 노출하기
+
+기본 로컬호스트 RPC를 인터넷에 직접 노출하지 마세요. 별도로 제한하지 않으면 관리자 메서드도 같은 포트를 공유합니다. 외부 클라이언트에 RPC를 제공할 때는 `--rpc-external --rpc-methods safe --rpc-cors all`을 전달하고 `--rpc-rate-limit <분당 호출 수>`와 `--rpc-max-connections <연결 수>`를 추가한 뒤 앞단에 Caddy나 Nginx를 두어 TLS (`wss://`)를 종단 처리하세요.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## CLI 옵션
+
+`numen`의 모든 시작 플래그와 서브커맨드는 역할에 따라 아래 11개 그룹으로 나뉩니다. 함께 조합하거나 서로 배타적인 플래그는 각 섹션 첫머리에 표준 조합을 먼저 정리했습니다.
+
+### 체인 스펙, 역할 및 데이터 경로
+
+실제 메인넷이나 테스트넷에 연결할 때는 `--chain`에 체인 스펙 JSON 파일 경로 (`mainnet-raw.json` 또는 `testnet-raw.json`)를 전달하세요. 내장된 `mainnet` 및 `testnet` 이름은 현재 바이너리 기준으로 새로운 제네시스를 생성하므로 피어가 전혀 없는 빈 프라이빗 체인에 고립됩니다.
+
+`--dev`는 로컬 단일 노드 개발용 단축 플래그입니다. 이 플래그를 켜면 `--chain dev`, `--alice` (`--name Alice --validator` 설정 및 키스토어에 Alice 세션 키 등록), `--rpc-cors all`, `--tmp` (`--base-path`를 지정하지 않은 경우), `--no-mdns`, `--discover-local`, `--allow-private-ip`가 함께 활성화됩니다.
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--chain <SPEC>` | 필수 (`--dev` 제외) | 체인 스펙 JSON 파일 경로 또는 내장 개발 프리셋 (`dev`, `local`, `integration`). 실제 네트워크에 연결할 때는 내장 `mainnet`이나 `testnet` 이름 대신 항상 `mainnet-raw.json` 또는 `testnet-raw.json`을 전달하세요 |
+| `--dev` | 꺼짐 | 로컬 단일 노드 개발 체인 프리셋으로 실행 |
+| `-d, --base-path <PATH>` | OS 기본 데이터 디렉터리 | 체인 DB, 네트워크 키, 키스토어를 저장할 사용자 지정 루트 폴더 |
+| `--tmp` | 꺼짐 (`--base-path` 없이 `--dev` 사용 시 자동 활성화) | 무작위 임시 폴더를 사용하고 종료 시 DB, 네트워크 키, 키스토어를 모두 삭제 |
+| `--name <NAME>` | 무작위 이름 | 피어와 텔레메트리에 표시되는 노드 이름 (최대 64자) |
+| `--validator` | 꺼짐 | GRANDPA 파이널리티 투표에 참여하는 `AUTHORITY` 역할로 시작하고 기본 P2P 리스너를 순수 TCP로 전환하며 오프체인 워커를 활성화 |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | 꺼짐 | 개발용 밸리데이터 단축 플래그. `--name <역할> --validator`와 동일하며 해당 테스트 계정의 세션 키를 키스토어에 미리 로드 |
+| `-h, --help` | 없음 | 요약 도움말 (`-h`) 또는 전체 도움말 (`--help`)을 출력하고 종료 |
+| `-V, --version` | 없음 | 바이너리 버전을 출력하고 종료 |
+
+### CLI 지갑 생성 및 키 도구
+
+`numen key` 서브커맨드를 사용하면 노드를 시작하지 않고도 오프라인에서 계정을 생성하고 주소를 조회하거나 키스토어에 세션 키를 기록하고 P2P 네트워크 ID 키를 관리할 수 있습니다. 바이너리에 기본 SS58 프리픽스 `14240`이 설정되어 있으므로 `generate`를 실행하면 즉시 사용 가능한 `nu…` 주소가 출력됩니다. GUI가 없는 서버에서 `--miner`에 전달할 채굴 보상 수령 주소를 만들 때 유용하며 나중에 자금을 전송할 때는 [계정 만들기](/ko/wallet/create-an-account/) 안내에 따라 12개 단어를 웹 지갑으로 가져오면 됩니다.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate`와 `key inspect`는 시드 구문과 비밀 키를 터미널에만 출력하며 `--keystore-path`를 전달하더라도 디스크에 아무것도 기록하지 않습니다. 터미널 창을 닫기 전에 반드시 오프라인에 시드 구문을 백업하세요. 두 명령어에서 `--password`는 BIP39 파생 패스프레이즈 (`seed///password`)를 추가하여 파생되는 `nu…` 주소를 변경합니다. 생성 시 패스프레이즈를 설정했다면 나중에 웹 지갑의 **From seed**에서 가져올 때 12개 단어 바로 뒤에 `///password`를 붙여 입력해야 합니다. 이를 생략하면 전혀 다른 빈 주소로 열립니다.</Aside>
+
+| 서브커맨드 | 설명 |
+| --- | --- |
+| `key generate` | 오프라인에서 무작위 지갑 계정을 생성하고 니모닉, 16진수 시드, 공개 키, `nu…` 주소를 출력 |
+| `key inspect [URI]` | 니모닉 (선택적으로 `//hard`, `/soft`, `///password` 포함), 16진수 시드, `nu…` 주소, 공개 키 또는 파일 경로에서 공개 키와 `nu…` 주소를 파생하여 조회. `[URI]`를 생략하면 대화형으로 입력을 요청 |
+| `key insert` | 비밀 키를 지정한 세션 키 타입으로 노드의 디스크 키스토어에 저장 (키스토어에 파일을 기록하는 유일한 `key` 서브커맨드) |
+| `key generate-node-key` | 노드의 `PeerId`를 결정하는 `ed25519` P2P 네트워킹 키를 생성. 자금을 보관하지 않으며 지갑 계정이 아님 |
+| `key inspect-node-key` | P2P 네트워킹 키를 읽어 해당 `PeerId`를 출력 |
+
+아래 표는 `numen key` 서브커맨드에서 사용하는 플래그입니다. `key insert`는 대상 체인 폴더를 찾기 위해 `--chain`, `--dev`, `--base-path` 및 로깅 플래그도 함께 받습니다.
+
+| 플래그 | 대상 서브커맨드 | 기본값 | 설명 |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | 니모닉 단어 개수 (12, 15, 18, 21, 24 중 선택) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | 서명 곡선 (`insert`에서는 필수). `sr25519`, `ed25519`, `ecdsa` 중 선택 |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | 출력 형식 (`text` 또는 `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | 출력할 SS58 주소 프리픽스 재정의 (`inspect-node-key`에서는 사용 중단되어 아무 동작도 하지 않음) |
+| `--public` | `inspect` | 꺼짐 | `[URI]`를 니모닉이나 시드가 아닌 `0x…` 16진수 공개 키로 간주 |
+| `--expect-public <KEY>` | `inspect` | 꺼짐 | 파생 경로를 제외한 기본 니모닉이 지정한 공개 키 또는 주소와 일치하는지 검증. `--public`과 함께 사용할 수 없음 |
+| `--key-type <TYPE>` | `insert` | 필수 | 키스토어에 저장할 4자리 태그 (GRANDPA는 `gran`, 하트비트는 `imon` 등) |
+| `--suri <SURI>` | `insert` | 대화형 입력 | 키스토어에 넣을 니모닉, 16진수 시드 또는 파일 경로 |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | 없음 | CLI 인자, 파일 또는 대화형 프롬프트로 키 파생 패스프레이즈를 전달 (파생되는 키와 주소가 달라짐) |
+| `--keystore-path <PATH>` | `insert` | 체인 키스토어 | `insert`가 사용할 사용자 지정 키스토어 폴더 (기본값은 `<체인 디렉터리>/keystore`, `generate`와 `inspect`에서는 무시됨) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | 표준 입출력 | P2P 노드 키 파일 경로. 파일이나 베이스 경로 플래그를 지정하지 않으면 생성 시 비밀 키를 stdout에, `PeerId`를 stderr에 출력하며 조회 시 stdin에서 읽음 |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | 꺼짐 | P2P 노드 키를 원시 32바이트 바이너리로 읽거나 씀 (기본값은 16진수 텍스트) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | 꺼짐 | `--chain <SPEC>`과 함께 사용하여 해당 데이터 폴더의 `network` 하위 디렉터리에 노드 키를 기록. 이미 키가 존재하면 덮어쓰기를 거부 |
+
+### 채굴 플래그 조합
+
+`--miner`와 `--node-miner`는 블록 템플릿 생성, 외부 채굴 RPC, 프로세스 내 CPU 스캔 스레드를 제어합니다. `--miner` 없이 `--node-miner`만 전달하면 시작 시 오류가 발생하며 종료됩니다.
+
+| 모드 | 플래그 조합 | 노드 동작 |
+| --- | --- | --- |
+| 일반 동기화 노드 | 두 플래그 모두 미사용 | 블록 동기화 및 전파만 수행. 블록 템플릿을 생성하지 않으며 `mining_*` RPC도 열지 않음 |
+| 외부 채굴기 또는 풀 연동 | `--miner <SS58>` | 블록 보상을 해당 `nu…` 주소로 지급하고 `numen-miner`가 연결할 수 있도록 `mining_getTask`, `mining_subscribeTask`, `mining_submitSeal`을 노출하며 로컬 스캔 스레드는 `0`개로 유지 |
+| 내장 전체 CPU 채굴 | `--miner <SS58> --node-miner` | 모든 논리 CPU 코어에서 로컬 스캔 스레드를 실행하며 (`--node-miner 0`과 동일) 외부 `mining_*` RPC도 함께 열어 둠 |
+| 내장 코어 제한 CPU 채굴 | `--miner <SS58> --node-miner <N>` | `<N>`개의 로컬 스캔 스레드를 실행하며 외부 `mining_*` RPC도 함께 열어 둠 |
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--miner <SS58>` | 꺼짐 | 블록 보상을 받을 `nu…` SS58 주소를 설정하고 외부 채굴 JSON-RPC를 활성화 |
+| `--node-miner [<THREADS>]` | 꺼짐 | `--miner`가 필요함. 모든 코어 (값을 생략하거나 `0` 전달) 또는 `<THREADS>`개 코어에서 프로세스 내 PoScan 스캔 루프를 실행 |
+
+### Ethereum RPC 포워딩 조합
+
+`--eth-rpc`는 노드의 기본 JSON-RPC 포트 (기본값 `9944`)에 `eth_*`, `net_*`, `web3_*`, `eth_subscribe`를 직접 마운트합니다. 아카이브 상태 프루닝과 함께 사용하면 같은 포트에서 초기 블록 이력까지 모두 조회할 수 있습니다.
+
+| 모드 | 플래그 조합 | 조회 범위 |
+| --- | --- | --- |
+| 최신 및 신규 런타임 블록 | `--eth-rpc http://127.0.0.1:8545` | 모든 이더리움 호출을 `eth-rpc`로 포워딩. `pallet-revive` 전환 이전의 초기 블록은 조회할 수 없음 |
+| 제네시스부터 최신 블록까지 전체 이력 | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | 전환 이전의 초기 Frontier 블록은 노드가 자체 인덱스로 직접 응답하고 전환 이후 블록과 실시간 구독은 `eth-rpc`로 전달. 여러 과거 런타임 버전을 넘나들 때 캐시가 자주 교체되지 않도록 `--runtime-cache-size`를 늘려 주는 것이 좋음 |
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | 꺼짐 | 연동할 상위 `eth-rpc` 서버 URL (`http://`, `https://`, `ws://`, `wss://`) |
+
+### 상태 프루닝, 데이터베이스 및 동기화 조합
+
+상태 프루닝 모드는 처음 실행할 때 데이터베이스에 고정됩니다. 이미 생성된 DB는 재시작할 때 프루닝 모드와 아카이브 모드 사이를 전환할 수 없습니다 (보관 블록 수 숫자만 변경할 수 있으며 숫자를 늘려도 이미 삭제된 과거 상태는 복구되지 않습니다). 모드를 바꾸려면 먼저 `purge-chain`으로 DB를 초기화하세요.
+
+| 프로필 | 플래그 조합 | 동기화 및 디스크 동작 |
+| --- | --- | --- |
+| 기본 프루닝 풀 노드 | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | 모든 블록을 실행하여 검증하고 최근 확정된 256개 블록의 상태와 정규 체인 블록 바디만 보관. 디스크 사용량이 가장 적음 |
+| 빠른 동기화 풀 노드 | `--state-pruning 256`<br />`--sync fast` | 과거 블록 실행을 건너뛰고 최신 상태와 머클 증명을 바로 다운로드하여 체인 끝까지 빠르게 따라잡음 |
+| 전체 아카이브 노드 | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | 제네시스부터 모든 상태와 블록 바디를 보관하여 익스플로러, 과거 EVM 호출, 3D 메시 내보내기를 지원. `fast` 및 `fast-unsafe` 동기화와 함께 사용할 수 없음 |
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | 상태 보관 모드 (모든 블록을 보관하는 `archive`, 확정된 정규 블록만 보관하는 `archive-canonical`, 최근 확정 블록 수를 지정하는 `<N>`) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | 블록 바디 및 파이널리티 증명 보관 모드 (`archive`, `archive-canonical`, `<N>`) |
+| `--sync <MODE>` | `full` | 동기화 모드 (모든 블록을 실행하는 `full`, 프루닝 노드에서 증명과 함께 최신 상태를 받는 `fast`, 증명 검증을 생략하는 `fast-unsafe`). Numen은 warp 제공자를 구성하지 않으므로 `warp`를 전달하면 시작 시 오류가 발생함 |
+| `--database <DB>` | `rocksdb` | 스토리지 엔진 (`rocksdb`, `paritydb`, 또는 기존 DB는 유지하고 새 DB는 ParityDb로 생성하는 `auto`. `paritydb-experimental`은 사용 중단된 `paritydb` 별칭) |
+| `--db-cache <MiB>` | `1024` | 데이터베이스 메모리 캐시 한도 (MiB 단위, RocksDB에 적용) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | 상태 트라이 캐시 크기 (바이트 단위). 비활성화하려면 `0`을 전달 |
+| `--warm-up-trie-cache [<MODE>]` | 꺼짐 | 시작 후 트라이 캐시를 미리 예열. 값 없이 플래그만 쓰면 `non-blocking`이 선택되며 `non-blocking` 또는 `blocking`을 지정 가능 (프로덕션 환경에서는 `blocking` 권장하지 않음) |
+
+### JSON-RPC, 퍼블릭 노출 및 레이트 리밋
+
+기본적으로 노드는 로컬호스트 `9944` 포트에서만 대기하며 관리자 메서드가 활성화되어 있습니다. 퍼블릭 엔드포인트를 열거나 리버스 프록시 뒤에 배치할 때, 또는 하나의 프로세스에서 관리자 포트와 퍼블릭 포트를 분리할 때는 아래 조합을 사용하세요.
+
+| 구성 | 플래그 조합 | 동작 |
+| --- | --- | --- |
+| 안전한 퍼블릭 RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | 모든 네트워크 인터페이스에서 대기하고 위험한 키 및 관리자 메서드를 차단하며 모든 오리진의 브라우저 요청을 허용 |
+| 리버스 프록시 IP 레이트 리밋 | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy나 Nginx 뒤에서 프록시 IP 헤더를 기준으로 분당 호출 한도를 적용하고 내부 인덱서 서브넷은 레이트 리밋에서 제외 |
+| 단일 프로세스 포트 분리 | `--experimental-rpc-endpoint <KV>` 반복 지정 | 한 프로세스 안에서 로컬호스트 전용 무제한 RPC 포트와 레이트 리밋이 적용된 퍼블릭 안전 포트를 동시에 운영 |
+
+아래 예시는 하나의 프로세스에서 로컬 관리자 포트와 레이트 리밋이 적용된 퍼블릭 포트를 동시에 여는 명령입니다. 쉼표로 구분된 각 문자열에는 `listen-addr=<ip:port>`가 필수이며 선택 키로 `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`를 지정할 수 있습니다.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers`를 켜기 전에 반드시 방화벽으로 노드의 RPC 포트를 차단하여 로컬 리버스 프록시만 접근할 수 있게 막으세요. 외부에서 직접 포트에 붙을 수 있으면 공격자가 `X-Forwarded-For`나 `X-Real-IP` 헤더를 위조해 레이트 리밋과 IP 화이트리스트를 우회할 수 있습니다.</Aside>
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP 및 WebSocket JSON-RPC용 TCP 포트 |
+| `--rpc-external` | 꺼짐 | 모든 네트워크 인터페이스에서 대기하고 보안 경고를 로그에 출력 |
+| `--unsafe-rpc-external` | 꺼짐 | `--rpc-external`과 동일하나 보안 경고를 생략 |
+| `--rpc-methods <SET>` | `auto` | 노출할 메서드 집합 (로컬호스트에는 전체, 외부에는 `safe`만 노출하는 `auto` 또는 `safe`, `unsafe` 직접 지정) |
+| `--rpc-cors <ORIGINS>` | 로컬호스트 | 허용할 `Origin` 목록 (기본값은 로컬호스트와 `https://polkadot.js.org`, `--dev`에서는 `all`). 검사를 건너뛰려면 `all`을 전달 |
+| `--rpc-max-connections <N>` | `100` | 동시 RPC 연결 수 한도 |
+| `--rpc-max-request-size <MB>` | `15` | 최대 HTTP 및 WS 요청 페이로드 크기 (MB) |
+| `--rpc-max-response-size <MB>` | `15` | 최대 HTTP 및 WS 응답 페이로드 크기 (MB, `--eth-rpc`와 공유) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | 연결당 최대 활성 구독 수 |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | 연결당 읽기 일시 중지 전까지 대기열에 쌓을 수 있는 최대 메시지 수 |
+| `--rpc-disable-batch-requests` | 꺼짐 | JSON-RPC 배치 배열 요청 거부 |
+| `--rpc-max-batch-request-len <N>` | 무제한 | 단일 JSON-RPC 배치 요청 안에 포함할 수 있는 최대 호출 수 |
+| `--rpc-rate-limit <N>` | 꺼짐 | 연결당 분당 최대 호출 횟수 |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | 비어 있음 | 레이트 리밋에서 제외할 CIDR 대역 목록 |
+| `--rpc-rate-limit-trust-proxy-headers` | 꺼짐 | 클라이언트 IP 확인 및 화이트리스트 검사 시 리버스 프록시 포워딩 헤더를 신뢰 |
+| `--experimental-rpc-endpoint <KV>...` | 꺼짐 | 단일 포트 플래그를 대체하는 다중 엔드포인트 설정 (여러 번 전달 가능, 위 설명의 지원 키 참고) |
+
+### P2P 네트워킹 및 피어 연결
+
+P2P 네트워킹은 기본적으로 `30333` 포트에서 `litep2p` 백엔드로 동작합니다. 센트리 피어 구성, NAT 환경 외부 주소 광고, Bitswap 트랜잭션 제공 시에는 아래 조합을 사용하세요.
+
+| 구성 | 플래그 조합 | 동작 |
+| --- | --- | --- |
+| 센트리 또는 프라이빗 피어링 | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT 피어 자동 탐색을 끄고 예약된 피어와만 블록을 동기화 (밸리데이터 역할에서는 다른 밸리데이터와 직접 연결될 수 있음) |
+| NAT 뒤에서 공인 주소 광고 | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | 로컬 소켓 주소를 바인딩하면서 외부 피어가 접속해야 할 공인 Multiaddr를 네트워크에 광고 |
+| IPFS Bitswap 트랜잭션 제공 | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | 인덱싱된 트랜잭션을 Bitswap으로 제공. 기본값인 `--network-backend litep2p`가 필요함 (`libp2p`와 함께 쓰면 시작 시 실패) |
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P TCP 대기 포트 |
+| `--listen-addr <ADDR>...` | 밸리데이터는 순수 TCP, 일반 노드는 WS 및 WebRTC 포함 | 사용자 지정 대기 Multiaddr (여러 번 전달 가능). 주소 끝에 `/p2p/<PeerId>`나 `/certhash/<Hash>`가 있으면 로컬 노드 키와 일치하는지 검증 |
+| `--public-addr <ADDR>...` | 비어 있음 | 피어에 광고할 외부 공인 Multiaddr (여러 번 전달 가능) |
+| `--bootnodes <ADDR>...` | 체인 스펙 내장 목록 | 추가로 연결할 부트스트랩 피어 Multiaddr |
+| `--reserved-nodes <ADDR>...` | 비어 있음 | 영구 연결을 우선 유지할 예약 피어 목록 |
+| `--reserved-only` | 꺼짐 | `--reserved-nodes`에 지정된 피어와만 동기화하고 자동 피어 탐색을 비활성화 |
+| `--out-peers <N>` | `8` | 유지할 아웃바운드 피어 연결 수 |
+| `--in-peers <N>` | `32` | 허용할 최대 인바운드 풀 노드 피어 수 |
+| `--in-peers-light <N>` | `500` | 허용할 최대 인바운드 라이트 클라이언트 피어 수 |
+| `--no-private-ip` | 메인넷 및 테스트넷에서 기본 켜짐 | RFC1918 사설 IP 대역 연결 차단 (`--bootnodes` 및 `--reserved-nodes`에는 영향을 주지 않음) |
+| `--allow-private-ip` | `local` 체인 및 `--dev`에서 기본 켜짐 | 사설 IPv4 및 IPv6 주소 연결 허용 |
+| `--no-mdns` | 꺼짐 (`--dev`에서는 자동 활성화) | 로컬 LAN mDNS 피어 탐색 비활성화 |
+| `--discover-local` | 라이브 네트워크에서는 꺼짐 (`local` 및 `--dev`에서는 켜짐) | DHT를 통한 로컬 LAN 사설 피어 탐색 허용 |
+| `--force-enable-webrtc` | 꺼짐 | `--validator` 모드에서도 UDP WebRTC 리스너를 유지 (`litep2p`를 사용하고 사용자 지정 `--listen-addr`가 없을 때만 동작) |
+| `--network-backend <BACKEND>` | `litep2p` | P2P 네트워크 스택 (낮은 CPU 사용량과 WebRTC 및 IPFS를 지원하는 `litep2p` 또는 레거시 `libp2p`) |
+| `--max-parallel-downloads <N>` | `5` | 동일한 브로드캐스트 블록을 병렬로 요청할 최대 피어 수 |
+| `--max-blocks-per-request <N>` | `64` | 단일 동기화 요청당 가져올 최대 블록 수. 느린 회선에서 타임아웃이 자주 발생하면 이 값을 낮추세요 |
+| `--kademlia-disjoint-query-paths` | 꺼짐 | 악의적인 라우팅 방해에 대한 저항성을 높이기 위해 서로 겹치지 않는 S/Kademlia 조회 경로를 사용 |
+| `--kademlia-replication-factor <N>` | `20` | DHT 레코드를 복제해야 하는 가장 가까운 피어 수 |
+| `--ipfs-server` | 꺼짐 | IPFS 네트워크에 참여하여 인덱싱된 트랜잭션을 Bitswap으로 제공 (`litep2p` 전용) |
+| `--ipfs-bootnodes <ADDR>...` | 비어 있음 | IPFS용 부트스트랩 Multiaddr 목록 |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | 라이트 클라이언트 런타임 호출당 최대 실행 시간 (밀리초 단위, `0`이면 비활성화, 시간 초과 시 빈 증명 반환) |
+| `--light-request-call-workers <N>` | CPU 코어 수의 절반 (최대 `4`) | 라이트 클라이언트 요청을 병렬 처리할 워커 스레드 수 (워커당 약 128 MiB RAM 사용) |
+
+### 노드 네트워크 키 및 키스토어 조합
+
+노드 시작 시에는 서로 다른 두 종류의 로컬 키가 사용됩니다. `--node-key*`는 P2P `PeerId`를 결정하며 우선순위는 `--node-key`, `--node-key-file`, `<체인 디렉터리>/network/secret_ed25519` 순입니다. `--keystore-path`와 세 가지 패스워드 플래그는 디스크에 저장된 밸리데이터의 `grandpa` 및 `im_online` 세션 키를 잠금 해제합니다. 프로덕션 밸리데이터에서는 마운트 누락 시 `PeerId`가 조용히 바뀌는 일을 막기 위해 `--unsafe-force-node-key-generation`을 남겨 두지 마세요.
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P ID 키 암호화 알고리즘 (`ed25519`) |
+| `--node-key <HEX>` | 꺼짐 | 64자리 16진수 Ed25519 노드 비밀 키를 명령줄에서 직접 전달 (프로세스 목록에 노출되므로 개발 및 테스트 환경에서만 사용하며 `--node-key-file`보다 우선함) |
+| `--node-key-file <FILE>` | 체인 네트워크 디렉터리 | 원시 32바이트 또는 16진수 파일에서 P2P 노드 비밀 키를 읽음 (기본값은 `<체인 디렉터리>/network/secret_ed25519`, 일반 노드에서는 파일이 없으면 자동 생성) |
+| `--unsafe-force-node-key-generation` | 꺼짐 | 밸리데이터에서 `--node-key-file`이 없을 때 오류를 내는 대신 새 노드 키를 강제 생성. 다음 재시작 전에 반드시 제거하세요 |
+| `--keystore-path <PATH>` | 체인 키스토어 | 밸리데이터 세션 키를 보관할 사용자 지정 폴더 (기본값은 `<체인 디렉터리>/keystore`) |
+| `--password <PWD>` | 없음 | 키스토어 파생 패스워드를 CLI에서 직접 전달 |
+| `--password-filename <PATH>` | 없음 | 파일에서 키스토어 파생 패스워드를 읽음 |
+| `--password-interactive` | 꺼짐 | 시작 시 대화형 프롬프트로 키스토어 패스워드를 입력받음 |
+
+### 트랜잭션 풀, WASM 실행기 및 오프체인 워커
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | 트랜잭션 풀에 보관할 최대 트랜잭션 수 |
+| `--pool-kbytes <KB>` | `20480` | 풀에 있는 전체 트랜잭션의 총 메모리 한도 (KB) |
+| `--tx-ban-seconds <SEC>` | `1800` | 유효하지 않은 트랜잭션을 풀에서 차단하는 시간 (초) |
+| `--pool-type <TYPE>` | `fork-aware` | 트랜잭션 풀 구현체 (`fork-aware` 또는 레거시 `single-state`) |
+| `--pool-best-blocks-only` | 꺼짐 | `fork-aware` 풀을 베스트 블록에서만 유지하고 사이드 포크를 무시 (비상용 폴백 옵션으로 포크 발생 시 속도가 느려지며 `single-state`에서는 무시됨) |
+| `--wasm-execution <METHOD>` | `compiled` | WASM 실행 엔진 (Wasmtime 기반의 `compiled`, 또는 사용 중단된 저속 인터프리터 모드 `interpreted-i-know-what-i-do`) |
+| `--wasmtime-instantiation-strategy <STRAT>` | 풀링 CoW | Wasmtime 인스턴스화 전략. 기본값은 `pooling-copy-on-write` (가장 빠르며 Linux에서 CoW 사용), 그 외 `recreate-instance-copy-on-write`, `pooling`, `recreate-instance` 지원 |
+| `--max-runtime-instances <N>` | `8` | 캐시된 런타임 버전당 풀링할 WASM 인스턴스 수 (최대 `32`) |
+| `--runtime-cache-size <N>` | `2` | 메모리에 동시에 유지할 서로 다른 런타임 버전 수 (여러 업그레이드에 걸쳐 조회하는 아카이브 RPC 노드는 `4` 권장) |
+| `--wasm-runtime-overrides <PATH>` | 꺼짐 | 온체인 `spec_version`과 일치하는 런타임을 덮어쓸 로컬 WASM 파일 폴더 (로컬 디버깅 전용, 실제 합의 노드에서는 절대 사용 금지) |
+| `--offchain-worker <MODE>` | `when-authority` | 오프체인 워커 실행 정책 (`--validator`일 때만 실행하는 `when-authority`, 항상 실행하는 `always`, 비활성화하는 `never`) |
+| `--enable-offchain-indexing <BOOL>` | `false` | 블록 가져오기 중 런타임이 로컬 오프체인 스토리지에 인덱싱 데이터를 기록하도록 허용 (`true` 또는 `false`) |
+
+### 로깅, 트레이싱, Prometheus 및 텔레메트리
+
+| 플래그 | 기본값 | 설명 |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | 전역 또는 타겟별 로그 필터 (`-l error,pow=debug` 등). `error`, `warn`, `info`, `debug`, `trace` 레벨 지원 |
+| `--detailed-log-output` | 꺼짐 | 각 로그 줄에 타겟, 레벨, 스레드 이름을 함께 출력 (`info`보다 상세한 레벨에서는 자동 활성화) |
+| `--disable-log-color` | 꺼짐 | 로그 출력에서 ANSI 색상 코드를 제거 |
+| `--enable-log-reloading` | 꺼짐 | `system_addLogFilter` 및 `system_resetLogFilter` RPC를 통한 실시간 로그 필터 갱신 활성화 (처리량 저하가 큼) |
+| `--tracing-targets <TARGETS>` | 꺼짐 | `<target>=<level>` 구문을 사용하는 프로파일링 필터 |
+| `--tracing-receiver <RECEIVER>` | `log` | 프로파일링 출력 대상 (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus 메트릭 익스포터용 TCP 포트 |
+| `--prometheus-external` | 꺼짐 | 모든 네트워크 인터페이스에 Prometheus 익스포터를 바인딩 (기본값은 로컬호스트) |
+| `--no-prometheus` | 꺼짐 | 기본 Prometheus 메트릭 엔드포인트 비활성화 |
+| `--no-telemetry` | 꺼짐 | 체인 스펙에 등록된 텔레메트리 엔드포인트로의 상태 보고 비활성화 |
+| `--telemetry-url <SPEC>` | 체인 스펙 내장 목록 | 사용자 지정 텔레메트리 엔드포인트 및 상세도 `0`~`9` (`'wss://example.com/submit 0'` 형식, 여러 번 전달 가능) |
+
+### 상속된 미사용 플래그 및 유지보수 서브커맨드
+
+아래 8개 플래그는 공통 Polkadot SDK CLI 구조체에서 상속된 항목으로 Numen에서는 아무런 효과가 없습니다.
+
+| 플래그 | Numen에서의 동작 |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | 상위 프레임워크에서 네이티브 런타임 실행기가 제거되어 모든 블록이 WASM으로 실행됨. 6개 플래그 모두 사용 중단 경고만 출력 |
+| `--no-grandpa` | Numen에 연결되어 있지 않음. 노드는 항상 GRANDPA 투표 또는 옵저버 태스크를 시작함 |
+| `--force-authoring` | 슬롯 기반 합의를 위해 설계된 플래그. Numen의 PoW 채굴은 대규모 동기화 중에만 일시 중지되며 이 플래그 없이도 오프라인에서 블록을 생성함 |
+
+`key` 외에도 `numen`은 데이터베이스 유지보수, 블록 가져오기 및 내보내기, 하드웨어 점검을 위한 9개의 서브커맨드를 제공합니다. `export-chain-spec`을 제외한 모든 서브커맨드는 대상 데이터베이스를 지정하기 위해 `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache` 및 로깅 플래그를 공통으로 사용합니다. 각 서브커맨드의 고유 플래그와 위치 인자는 아래 표와 같습니다.
+
+| 서브커맨드 | 고유 인자 및 플래그 | 설명 |
+| --- | --- | --- |
+| `purge-chain` | `-y` | 체인의 블록 데이터베이스를 삭제 (키스토어와 네트워크 키는 유지). `-y`를 추가하면 확인 프롬프트를 건너뛰며 `--state-pruning` 모드를 변경하기 전에 유용함 |
+| `revert [NUM]` | `[NUM]` (기본값 `256`) | 데이터베이스 끝에서 확정되지 않은 블록을 지정한 개수만큼 롤백 |
+| `chain-info` | 추가 플래그 없음 | 체인 데이터베이스의 컬럼 메타데이터 통계를 출력 |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | 해시 또는 높이로 로컬 데이터베이스의 단일 블록을 다시 실행하고 검증 |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (기본값 stdout)<br />`--from <BLOCK>` (기본값 `1`)<br />`--to <BLOCK>` (기본값 best)<br />`--binary` | 지정한 블록 구간을 JSON 또는 바이너리 (`--binary`)로 내보냄 |
+| `import-blocks [INPUT]` | `[INPUT]` (기본값 stdin)<br />`--binary`<br />`--default-heap-pages <N>` | 파일이나 표준 입력에서 JSON 또는 바이너리 (`--binary`) 블록을 가져와 검증 |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (기본값 best) | 특정 블록 시점의 상태를 체인 스펙 JSON으로 덤프 |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | 체인 스펙 JSON을 내보냄 (`--raw`는 원시 제네시스 스토리지 키를 출력하며 `--output`이 없으면 stdout으로 출력) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | 벤치마크 도구 모음. 릴리스 바이너리로 `numen benchmark machine --chain mainnet-raw.json`을 바로 실행하여 기준 하드웨어 대비 CPU, RAM, 디스크 성능을 점검할 수 있으며 (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail` 지원), `pallet`과 `storage`는 `--features runtime-benchmarks`를 켜고 소스에서 빌드해야 사용 가능 |

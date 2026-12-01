@@ -1,0 +1,731 @@
+---
+title: Запуск узла
+description: Синхронизация блокчейна Numen из готового бинарника, подключение eth-rpc и запуск обоих процессов как фоновых сервисов.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Обычный узел Numen синхронизирует блокчейн, поднимает локальный RPC и ретранслирует блоки пирам без аккаунта, стейка и регистрации.
+
+## Требования
+
+| Уровень | CPU | ОЗУ | Диск |
+| --- | --- | --- | --- |
+| Минимум | 1 ядро | 1 ГБ | 5 ГБ |
+| Рекомендуется | 4 ядра | 4 ГБ | 20 ГБ |
+
+Откройте порт TCP 30333 в файрволе, чтобы к вам могли подключаться пиры. Разрешите входящий и исходящий трафик UDP 123 для точной синхронизации системных часов по NTP. Рантайм отклоняет блоки, метка времени которых расходится с вашими часами более чем на 2 секунды, а при сбившемся времени узел останется на изолированном форке.
+
+## Скачивание
+
+Скачайте архив для Linux `x86_64`, macOS `arm64` или Windows `x86_64` со [страницы релизов](https://github.com/numen-network/numen/releases), либо выполните [сборку из исходников](/ru/node/build-from-source/) на других платформах. В каждый архив входят бинарник узла, `eth-rpc` и спецификация `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Распакуйте архив и снимите атрибут карантина браузера, чтобы Gatekeeper разрешил запуск неподписанных бинарников.
+
+</TabItem>
+<TabItem label="Windows">
+
+Сначала установите [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), а затем распакуйте архив.
+
+</TabItem>
+</Tabs>
+
+## Запуск
+
+По умолчанию RPC слушает адрес `ws://127.0.0.1:9944`. Чтобы выбрать другую папку для данных, передайте флаг `--base-path <dir>`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Запустите синхронизацию мейннета с настройками по умолчанию. Данные блокчейна сохраняются в `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Добавьте `--state-pruning archive`, чтобы хранить полную историю состояния для [обозревателя блоков](https://github.com/numen-network/explorer) или исторических EVM-запросов.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Для синхронизации тестнета скачайте [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) в ту же папку и передайте его во флаг `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Запустите синхронизацию мейннета с настройками по умолчанию. Данные блокчейна сохраняются в `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Добавьте `--state-pruning archive`, чтобы хранить полную историю состояния для [обозревателя блоков](https://github.com/numen-network/explorer) или исторических EVM-запросов.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Для синхронизации тестнета скачайте [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) в ту же папку и передайте его во флаг `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Запустите синхронизацию мейннета с настройками по умолчанию. Данные блокчейна сохраняются в `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Добавьте `--state-pruning archive`, чтобы хранить полную историю состояния для [обозревателя блоков](https://github.com/numen-network/explorer) или исторических EVM-запросов.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Для синхронизации тестнета скачайте [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) в ту же папку и передайте его во флаг `--chain`.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Запуск Ethereum JSON-RPC
+
+Запустите узел в связке с `eth-rpc` из того же архива релиза, чтобы обслуживать методы `eth_*`, `net_*` и `web3_*`. В первом терминале запустите узел с флагами `--state-pruning archive` и `--eth-rpc`, а во втором терминале направьте `eth-rpc` на порт WebSocket узла.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Подключайте инструменты Ethereum к `http://127.0.0.1:9944` для доступа к полной истории блоков или к `http://127.0.0.1:8545` для прямого обращения к `eth-rpc`. Всегда обновляйте бинарник узла и `eth-rpc` одновременно из одного архива релиза.
+
+## Запуск в качестве фонового сервиса
+
+Зарегистрируйте узел и `eth-rpc` как фоновые сервисы, чтобы они автоматически запускались при загрузке системы и перезапускались при сбоях.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Поместите `numen`, `eth-rpc` и `mainnet-raw.json` в `/numen`, затем сохраните файл `/etc/systemd/system/numen.service` (уберите строки `--state-pruning archive` и `--eth-rpc`, если вам не нужен Ethereum RPC).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Если вы также поднимаете Ethereum RPC, сохраните файл `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Включите сервисы и откройте поток логов.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Скопируйте `numen`, `eth-rpc` и `mainnet-raw.json` в `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Сохраните файл `/Library/LaunchDaemons/org.numen.node.plist` (уберите строки `--state-pruning`, `archive`, `--eth-rpc` и `http://127.0.0.1:8545`, если вам не нужен Ethereum RPC).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Если вы также поднимаете Ethereum RPC, сохраните файл `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Назначьте права на файлы plist, загрузите демоны и откройте поток логов.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Откройте PowerShell от имени администратора, скопируйте `numen.exe`, `eth-rpc.exe` и `mainnet-raw.json` в `C:\numen` и установите менеджер служб [NSSM](https://nssm.cc/) через `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Откройте новое окно PowerShell от имени администратора, чтобы утилита `nssm` появилась в `PATH`, и зарегистрируйте службу `numen` (уберите строки `--state-pruning archive` и `--eth-rpc`, если вам не нужен Ethereum RPC).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Если вы также поднимаете Ethereum RPC, зарегистрируйте службу `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Запустите службы и следите за логом узла (чтобы проверить лог `eth-rpc`, укажите путь `C:\numen\eth-rpc.log`).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Проверьте четыре этапа запуска по выводу в логах.
+
+<Steps>
+
+1. Убедитесь, что `numen` запустил сервер JSON-RPC на `127.0.0.1:9944`.
+2. Проследите, как по мере импорта блоков значение `best` в строках `Syncing` догоняет `target`.
+3. Дождитесь появления строк `Idle` на актуальной высоте цепи, которые означают полную синхронизацию узла.
+4. Убедитесь, что `eth-rpc` запустил сервер JSON-RPC на `127.0.0.1:8545` (если вы используете `eth-rpc`).
+
+</Steps>
+
+![Проверка порта узла 9944, прогресса Syncing, синхронизированного состояния Idle и порта eth-rpc 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## Обновление бинарников
+
+Остановите сервисы, замените бинарники файлами из нового архива релиза и запустите их снова (существующая база данных цепи сохранится).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Безопасная публикация публичного RPC
+
+Никогда не открывайте локальный порт RPC напрямую в интернет, так как по умолчанию на нем доступны административные методы. Для обслуживания внешних клиентов передайте флаги `--rpc-external --rpc-methods safe --rpc-cors all`, ограничьте нагрузку с помощью `--rpc-rate-limit <вызовов-в-минуту>` и `--rpc-max-connections <n>`, а перед узлом поставьте Caddy или Nginx для терминирования TLS (`wss://`).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Параметры командной строки
+
+Все флаги запуска и субкоманды `numen` делятся на 11 групп ниже. В начале разделов приведены стандартные комбинации для флагов, которые используются совместно или исключают друг друга.
+
+### Спецификация цепи, роль узла и пути к данным
+
+Для подключения к рабочим сетям передайте во флаг `--chain` путь к JSON-файлу (`mainnet-raw.json` или `testnet-raw.json`). Встроенные имена `mainnet` и `testnet` формируют новый генезис из текущего бинарника и запускают узел в пустой изолированной сети без пиров.
+
+Флаг `--dev` служит ярлыком для локального одноузлового режима разработки. Он одновременно включает `--chain dev`, `--alice` (то есть `--name Alice --validator` с загрузкой сессионных ключей Alice в хранилище ключей), `--rpc-cors all`, `--tmp` (если явно не задан `--base-path`), `--no-mdns`, `--discover-local` и `--allow-private-ip`.
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--chain <SPEC>` | Обязателен (кроме режима `--dev`) | Путь к JSON-файлу спецификации цепи или встроенный пресет разработки (`dev`, `local`, `integration`). Для рабочих сетей всегда передавайте `mainnet-raw.json` или `testnet-raw.json`, никогда не используйте встроенные имена `mainnet` или `testnet` |
+| `--dev` | Выкл. | Запустить локальную одноузловую сеть разработки |
+| `-d, --base-path <PATH>` | Системная папка данных | Пользовательская корневая папка для базы данных цепи, сетевого ключа и хранилища ключей |
+| `--tmp` | Выкл. (автоматически включается при `--dev` без `--base-path`) | Использовать случайную временную папку и удалить базу данных, сетевой ключ и хранилище ключей при выходе |
+| `--name <NAME>` | Случайное имя | Имя узла, отображаемое пирам и на сервере телеметрии (до 64 символов) |
+| `--validator` | Выкл. | Запустить узел в роли `AUTHORITY` для голосования за финализацию GRANDPA, переключить P2P-слушатели по умолчанию на чистый TCP и включить оффчейн-воркеры |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Выкл. | Ярлыки валидаторов для разработки. Эквивалентны `--name <Роль> --validator` с предзагрузкой сессионных ключей соответствующего тестового аккаунта в хранилище ключей |
+| `-h, --help` | Нет | Вывести краткую (`-h`) или полную (`--help`) справку и выйти |
+| `-V, --version` | Нет | Вывести версию бинарника и выйти |
+
+### Создание кошелька и управление ключами в CLI
+
+Субкоманды `numen key` позволяют офлайн создавать аккаунты кошелька, проверять адреса, записывать сессионные ключи в хранилище ключей и управлять сетевыми ключами P2P без запуска самого узла. В бинарник по умолчанию зашит префикс SS58 `14240`, поэтому команда `generate` сразу выводит готовый адрес формата `nu…`. Это удобно на сервере без графического интерфейса, чтобы создать адрес выплат для флага `--miner`. Позже вы сможете импортировать мнемоническую фразу из 12 слов в веб-кошелек по инструкции [Создание аккаунта](/ru/wallet/create-an-account/), когда понадобится отправить средства.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">Команды `key generate` и `key inspect` выводят секретные ключи только в терминал и ничего не сохраняют на диск, даже если передан флаг `--keystore-path`. Сохраните резервную копию фразы офлайн перед закрытием окна. В обеих командах флаг `--password` добавляет парольную фразу деривации BIP39 (`seed///password`), которая меняет итоговый адрес `nu…`. Если вы задали здесь пароль, то при импорте в веб-кошелек через вкладку **From seed** допишите `///пароль` слитно сразу после 12 слов. Без этого откроется другой пустой адрес.</Aside>
+
+| Субкоманда | Назначение |
+| --- | --- |
+| `key generate` | Создать случайный аккаунт кошелька офлайн и вывести его мнемоническую фразу, шестнадцатеричный сид, публичный ключ и адрес `nu…` |
+| `key inspect [URI]` | Вычислить публичный ключ и адрес `nu…` из мнемоники (с необязательными путями `//hard`, `/soft` или `///password`), шестнадцатеричного сида, адреса `nu…`, публичного ключа или файла. Если аргумент `[URI]` опущен, запрашивает ввод интерактивно |
+| `key insert` | Сохранить секретный ключ в дисковое хранилище ключей узла с указанным типом сессионного ключа (единственная субкоманда `key`, которая пишет в хранилище ключей) |
+| `key generate-node-key` | Сгенерировать сетевой ключ P2P (`ed25519`), определяющий `PeerId` узла. Такой ключ не хранит средства и не является аккаунтом кошелька |
+| `key inspect-node-key` | Прочитать сетевой ключ P2P и вывести соответствующий ему `PeerId` |
+
+Ниже перечислены флаги субкоманд `numen key`. Субкоманда `key insert` также принимает `--chain`, `--dev`, `--base-path` и флаги логирования для определения папки цепи.
+
+| Флаг | Субкоманды | По умолчанию | Назначение |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Количество слов в мнемонической фразе (12, 15, 18, 21 или 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Кривая подписи (обязательна для `insert`), доступны `sr25519`, `ed25519` или `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Формат вывода (`text` или `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Переопределить префикс адреса SS58 (в `inspect-node-key` флаг устарел и не действует) |
+| `--public` | `inspect` | Выкл. | Трактовать `[URI]` как публичный ключ в формате `0x…`, а не как секретную фразу или сид |
+| `--expect-public <KEY>` | `inspect` | Выкл. | Проверить, что базовая мнемоника без путей деривации соответствует указанному публичному ключу или адресу. Несовместим с `--public` |
+| `--key-type <TYPE>` | `insert` | Обязателен | Четырехсимвольный тег типа ключа в хранилище, например `gran` для GRANDPA или `imon` для сигналов присутствия |
+| `--suri <SURI>` | `insert` | Интерактивный ввод | Секретная фраза, шестнадцатеричный сид или путь к файлу для добавления в хранилище |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Нет | Парольная фраза из аргумента CLI, файла или интерактивного запроса, подмешиваемая в деривацию ключа (меняет итоговый ключ и адрес) |
+| `--keystore-path <PATH>` | `insert` | Хранилище цепи | Пользовательская папка хранилища ключей для `insert` (по умолчанию `<папка-цепи>/keystore`, игнорируется командами `generate` и `inspect`) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Стандартные потоки | Путь к файлу сетевого ключа P2P. Если ни этот флаг, ни путь к папке данных не заданы, генерация пишет секрет в stdout и `PeerId` в stderr, а проверка читает ключ из stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Выкл. | Читать или записывать сетевой ключ P2P в виде сырых 32 байт (по умолчанию используется шестнадцатеричный текст) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Выкл. | В паре с `--chain <SPEC>` сохраняет сетевой ключ узла в подпапку `network` соответствующего каталога данных. Отказывается перезаписывать уже существующий ключ |
+
+### Комбинации флагов майнинга
+
+Флаги `--miner` и `--node-miner` управляют сборкой шаблонов блоков, внешним RPC для майнинга и встроенными потоками CPU-сканирования. Передача `--node-miner` без `--miner` прерывает запуск с ошибкой.
+
+| Режим | Комбинация | Поведение узла |
+| --- | --- | --- |
+| Обычный синхронизирующий узел | Без обоих флагов | Только синхронизирует и ретранслирует блоки. Шаблоны блоков не собираются, методы `mining_*` закрыты |
+| Внешний майнер или пул | `--miner <SS58>` | Направляет награды за блоки на указанный адрес `nu…` и открывает методы `mining_getTask`, `mining_subscribeTask` и `mining_submitSeal` для подключения `numen-miner` при `0` локальных потоков сканирования |
+| Встроенный майнинг на всех ядрах CPU | `--miner <SS58> --node-miner` | Запускает локальные потоки сканирования на всех логических ядрах CPU (аналогично `--node-miner 0`), оставляя методы `mining_*` открытыми |
+| Встроенный майнинг с лимитом потоков CPU | `--miner <SS58> --node-miner <N>` | Запускает `<N>` локальных потоков сканирования, оставляя методы `mining_*` открытыми |
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--miner <SS58>` | Выкл. | Задать адрес `nu…` в формате SS58 для получения наград за блоки и открыть внешний JSON-RPC для майнинга |
+| `--node-miner [<THREADS>]` | Выкл. | Требует `--miner`. Запустить встроенный цикл PoScan на всех ядрах (флаг без значения или `0`) либо на `<THREADS>` потоках |
+
+### Комбинации проксирования Ethereum RPC
+
+Флаг `--eth-rpc` монтирует методы `eth_*`, `net_*`, `web3_*` и `eth_subscribe` непосредственно на порт JSON-RPC самого узла (по умолчанию `9944`). В сочетании с архивным прунингом на этом же порту становится доступна ранняя история блоков.
+
+| Режим | Комбинация | Охват запросов |
+| --- | --- | --- |
+| Свежие блоки и блоки нового рантайма | `--eth-rpc http://127.0.0.1:8545` | Перенаправляет все вызовы Ethereum в сервис `eth-rpc`. Блоки, созданные до перехода на `pallet-revive`, недоступны |
+| Полная история от генезиса до вершины цепи | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Индексирует и обслуживает ранние блоки эпохи Frontier внутри самого узла, а блоки после перехода и подписки передает в `eth-rpc`. Увеличение `--runtime-cache-size` предотвращает вытеснение кэша рантайма при запросах через разные исторические эпохи |
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Выкл. | URL вышестоящего сервера `eth-rpc` (`http://`, `https://`, `ws://` или `wss://`) |
+
+### Комбинации прунинга состояния, базы данных и синхронизации
+
+Режим прунинга состояния фиксируется в базе данных при первом запуске. Переключить существующую базу между режимом с прунингом и архивным режимом при перезапуске нельзя (можно изменить только числовую глубину хранения блоков, но увеличение числа не вернет уже удаленные состояния). Перед сменой режима очистите базу субкомандой `purge-chain`.
+
+| Профиль | Комбинация | Поведение синхронизации и диска |
+| --- | --- | --- |
+| Полный узел с прунингом по умолчанию | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Исполняет каждый блок и хранит состояние за последние 256 финализированных блоков вместе с телами канонических блоков. Занимает минимум места на диске |
+| Полный узел с быстрой синхронизацией | `--state-pruning 256`<br />`--sync fast` | Пропускает исполнение исторических блоков и скачивает актуальное состояние с доказательствами Меркла для быстрого выхода на вершину цепи |
+| Полный архивный узел | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Хранит все состояния и тела блоков начиная с генезиса для обозревателей блоков, исторических вызовов EVM и экспорта 3D-сеток. Несовместим с режимами синхронизации `fast` и `fast-unsafe` |
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Режим хранения состояния (`archive` для всех блоков, `archive-canonical` для финализированных канонических блоков или число `<N>` финализированных блоков) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Режим хранения тел блоков и обоснований финализации (`archive`, `archive-canonical` или число `<N>`) |
+| `--sync <MODE>` | `full` | Режим синхронизации (`full` с полным исполнением блоков, `fast` со скачиванием состояния и проверкой доказательств на узлах с прунингом или `fast-unsafe` без проверки доказательств). В Numen не настроен провайдер warp-синхронизации, поэтому значение `warp` завершит запуск с ошибкой |
+| `--database <DB>` | `rocksdb` | Движок хранилища (`rocksdb`, `paritydb` или `auto`, который сохраняет формат существующей БД, а для новых выбирает ParityDb. Значение `paritydb-experimental` является устаревшим псевдонимом `paritydb`) |
+| `--db-cache <MiB>` | `1024` | Лимит кэша базы данных в оперативной памяти в МиБ (действует для RocksDB) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 ГиБ) | Размер кэша дерева состояния в байтах. Передайте `0` для отключения |
+| `--warm-up-trie-cache [<MODE>]` | Выкл. | Прогреть кэш дерева состояния после запуска. Флаг без значения включает `non-blocking`, также можно явно указать `non-blocking` или `blocking` (избегайте `blocking` в продакшене) |
+
+### JSON-RPC, публичный доступ и лимит запросов
+
+По умолчанию узел слушает только локальный порт `9944` с разрешенными административными вызовами. Используйте комбинации ниже для настройки публичных эндпоинтов, работы за обратным прокси или разделения административного и публичного портов.
+
+| Сценарий | Комбинация | Результат |
+| --- | --- | --- |
+| Безопасный публичный RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Слушает все сетевые интерфейсы, блокирует опасные методы управления ключами и узлом и разрешает браузерные запросы с любых доменов |
+| Лимит запросов по IP за прокси | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Ограничивает число вызовов в минуту за Caddy или Nginx по заголовкам реального IP клиента, освобождая от лимитов подсети внутренних индексаторов |
+| Разделение портов | Повтор флага `--experimental-rpc-endpoint <KV>` | Оставляет полный локальный доступ к RPC на одном порту и одновременно поднимает защищенный публичный эндпоинт с лимитом запросов на другом порту внутри одного процесса |
+
+В примере ниже один процесс открывает локальный административный порт и публичный порт с лимитом запросов. Каждая строка с параметрами через запятую требует ключ `listen-addr=<ip:port>` и принимает необязательные ключи `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional` и `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Перед включением `--rpc-rate-limit-trust-proxy-headers` закройте порт RPC узла файрволом так, чтобы подключаться к нему мог только ваш локальный обратный прокси. Иначе внешние клиенты смогут подключаться напрямую и подделывать заголовки `X-Forwarded-For` или `X-Real-IP`, обходя лимит запросов и белые списки IP.</Aside>
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | TCP-порт для HTTP и WebSocket JSON-RPC |
+| `--rpc-external` | Выкл. | Слушать все сетевые интерфейсы и вывести предупреждение безопасности в лог |
+| `--unsafe-rpc-external` | Выкл. | То же, что `--rpc-external`, но без предупреждения в логе |
+| `--rpc-methods <SET>` | `auto` | Набор доступных методов (`auto` открывает все методы на localhost и только `safe` на внешних интерфейсах, либо укажите `safe` или `unsafe` явно) |
+| `--rpc-cors <ORIGINS>` | Localhost | Список разрешенных заголовков `Origin` (по умолчанию включает localhost и `https://polkadot.js.org`, а при `--dev` равен `all`). Передайте `all`, чтобы отключить проверку |
+| `--rpc-max-connections <N>` | `100` | Лимит одновременных подключений к RPC |
+| `--rpc-max-request-size <MB>` | `15` | Максимальный размер тела запроса HTTP и WS в МБ |
+| `--rpc-max-response-size <MB>` | `15` | Максимальный размер тела ответа HTTP и WS в МБ (также применяется к `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Максимум активных подписок на одно соединение |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Предел очереди необработанных сообщений на соединение до приостановки чтения |
+| `--rpc-disable-batch-requests` | Выкл. | Отклонять пакетные массивы запросов JSON-RPC |
+| `--rpc-max-batch-request-len <N>` | Без лимита | Максимальное число вызовов в одном пакетном запросе JSON-RPC |
+| `--rpc-rate-limit <N>` | Выкл. | Максимум вызовов в минуту на одно соединение |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Пусто | Диапазоны CIDR, освобожденные от лимита запросов |
+| `--rpc-rate-limit-trust-proxy-headers` | Выкл. | Доверять заголовкам прокси при определении IP клиента и проверке белого списка |
+| `--experimental-rpc-endpoint <KV>...` | Выкл. | Повторяемый флаг настройки нескольких эндпоинтов вместо одиночных портовых флагов (список ключей приведен выше) |
+
+### Сеть P2P и соединение с пирами
+
+По умолчанию P2P-сеть работает на стеке `litep2p` через порт `30333`. Комбинируйте флаги ниже для настройки связей через сентри-узлы, работы за NAT или раздачи транзакций по Bitswap.
+
+| Сценарий | Комбинация | Результат |
+| --- | --- | --- |
+| Сентри-узлы или закрытый список пиров | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Отключает обнаружение пиров через DHT и синхронизирует блоки только с зарезервированными узлами (валидаторы при этом все равно могут соединяться с другими валидаторами) |
+| Объявление внешнего адреса за NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Привязывает локальный сокет прослушивания и одновременно сообщает пирам внешний адрес Multiaddr для входящих подключений |
+| Раздача транзакций через IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Раздает проиндексированные транзакции по протоколу Bitswap. Требует установленного по умолчанию `--network-backend litep2p` (с `libp2p` завершится ошибкой при запуске) |
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | TCP-порт прослушивания P2P |
+| `--listen-addr <ADDR>...` | Чистый TCP для валидаторов, иначе WS и WebRTC | Пользовательские адреса Multiaddr для прослушивания (флаг можно указывать несколько раз). Любой суффикс `/p2p/<PeerId>` или `/certhash/<Hash>` сверяется с локальным сетевым ключом узла |
+| `--public-addr <ADDR>...` | Пусто | Внешние адреса Multiaddr, объявляемые пирам (флаг можно указывать несколько раз) |
+| `--bootnodes <ADDR>...` | Список из спецификации цепи | Дополнительные адреса Multiaddr загрузочных узлов |
+| `--reserved-nodes <ADDR>...` | Пусто | Приоритетные пиры, с которыми поддерживаются постоянные соединения |
+| `--reserved-only` | Выкл. | Синхронизироваться только с узлами из `--reserved-nodes` и отключить автоматический поиск пиров |
+| `--out-peers <N>` | `8` | Количество поддерживаемых исходящих подключений к пирам |
+| `--in-peers <N>` | `32` | Максимальное число входящих подключений от полных узлов |
+| `--in-peers-light <N>` | `500` | Максимальное число входящих подключений от легких клиентов |
+| `--no-private-ip` | Вкл. для мейннета и тестнета | Блокировать подключения к частным IP-адресам RFC1918 (не влияет на адреса, явно указанные в `--bootnodes` и `--reserved-nodes`) |
+| `--allow-private-ip` | Вкл. для сетей `local` и `--dev` | Разрешить подключения к частным адресам IPv4 и IPv6 |
+| `--no-mdns` | Выкл. (автоматически включается при `--dev`) | Отключить поиск пиров в локальной сети по протоколу mDNS |
+| `--discover-local` | Выкл. в рабочих сетях (вкл. для `local` и `--dev`) | Разрешить обнаружение пиров с частными адресами локальной сети через DHT |
+| `--force-enable-webrtc` | Выкл. | Оставить слушатели UDP WebRTC открытыми даже с флагом `--validator` (требует `litep2p` и отсутствия пользовательских `--listen-addr`) |
+| `--network-backend <BACKEND>` | `litep2p` | Стек P2P (`litep2p` с меньшей нагрузкой на CPU и поддержкой WebRTC и IPFS либо устаревший `libp2p`) |
+| `--max-parallel-downloads <N>` | `5` | Максимум пиров, у которых параллельно запрашиваются одни и те же анонсированные блоки |
+| `--max-blocks-per-request <N>` | `64` | Максимальное число блоков в одном запросе синхронизации. Уменьшите значение, если на медленном канале запросы обрываются по таймауту |
+| `--kademlia-disjoint-query-paths` | Выкл. | Использовать непересекающиеся пути поиска S/Kademlia для защиты от враждебной маршрутизации в DHT |
+| `--kademlia-replication-factor <N>` | `20` | Количество ближайших пиров, на которые должна реплицироваться запись DHT |
+| `--ipfs-server` | Выкл. | Подключиться к сети IPFS и раздавать проиндексированные транзакции по Bitswap (только для `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Пусто | Адреса Multiaddr загрузочных узлов IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Лимит реального времени в миллисекундах на один вызов рантайма от легкого клиента (`0` отключает лимит, при превышении возвращается пустое доказательство) |
+| `--light-request-call-workers <N>` | Половина ядер CPU (до `4`) | Число параллельных рабочих потоков для запросов легких клиентов (около 128 МиБ ОЗУ на поток) |
+
+### Комбинации сетевого ключа узла и хранилища ключей
+
+При запуске используются два отдельных локальных набора ключей. Флаги `--node-key*` задают `PeerId` узла в сети P2P (при этом `--node-key` имеет приоритет над `--node-key-file`, который в свою очередь переопределяет `<папка-цепи>/network/secret_ed25519`). Флаг `--keystore-path` и три парольных флага открывают доступ к дисковому хранилищу сессионных ключей валидатора `grandpa` и `im_online`. Не оставляйте флаг `--unsafe-force-node-key-generation` на боевом валидаторе, иначе при сбое монтирования диска узел незаметно сменит свой `PeerId`.
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Алгоритм сетевого ключа идентификации P2P (`ed25519`) |
+| `--node-key <HEX>` | Выкл. | Передать 64-символьный шестнадцатеричный секретный ключ узла Ed25519 прямо в командной строке (виден в списке процессов ОС, только для разработки и тестов, переопределяет `--node-key-file`) |
+| `--node-key-file <FILE>` | Папка `network` цепи | Прочитать секретный ключ P2P из сырого 32-байтового или шестнадцатеричного файла (по умолчанию `<папка-цепи>/network/secret_ed25519`, на обычных узлах создается автоматически при отсутствии) |
+| `--unsafe-force-node-key-generation` | Выкл. | Сгенерировать новый сетевой ключ вместо завершения с ошибкой, если на валидаторе отсутствует файл `--node-key-file`. Обязательно уберите флаг перед последующими перезапусками |
+| `--keystore-path <PATH>` | Хранилище цепи | Пользовательская папка для сессионных ключей валидатора (по умолчанию `<папка-цепи>/keystore`) |
+| `--password <PWD>` | Нет | Пароль деривации хранилища ключей, передаваемый напрямую в аргументе CLI |
+| `--password-filename <PATH>` | Нет | Прочитать пароль деривации хранилища ключей из файла |
+| `--password-interactive` | Выкл. | Интерактивно запросить пароль хранилища ключей при запуске |
+
+### Пул транзакций, исполнитель WASM и оффчейн-воркеры
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Максимальное количество транзакций в пуле |
+| `--pool-kbytes <KB>` | `20480` | Общий лимит памяти для транзакций в пуле в КБ |
+| `--tx-ban-seconds <SEC>` | `1800` | Время блокировки невалидных транзакций в пуле в секундах |
+| `--pool-type <TYPE>` | `fork-aware` | Реализация пула транзакций (`fork-aware` с учетом форков или устаревший `single-state`) |
+| `--pool-best-blocks-only` | Выкл. | Обновлять пул `fork-aware` только на лучших блоках и игнорировать побочные ветки (резервный переключатель, замедляет работу при форках, игнорируется в режиме `single-state`) |
+| `--wasm-execution <METHOD>` | `compiled` | Движок исполнения WASM (`compiled` через компилятор Wasmtime или устаревший медленный интерпретатор `interpreted-i-know-what-i-do`) |
+| `--wasmtime-instantiation-strategy <STRAT>` | Пул с CoW | Стратегия создания инстансов Wasmtime, по умолчанию `pooling-copy-on-write` (самая быстрая, использует CoW в Linux), также доступны `recreate-instance-copy-on-write`, `pooling` и `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Число инстансов WASM в пуле на каждый кэшированный рантайм (максимум `32`) |
+| `--runtime-cache-size <N>` | `2` | Количество разных версий рантайма, удерживаемых в памяти (на архивных RPC-узлах, обслуживающих запросы через несколько обновлений цепи, установите `4`) |
+| `--wasm-runtime-overrides <PATH>` | Выкл. | Папка с локальными WASM-файлами для подмены совпадающих по `spec_version` рантаймов цепи (только для локальной отладки, никогда не используйте на узлах консенсуса рабочей сети) |
+| `--offchain-worker <MODE>` | `when-authority` | Режим запуска оффчейн-воркеров (`when-authority` только при наличии `--validator`, `always` всегда или `never` никогда) |
+| `--enable-offchain-indexing <BOOL>` | `false` | Разрешить рантайму записывать данные в локальное оффчейн-хранилище во время импорта блоков (`true` или `false`) |
+
+### Логирование, трассировка, Prometheus и телеметрия
+
+| Флаг | По умолчанию | Назначение |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Глобальный или помодульный фильтр логов (например `-l error,pow=debug`) с уровнями `error`, `warn`, `info`, `debug` и `trace` |
+| `--detailed-log-output` | Выкл. | Выводить имя модуля, уровень и имя потока в каждой строке лога (автоматически включается на уровнях подробнее `info`) |
+| `--disable-log-color` | Выкл. | Отключить цветовые ANSI-коды в выводе логов |
+| `--enable-log-reloading` | Выкл. | Разрешить динамическое обновление фильтров логов через RPC-методы `system_addLogFilter` и `system_resetLogFilter` (сильно снижает производительность) |
+| `--tracing-targets <TARGETS>` | Выкл. | Фильтр профилирования в формате `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Приемник данных профилирования (`log`) |
+| `--prometheus-port <PORT>` | `9615` | TCP-порт экспортера метрик Prometheus |
+| `--prometheus-external` | Выкл. | Открыть экспортер Prometheus на всех сетевых интерфейсах (по умолчанию слушает только localhost) |
+| `--no-prometheus` | Выкл. | Отключить встроенный экспортер метрик Prometheus |
+| `--no-telemetry` | Выкл. | Отключить отправку статуса на серверы телеметрии из спецификации цепи |
+| `--telemetry-url <SPEC>` | Список из спецификации цепи | Пользовательский адрес сервера телеметрии и уровень детализации от `0` до `9` (например `'wss://example.com/submit 0'`, можно указывать несколько раз) |
+
+### Унаследованные неактивные флаги и субкоманды обслуживания
+
+Восемь перечисленных ниже флагов унаследованы из общей структуры CLI Polkadot SDK и не оказывают никакого эффекта в Numen.
+
+| Флаг | Поведение в Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | Нативное исполнение рантайма удалено в апстриме, поэтому каждый блок всегда исполняется в WASM. Все 6 флагов лишь выводят предупреждение об устаревании |
+| `--no-grandpa` | Не подключен в Numen. Узел всегда запускает задачу голосования или наблюдения GRANDPA |
+| `--force-authoring` | Создан для консенсусов с фиксированными слотами. PoW-майнинг в Numen приостанавливается только во время начальной синхронизации и без этого флага продолжает выпускать блоки офлайн |
+
+Помимо `key`, в `numen` встроены 9 субкоманд для обслуживания базы данных, импорта и экспорта блоков и проверки оборудования. Все они, кроме `export-chain-spec`, принимают общие флаги `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache` и параметры логирования для выбора целевой базы данных. Уникальные флаги и позиционные аргументы приведены в таблице ниже.
+
+| Субкоманда | Уникальные аргументы и флаги | Назначение |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Удалить базу данных блоков цепи (сохраняет хранилище ключей и сетевой ключ). Добавьте `-y` для пропуска подтверждения, что удобно перед сменой режима `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (по умолчанию `256`) | Откатить указанное количество нефинализированных блоков с вершины базы данных |
+| `chain-info` | Без дополнительных флагов | Вывести статистику метаданных колонок базы данных цепи |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Повторно исполнить и проверить один блок из локальной базы данных по его хешу или высоте |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (по умолчанию stdout)<br />`--from <BLOCK>` (по умолчанию `1`)<br />`--to <BLOCK>` (по умолчанию лучший блок)<br />`--binary` | Экспортировать диапазон блоков в формате JSON или в бинарном виде (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (по умолчанию stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Импортировать и проверить блоки из JSON или бинарного формата (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (по умолчанию лучший блок) | Выгрузить состояние на указанном блоке в JSON-файл спецификации цепи |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Экспортировать JSON-файл спецификации цепи (`--raw` выводит сырые ключи хранилища генезиса, без `--output` печатает результат в stdout) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Набор бенчмарков. На релизных бинарниках можно сразу запустить `numen benchmark machine --chain mainnet-raw.json`, чтобы сверить производительность CPU, ОЗУ и диска с эталонным оборудованием (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Субкоманды `pallet` и `storage` требуют сборки из исходников с флагом `--features runtime-benchmarks` |

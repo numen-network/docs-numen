@@ -1,0 +1,260 @@
+---
+title: Transferencias
+description: Recibe y envía activos en la red Numen desde la billetera web.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Esta página cubre las transferencias dentro de la red Numen. Para transferencias entre cadenas, consulta [Puente](/es/wallet/bridge/). Verifica bien la red de destino antes de enviar, o perderás tus monedas para siempre.</Aside>
+
+## Recibir NUMN
+
+### Recibir NUMN en una dirección `nu…`
+
+Usa tu dirección `nu…` cuando recibas fondos desde otra billetera web de Numen, un minero, el faucet o un exchange compatible con Numen nativo.
+
+Primero, haz clic en **Receive** en la tarjeta de la cuenta receptora.
+
+<Steps>
+
+1. Abre la billetera en **Accounts**, busca tu tarjeta receptora y haz clic en **Receive** en la parte inferior.
+
+</Steps>
+
+![Haz clic en Receive en la parte inferior de tu tarjeta receptora](../../../../assets/screenshots/wallet-receive-open.png)
+
+Segundo, copia la **Numen address** de la izquierda.
+
+<Steps>
+
+1. Haz clic en **Copy** debajo de **Numen address** a la izquierda (o pide al remitente que escanee su código QR) y comparte esa dirección `nu…`.
+2. Haz clic en **Done** para cerrar el diálogo. Las transferencias entrantes aparecen directamente en el saldo de tu tarjeta en cuanto se incluyen en un bloque.
+
+</Steps>
+
+![Haz clic en Copy debajo de Numen address a la izquierda y haz clic en Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Recibir NUMN desde una billetera EVM en una dirección `0x`
+
+Usa la **EVM address** de la derecha cuando el remitente pague desde MetaMask u otra billetera EVM que solo acepte direcciones `0x`.
+
+Primero, haz clic en **Receive** en la tarjeta de la cuenta receptora.
+
+<Steps>
+
+1. En **Accounts**, busca tu tarjeta receptora y haz clic en **Receive** en la parte inferior.
+
+</Steps>
+
+![Haz clic en Receive en la parte inferior de tu tarjeta receptora](../../../../assets/screenshots/wallet-receive-open.png)
+
+Segundo, copia la **EVM address** de la derecha.
+
+<Steps>
+
+1. Haz clic en **Copy** debajo de **EVM address** a la derecha y comparte esa dirección `0x`. Si muestra **Not activated**, la cuenta aún no existe en la cadena, y enviar cualquier cantidad de NUMN primero a su dirección `nu…` la activa automáticamente. Si alguien ya envió NUMN a esa dirección `0x` antes de la activación, aparecerá un aviso rojo **You have NUMN to claim** en la tarjeta. Recupéralos siguiendo [Reclamar NUMN enviados a una dirección 0x derivada antes de la activación](/es/wallet/transfer/#reclamar-numn-enviados-a-una-dirección-0x-derivada-antes-de-la-activación) más abajo.
+2. Haz clic en **Done** para cerrar el diálogo.
+
+</Steps>
+
+![Haz clic en Copy debajo de EVM address a la derecha y haz clic en Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Reclamar NUMN enviados a una dirección `0x` derivada antes de la activación
+
+Si alguien envió NUMN nativos a la dirección `0x` derivada de una cuenta nueva antes de que esa cuenta `nu…` existiera en la cadena, la tarjeta muestra **You have NUMN to claim** en rojo.
+
+<Aside type="note">Si la cuenta `nu…` tiene cero NUMN transferibles en este momento, envía primero una pequeña cantidad de NUMN directamente a su dirección `nu…` para cubrir la comisión de reclamo.</Aside>
+
+Primero, haz clic en **Claim** junto al aviso rojo en la tarjeta de tu cuenta.
+
+<Steps>
+
+1. En **Accounts**, busca la tarjeta de Numen que muestra el aviso rojo y haz clic en **Claim** a la derecha.
+
+</Steps>
+
+![Haz clic en Claim junto al aviso rojo en tu tarjeta de cuenta de Numen](../../../../assets/screenshots/evm-claim-open.png)
+
+Segundo, revisa el importe y firma para reclamar.
+
+<Steps>
+
+1. Revisa la **EVM address** derivada, la cuenta de custodia (**held at**) y el importe (**amount**) en la tarjeta de resumen.
+2. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+3. Haz clic en **Sign and claim**. Una vez minada la transacción, los fondos pasan a tu saldo transferible y activan la vinculación `0x` al mismo tiempo.
+
+</Steps>
+
+![Revisa el resumen del reclamo, introduce Account password y haz clic en Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Enviar NUMN
+
+### Enviar NUMN a una sola dirección
+
+Primero, haz clic en **Send** en la tarjeta de la cuenta emisora en **Accounts**.
+
+<Steps>
+
+1. Abre la billetera en **Accounts** y haz clic en **Send** abajo a la izquierda de la tarjeta emisora.
+
+</Steps>
+
+![Haz clic en Send abajo a la izquierda de la tarjeta emisora](../../../../assets/screenshots/wallet-send-open.png)
+
+Segundo, completa el destino, el importe y la contraseña, y envía la transacción.
+
+<Steps>
+
+1. Selecciona o pega la dirección `nu…` o la dirección EVM `0x` de Numen del destinatario en **Address**.
+2. Introduce el importe de la transferencia en **Amount** (**MAX** reserva la comisión automáticamente, y marcar **Send the full balance, closing this account** envía todo el saldo).
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+4. Haz clic en **Sign and send**. Al cerrarse el diálogo, un aviso en la esquina sigue la inclusión en bloque hasta que la finalidad GRANDPA muestra **Transfer confirmed** (marcado como **FINAL** en la barra lateral **Activity**).
+
+</Steps>
+
+![Completa Address del destinatario, Amount y Account password, y luego haz clic en Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Enviar NUMN a múltiples direcciones en lote
+
+El envío por lotes paga a varios destinatarios con una sola firma como un lote atómico (o se aplican todos los pagos o no se aplica ninguno).
+
+Primero, haz clic en **Send** en la tarjeta de la cuenta emisora en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Send** abajo a la izquierda de la tarjeta emisora.
+
+</Steps>
+
+![Haz clic en Send abajo a la izquierda de la tarjeta emisora](../../../../assets/screenshots/wallet-send-open.png)
+
+Segundo, cambia a **Batch**, completa cada fila de destinatario y envía.
+
+<Steps>
+
+1. Haz clic en la pestaña **Batch** arriba a la derecha del diálogo.
+2. Completa **Address** y **Amount** en cada fila, haz clic en **Add** por cada destinatario adicional y revisa el total abajo a la derecha de la lista.
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+4. Haz clic en **Sign and send**.
+
+</Steps>
+
+![Cambia a Batch, completa las filas de destinatarios y envía](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Enviar NUMN desde una cuenta de extensión EVM
+
+Usa esta sección para mover NUMN desde una tarjeta conectada de MetaMask u otra extensión EVM directamente a cualquier cuenta `nu…`, esté activada o no. Para enviar desde una billetera EVM a otra dirección `0x`, envía directamente desde tu extensión de billetera EVM.
+
+Primero, haz clic en **Send** en la tarjeta de tu billetera EVM conectada en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, busca tu tarjeta de billetera EVM `EXTENSION` y haz clic en **Send** abajo a la izquierda.
+
+</Steps>
+
+![Haz clic en Send abajo a la izquierda de la tarjeta de tu billetera EVM conectada](../../../../assets/screenshots/evm-move-open.png)
+
+Segundo, elige la cuenta receptora `nu…` y confirma en tu extensión de billetera.
+
+<Steps>
+
+1. Deja **Token** en **NUMN** (`tNUMN` en testnet).
+2. Elige la cuenta receptora `nu…` de tu panel en **Into** (si la dirección aún no está en tu panel, haz clic primero en **Account** en la barra de herramientas y añádela en **Watch only**).
+3. Introduce el importe de la transferencia en **Amount** (**MAX** reserva el gas automáticamente).
+4. Haz clic en **Ask MetaMask** (con el nombre de tu billetera conectada) y confirma la firma en la ventana emergente de la billetera.
+
+</Steps>
+
+![Deja Token en NUMN, elige la cuenta receptora en Into, introduce Amount y haz clic en Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Recibir tokens ERC-20
+
+Primero, haz clic en **Receive** en la tarjeta de la cuenta receptora.
+
+<Steps>
+
+1. En **Accounts**, busca tu tarjeta receptora y haz clic en **Receive** en la parte inferior.
+
+</Steps>
+
+![Haz clic en Receive en la parte inferior de tu tarjeta receptora](../../../../assets/screenshots/wallet-receive-open.png)
+
+Segundo, copia la **EVM address** de la derecha.
+
+<Steps>
+
+1. Haz clic en **Copy** debajo de **EVM address** a la derecha y comparte esa dirección `0x`. Aunque una cuenta nueva de Numen muestre **Not activated** aquí, los tokens entrantes se registran sin problema en el contrato. Envía una pequeña cantidad de NUMN a su dirección `nu…` más adelante cuando quieras transferirlos hacia fuera.
+2. Haz clic en **Done** para cerrar el diálogo.
+
+</Steps>
+
+![Haz clic en Copy debajo de EVM address a la derecha y haz clic en Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Enviar tokens ERC-20
+
+El envío de tokens paga comisiones en NUMN, así que mantén suficientes NUMN en la cuenta emisora.
+
+### Enviar tokens ERC-20 desde una cuenta de Numen
+
+Primero, haz clic en **Tokens** en tu tarjeta de cuenta de Numen en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, haz clic en **Tokens** abajo a la derecha de tu tarjeta de cuenta de Numen.
+
+</Steps>
+
+![Haz clic en Tokens abajo a la derecha de tu tarjeta de cuenta de Numen](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Segundo, haz clic en el icono de enviar en la fila del token.
+
+<Steps>
+
+1. Busca el token dentro de **Token balances** y haz clic en el icono de avión de papel a la derecha.
+
+</Steps>
+
+![Haz clic en el icono de enviar en la fila del token dentro de Token balances](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Si tu token aún no aparece en la lista, [sigue esta guía](/es/wallet/tokens/#añadir-y-mostrar-tokens-erc-20) para activarlo.</Aside>
+
+Tercero, introduce la dirección `0x` del destinatario, el importe y la contraseña, y envía.
+
+<Steps>
+
+1. Selecciona o pega la dirección EVM `0x` del destinatario en **To** (las cuentas de tu panel se ofrecen con sus direcciones `0x`).
+2. Introduce cuántos tokens enviar en **Amount** (**MAX** completa todo tu saldo del token).
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
+4. Haz clic en **Sign and send**.
+
+</Steps>
+
+![Completa la dirección 0x del destinatario, Amount y Account password, y luego haz clic en Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Enviar tokens ERC-20 desde una cuenta de extensión EVM
+
+Primero, haz clic en **Send** en la tarjeta de tu billetera EVM conectada en **Accounts**.
+
+<Steps>
+
+1. En **Accounts**, busca tu tarjeta de billetera EVM `EXTENSION` y haz clic en **Send** abajo a la izquierda (o haz clic en **Tokens** abajo a la derecha y pulsa el icono de enviar en la fila de un token).
+
+</Steps>
+
+![Haz clic en Send abajo a la izquierda de la tarjeta de tu billetera EVM conectada](../../../../assets/screenshots/evm-move-open.png)
+
+Segundo, elige el token, introduce la dirección `0x` del destinatario y confirma en tu extensión de billetera.
+
+<Steps>
+
+1. Haz clic en **Token** y elige el token ERC-20 que quieres enviar.
+2. Selecciona o pega la dirección EVM `0x` del destinatario en **To**.
+3. Introduce cuántos tokens enviar en **Amount** (**MAX** completa todo tu saldo del token).
+4. Haz clic en **Ask MetaMask** (con el nombre de tu billetera conectada) y confirma la firma en la ventana emergente de la billetera.
+
+</Steps>
+
+![Elige el token ERC-20, completa la dirección 0x del destinatario y Amount, y haz clic en Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

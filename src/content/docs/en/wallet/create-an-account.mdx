@@ -1,0 +1,177 @@
+---
+title: Account creation, import and backup
+description: Create a local account, connect a browser extension, import a seed or JSON backup, export backups, and derive child accounts in the Numen web wallet.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Create or import an account
+
+### Create a local account
+
+First, open the add-account dialog on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click **Account** in the top toolbar.
+
+</Steps>
+
+![Click Account in the top toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Second, pick **New account** and set a name and password.
+
+<Steps>
+
+1. Select **New account** under **Source**.
+2. Enter an account label in **Name**.
+3. Enter and confirm an encryption password in **Password** and **Repeat password**.
+4. Click **Create** to move to the seed backup screen.
+
+</Steps>
+
+![Select New account, fill Name and Password, and click Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Third, copy the mnemonic offline and save the account.
+
+<Steps>
+
+1. Write down the 12 English words inside **Mnemonic seed** from left to right and top to bottom on paper or offline storage.
+2. Tick **I have written the seed down somewhere safe**.
+3. Click **Done**. Your encrypted account card now appears on **Accounts**.
+
+</Steps>
+
+![Write down the mnemonic offline, tick the checkbox and click Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Lose both your password and mnemonic, and your funds are gone for good.</Aside>
+
+### Import an account from a browser wallet extension
+
+The web wallet imports accounts from `substrate` and `EIP-6963` wallet extensions.
+
+First, open the add-account dialog on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click **Account** in the top toolbar.
+
+</Steps>
+
+![Click Account in the toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Second, pick your wallet extension and approve access.
+
+<Steps>
+
+1. Keep **Browser extension** selected under **Source**.
+2. Choose your extension in **Extension** if more than one wallet extension is installed.
+3. Click **Connect** and approve access in the extension popup.
+
+</Steps>
+
+![Keep Browser extension selected, choose your wallet extension and click Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Add Numen to MetaMask or another EVM wallet
+
+Once an EVM wallet extension is connected, add the Numen network in two clicks, or enter the network details manually in your wallet settings.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of your connected EVM wallet card.
+2. Click **Add Numen to MetaMask** (named after your connected wallet) and confirm adding the network in the popup.
+
+</Steps>
+
+![Open the EVM wallet card menu and click Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+To add the network manually inside your EVM wallet settings, use the values below.
+
+| Field | Mainnet | Testnet |
+| --- | --- | --- |
+| Network name | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Currency symbol | `NUMN` | `tNUMN` |
+| Block explorer | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Import an account from a seed phrase
+
+First, open the add-account dialog on **Accounts**.
+
+<Steps>
+
+1. On **Accounts**, click **Account** in the top toolbar.
+
+</Steps>
+
+![Click Account in the toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Second, paste your seed phrase and set a local encryption password.
+
+<Steps>
+
+1. Select **From seed** under **Source**.
+2. Paste your mnemonic or secret seed into **Seed** (an optional `//path` is supported).
+3. Enter an account label in **Name**.
+4. Set a local encryption password in **Password** and **Repeat password**.
+5. Click **Add** to place the card on **Accounts**.
+
+</Steps>
+
+![Select From seed, paste your phrase, set a password and click Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Back up and restore accounts
+
+### Export an encrypted backup file for a local account
+
+Extension accounts can't be backed up here. Back them up inside the extension itself.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of a browser-stored (`LOCAL`) account card.
+2. Click **Create a backup file**, enter your account password to download the `.json` file, and store it apart from your mnemonic.
+
+</Steps>
+
+![Open the local account card menu and click Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Restore an account from a backup file
+
+<Steps>
+
+1. On **Accounts**, click **From JSON** in the toolbar, pick a `.json` backup file exported from this wallet or polkadot-js, and enter that file's password to restore it.
+
+</Steps>
+
+![Click From JSON in the toolbar to restore a backup file](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Derive a child account from a local main account
+
+First, open the derivation dialog from the main card's menu.
+
+<Steps>
+
+1. On **Accounts**, click the `⋮` menu button in the top right of your local main account card.
+2. Click **Derive an account**.
+
+</Steps>
+
+![Open the main account card menu and click Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Second, fill in the derivation path and passwords.
+
+<Steps>
+
+1. Enter a path such as `//0` in **Derivation path**.
+2. Enter a child account label in **Name**.
+3. Enter the main account password (**Password for**), then type the child account password twice (**New account password** and **Repeat**).
+4. Click **Derive**.
+
+</Steps>
+
+![Fill Derivation path, Name and passwords, then click Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Keep a copy of the derivation path. Restoring a child account later requires it.</Aside>

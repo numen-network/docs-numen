@@ -1,0 +1,50 @@
+---
+title: Minage en solo
+description: Minez des NUMN en solo sur votre propre rig et vérifiez la synchronisation ainsi que les récompenses de bloc dans les journaux.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Préparer une adresse de paiement
+
+[Créez un compte Numen dans le portefeuille web](/fr/wallet/create-an-account/) et cliquez sur **Copy** sur la carte pour copier son adresse `nu…`, ou [générez un compte hors ligne avec la CLI du nœud](/fr/node/run-a-node/#création-de-portefeuille-et-gestion-des-clés-en-cli). Conservez votre phrase mnémonique de 12 mots hors ligne sur un appareil personnel et ne passez que l'adresse publique `nu…` à `--miner`.
+
+## Démarrer le nœud
+
+Faites tourner un nœud pour distribuer les tâches de minage, produire les blocs et créditer les récompenses de bloc. Si vous passez par un pool de minage, le pool gère le nœud et vous pouvez ignorer cette étape.
+
+[Téléchargez et extrayez une archive officielle](/fr/node/run-a-node/#téléchargement) ou [compilez le nœud depuis les sources](/fr/node/build-from-source/), puis lancez `numen` avec l'option `--miner`. Le minage n'a besoin que de votre adresse publique de paiement `nu…`. Ne placez jamais votre clé privée ou votre phrase mnémonique sur un rig de minage.
+
+```bash
+./numen --chain mainnet-raw.json --miner <VOTRE_ADRESSE_NU>
+```
+
+<Aside type="caution">Les récompenses de bloc sont versées à l'adresse définie par `--miner` sur le nœud. Le binaire du mineur ne peut pas rediriger les gains, ne pointez donc jamais votre rig vers un nœud inconnu sous peine de miner pour quelqu'un d'autre.</Aside>
+
+| Option | Rôle |
+| --- | --- |
+| `--miner <SS58>` | Définit l'adresse de réception des gains et active le [RPC de minage](/fr/developers/mining-rpc/) local |
+| `--node-miner` | Lance la boucle de scan CPU intégrée sur tous les cœurs |
+| `--node-miner <threads>` | Limite le minage CPU intégré au nombre de threads indiqué |
+
+L'option `--node-miner` sert uniquement aux tests. Son hashrate est trop faible pour le minage réel.
+
+## Démarrer le mineur
+
+Consultez la documentation de votre mineur pour connaître ses options de lancement, ou [parcourez les mineurs compatibles avec Numen](/fr/start/resources/#mineurs-sélectionnés).
+
+## Vérifier les journaux
+
+Après le lancement, vérifiez ces trois étapes dans la sortie de votre terminal.
+
+<Steps>
+
+1. Vérifiez au démarrage que `Miner` affiche bien votre adresse de paiement `nu…`.
+2. Attendez la fin de la synchronisation des blocs jusqu'à ce que `Syncing` s'arrête et que des lignes `Idle` s'affichent à la hauteur actuelle de la chaîne. Les blocs minés avant d'avoir rattrapé le sommet de la chaîne sont des blocs orphelins et ne rapportent rien.
+3. Chaque fois que votre rig trouve un bloc valide, le journal affiche `Successfully mined block` suivi de `Imported #<height>`, et la récompense arrive directement sur votre adresse de paiement.
+
+</Steps>
+
+![Vérifier l'adresse de paiement du mineur, l'état synchronisé Idle et les lignes de blocs minés dans le journal](../../../../assets/screenshots/mining-node-logs.png)

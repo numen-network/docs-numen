@@ -1,0 +1,96 @@
+---
+title: Multisig
+description: Créer un compte multisig, lancer et copier les données d'appel multisig, puis vérifier et exécuter des appels en tant que cosignataire dans le portefeuille web.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un compte multisig partage le contrôle entre plusieurs clés afin que chaque appel nécessite M approbations sur N avant d'être exécuté.
+
+## Créer une carte de compte multisig
+
+Cliquez d'abord sur **Multisig** dans la barre d'outils sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur **Multisig** dans la barre d'outils supérieure.
+
+</Steps>
+
+![Cliquer sur Multisig dans la barre d'outils](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Saisissez ensuite les adresses des cosignataires et le seuil.
+
+<Steps>
+
+1. Saisissez un libellé de carte dans **Name** (par exemple `Example Multisig`).
+2. Sélectionnez ou collez l'adresse Numen de chaque cosignataire sur une ligne sous **Signatories** (cliquez sur **Add signatory** pour ajouter des lignes, de 2 à 100 adresses distinctes).
+3. Saisissez le nombre minimal d'approbations requis dans **Threshold**.
+4. Vérifiez l'adresse multisig `nu…` dérivée en bas et cliquez sur **Add** pour la placer sur votre tableau de bord.
+
+</Steps>
+
+![Remplir Name, Signatories et Threshold, puis cliquer sur Add](../../../../assets/screenshots/wallet-multisig.png)
+
+L'ajout d'une carte multisig n'envoie aucune transaction sur la chaîne. Demandez à chaque cosignataire de saisir exactement les mêmes signataires et le même seuil dans son propre portefeuille pour afficher le même compte multisig, puis approvisionnez cette adresse multisig en NUMN avant de lancer des appels.
+
+## Lancer un appel multisig et copier les données d'appel pour les cosignataires
+
+Suivez cette section lorsque vous êtes le premier signataire à initier une opération depuis la carte multisig.
+
+Lancez l'action sur la carte multisig exactement comme sur une carte ordinaire, par exemple **Send**, **Vote** ou **Tokens**. Si votre portefeuille détient plusieurs clés signataires, choisissez laquelle signe en premier dans **Sign with**. Le lancement d'un appel verrouille un dépôt remboursable de 5 NUMN plus 0,32 NUMN par unité de seuil sur le compte de l'initiateur.
+
+Ouvrez ensuite la boîte de dialogue d'approbations de la carte multisig pour copier les données d'appel.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte multisig.
+2. Cliquez sur **Multisig approvals** sous **Account**.
+
+    ![Ouvrir le menu de la carte multisig et sélectionner Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Cliquez sur **Copy the call data** dans la carte en attente et envoyez cette chaîne hexadécimale `0x…` aux autres cosignataires. Pour annuler l'appel et récupérer votre dépôt, cliquez sur **Call it off** à gauche.
+
+    ![Cliquer sur Copy the call data dans Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Vérifier les données d'appel et exécuter en tant que cosignataire
+
+Suivez cette section lorsqu'un autre membre a initié un appel multisig et vous a transmis les données d'appel `0x…` à approuver.
+
+Ouvrez d'abord **Multisig approvals** sur la carte multisig dans votre propre portefeuille.
+
+<Steps>
+
+1. Sur **Accounts**, cliquez sur le bouton de menu `⋮` en haut à droite de la carte multisig.
+2. Cliquez sur **Multisig approvals** sous **Account**.
+
+</Steps>
+
+![Ouvrir le menu de la carte multisig et sélectionner Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Collez ensuite la chaîne `0x…` et décodez ses arguments.
+
+<Steps>
+
+1. Collez la chaîne `0x…` reçue de l'initiateur dans **Call data**.
+2. Cliquez sur **Read it**. Le portefeuille compare les octets au hachage de l'appel enregistré sur la chaîne et affiche le type complet de l'appel ainsi que les arguments du destinataire afin que vous puissiez tout vérifier avant de signer.
+
+</Steps>
+
+![Coller les données d'appel hexadécimales et cliquer sur Read it pour décoder et vérifier](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Sélectionnez enfin votre compte signataire, saisissez votre mot de passe et signez pour exécuter l'appel.
+
+<Steps>
+
+1. Confirmez que votre propre compte signataire est sélectionné dans **Signing as** vers le bas.
+2. Saisissez votre mot de passe dans **Account password** ci-dessous pour les comptes locaux du navigateur.
+3. Cliquez sur **Sign and run it** dans la carte ci-dessus pour apporter l'approbation finale et exécuter immédiatement l'appel (le bouton affiche **Add my signature** lorsque d'autres approbations sont encore nécessaires). Une fois l'appel exécuté depuis le solde multisig, le dépôt de l'initiateur lui est automatiquement restitué.
+
+</Steps>
+
+![Sélectionner Signing as et saisir Account password en bas, puis cliquer sur Sign and run it au-dessus](../../../../assets/screenshots/wallet-multisig-run.png)

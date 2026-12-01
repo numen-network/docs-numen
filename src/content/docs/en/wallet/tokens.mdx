@@ -1,0 +1,46 @@
+---
+title: Tokens
+description: Token management in the web wallet.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ERC-20 tokens on Numen sit under EVM `0x` addresses. Both native Numen `nu…` cards and connected EVM wallet cards carry a `0x` address, so both can receive and send tokens directly in the web wallet.
+
+## Add and display ERC-20 tokens
+
+First, click **Tokens** at the bottom of any account card on **Accounts**.
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click **Tokens** at the bottom right of an account card.
+
+</Steps>
+
+![Click Tokens at the bottom right of an account card](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Second, click **Manage tokens** in the top right of the dialog.
+
+<Steps>
+
+1. Click **Manage tokens** in the top right of **Token balances**.
+
+</Steps>
+
+![Click Manage tokens in the top right of Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Third, search for the contract and flip its display switch on.
+
+<Steps>
+
+1. Enter the token symbol, name or `0x` contract address in **Search**.
+2. Flip the switch on the right of the token row to enable it.
+3. Click **Done**. Enabled tokens appear across every account card on the current network.
+
+</Steps>
+
+![Search for the token contract, turn its switch on and click Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Anyone can deploy a token contract with a matching name and symbol. Verify the contract address on the [explorer](https://explorer.numen-network.org) first, and only enable contracts you trust.</Aside>

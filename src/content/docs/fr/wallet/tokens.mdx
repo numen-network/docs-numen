@@ -1,0 +1,46 @@
+---
+title: Jetons
+description: Gestion des jetons dans le portefeuille web.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Les jetons ERC-20 sur Numen sont rattachés aux adresses EVM `0x`. Les cartes natives Numen `nu…` et les cartes de portefeuille EVM connecté possèdent toutes deux une adresse `0x`, ce qui leur permet de recevoir et d'envoyer des jetons directement dans le portefeuille web.
+
+## Ajouter et afficher des jetons ERC-20
+
+Cliquez d'abord sur **Tokens** en bas de n'importe quelle carte de compte sur **Accounts**.
+
+<Steps>
+
+1. Ouvrez le portefeuille sur **Accounts** et cliquez sur **Tokens** en bas à droite d'une carte de compte.
+
+</Steps>
+
+![Cliquer sur Tokens en bas à droite d'une carte de compte](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Cliquez ensuite sur **Manage tokens** en haut à droite de la boîte de dialogue.
+
+<Steps>
+
+1. Cliquez sur **Manage tokens** en haut à droite de **Token balances**.
+
+</Steps>
+
+![Cliquer sur Manage tokens en haut à droite de Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Recherchez enfin le contrat et activez son interrupteur d'affichage.
+
+<Steps>
+
+1. Saisissez le symbole, le nom ou l'adresse de contrat `0x` du jeton dans **Search**.
+2. Basculez l'interrupteur à droite de la ligne du jeton pour l'activer.
+3. Cliquez sur **Done**. Les jetons activés apparaissent sur toutes les cartes de compte du réseau actuel.
+
+</Steps>
+
+![Rechercher le contrat du jeton, activer son interrupteur et cliquer sur Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">N'importe qui peut déployer un contrat de jeton portant un nom et un symbole identiques. Vérifiez d'abord l'adresse du contrat sur l'[explorateur](https://explorer.numen-network.org) et n'activez que les contrats auxquels vous faites confiance.</Aside>

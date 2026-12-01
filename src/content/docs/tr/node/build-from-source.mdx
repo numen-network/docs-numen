@@ -1,0 +1,253 @@
+---
+title: Kaynak koddan derleme
+description: Linux, macOS veya Windows üzerinde Rust ile numen ikili dosyasını derleyin.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Derleme işlemi 20 ila 60 dakika sürer, 6 GB RAM ve 12 GB disk alanı gerektirir.
+
+## Derleme bağımlılıklarını kurma
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple Silicon işlemcilerde `protoc` aracı için `softwareupdate --install-rosetta` komutuyla kurulan Rosetta 2 gerekir. Derlenen düğümün kendisi yerel mimaride kalır.
+
+</TabItem>
+<TabItem label="Windows">
+
+C++ ile masaüstü geliştirme iş yükünü seçerek [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) paketini kurun. PowerShell üzerinden `winget` ile Git, LLVM, `protoc` ve Strawberry Perl paketlerini yükleyin.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+`git` ve `protoc` komutlarının `PATH` içine yüklenmesi için yeni bir PowerShell penceresi açın. Depoyu klonlamadan önce Git CRLF satır sonu dönüşümünü ve NTFS yol kontrollerini kapatın.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 üzerinde Ubuntu / Debian adımlarını uygulayarak da derleyebilirsiniz.
+
+</TabItem>
+</Tabs>
+
+## Rust kurulumu
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+`rustup` ve `cargo` komutlarının `PATH` içine yüklenmesi için yeni bir PowerShell penceresi açın, ardından araç zincirini ve `wasm32v1-none` hedefini ekleyin.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` çıktısında kurulu hedefler arasında `wasm32v1-none` yer almalıdır. Nightly araç zincirine gerek yoktur.
+
+## Derleme
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+İkili dosya `target/release/numen` konumuna çıkar. [İndirilen ikili dosya](/tr/node/run-a-node/#çalıştırma) ile aynı şekilde çalıştırabilirsiniz.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+İkili dosya `target/release/numen` konumuna çıkar. [İndirilen ikili dosya](/tr/node/run-a-node/#çalıştırma) ile aynı şekilde çalıştırabilirsiniz.
+
+</TabItem>
+<TabItem label="Windows">
+
+Derleme ortam değişkenlerini ayarlayın ve depoyu klonlayın. `polkadot-sdk` içinde Windows tarafından ayrılmış `aux` adlı bir klasör bulunur, bu nedenle derlemeden önce ilk bağımlılık çekme işleminde bu test dizinini hariç tutun.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+İkili dosya `target\release\numen.exe` konumuna çıkar. [İndirilen ikili dosya](/tr/node/run-a-node/#çalıştırma) ile aynı şekilde çalıştırabilirsiniz.
+
+</TabItem>
+</Tabs>
+
+## Yayın sürümü ikili dosyasını birebir üretme
+
+Yayınlanan resmi ikili dosyalar `production` profilini (fat LTO, tek codegen birimi) ve `metadata-hash` özelliğini kullanır. Bu özellik, donanım cüzdanı doğrulaması için çalışma zamanı üstveri özetini WASM içine gömer. Soğuk önbellekle derlemenin bir saatten uzun sürmesini bekleyin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+İkili dosya `target/production/numen` konumuna çıkar.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+İkili dosya `target/production/numen` konumuna çıkar.
+
+</TabItem>
+<TabItem label="Windows">
+
+Bu komutu yukarıdaki ortam değişkenlerinin ayarlandığı ve bağımlılıkların çekildiği aynı PowerShell penceresinde çalıştırın.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+İkili dosya `target\production\numen.exe` konumuna çıkar.
+
+</TabItem>
+</Tabs>
+
+## eth-rpc derleme
+
+Düğümünüz Ethereum JSON-RPC sunacaksa `Cargo.lock` içinde sabitlenen Polkadot SDK commit'inden `eth-rpc` ikili dosyasını derleyin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+İkili dosya `target/eth-rpc/bin/eth-rpc` konumuna çıkar. [Düğüm çalıştırma](/tr/node/run-a-node/#ethereum-json-rpc-sunma) sayfasında gösterildiği şekilde `numen` ile eşleştirerek başlatın.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+İkili dosya `target/eth-rpc/bin/eth-rpc` konumuna çıkar. [Düğüm çalıştırma](/tr/node/run-a-node/#ethereum-json-rpc-sunma) sayfasında gösterildiği şekilde `numen` ile eşleştirerek başlatın.
+
+</TabItem>
+<TabItem label="Windows">
+
+Betiği aynı PowerShell penceresinden Git Bash aracılığıyla çalıştırın.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+İkili dosya `target\eth-rpc\bin\eth-rpc.exe` konumuna çıkar. [Düğüm çalıştırma](/tr/node/run-a-node/#ethereum-json-rpc-sunma) sayfasında gösterildiği şekilde `numen` ile eşleştirerek başlatın.
+
+</TabItem>
+</Tabs>

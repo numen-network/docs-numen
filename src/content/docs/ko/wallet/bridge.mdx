@@ -1,0 +1,50 @@
+---
+title: 브릿지
+description: 웹 지갑에서 Hyperlane을 통해 Numen에서 Base로, 또는 Base에서 다시 Numen으로 NUMN을 브릿지합니다.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">토큰 브릿지는 아직 지원되지 않습니다.</Aside>
+
+지갑 상단 헤더의 **Bridge** 탭은 Hyperlane을 통해 Numen과 Base 사이(테스트넷 지갑에서는 Numen Testnet과 Base Sepolia 사이)에서 양방향으로 NUMN을 이동합니다. 외부로 브릿지하면 Numen의 네이티브 NUMN이 잠기고 Base에서 소수점 18자리 ERC-20 NUMN이 발행됩니다. 다시 Numen으로 브릿지하면 Base의 토큰이 소각되고 Numen의 네이티브 NUMN 잠금이 해제됩니다.
+
+## 시작하기 전에
+
+- 브라우저에서 EVM 확장 지갑(MetaMask, Rabby, SubWallet 등)의 잠금을 해제합니다. 모든 브릿지 트랜잭션은 EVM 지갑으로 서명합니다.
+- NUMN이 아직 Numen `nu…` 계정에 있다면 먼저 [EVM 지갑의 `0x` 주소로 전송](/ko/wallet/transfer/#단일-주소로-numn-전송)하세요.
+- Base로 브릿지할 때는 브릿지 수수료와 Numen 가스비를 위해 보내는 `0x` 주소에 여유 NUMN을 남겨 두세요. 다시 Numen으로 브릿지할 때는 Base 가스비와 브릿지 수수료를 위해 같은 `0x` 주소에 소량의 Base ETH를 보유하고 있어야 합니다.
+
+## Numen에서 Base로 브릿지
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Bridge**를 클릭하고 **From**을 **Numen**, **To**를 **Base**로 유지합니다(지갑이 아직 연결되지 않았다면 **Signer**에서 EVM 지갑을 선택하고 **Connect** 클릭).
+2. **Recipient on Base**에 본인이 직접 관리하는 셀프 커스터디 Base `0x` 주소를 입력합니다(오른쪽의 **Self**를 클릭하면 보내는 `0x` 주소가 자동으로 입력됨).
+3. **Amount**에 전송할 수량을 입력하고(**MAX**는 브릿지 수수료와 예상 가스비를 제외한 최대 전송 가능 수량을 채움) 아래의 **You receive**, **Bridge fee**, **Total debited**를 확인합니다.
+4. **Bridge to Base**를 클릭하고(지갑이 아직 Numen 네트워크가 아니라면 먼저 **Use Numen**을 클릭하여 네트워크 전환) EVM 지갑 팝업 창에서 서명을 승인합니다.
+
+</Steps>
+
+![헤더에서 Bridge를 클릭하고 Recipient on Base와 Amount를 입력한 뒤 Bridge to Base 클릭](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">**Recipient on Base**에 거래소 입금 주소나 Numen `nu…` 계정에서 파생된 `0x` 주소를 절대 입력하지 마세요. 네이티브 Numen 키로는 Base에서 서명할 수 없으므로 지갑은 자금 동결을 막기 위해 파생 주소를 차단합니다.</Aside>
+
+Numen 블록이 GRANDPA 최종성에 도달하면(약 1분 소요) Hyperlane 릴레이어가 Base에서 자동으로 ERC-20 NUMN을 발행합니다.
+
+오른쪽 **Route** 카드 안의 **Add Base**를 클릭하면 클릭 한 번으로 지갑에 Base 네트워크를 추가할 수 있으며 **Import Base NUMN**을 클릭하면 토큰 잔액을 표시할 수 있습니다.
+
+## Base에서 Numen으로 다시 브릿지
+
+<Steps>
+
+1. 상단 내비게이션 바에서 **Bridge**를 클릭한 뒤 **From**과 **To** 사이의 전환 버튼(`⇄`)을 클릭하여 **From**을 **Base**로, **To**를 **Numen**으로 바꿉니다.
+2. **Recipient on Numen**에 수령할 Numen `0x` 주소를 입력합니다(본인의 EVM 주소를 쓰려면 **Self**를 클릭하거나 활성화된 Numen 계정의 `0x` 주소를 붙여넣으세요. `nu…` 형식 문자열이나 거래소 입금 주소는 절대 입력하지 마세요).
+3. **Amount**에 다시 가져올 수량을 입력합니다.
+4. EVM 지갑이 아직 Base 네트워크가 아니라면 하단의 **Use Base**를 클릭하여 네트워크를 전환한 뒤 **Bridge to Numen**을 클릭하고 지갑 팝업 창에서 서명을 승인합니다. Base 트랜잭션이 최종 확정되면 해당 `0x` 주소 아래로 네이티브 NUMN 잠금이 해제됩니다.
+
+</Steps>
+
+![전환 버튼을 클릭해 Base에서 Numen으로 바꾸고 Recipient on Numen과 Amount를 입력한 뒤 네트워크를 전환하여 제출](../../../../assets/screenshots/wallet-bridge-reverse.png)

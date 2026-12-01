@@ -1,0 +1,731 @@
+---
+title: Düğüm çalıştırma
+description: Önceden derlenmiş ikili dosyayla Numen zincirini senkronize edin, eth-rpc ile eşleştirin ve her ikisini arka plan servisi olarak çalıştırın.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Bir Numen düğümü herhangi bir hesap, stake veya kayıt gerektirmeden zinciri senkronize eder, yerel RPC sunar ve blokları eşlere iletir.
+
+## Gereksinimler
+
+| Seviye | CPU | RAM | Disk |
+| --- | --- | --- | --- |
+| Minimum | 1 çekirdek | 1 GB | 5 GB |
+| Önerilen | 4 çekirdek | 4 GB | 20 GB |
+
+Eşlerin size ulaşabilmesi için güvenlik duvarınızda TCP 30333 portunu açın. NTP servisinin sistem saatinizi doğru tutabilmesi için gelen ve giden UDP 123 trafiğine izin verin. Çalışma zamanı, zaman damgası sistem saatinizden 2 saniyeden fazla sapan blokları reddeder ve saati kaymış bir düğüm kendi çatalında yalnız kalır.
+
+## Arşivi indirme
+
+[Sürümler sayfasından](https://github.com/numen-network/numen/releases) Linux `x86_64`, macOS `arm64` veya Windows `x86_64` arşivini indirin ya da diğer platformlarda [kaynaktan derleyin](/tr/node/build-from-source/). Her arşivde düğüm ikili dosyası, `eth-rpc` ve `mainnet-raw.json` yer alır.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Arşivi çıkartın ve Gatekeeper'ın imzasız ikili dosyaları çalıştırmasına izin vermesi için tarayıcı karantina özniteliğini temizleyin.
+
+</TabItem>
+<TabItem label="Windows">
+
+Önce [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) paketini kurun, ardından arşivi çıkartın.
+
+</TabItem>
+</Tabs>
+
+## Çalıştırma
+
+RPC varsayılan olarak `ws://127.0.0.1:9944` adresini dinler. Özel bir veri klasörü seçmek için `--base-path <dizin>` parametresini verin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Varsayılan ayarlarla mainnet senkronizasyonunu başlatın. Zincir verileri `~/.local/share/numen/` dizinine yazılır.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[Blok gezgini](https://github.com/numen-network/explorer) veya geçmişe dönük EVM sorguları için tam durum geçmişini saklamak üzere `--state-pruning archive` ekleyin.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Bunun yerine testnet ağını senkronize etmek için aynı klasöre [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) dosyasını indirin ve `--chain` parametresine verin.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Varsayılan ayarlarla mainnet senkronizasyonunu başlatın. Zincir verileri `~/Library/Application Support/numen/` dizinine yazılır.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[Blok gezgini](https://github.com/numen-network/explorer) veya geçmişe dönük EVM sorguları için tam durum geçmişini saklamak üzere `--state-pruning archive` ekleyin.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Bunun yerine testnet ağını senkronize etmek için aynı klasöre [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) dosyasını indirin ve `--chain` parametresine verin.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Varsayılan ayarlarla mainnet senkronizasyonunu başlatın. Zincir verileri `%LOCALAPPDATA%\numen.exe\data\` dizinine yazılır.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[Blok gezgini](https://github.com/numen-network/explorer) veya geçmişe dönük EVM sorguları için tam durum geçmişini saklamak üzere `--state-pruning archive` ekleyin.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Bunun yerine testnet ağını senkronize etmek için aynı klasöre [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) dosyasını indirin ve `--chain` parametresine verin.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC sunma
+
+`eth_*`, `net_*` ve `web3_*` metotlarını sunmak için düğümü aynı sürüm arşivindeki `eth-rpc` ile eşleştirin. Bir terminalde düğümü `--state-pruning archive` ve `--eth-rpc` ile başlatın, ardından ikinci bir terminal açıp `eth-rpc` aracını düğümün WebSocket portuna yönlendirin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Tam blok geçmişi için Ethereum araçlarını `http://127.0.0.1:9944` adresine, doğrudan `eth-rpc` servisine bağlanmak içinse `http://127.0.0.1:8545` adresine yönlendirin. Düğüm ikili dosyasını ve `eth-rpc` aracını her zaman aynı sürümden birlikte yükseltin.
+
+## Arka plan servisi olarak çalıştırma
+
+Açılışta otomatik başlamaları ve çökme durumunda yeniden başlatılmaları için düğümü ve `eth-rpc` aracını arka plan servisi olarak kaydedin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`, `eth-rpc` ve `mainnet-raw.json` dosyalarını `/numen` dizinine yerleştirin, ardından `/etc/systemd/system/numen.service` dosyasını kaydedin (Ethereum RPC'ye ihtiyacınız yoksa `--state-pruning archive` ve `--eth-rpc` satırlarını çıkarın).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ethereum RPC sunuyorsanız `/etc/systemd/system/numen-eth-rpc.service` dosyasını da kaydedin.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Servisleri etkinleştirin ve günlükleri inceleyin.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`, `eth-rpc` ve `mainnet-raw.json` dosyalarını `/usr/local/numen` dizinine kopyalayın.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` dosyasını kaydedin (Ethereum RPC'ye ihtiyacınız yoksa `--state-pruning`, `archive`, `--eth-rpc` ve `http://127.0.0.1:8545` satırlarını çıkarın).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ethereum RPC sunuyorsanız `/Library/LaunchDaemons/org.numen.eth-rpc.plist` dosyasını da kaydedin.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Plist izinlerini ayarlayın, arka plan servislerini yükleyin ve günlükleri takip edin.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+PowerShell'i Yönetici olarak açın, `numen.exe`, `eth-rpc.exe` ve `mainnet-raw.json` dosyalarını `C:\numen` dizinine kopyalayın ve `winget` ile [NSSM](https://nssm.cc/) aracını kurun.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+`nssm` komutunun `PATH` içinde yer alması için yeni bir Yönetici PowerShell penceresi açın, ardından `numen` servisini kaydedin (Ethereum RPC'ye ihtiyacınız yoksa `--state-pruning archive` ve `--eth-rpc` satırlarını çıkarın).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ethereum RPC sunuyorsanız `numen-eth-rpc` servisini de kaydedin.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Servisleri başlatın ve düğüm günlüğünü izleyin (`eth-rpc` günlüğünü kontrol etmek için bunun yerine `C:\numen\eth-rpc.log` yolunu verin).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Günlük çıktısında şu dört aşamayı doğrulayın.
+
+<Steps>
+
+1. `numen` sürecinin `127.0.0.1:9944` adresinde JSON-RPC sunucusunu açtığını doğrulayın.
+2. Bloklar içe aktarıldıkça `Syncing` satırlarında `best` değerinin `target` değerine doğru ilerlediğini izleyin.
+3. Düğümünüzün tamamen senkronize olduğunu gösteren güncel zincir ucundaki `Idle` satırları görünene kadar bekleyin.
+4. `eth-rpc` çalıştırıyorsanız `127.0.0.1:8545` adresinde JSON-RPC sunucusunu açtığını doğrulayın.
+
+</Steps>
+
+![Düğüm 9944 portunu, Syncing ilerlemesini, senkronize Idle durumunu ve eth-rpc 8545 portunu doğrulayın](../../../../assets/screenshots/node-sync-logs.png)
+
+## İkili dosyaları yükseltme
+
+Servisleri durdurun, yeni sürüm arşivindeki ikili dosyaları yerine koyun ve servisleri yeniden başlatın (mevcut zincir verileri olduğu gibi korunur).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Herkese açık RPC'yi güvenli şekilde açma
+
+Varsayılan localhost RPC portunu asla doğrudan internete açmayın. Kısıtlanmadığı sürece yönetim metotları da bu portu paylaşır. Dış istemcilere hizmet verirken `--rpc-external --rpc-methods safe --rpc-cors all` parametrelerini geçin, `--rpc-rate-limit <dakikadaki-çağrı>` ve `--rpc-max-connections <n>` ekleyin ve önünde Caddy veya Nginx ile TLS (`wss://`) sonlandırması yapın.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## CLI seçenekleri
+
+`numen` üzerindeki her başlatma bayrağı ve alt komut aşağıdaki 11 gruptan birine girer. Birlikte kullanılan veya birbirini dışlayan bayraklar ilgili bölümün başında standart kombinasyonlarıyla gösterilmiştir.
+
+### Zincir spesifikasyonu, rol ve veri yolları
+
+Canlı ağlar için `--chain` parametresine bir JSON dosya yolu (`mainnet-raw.json` veya `testnet-raw.json`) verin. Yerleşik `mainnet` ve `testnet` adları mevcut ikili dosyadan sıfırdan yeni bir genesis oluşturur ve düğümü sıfır eşli boş bir özel zincirde yalnız bırakır.
+
+`--dev` yerel tek düğümlü bir kısayoldur. `--chain dev`, `--alice` (anahtar deposunda Alice'in oturum anahtarlarıyla `--name Alice --validator`), `--rpc-cors all`, `--tmp` (`--base-path` ayarlanmamışsa), `--no-mdns`, `--discover-local` ve `--allow-private-ip` bayraklarını etkinleştirir.
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--chain <SPEC>` | Zorunlu (`--dev` hariç) | Zincir spesifikasyonu JSON yolu veya yerleşik bir geliştirme ön ayarı (`dev`, `local`, `integration`). Canlı ağlar için her zaman `mainnet-raw.json` veya `testnet-raw.json` verin, yerleşik `mainnet` veya `testnet` adlarını asla kullanmayın |
+| `--dev` | Kapalı | Yerel tek düğümlü geliştirme zinciri ön ayarını çalıştırır |
+| `-d, --base-path <PATH>` | İşletim sistemi veri dizini | Zincir veritabanı, ağ anahtarı ve anahtar deposu için özel kök klasör |
+| `--tmp` | Kapalı (`--base-path` olmadan `--dev` ile otomatik açılır) | Rastgele bir geçici klasör kullanır ve çıkışta veritabanını, ağ anahtarını ve anahtar deposunu siler |
+| `--name <NAME>` | Rastgele ad | Eşlere ve telemetriye gösterilen düğüm adı, en fazla 64 karakter |
+| `--validator` | Kapalı | GRANDPA kesinlik oylaması için `AUTHORITY` rolünde başlar, varsayılan P2P dinleyicilerini ham TCP'ye geçirir ve zincir dışı çalışanları etkinleştirir |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Kapalı | Geliştirme doğrulayıcısı kısayolları. İlgili test hesabının oturum anahtarları anahtar deposuna önceden yüklenmiş şekilde `--name <Rol> --validator` ile aynıdır |
+| `-h, --help` | Yok | Kısa yardımı (`-h`) veya tam yardımı (`--help`) yazdırır ve çıkar |
+| `-V, --version` | Yok | İkili dosya sürümünü yazdırır ve çıkar |
+
+### CLI ile cüzdan oluşturma ve anahtar araçları
+
+`numen key` düğümü başlatmadan çevrimdışı hesap oluşturur, adresleri inceler, oturum anahtarlarını bir anahtar deposuna yazar ve P2P ağ kimlik anahtarlarını yönetir. İkili dosya varsayılan olarak `14240` SS58 önekini kullanır, bu sayede `generate` doğrudan kullanıma hazır bir `nu…` adresi yazdırır. Başsız bir sunucuda `--miner` için ödeme adresi oluşturmak üzere bu komutu kullanabilirsiniz. Daha sonra fon göndermek istediğinizde [Hesap oluşturma](/tr/wallet/create-an-account/) adımlarını izleyerek 12 kelimeyi web cüzdanına aktarabilirsiniz.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` ve `key inspect` gizli anahtarları terminalinize yazdırır ve `--keystore-path` verseniz bile diske hiçbir şey yazmaz. Pencereyi kapatmadan önce kurtarma ifadesini çevrimdışı olarak yedekleyin. Her iki komutta da `--password` parametresi türetilen `nu…` adresini değiştiren bir BIP39 türetme parolası (`seed///parola`) ekler. Burada bir parola belirlediyseniz web cüzdanında **From seed** üzerinden içe aktarırken 12 kelimenin hemen sonuna `///parola` ekleyin. Bunu atlamak farklı ve boş bir adrese gitmenize yol açar.</Aside>
+
+| Alt komut | Amaç |
+| --- | --- |
+| `key generate` | Çevrimdışı rastgele bir cüzdan hesabı oluşturur ve anımsatıcı ifadeyi, onaltılık tohumu, açık anahtarı ve `nu…` adresini yazdırır |
+| `key inspect [URI]` | Bir anımsatıcı ifadeden (isteğe bağlı `//hard`, `/soft` veya `///password` ile), onaltılık tohumdan, `nu…` adresinden, açık anahtardan veya dosya yolundan açık anahtarı ve `nu…` adresini türetir. `[URI]` verilmezse giriş ister |
+| `key insert` | Bir gizli anahtarı oturum anahtarı türü altında düğümün diskteki anahtar deposuna kaydeder (anahtar deposuna yazan tek `key` alt komutudur) |
+| `key generate-node-key` | Düğümün `PeerId` değerini belirleyen bir `ed25519` P2P ağ anahtarı üretir. Fon tutmaz ve bir cüzdan hesabı değildir |
+| `key inspect-node-key` | Bir P2P ağ anahtarını okur ve `PeerId` değerini yazdırır |
+
+`numen key` alt komutlarının bayrakları aşağıda listelenmiştir. `key insert` ayrıca zincir klasörünü bulmak için `--chain`, `--dev`, `--base-path` ve günlükleme bayraklarını kabul eder.
+
+| Bayrak | Alt komutlar | Varsayılan | Amaç |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Anımsatıcı ifade kelime sayısı (12, 15, 18, 21 veya 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | İmza eğrisi (`insert` üzerinde zorunlu), `sr25519`, `ed25519` veya `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Çıktı biçimi (`text` veya `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | SS58 adres önekini geçersiz kılar (`inspect-node-key` üzerinde kullanımdan kaldırılmıştır ve etkisizdir) |
+| `--public` | `inspect` | Kapalı | `[URI]` değerini gizli ifade veya tohum yerine `0x…` onaltılık açık anahtar olarak ele alır |
+| `--expect-public <KEY>` | `inspect` | Kapalı | Türetme yolu olmayan yalın anımsatıcı ifadenin bu açık anahtar veya adresle eşleştiğini doğrular. `--public` ile çakışır |
+| `--key-type <TYPE>` | `insert` | Zorunlu | GRANDPA için `gran` veya canlılık sinyalleri için `imon` gibi dört karakterli anahtar deposu etiketi |
+| `--suri <SURI>` | `insert` | İsteme | Eklenecek gizli ifade, onaltılık tohum veya dosya yolu |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Yok | CLI argümanından, dosyadan veya istemden alınan ve anahtar türetimine katılan parola (ortaya çıkan anahtarı ve adresi değiştirir) |
+| `--keystore-path <PATH>` | `insert` | Zincir anahtar deposu | `insert` için özel anahtar deposu klasörü (varsayılan `<zincir-dizini>/keystore`, `generate` ve `inspect` tarafından yoksayılır) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Standart G/Ç | P2P düğüm anahtarı için dosya yolu. Dosya veya temel yol bayrağı verilmezse üretim gizli anahtarı stdout akışına ve `PeerId` değerini stderr akışına yazar, inceleme ise stdin akışından okur |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Kapalı | P2P düğüm anahtarını ham 32 bayt olarak okur veya yazar (varsayılan onaltılık metindir) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Kapalı | Düğüm anahtarını ilgili veri klasörünün `network` alt dizinine yazmak için `--chain <SPEC>` ile eşleştirilir. Mevcut bir anahtarın üzerine yazmayı reddeder |
+
+### Madencilik bayrağı kombinasyonları
+
+`--miner` ve `--node-miner` blok şablonu oluşturmayı, harici madencilik RPC'sini ve süreç içi CPU tarama iş parçacıklarını kontrol eder. `--miner` olmadan `--node-miner` vermek başlatmayı hatayla sonlandırır.
+
+| Mod | Kombinasyon | Düğüm davranışı |
+| --- | --- | --- |
+| Normal senkronizasyon düğümü | İki bayrak da yok | Yalnızca blokları senkronize eder ve iletir. Blok şablonu oluşturulmaz, `mining_*` RPC açılmaz |
+| Harici madenci veya havuz | `--miner <SS58>` | Blok ödüllerini ilgili `nu…` adresine öder ve `numen-miner` için `0` yerel tarama iş parçacığıyla `mining_getTask`, `mining_subscribeTask` ve `mining_submitSeal` metotlarını açar |
+| Yerleşik tam CPU madenciliği | `--miner <SS58> --node-miner` | `mining_*` açık kalırken tüm mantıksal CPU çekirdeklerinde yerel tarama iş parçacıkları çalıştırır (`--node-miner 0` ile aynıdır) |
+| Yerleşik sınırlı CPU madenciliği | `--miner <SS58> --node-miner <N>` | `mining_*` açık kalırken `<N>` yerel tarama iş parçacığı çalıştırır |
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--miner <SS58>` | Kapalı | `nu…` SS58 blok ödülü adresini ayarlar ve harici madencilik JSON-RPC arayüzünü açar |
+| `--node-miner [<THREADS>]` | Kapalı | `--miner` gerektirir. Süreç içi PoScan döngüsünü tüm çekirdeklerde (yalın bayrak veya `0`) ya da `<THREADS>` çekirdekte başlatır |
+
+### Ethereum RPC yönlendirme kombinasyonları
+
+`--eth-rpc` doğrudan düğümün JSON-RPC portuna (varsayılan `9944`) `eth_*`, `net_*`, `web3_*` ve `eth_subscribe` metotlarını bağlar. Arşiv budama moduyla eşleştirildiğinde aynı port üzerinde erken dönem blok geçmişinin kilidini açar.
+
+| Mod | Kombinasyon | Sorgu kapsamı |
+| --- | --- | --- |
+| Güncel ve yeni çalışma zamanı blokları | `--eth-rpc http://127.0.0.1:8545` | Her Ethereum çağrısını `eth-rpc` servisine iletir. `pallet-revive` geçişinden önceki bloklar sorgulanamaz |
+| Genesis'ten uca tam geçmiş | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Geçiş öncesi Frontier bloklarını düğüm içinde indeksler ve yanıtlar, geçiş sonrası blokları ve abonelikleri ise `eth-rpc` servisine devreder. `--runtime-cache-size` değerini artırmak geçmiş dönemler arasında çalışma zamanı önbellek tahliyesini önler |
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Kapalı | Üst akış `eth-rpc` sunucu URL'si (`http://`, `https://`, `ws://` veya `wss://`) |
+
+### Budama, veritabanı ve senkronizasyon kombinasyonları
+
+Durum budama modu ilk çalıştırmada veritabanına kilitlenir. Mevcut bir veritabanını yeniden başlatmada budanmış mod ile arşiv modu arasında değiştiremezsiniz (yalnızca sayısal saklama penceresi değişebilir ve bu değeri yükseltmek budanmış blokları geri getirmez). Mod değiştirmeden önce `purge-chain` çalıştırın.
+
+| Profil | Kombinasyon | Senkronizasyon ve disk davranışı |
+| --- | --- | --- |
+| Varsayılan budanmış tam düğüm | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Her bloğu yeniden yürütür ve son 256 kesinleşmiş bloğun durumunu ve kanonik blok gövdelerini saklar. En küçük disk alanı kullanımı |
+| Hızlı senkronize tam düğüm | `--state-pruning 256`<br />`--sync fast` | Hızlı yakalama için geçmiş yürütmeyi atlar ve güncel durumu Merkle kanıtlarıyla indirir |
+| Tam arşiv düğümü | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Gezginler, geçmişe dönük EVM çağrıları ve 3B ağ dışa aktarımı için genesis'ten itibaren tüm durumu ve blok gövdelerini saklar. `fast` ve `fast-unsafe` senkronizasyonuna izin vermez |
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Durum saklama modu (tüm bloklar için `archive`, kesinleşmiş kanonik bloklar için `archive-canonical` veya `<N>` kesinleşmiş blok) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Blok gövdesi ve kesinlik kanıtı saklama modu (`archive`, `archive-canonical` veya `<N>`) |
+| `--sync <MODE>` | `full` | Senkronizasyon modu (`full` blok yürütme, budanmış düğümlerde kanıtlı durum indirme için `fast` veya kanıtsız `fast-unsafe`). Numen bir warp sağlayıcısı yapılandırmaz, bu yüzden `warp` başlatmada hata verir |
+| `--database <DB>` | `rocksdb` | Depolama motoru (`rocksdb`, `paritydb` veya mevcut veritabanını koruyup yenilerini ParityDb yapan `auto`. `paritydb-experimental` ise `paritydb` için kullanımdan kaldırılmış bir takma addır) |
+| `--db-cache <MiB>` | `1024` | MiB cinsinden veritabanı bellek önbelleği üst sınırı (RocksDB için geçerlidir) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Bayt cinsinden durum ağacı önbellek boyutu. Devre dışı bırakmak için `0` verin |
+| `--warm-up-trie-cache [<MODE>]` | Kapalı | Başlatma sonrasında durum ağacı önbelleğini ısıtır. Yalın bayrak `non-blocking` seçer veya `non-blocking` ya da `blocking` verilebilir (üretim ortamında `blocking` kullanmaktan kaçının) |
+
+### JSON-RPC, genel erişim ve hız sınırlama
+
+Düğüm varsayılan olarak yalnızca localhost `9944` portunu yönetim çağrıları açık şekilde dinler. Herkese açık uç noktalar, ters vekil sunucular veya ayrılmış yönetim ve genel portlar için aşağıdaki kombinasyonları kullanın.
+
+| Kurulum | Kombinasyon | Etki |
+| --- | --- | --- |
+| Güvenli genel RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Tüm ağ arayüzlerini dinler, güvensiz anahtar ve yönetim metotlarını engeller ve her kaynaktan gelen tarayıcı isteklerini kabul eder |
+| Vekil IP hız sınırı | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | İç indeksleyici alt ağlarını muaf tutarken vekil IP başlıklarını kullanarak Caddy veya Nginx arkasında dakikadaki çağrı sınırlarını uygular |
+| Ayrılmış portlar | `--experimental-rpc-endpoint <KV>` parametresini tekrarlayın | Tek süreç içinde bir portta kısıtlamasız localhost RPC'yi korurken diğer portta hız sınırlı güvenli bir uç nokta sunar |
+
+Aşağıdaki örnek tek süreç içinde hız sınırlı bir genel portun yanında yerel bir yönetim portu açar. Virgülle ayrılmış her dizge `listen-addr=<ip:port>` gerektirir ve isteğe bağlı `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional` ve `retry-random-port` anahtarlarını kabul eder.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` seçeneğini açmadan önce düğümün RPC portunu güvenlik duvarıyla kapatarak yalnızca yerel ters vekil sunucunuzun erişebilmesini sağlayın. Aksi takdirde doğrudan bağlanan istemciler `X-Forwarded-For` veya `X-Real-IP` başlıklarını taklit ederek hız sınırlarını ve IP beyaz listelerini aşabilir.</Aside>
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP ve WebSocket JSON-RPC için TCP portu |
+| `--rpc-external` | Kapalı | Tüm ağ arayüzlerini dinler ve bir güvenlik uyarısı günlüğe yazar |
+| `--unsafe-rpc-external` | Kapalı | Uyarı yazdırmadan `--rpc-external` ile aynı işi yapar |
+| `--rpc-methods <SET>` | `auto` | Metot kümesi (`auto` localhost üzerinde tümünü ve dışarıya `safe` kümesini sunar ya da `safe` veya `unsafe` seçilebilir) |
+| `--rpc-cors <ORIGINS>` | Localhost | İzin verilen `Origin` listesi (varsayılan olarak localhost ve `https://polkadot.js.org` ya da `--dev` altında `all`). Kontrolleri atlamak için `all` verin |
+| `--rpc-max-connections <N>` | `100` | Eşzamanlı RPC bağlantı sınırı |
+| `--rpc-max-request-size <MB>` | `15` | MB cinsinden maksimum HTTP ve WS istek yükü |
+| `--rpc-max-response-size <MB>` | `15` | MB cinsinden maksimum HTTP ve WS yanıt yükü (`--eth-rpc` ile paylaşılır) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Bağlantı başına maksimum aktif abonelik sayısı |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Okumalar duraklatılmadan önce bağlantı başına kuyruğa alınabilecek maksimum mesaj sayısı |
+| `--rpc-disable-batch-requests` | Kapalı | JSON-RPC toplu istek dizilerini reddeder |
+| `--rpc-max-batch-request-len <N>` | Sınırsız | Tek bir JSON-RPC toplu isteği içindeki maksimum çağrı sayısı |
+| `--rpc-rate-limit <N>` | Kapalı | Bağlantı başına dakikadaki maksimum çağrı sayısı |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Boş | Hız sınırlarından muaf CIDR aralıkları |
+| `--rpc-rate-limit-trust-proxy-headers` | Kapalı | İstemci IP'si ve beyaz liste kontrolleri için vekil yönlendirme başlıklarına güvenir |
+| `--experimental-rpc-endpoint <KV>...` | Kapalı | Tek portlu bayrakların yerini alan tekrarlanabilir çoklu uç nokta kurulumu, yukarıdaki anahtarlara bakın |
+
+### P2P ağı ve eş bağlantıları
+
+P2P ağı varsayılan olarak `30333` portu üzerinden `litep2p` üzerinde çalışır. Gözcü eşleme, NAT geçişi veya Bitswap sunumu için aşağıdaki bayrakları eşleştirin.
+
+| Kurulum | Kombinasyon | Etki |
+| --- | --- | --- |
+| Gözcü veya özel eşleme | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT eş keşfini kapatır ve blokları yalnızca ayrılmış eşlerle senkronize eder (doğrulayıcılar yine de diğer doğrulayıcılara bağlanabilir) |
+| NAT arkasında genel adresi duyurma | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Eşlerin çevirmesi gereken harici Multiaddr adresini duyururken yerel soket adresini bağlar |
+| IPFS Bitswap işlem sunumu | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | İndekslenmiş işlemleri Bitswap üzerinden sunar. Varsayılan `--network-backend litep2p` gerektirir (`libp2p` ile başlatmada başarısız olur) |
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P TCP dinleme portu |
+| `--listen-addr <ADDR>...` | Doğrulayıcılar için ham TCP, diğerleri için WS ve WebRTC | Özel dinleme Multiaddr adresleri (tekrarlanabilir). Herhangi bir `/p2p/<PeerId>` veya `/certhash/<Hash>` soneki yerel düğüm anahtarına karşı doğrulanır |
+| `--public-addr <ADDR>...` | Boş | Eşlere duyurulan harici Multiaddr adresleri (tekrarlanabilir) |
+| `--bootnodes <ADDR>...` | Zincir spesifikasyonu listesi | Ek önyükleme eşi Multiaddr adresleri |
+| `--reserved-nodes <ADDR>...` | Boş | Kalıcı bağlantıların korunacağı öncelikli eşler |
+| `--reserved-only` | Kapalı | Yalnızca `--reserved-nodes` ile senkronize olur ve otomatik eş keşfini devre dışı bırakır |
+| `--out-peers <N>` | `8` | Korunacak giden eş bağlantısı sayısı |
+| `--in-peers <N>` | `32` | Maksimum gelen tam düğüm eşi sayısı |
+| `--in-peers-light <N>` | `500` | Maksimum gelen hafif istemci eşi sayısı |
+| `--no-private-ip` | Mainnet ve testnet için açık | RFC1918 özel IP adreslerine bağlantıları engeller (`--bootnodes` veya `--reserved-nodes` değerlerini etkilemez) |
+| `--allow-private-ip` | `local` zincirler ve `--dev` için açık | Özel IPv4 ve IPv6 adreslerine bağlantılara izin verir |
+| `--no-mdns` | Kapalı (`--dev` ile otomatik açılır) | Yerel ağ mDNS eş keşfini devre dışı bırakır |
+| `--discover-local` | Canlı ağlarda kapalı (`local` ve `--dev` için açık) | DHT üzerinden özel yerel ağ eşlerini keşfeder |
+| `--force-enable-webrtc` | Kapalı | `--validator` ile bile UDP WebRTC dinleyicilerini açık tutar (`litep2p` gerektirir ve özel `--listen-addr` olmamalıdır) |
+| `--network-backend <BACKEND>` | `litep2p` | P2P yığını (daha düşük CPU kullanımı ile WebRTC ve IPFS desteği için `litep2p` ya da eski `libp2p`) |
+| `--max-parallel-downloads <N>` | `5` | Duyurulan aynı bloklar için paralel sorgulanan maksimum eş sayısı |
+| `--max-blocks-per-request <N>` | `64` | Senkronizasyon isteği başına çekilen maksimum blok sayısı. Yavaş bağlantılar zaman aşımına uğruyorsa bu değeri düşürün |
+| `--kademlia-disjoint-query-paths` | Kapalı | Kötü niyetli yönlendirmeye karşı daha güçlü direnç için ayrık S/Kademlia arama yolları kullanır |
+| `--kademlia-replication-factor <N>` | `20` | Bir DHT kaydının kopyalanması gereken en yakın eş sayısı |
+| `--ipfs-server` | Kapalı | IPFS ağına katılır ve indekslenmiş işlemleri Bitswap üzerinden sunar (yalnızca `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Boş | IPFS için önyükleme Multiaddr adresleri |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Hafif istemci çalışma zamanı çağrısı başına ms cinsinden gerçek süre üst sınırı (`0` devre dışı bırakır, zaman aşımları boş kanıt döndürür) |
+| `--light-request-call-workers <N>` | CPU çekirdeklerinin yarısı (en fazla `4`) | Hafif istemci çağrıları için paralel çalışan sayısı (çalışan başına yaklaşık 128 MiB RAM) |
+
+### Düğüm ağ anahtarı ve anahtar deposu kombinasyonları
+
+Başlatma iki ayrı yerel anahtar kümesi kullanır. `--node-key*` P2P `PeerId` değerini ayarlar (`--node-key`, `--node-key-file` değerini geçersiz kılar; o da `<zincir-dizini>/network/secret_ed25519` dosyasını geçersiz kılar). `--keystore-path` ve üç parola bayrağı ise bir doğrulayıcının diskteki `grandpa` ve `im_online` oturum anahtarlarının kilidini açar. Bir üretim doğrulayıcısında `--unsafe-force-node-key-generation` bayrağını bırakmayın; aksi halde eksik bir bağlama noktası `PeerId` değerini sessizce değiştirebilir.
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P kimlik anahtarı şifreleme türü (`ed25519`) |
+| `--node-key <HEX>` | Kapalı | Komut satırından doğrudan 64 karakterli onaltılık Ed25519 düğüm gizli anahtarı verir (süreç listelerinde görünür, yalnızca geliştirme ve test içindir, `--node-key-file` değerini geçersiz kılar) |
+| `--node-key-file <FILE>` | Zincir ağ dizini | P2P düğüm gizli anahtarını ham 32 bayt veya onaltılık bir dosyadan okur (varsayılan `<zincir-dizini>/network/secret_ed25519`, doğrulayıcı olmayan düğümlerde eksikse otomatik üretilir) |
+| `--unsafe-force-node-key-generation` | Kapalı | Bir doğrulayıcıda `--node-key-file` eksikse hata vermek yerine yeni bir düğüm anahtarı üretir. Sonraki yeniden başlatmalardan önce kaldırın |
+| `--keystore-path <PATH>` | Zincir anahtar deposu | Doğrulayıcı oturum anahtarları için özel klasör (varsayılan `<zincir-dizini>/keystore`) |
+| `--password <PWD>` | Yok | CLI üzerinden doğrudan verilen anahtar deposu türetme parolası |
+| `--password-filename <PATH>` | Yok | Anahtar deposu türetme parolasını bir dosyadan okur |
+| `--password-interactive` | Kapalı | Başlangıçta anahtar deposu parolasını etkileşimli olarak sorar |
+
+### İşlem havuzu, WASM yürütücüsü ve zincir dışı çalışanlar
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Havuzda tutulan maksimum işlem sayısı |
+| `--pool-kbytes <KB>` | `20480` | KB cinsinden havuzdaki işlemler için toplam bellek üst sınırı |
+| `--tx-ban-seconds <SEC>` | `1800` | Geçersiz işlemler için saniye cinsinden yasaklama süresi |
+| `--pool-type <TYPE>` | `fork-aware` | Havuz uygulaması (`fork-aware` veya eski `single-state`) |
+| `--pool-best-blocks-only` | Kapalı | `fork-aware` havuzunu yalnızca en iyi bloklar üzerinde tutar ve yan çatalları yoksayar (yedek kaçış seçeneği, çatallar altında daha yavaştır, `single-state` üzerinde yoksayılır) |
+| `--wasm-execution <METHOD>` | `compiled` | WASM motoru (Wasmtime üzerinden `compiled` veya kullanımdan kaldırılmış yavaş `interpreted-i-know-what-i-do`) |
+| `--wasmtime-instantiation-strategy <STRAT>` | Havuzlanmış CoW | Varsayılan olarak `pooling-copy-on-write` (en hızlı, Linux üzerinde CoW) olan Wasmtime stratejisi ya da `recreate-instance-copy-on-write`, `pooling` veya `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Önbelleğe alınmış çalışma zamanı başına havuzlanmış WASM örneği sayısı, en fazla `32` |
+| `--runtime-cache-size <N>` | `2` | Bellekte tutulan farklı çalışma zamanı sürümü sayısı (yükseltmeleri kapsayan arşiv RPC düğümlerinde `4` yapın) |
+| `--wasm-runtime-overrides <PATH>` | Kapalı | Eşleşen zincir üstü `spec_version` çalışma zamanlarını geçersiz kılan yerel WASM ikili dosyalarının klasörü (yalnızca yerel hata ayıklama içindir, canlı konsensüs düğümlerinde asla kullanmayın) |
+| `--offchain-worker <MODE>` | `when-authority` | Zincir dışı çalışan politikası (`--validator` altında `when-authority`, `always` veya `never`) |
+| `--enable-offchain-indexing <BOOL>` | `false` | Blok içe aktarma sırasında çalışma zamanının yerel zincir dışı depolamaya yazmasına izin verir (`true` veya `false`) |
+
+### Günlükleme, izleme, Prometheus ve telemetri
+
+| Bayrak | Varsayılan | Amaç |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | `error`, `warn`, `info`, `debug` ve `trace` seviyeleri genelinde genel veya hedef bazlı günlük filtresi (`-l error,pow=debug` gibi) |
+| `--detailed-log-output` | Kapalı | Her satıra günlük hedefini, seviyesini ve iş parçacığı adını ekler (`info` üstünde otomatik açılır) |
+| `--disable-log-color` | Kapalı | Günlük çıktısından ANSI renk kodlarını temizler |
+| `--enable-log-reloading` | Kapalı | `system_addLogFilter` ve `system_resetLogFilter` RPC çağrıları üzerinden canlı filtre güncellemelerini etkinleştirir (ciddi bir performans maliyeti taşır) |
+| `--tracing-targets <TARGETS>` | Kapalı | `<target>=<level>` sözdizimini kullanan profilleme filtresi |
+| `--tracing-receiver <RECEIVER>` | `log` | Profilleme çıktısı alıcısı (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus metrik dışa aktarıcısı için TCP portu |
+| `--prometheus-external` | Kapalı | Prometheus dışa aktarıcısını tüm ağ arayüzlerine bağlar (varsayılan localhost) |
+| `--no-prometheus` | Kapalı | Varsayılan Prometheus metrik uç noktasını kapatır |
+| `--no-telemetry` | Kapalı | Zincir spesifikasyonunda listelenen telemetri uç noktalarına raporlamayı devre dışı bırakır |
+| `--telemetry-url <SPEC>` | Zincir spesifikasyonu listesi | Özel telemetri uç noktası ve `0` ile `9` arası ayrıntı düzeyi (`'wss://example.com/submit 0'` gibi, tekrarlanabilir) |
+
+### Devralınan etkisiz bayraklar ve bakım alt komutları
+
+Aşağıdaki 8 bayrak paylaşılan Polkadot SDK CLI yapısından gelir ve Numen üzerinde hiçbir etkisi yoktur.
+
+| Bayrak | Numen üzerindeki davranışı |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | Yerel çalışma zamanı yürütmesi üst akışta kaldırıldı ve her blok WASM içinde çalışır. Bu 6 bayrağın tümü yalnızca kullanımdan kaldırılma uyarısı yazdırır |
+| `--no-grandpa` | Numen içinde bağlı değildir. Düğüm her zaman GRANDPA oylayıcı veya gözlemci görevini başlatır |
+| `--force-authoring` | Dilim tabanlı konsensüs için tasarlanmıştır. Numen üzerindeki PoW madenciliği yalnızca ana senkronizasyon sırasında duraklar ve bu bayrak olmadan da çevrimdışı blok üretir |
+
+`key` alt komutunun yanı sıra `numen`, veritabanı bakımı, blok içe/dışa aktarımı ve donanım kontrolleri için 9 alt komut içerir. `export-chain-spec` dışındaki tümü hedef veritabanını seçmek için `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache` ve günlükleme bayraklarını paylaşır. Kendilerine özgü bayraklar ve konumsal argümanlar aşağıda listelenmiştir.
+
+| Alt komut | Özgün argümanlar ve bayraklar | Amaç |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Zincirin blok veritabanını siler (anahtar deposuna ve ağ anahtarına dokunmaz). Onayı atlamak için `-y` ekleyin; `--state-pruning` modunu değiştirmeden önce kullanışlıdır |
+| `revert [NUM]` | `[NUM]` (varsayılan `256`) | Veritabanı ucundan kesinleşmemiş blokları geri alır |
+| `chain-info` | Ek bayrak yok | Zincir veritabanı için sütun üst veri istatistiklerini yazdırır |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Yerel veritabanındaki bir bloğu karmasına veya yüksekliğine göre yeniden yürütür ve doğrular |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (varsayılan stdout)<br />`--from <BLOCK>` (varsayılan `1`)<br />`--to <BLOCK>` (varsayılan en iyi blok)<br />`--binary` | Bir blok aralığını JSON veya ikili biçimde (`--binary`) dışa aktarır |
+| `import-blocks [INPUT]` | `[INPUT]` (varsayılan stdin)<br />`--binary`<br />`--default-heap-pages <N>` | JSON veya ikili biçimdeki (`--binary`) blokları içe aktarır ve doğrular |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (varsayılan en iyi blok) | Belirli bir bloktaki durumu zincir spesifikasyonu JSON dosyasına döker |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Bir zincir spesifikasyonu JSON dosyası dışa aktarır (`--raw` ham genesis depolama anahtarlarını üretir, `--output` verilmezse stdout akışına yazdırır) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Kıyaslama paketi. Sürüm ikili dosyaları CPU, RAM ve diski referans donanıma karşı kontrol etmek için doğrudan `numen benchmark machine --chain mainnet-raw.json` çalıştırabilir (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). `pallet` ve `storage` ise `--features runtime-benchmarks` ile kaynaktan derleme gerektirir |

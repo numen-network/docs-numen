@@ -1,0 +1,253 @@
+---
+title: 從原始碼建置
+description: 在 Linux、macOS 或 Windows 上用 Rust 編譯 numen 二進位檔。
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+建置耗時 20 到 60 分鐘，需要 6 GB 記憶體和 12 GB 磁碟。
+
+## 安裝建置相依套件
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple 晶片需要 Rosetta 2 來跑 `protoc`，用 `softwareupdate --install-rosetta` 安裝。編譯出的節點程式本身仍是原生架構。
+
+</TabItem>
+<TabItem label="Windows">
+
+安裝 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)，安裝時勾選「使用 C++ 的桌面開發」工作負載。再打開 PowerShell 用 `winget` 安裝 Git、LLVM、`protoc` 與 Strawberry Perl。
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+安裝後新開一個 PowerShell 視窗以載入 `PATH`，複製儲存庫前關閉 CRLF 行尾轉換與 NTFS 路徑攔截。
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+也可以啟用 WSL2，按 Ubuntu / Debian 的步驟建置。
+
+</TabItem>
+</Tabs>
+
+## 安裝 Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+安裝後新開一個 PowerShell 視窗以載入 `PATH`，再安裝工具鏈與 `wasm32v1-none` 目標。
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` 列出的已安裝目標裡應該有 `wasm32v1-none`。不需要 nightly 工具鏈。
+
+## 建置
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+編譯產物位於 `target/release/numen`，執行方式和[下載的二進位檔](/zh-tw/node/run-a-node/#執行)一樣。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+編譯產物位於 `target/release/numen`，執行方式和[下載的二進位檔](/zh-tw/node/run-a-node/#執行)一樣。
+
+</TabItem>
+<TabItem label="Windows">
+
+設定建置所需的環境變數並複製儲存庫。`polkadot-sdk` 含有 Windows 保留目錄名 `aux`，首次拉取相依套件時排除該測試目錄後再編譯。
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+編譯產物位於 `target\release\numen.exe`，執行方式和[下載的二進位檔](/zh-tw/node/run-a-node/#執行)一樣。
+
+</TabItem>
+</Tabs>
+
+## 重現發佈版二進位檔
+
+發佈版二進位檔採用 `production` profile（開啟 fat LTO 與單 codegen unit）並啟用 `metadata-hash` 特性，將執行環境中繼資料雜湊寫入 WASM 供硬體錢包簽名校驗。冷快取下編譯需一小時以上。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+編譯產物位於 `target/production/numen`。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+編譯產物位於 `target/production/numen`。
+
+</TabItem>
+<TabItem label="Windows">
+
+在已設定上述環境變數並完成拉取相依套件的同一 PowerShell 視窗中執行。
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+編譯產物位於 `target\production\numen.exe`。
+
+</TabItem>
+</Tabs>
+
+## 建置 eth-rpc
+
+如果節點還要提供 Ethereum JSON-RPC，用儲存庫內建腳本從 `Cargo.lock` 鎖定的同一個 Polkadot SDK 提交編譯 `eth-rpc`。
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+編譯產物位於 `target/eth-rpc/bin/eth-rpc`，配對啟動方式見[執行節點](/zh-tw/node/run-a-node/#提供-ethereum-json-rpc)。
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+編譯產物位於 `target/eth-rpc/bin/eth-rpc`，配對啟動方式見[執行節點](/zh-tw/node/run-a-node/#提供-ethereum-json-rpc)。
+
+</TabItem>
+<TabItem label="Windows">
+
+在同一 PowerShell 視窗中用 Git 內建的 `bash` 執行建置腳本。
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+編譯產物位於 `target\eth-rpc\bin\eth-rpc.exe`，配對啟動方式見[執行節點](/zh-tw/node/run-a-node/#提供-ethereum-json-rpc)。
+
+</TabItem>
+</Tabs>

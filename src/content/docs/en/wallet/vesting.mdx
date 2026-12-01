@@ -1,0 +1,71 @@
+---
+title: Linear vesting
+description: Grant linear vesting schedules, unlock matured shares for yourself, or unlock on behalf of an unfunded vested account in the web wallet.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Linear vesting locks NUMN on a linear block-by-block release curve so locked coins can't be spent early. Matured shares stay marked as locked on chain and don't release on their own until someone submits an unlock transaction.
+
+## Grant a linear vesting schedule
+
+Grant a linear vesting schedule to send coins to someone else so they unlock gradually over time, or grant one to your own address to time-lock your own balance.
+
+<Aside type="caution">Once on chain, a vesting grant can't be cancelled or clawed back. Double-check every field before submitting.</Aside>
+
+First, open **Vesting** on the sending account card.
+
+<Steps>
+
+1. On **Accounts**, find the card sending the funds and click its `⋮` menu button in the top right.
+2. Click **Vesting** in the menu.
+
+</Steps>
+
+![Open the sending account card menu and select Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Second, switch to **Grant** and fill in the recipient and release days.
+
+<Steps>
+
+1. Click the **Grant** tab in the top right of the dialog.
+2. Select or paste the recipient's Numen `nu…` address or EVM `0x` address in **To** (picking your own address locks your own balance).
+3. Enter the grant total in **Amount** (minimum 1 NUMN, up to 28 active schedules per recipient).
+4. Enter how many days the grant releases over in **Unlocks over**.
+5. Enter a starting block number in **Starts at block** (past or future), or leave it blank to start right when the transaction lands on chain.
+6. Check the daily release rate and ending block in the summary card.
+7. Enter your password in **Account password** and click **Sign and send**.
+
+</Steps>
+
+![Switch to Grant, fill recipient, amount and release days, and submit](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Unlock matured shares
+
+You can unlock matured shares for yourself or on behalf of someone else. Unlocking sends an on-chain tx and costs a fee. If a vested account has zero transferable NUMN, either send it a tiny amount of NUMN for gas or unlock on its behalf from a funded card.
+
+First, open **Vesting** on the fee-paying account card (your own card when unlocking for yourself).
+
+<Steps>
+
+1. Open the wallet on **Accounts** and click the `⋮` menu button in the top right of the card paying the fee (your own card when unlocking for yourself).
+2. Click **Vesting** in the menu.
+
+</Steps>
+
+![Open the fee-paying or vested card menu and select Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Second, check the unlockable amount and submit.
+
+<Steps>
+
+1. Keep the top-right switch on **Unlock**, click **For**, and select or paste the `nu…` address of the vested account to unlock (defaults to the current card's account).
+2. Check **Unlockable** to confirm the matured amount is greater than zero.
+3. Enter your password in **Account password** on local browser accounts (extension accounts omit this box).
+4. Click **Sign and send**. Once mined, the **Unlockable** amount moves straight into that vested account's transferable balance.
+
+</Steps>
+
+![Pick the vested account in For, check Unlockable and sign](../../../../assets/screenshots/wallet-vesting-other.png)

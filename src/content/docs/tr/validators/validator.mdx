@@ -1,0 +1,533 @@
+---
+title: Doğrulayıcı yönetimi
+description: Doğrulayıcı düğümü kurun, oturum anahtarlarını kaydedin, stake kilitleyin ve Numen için GRANDPA kesinlik oylarını çalıştırın.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Başlamadan önce
+
+| Öğe | Gereksinim |
+| --- | --- |
+| Sunucu | 2 CPU çekirdeği, 4 GB RAM, 10 GB SSD, kararlı genel internet bağlantısı, açık TCP 30333 ve NTP için gelen ve giden yönde açık UDP 123 |
+| Konum | Bir veri merkezi olmalı, ev genişbant bağlantısı veya küçük uç noktalar asla kullanılmamalıdır. Büyük bir omurga merkezi (Frankfurt, Amsterdam, Londra, Ashburn, New York, Los Angeles, Tokyo, Singapur, Hong Kong) seçin. Aktif doğrulayıcı sayısı daha az olan bir bulut sağlayıcısı ve kıta tercih edin |
+| Hesap | `Reasonable` veya `KnownGood` değerlendirmesi almış [doğrulanmış zincir üstü kimliğe](/tr/wallet/on-chain-identity/) sahip bir Numen hesabı |
+| Davet | Doğrulayıcı koltukları davetiyeyle verilir. Başlamadan önce planladığınız sunucu konumunu ve doğrulayıcı hesap adresinizi belirterek [Telegram](https://t.me/numen_motoz) veya [Discord](https://discord.gg/ajPKdvrvJK) üzerinden `@numen_motoz` hesabına mesaj gönderin |
+
+## İki anahtar türünü birbirinden ayrı tutma
+
+- **Hesap anahtarı (çevrimdışı).** Fonları tutar, stake kilitler ve seyrek yapılan yönetim çağrılarını (kimlik, oturum anahtarları, katılma, ayrılma) imzalar. Kendi bilgisayarınızda veya cüzdanınızda saklayın, doğrulayıcı sunucusuna **asla** koymayın.
+- **Oturum anahtarları (sunucuda).** Kesintisiz kesinlik oyları ve kalp atışı sinyalleri için sunucuda yerel olarak üretilen `grandpa` ve `im_online` çalışma anahtarlarıdır. Bu anahtarlara hiç coin göndermeyin. Yedeklenmesi gerekmeyen kullan-at anahtarlar olarak görün. Her makinede tek bir anahtar çifti kullanın ve çift imza riskine girmemek için anahtarları sunucular arasında asla yeniden kullanmayın.
+
+## Doğrulayıcı düğümünü kurma ve senkronize etme
+
+[Düğüm çalıştırma](/tr/node/run-a-node/) sayfasından platformunuza uygun yayın arşivini indirin. Güvenlik duvarınızda TCP 30333 portunu genel internete açın ve dışarıdan kimsenin anahtar üretme yöntemlerini çağıramaması için JSON-RPC arayüzünü `127.0.0.1` adresine bağlı tutun.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Sunucunuzda `numen` ve `mainnet-raw.json` dosyalarını `/numen` dizinine yerleştirin, ardından aşağıdaki `systemd` servisini kurup başlatın. `<path>` kısmını `/numen/data` gibi mutlak bir veri klasörü yoluyla değiştirin.
+
+<Steps>
+
+1. **İlk kurulumda kalıcı bir düğüm ağ anahtarı üretin.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **`--validator` etkin olacak şekilde `/etc/systemd/system/numen.service` dosyasını oluşturun.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Servisi başlatın ve günlüğünü takip edin.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Arşivden çıkarılmış ve karantina bayrağı kaldırılmış `numen` ikili dosyası ile `mainnet-raw.json` dosyasını `/usr/local/numen` içine koyun, ardından aşağıdaki `launchd` arka plan servisini kurup yükleyin. `<path>` kısmını `/usr/local/numen/data` gibi mutlak bir veri klasörü yoluyla değiştirin.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **İlk kurulumda kalıcı bir düğüm ağ anahtarı üretin.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **`--validator` etkin olacak şekilde `/Library/LaunchDaemons/org.numen.node.plist` dosyasını oluşturun.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Dosya izinlerini ayarlayın, servisi yükleyin ve günlüğünü takip edin.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+PowerShell'i Yönetici olarak açın, `numen.exe` ve `mainnet-raw.json` dosyalarını `C:\numen` içine koyun ve `winget` ile [NSSM](https://nssm.cc/) aracını yükleyin. `nssm` komutunun `PATH` içine girmesi için yeni bir Yönetici PowerShell penceresi açın, ardından aşağıdaki servisi kaydedip başlatın. `<path>` kısmını `C:\numen\data` gibi mutlak bir veri klasörü yoluyla değiştirin.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **İlk kurulumda kalıcı bir düğüm ağ anahtarı üretin.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **`--validator` etkin olacak şekilde `numen` servisini kaydedin.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Servisi başlatın ve günlüğünü takip edin.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Anahtarları zincire kaydetmeden önce düğüm günlüğünüzde şu üç satırı kontrol edin.
+
+<Steps>
+
+1. `Role` satırının `AUTHORITY` yazdırdığını doğrulayın (`--validator` bayrağının etkin olduğunu kanıtlar).
+2. `Running JSON-RPC server` satırının yalnızca `127.0.0.1:9944` ve `[::1]:9944` adreslerine bağlandığını doğrulayın.
+3. `Syncing` ağa yetişip en son blok yüksekliğinde `Idle` yazdırana kadar bekleyin.
+
+</Steps>
+
+![Doğrulayıcı günlüğünde AUTHORITY rolünü, localhost RPC adresini ve senkronize Idle yüksekliğini kontrol edin](../../../../assets/screenshots/validator-node-logs.png)
+
+## Zincirin kontrol ettiği altı koşul
+
+Katılım sırasında altı koşulun tamamı aynı anda kontrol edilir.
+
+1. Hesabınız ne aktif doğrulayıcı kümesinde ne de bekleyenler kuyruğundadır
+2. Aktif ve kuyruktaki doğrulayıcıların toplamı 1.000'den azdır
+3. Oturum anahtarları zincirde hesabınız altında kayıtlıdır
+4. Zincir üstü kimliğiniz bir sosyal medya kullanıcı adıyla birlikte `Reasonable` veya `KnownGood` değerlendirmesine sahiptir
+5. Daha önce kümeden çıkarılma nedeniyle başlayan 1 günlük bekleme süresi varsa sona ermiştir
+6. Serbest bakiyeniz stake tutarını karşılamaktadır (muaf hesaplar için stake gerekmez)
+
+## Oturum anahtarlarını kaydetme ve doğrulayıcı kümesine katılma
+
+Aşağıdan **Wallet** veya **Node.js** seçeneğini belirleyin ve adımları sırasıyla uygulayın.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+İlk olarak **Accounts** sekmesindeki doğrulayıcı kartınızdan **Seat and session keys** penceresini açın.
+
+<Steps>
+
+1. Cüzdandaki **Accounts** sekmesinde doğrulayıcı hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Validator** altındaki **Seat and session keys** seçeneğine tıklayın.
+
+</Steps>
+
+![Doğrulayıcı hesap kartı menüsünü açın ve Seat and session keys öğesini seçin](../../../../assets/screenshots/validator-open-menu.png)
+
+İkinci olarak **Session keys** sekmesine geçin, sunucunuzda anahtarları üretin ve zincire kaydedin.
+
+<Steps>
+
+1. İletişim kutusunun sağ üst köşesindeki **Session keys** sekmesine tıklayın.
+2. Doğrulayıcı sunucunuzda işletim sistemine göre oturum anahtarlarını üretin. Örnek çıktı aşağıda gösterilmiştir.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   **Run on the validator node** altında önceden doldurulmuş `curl` komutunu kopyalayın ve doğrulayıcı sunucunuzda SSH üzerinden çalıştırın.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   **Run on the validator node** altında önceden doldurulmuş `curl` komutunu kopyalayın ve doğrulayıcı sunucunuzda Terminal içinde çalıştırın.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   **Run on the validator node** altında önceden doldurulmuş `0x…` açık anahtarını kopyalayıp aşağıdaki komuta yerleştirin ve doğrulayıcı sunucunuzda PowerShell içinde çalıştırın.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Doğrulayıcı sunucusunda oturum anahtarlarını üretin ve keys ile proof değerlerini kopyalayın](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Sunucu yanıtındaki `"keys"` onaltılık dizgesini **Keys** alanına yapıştırın.
+4. Sunucu yanıtındaki `"proof"` onaltılık dizgesini **Proof** alanına yapıştırın.
+5. **Pasted** altında çözümlenen iki açık anahtarın (`grandpa` ve `im_online`) eşleştiğini kontrol edin.
+6. **Account password** alanına parolanızı girin (uzantı hesapları uzantı içinde imzaladığı için bu kutu görünmez).
+7. **Sign and send** düğmesine tıklayın ve işlemin zincire işlenmesini bekleyin.
+
+</Steps>
+
+![Session keys sekmesine geçin, sunucuda anahtarları üretin, Keys ve Proof değerlerini yapıştırın, parolayı girin ve Sign and send düğmesine tıklayın](../../../../assets/screenshots/validator-modal.png)
+
+Üçüncü olarak **Seat** sekmesini yeniden açın, altı koşulun tamamını kontrol edin ve stake tutarınızı kilitleyin.
+
+<Steps>
+
+1. Doğrulayıcı kartınızın `⋮` menüsüne tıklayın ve yeniden **Seat and session keys** seçeneğini belirleyin (varsayılan olarak **Seat** sekmesinde açılır). Altı kontrol satırının (`membership`, `seats`, `session keys`, `identity`, `cooldown`, `balance`) tamamının kırmızı hata olmadan geçtiğini doğrulayın.
+2. **Account password** alanına parolanızı girin (uzantı hesapları uzantı içinde imzaladığı için bu kutu görünmez).
+3. **Join the set** düğmesine tıklayın ve işlemin zincire işlenmesini bekleyin.
+4. 2 oturum bekleyin, ardından **Seat and session keys** penceresini yeniden açın. Düğmenin güncel bir kalp atışı bilgisiyle birlikte **Leave the set** olarak göründüğünü ve koltuğunuzun aktif olarak oy kullandığını doğrulayın.
+
+</Steps>
+
+![Seat üzerinde altı koşulun tamamını doğrulayın, parolanızı girin ve Join the set düğmesine tıklayın](../../../../assets/screenshots/validator-seat.png)
+
+![2 oturum sonra Seat and session keys penceresini yeniden açarak Leave the set düğmesini ve alınan kalp atışını doğrulayın](../../../../assets/screenshots/validator-seat-active.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+İlk olarak hesabınızın onaltılık açık anahtarını sorgulayın ve doğrulayıcı sunucunuzda oturum anahtarlarını üretin.
+
+<Steps>
+
+1. Yerel makinenizde `key inspect` komutunu çalıştırın ve `Public key (hex)` satırındaki `0x…` değerini kopyalayın.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![numen key inspect komutunu çalıştırın ve Public key hex değerini kopyalayın](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Bu `0x…` açık anahtarını `author_rotateKeysWithOwner` metodunun `params` dizisine yerleştirin ve doğrulayıcı sunucunuzda `http://localhost:9944` adresini çağırın.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Doğrulayıcı sunucusunda oturum anahtarlarını üretin ve keys ile proof değerlerini kopyalayın](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Aşağıdaki betikte kullanmak üzere JSON yanıtındaki `"keys"` ve `"proof"` onaltılık dizgelerini kopyalayın.
+
+</Steps>
+
+İkinci olarak anahtarları kaydetmek, stake kilitlemek ve koltuğunuzun oy kullanmaya başlamasını beklemek için **kendi bilgisayarınızda** (asla doğrulayıcı sunucusunda değil) bir [Polkadot-API](/tr/developers/polkadot-api/) betiği çalıştırın.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Aşağıdaki kodu `join.js` olarak kaydedin, `MNEMONIC`, `KEYS` ve `PROOF` alanlarını doldurun ve `node join.js` komutunu çalıştırın.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+const KEYS = "0x…"
+const PROOF = "0x…"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+const address = ss58Address(keypair.publicKey, 14240)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+console.log("signing as", address)
+
+const registered = await api.tx.Session.set_keys({
+  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
+  proof: fromHex(PROOF),
+}).createAndSubmit(signer)
+if (!registered.ok) throw registered.dispatchError
+
+const locked = await api.tx.Validator.lock().createAndSubmit(signer)
+if (!locked.ok) throw locked.dispatchError
+
+console.log("stake locked, waiting for the handover, 2 sessions")
+
+while (!(await api.query.Session.Validators.getValue()).includes(address)) {
+  await new Promise((wake) => setTimeout(wake, 30_000))
+}
+
+console.log("voting as", address)
+client.destroy()
+```
+
+<Aside type="caution">Terminal `voting as` yazdırdıktan hemen sonra `join.js` dosyasını silin. Diskte düz metin olarak kalan bir kurtarma ifadesi, o dosyayı okuyan herkese hesabın tam kontrolünü verir.</Aside>
+
+</TabItem>
+
+</Tabs>
+
+## Devir süresi, cezalar ve sunucu taşıma
+
+- **Oylama ne zaman başlar.** Kilitleme işleminden hemen sonra [blok gezgininde](https://explorer.numen-network.org) `validator.ValidatorLocked` olayını görebilirsiniz. Hesabınız bir sonraki oturum sınırında kümeye girer ve bir oturum sonra oy kullanmaya başlar.
+- **Çevrimdışı kalma ve çift imza cezaları.** Numen hiçbir zaman stake anaparasını kesmez (slashing uygulamaz). Bir oturumda kalp atışı sinyalini kaçırmak veya bir GRANDPA turunda çift imza atmak, koltuğu 1 günlük bekleme süresiyle kümeden çıkarır. Stake tutarınız 180 günlük kilit süresi dolana kadar kendi hesabınızda kilitli kalır.
+- **Sunucu taşıma ve anahtar yenileme.** Yeni makinede bir doğrulayıcı düğümü kurup senkronize edin, orada yeni oturum anahtarları üretin ve bunları zincire kaydedin. Sorunsuz bir geçiş için 2 oturumluk devir süresince eski makineyi çevrimiçi tutun. Devir öncesinde yeni düğümünüz senkronize ve çevrimiçi olmalıdır, aksi halde ilk oturumun kalp atışını kaçırmak koltuğun kümeden çıkarılmasına yol açar.
+
+## Doğrulayıcı kümesinden ayrılma
+
+Ayrılma işlemi günlük kilit yenilemelerini durdurur ve ikinci oturum sınırında koltuğunuzu kümeden düşürür. O zamana kadar düğümünüzü çevrimiçi tutun. Mevcut stake tutarı 180 günlük vade bloğuna kadar kilitli kalır ve erken kilit açma veya bekleme süresi olmaksızın otomatik olarak serbest bırakılır.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+İlk olarak **Accounts** sekmesindeki doğrulayıcı kartınızdan **Seat and session keys** penceresini açın.
+
+<Steps>
+
+1. **Accounts** sekmesinde doğrulayıcı hesap kartınızın sağ üst köşesindeki `⋮` menü düğmesine tıklayın.
+2. **Validator** altındaki **Seat and session keys** seçeneğine tıklayın.
+
+</Steps>
+
+![Doğrulayıcı kartı menüsünü açın ve Seat and session keys seçeneğine tıklayın](../../../../assets/screenshots/validator-open-menu.png)
+
+İkinci olarak çıkış isteğinizi gönderin ve düğümü kapatmadan önce 2 oturum bekleyin.
+
+<Steps>
+
+1. **Seat** sekmesinde kalın ve karttaki `leaving takes effect` blok yüksekliğini not edin (muaf olmayan hesaplarda `unlocks` blok yüksekliği de gösterilir).
+2. **Account password** alanına parolanızı girin (uzantı hesapları uzantı içinde imzaladığı için bu kutu görünmez).
+3. **Leave the set** düğmesine tıklayın ve işlemin zincire işlenmesini bekleyin.
+4. Zincir yüksekliği `1.` adımda not ettiğiniz `leaving takes effect` bloğunu geçene kadar düğümünüzü 2 tam oturum boyunca çevrimiçi tutun. Düğümü kapatmadan önce **Seat and session keys** penceresini yeniden açın, `membership` değerinin `not in the set` olduğunu ve düğmenin **Join the set** olarak göründüğünü doğrulayın.
+
+</Steps>
+
+![leaving takes effect yüksekliğini kontrol edin, parolayı girin ve Leave the set düğmesine tıklayın](../../../../assets/screenshots/validator-leave.png)
+
+![leaving takes effect yüksekliği geçildikten sonra Seat and session keys penceresini yeniden açarak üyeliğin kümede olmadığını doğrulayın](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Aşağıdaki kodu `numen-validator` dizini içine `exit.js` olarak kaydedin ve `node exit.js` komutunu çalıştırın. 2 oturumluk devir tamamlandıktan sonra düğümü kapatın ve `exit.js` dosyasını hemen silin.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
+if (!done.ok) throw done.dispatchError
+
+console.log("leaving the set, seat stops voting within 2 sessions")
+client.destroy()
+```
+
+</TabItem>
+
+</Tabs>
+
+Koltuğunuz kümeden ayrıldıktan sonra doğrulayıcı sunucunuzdaki arka plan servisini durdurup kaldırın.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

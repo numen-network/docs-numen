@@ -1,0 +1,559 @@
+---
+title: 治理與投票
+description: 理解贊成、反對、棄權與信念鎖倉倍數，在網頁錢包中單筆或批次投票、委託票權、按軌道逐類發起公投、認領國庫撥款以及領回押金。
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+網頁錢包僅作為操作平台，所提供資訊簡陋，完整鏈上資料請查閱[區塊瀏覽器](https://explorer.numen-network.org/governance)。
+
+## 怎麼給公投投票
+
+### 給單筆公投投票
+
+第一步，切到治理面板找到要投票的公投卡片。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。預設的 **Referenda** 分頁下，每一張長條卡片代表一項正在進行的公投，顯示公投編號、標題、撥款或呼叫內容，以及即時贊成率（Approval）與支持率（Support）。
+2. 在目標公投卡片左下角點擊 **Vote** 打開投票視窗。
+
+</Steps>
+
+![點擊頂部 Governance 並在目標公投卡片左下角點擊 Vote](../../../../assets/screenshots/wallet-governance-board.png)
+
+第二步，在投票視窗裡選擇投票帳戶、票向、鎖倉倍數與金額。
+
+<Steps>
+
+1. 在 **Voting as** 選擇用來投票的帳戶。
+2. 在 **VOTE** 一欄選中 **Aye**（贊成）、**Nay**（反對）或 **Abstain**（棄權）。
+3. 在 **Conviction** 選擇鎖倉倍增係數（選 **Abstain** 時無此項）。
+4. 在 **Amount** 輸入投入的 NUMN 數量（點 **MAX** 填入全部可投額度）。
+5. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+6. 點擊 **Sign and send** 提交。若想撤回已投選票，可在對應公投卡片上點擊 **Take back** 並簽名。
+
+</Steps>
+
+![選擇投票帳戶、票向、鎖倉倍數與金額並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### 批次投票
+
+當鏈上同時有兩項及以上正在進行的公投時，可用 **Batch vote** 在一次簽名內完成多筆公投表決，同一筆金額投給所有公投只會鎖定一次。
+
+第一步，進入 **Governance** 打開批次投票視窗。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Batch vote** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點擊工具列的 Batch vote](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+第二步，選定投票帳戶，逐行設定票向並填寫統一倍數與金額。
+
+<Steps>
+
+1. 在 **Voting as** 選擇用來投票的帳戶。
+2. 在公投列表中，把你要表態的公投右側下拉選單從 **Skip** 改為 **Aye**、**Nay** 或 **Abstain**（保持 **Skip** 的公投本次跳過不投）。
+3. 在左下角 **Conviction** 選擇鎖倉倍增係數（對該批選了 **Aye** 或 **Nay** 的公投生效）。
+4. 在右下角 **Amount** 輸入每項公投投入的 NUMN 數量。
+5. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+6. 點擊 **Sign and send** 一次性提交全部選票。
+
+</Steps>
+
+![選擇投票帳戶、逐行選擇票向、設定鎖倉倍數與金額並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## 委託投票
+
+如果你想參與公投但是不想研究提案，可以將投票權委託給他人進行跟投。
+
+### 把票權委託給他人
+
+第一步，在 **Accounts** 頁打開帳戶卡片選單選擇 **Delegate votes**。
+
+<Steps>
+
+1. 打開錢包切到 **Accounts** 頁，點擊你的帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Delegate** 分組下點擊 **Delegate votes**。
+
+</Steps>
+
+![打開帳戶卡片選單並點擊 Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+第二步，勾選軌道、選擇受託人並提交委託。
+
+<Steps>
+
+1. 在 **Tracks** 框內勾選要委託的治理軌道，未委託的軌道不會跟投。
+2. 在 **Delegate to** 選擇或貼上受託人的 Numen 地址。
+3. 在 **Conviction** 選擇鎖倉倍增係數。
+4. 在 **Amount** 輸入委託的票權數量。
+5. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+6. 點擊 **Sign and send**。
+
+</Steps>
+
+![勾選治理軌道、填寫受託人地址、設定倍數與金額並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### 收回票權委託
+
+第一步，從帳戶卡片選單打開收回委託視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊你的帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Delegate** 分組下點擊 **Take a delegation back**。
+
+</Steps>
+
+![打開帳戶卡片選單並點擊 Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+第二步，勾選要收回的軌道並簽名提交。
+
+<Steps>
+
+1. 在 **TRACKS** 框內勾選要收回委託的治理軌道。
+2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+3. 點擊 **Sign and send**（收回後餘額仍須走完原定倍數的鎖倉天數，期滿後再按[解鎖已到期的投票鎖倉](/zh-tw/wallet/governance/#解鎖已到期的投票鎖倉)釋放）。
+
+</Steps>
+
+![勾選治理軌道、輸入密碼並點擊 Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## 怎麼發起治理公投
+
+只有持有[合格鏈上身份](/zh-tw/wallet/on-chain-identity/)的 Numen 帳戶才可以發起以下治理公投，請在發起前取得合格鏈上身份。
+
+<Aside type="caution">提交公投後還**不會**開始計票，14 天內必須有人在公投卡片上點擊 **Place decision deposit** 繳足決策押金才會進入正式表決，逾期無人繳納會自動逾時作廢。</Aside>
+
+### 發起國庫撥款公投
+
+向國庫申請單筆或分期專案資金時按本節操作。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊上方工具列左側的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，填寫撥款標題、理由與收款明細並提交上鏈。
+
+<Steps>
+
+1. **Track** 保持預設的 **Spender**（錢包會根據申請總額自動配對 `Small spender`、`Medium spender` 或 `Big spender` 軌道）。
+2. 在 **Title** 輸入不超過 120 字元的申請標題。
+3. 在 **Description** 寫明專案內容、交付里程碑與預算明細（正文儲存在鏈上，鎖定可退還的 5 NUMN 加每位元組 0.01 NUMN 押金）。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 逐行填寫收款人 **Address**、金額 **Amount** 與發放日期 **Release**（多期撥款點 **Add** 增加行，留空表示通過執行後立即可領。發放日期按今天起算的日曆日期而非通過後順延，公投表決最長 28 天，遠期里程碑請留足餘量）。
+6. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+7. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![保持 Spender 軌道、填寫標題與正文、選擇發起帳戶、填寫收款明細並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+第三步，在新建的公投卡片上繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到剛發出的公投卡片，點擊卡片底部的 **Place decision deposit** 並簽名（可以由他人繳納）。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起鏈上表決公投
+
+就網路路線、社群共識或治理規則發起不執行鏈上資金與權限變更的公開表決時，使用 **Wish for change** 軌道。其他任何需要在鏈上記錄的投票表決都可以用此軌道。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Wish for change** 填寫提案正文並提交。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Wish for change**。
+2. 在 **Title** 輸入不超過 120 字元的表決標題。
+3. 在 **Description** 填寫完整提案正文（該軌道還會將標題與正文寫入鏈上備註呼叫，簽發後該呼叫內的文字不可修改，提交前請核對無誤）。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+6. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Wish for change 軌道、填寫標題與正文、選擇發起帳戶並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起新增身份註冊商公投
+
+提議任命新的鏈上身份核驗註冊商（Registrar）時按本節操作。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Identity admin** 並指定新註冊商帳戶。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Identity admin**。
+2. 在 **Title** 輸入提案標題。
+3. 在 **Description** 寫明候選註冊商的核驗方式、服務說明與收費計畫。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. **Change** 下拉選單保持 **Add a registrar**。
+6. 在 **Account** 選擇或貼上候選註冊商的 Numen `nu…` 地址。
+7. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+8. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Identity admin、選擇發起帳戶、選定 Add a registrar 與目標帳戶並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起移除身份註冊商公投
+
+提議清退停運或失職的身份註冊商時按本節操作。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Identity admin** 並選定待移除的註冊商。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Identity admin**。
+2. 在 **Title** 輸入提案標題。
+3. 在 **Description** 寫明移除原因與事實依據。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 點擊 **Change** 下拉選單選擇 **Remove a registrar**。
+6. 點擊 **Registrar** 選擇要移除的註冊商編號與地址。
+7. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+8. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Identity admin、選擇發起帳戶、選定 Remove a registrar 與目標註冊商並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起新增使用者名稱頒發機構公投
+
+提議授權某個帳戶按指定後綴（Suffix）及配額發放鏈上使用者名稱時按本節操作。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Identity admin** 填寫頒發機構地址、後綴與配額。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Identity admin**。
+2. 在 **Title** 輸入提案標題。
+3. 在 **Description** 寫明後綴用途與發放規則。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 點擊 **Change** 下拉選單選擇 **Add a username authority**。
+6. 在 **Account** 選擇或貼上頒發機構的 Numen `nu…` 地址。
+7. 在 **Suffix** 輸入不含點號的小寫字母或數字後綴（介面右側提示最大允許字元數）。
+8. 在 **Allocation** 輸入允許該機構發放的使用者名稱總數上限。
+9. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+10. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Identity admin、選擇發起帳戶、填寫頒發機構帳戶與後綴及配額並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起移除使用者名稱頒發機構公投
+
+提議收回某個現有使用者名稱頒發機構權限時按本節操作。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Identity admin** 並選定要收回的頒發機構。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Identity admin**。
+2. 在 **Title** 輸入提案標題。
+3. 在 **Description** 寫明收回原因。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 點擊 **Change** 下拉選單選擇 **Remove a username authority**。
+6. 點擊 **Authority** 下拉選單選擇要移除的後綴與機構地址。
+7. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+8. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Identity admin、選擇發起帳戶、選定 Remove a username authority 與目標機構並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起取消公投
+
+當某項在投公投存在參數填錯、重複提交或客觀情況變化需要中止且不懲罰提案方時，使用 **Referendum canceller** 軌道（7 天快速表決期，通過後目標公投中止，其提交押金與決策押金均可退回）。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Referendum canceller** 並選定要取消的在投公投。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Referendum canceller**。
+2. 在 **Title** 輸入取消提案標題。
+3. 在 **Description** 寫明需要取消該公投的原因。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 點擊 **Referendum** 下拉選單選擇要中止的在投公投編號與標題。
+6. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+7. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Referendum canceller 軌道、選擇發起帳戶、選定目標公投並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的取消公投卡片，14 天內點擊 **Place decision deposit** 鎖定 1,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### 發起斬殺違規公投
+
+當某項在投公投屬於惡意詐欺、釣魚或垃圾攻擊時，使用 **Referendum killer** 軌道（通過後目標公投立即中止，且其提交押金與決策押金一併罰沒入國庫）。
+
+第一步，進入 **Governance** 點擊 **Referendum**。
+
+<Steps>
+
+1. 點擊錢包頂部導覽列的 **Governance**。
+2. 點擊工具列的 **Referendum** 按鈕。
+
+</Steps>
+
+![點擊頂部 Governance 並點工具列的 + Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+第二步，切換到 **Referendum killer** 並選定要斬殺的違規公投。
+
+<Steps>
+
+1. 點擊 **Track** 下拉選單選擇 **Referendum killer**。
+2. 在 **Title** 輸入斬殺提案標題。
+3. 在 **Description** 列出該公投惡意違規的證據。
+4. 在 **Voting as** 選擇持有合格鏈上身份的發起帳戶（提交押金與正文押金從該帳戶鎖定）。
+5. 點擊 **Referendum** 下拉選單選擇要斬殺的在投公投編號與標題。
+6. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+7. 點擊 **Sign and send**（鎖定 5 NUMN 提交押金）。
+
+</Steps>
+
+![選擇 Referendum killer 軌道、選擇發起帳戶、選定目標違規公投並點擊 Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+第三步，繳納決策押金啟動計票。
+
+<Steps>
+
+1. 在 **Referenda** 列表找到新建的斬殺公投卡片，14 天內點擊 **Place decision deposit** 鎖定 10,000 NUMN 決策押金啟動表決。
+
+</Steps>
+
+![在新建的公投卡片底部點擊 Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## 國庫撥款通過後怎麼領款
+
+國庫撥款公投通過後不會自動發放支出，需要有人手動觸發，任何人都能發送交易來觸發支出發放。超過 30 天不認領將會過期。
+
+<Steps>
+
+1. 在 **Governance** 頁點擊 **Approved spends** 分頁。
+2. 在標有 `READY` 的撥款卡片左下角點擊 **Pay out**（或點工具列 **Claim every ready spend**）並簽名，資金將會打入公投指定的收款人帳戶。
+
+</Steps>
+
+![切到 Approved spends 分頁並點擊撥款卡片左下角的 Pay out](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## 怎麼解鎖各種治理鎖倉
+
+### 解鎖已到期的投票鎖倉
+
+公投結束或取消委託後，一旦鎖倉天數屆滿，按以下步驟把鎖定金額釋放回可用餘額。
+
+第一步，從帳戶卡片選單打開釋放投票鎖視窗。
+
+<Steps>
+
+1. 在 **Accounts** 頁點擊你的帳戶卡片右上角的 `⋮` 選單按鈕。
+2. 在選單 **Account** 分組下點擊 **Release vote locks**。
+
+</Steps>
+
+![打開帳戶卡片選單並點擊 Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+第二步，核對可釋放金額並簽名提交。
+
+<Steps>
+
+1. 在 **For** 確認或選擇要釋放投票鎖的目標帳戶（也可替其他已到期帳戶代為觸發釋放）。
+2. 核對各軌道的鎖倉明細以及下方即將釋放回可用餘額的彙總金額。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點擊 **Sign and send**。
+
+</Steps>
+
+![確認目標帳戶、核對解鎖金額、輸入密碼並點擊 Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### 領回公投押金
+
+<Steps>
+
+1. 在 **Governance** 頁點擊 **Deposits to return** 分頁。
+2. 點擊工具列的 **Return every deposit** 一次性退回全部可退押金（或點單張卡片上的 **Return it** / **Clear it**）。
+
+</Steps>
+
+![切到 Deposits to return 分頁並點擊工具列的 Return every deposit](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **決策押金。** 無論公投通過、被否決、逾時還是被取消均全額退回，僅在被 `Referendum killer` 斬殺時罰沒。
+- **提交押金（5 NUMN）。** 公投通過或被取消時退回，被否決、逾時未繳決策押金或被 `Referendum killer` 斬殺則不退。
+- **正文與呼叫原像押金（5 NUMN 加每位元組 0.01 NUMN）。** 公投結算後清理即可退回。
+
+## FAQ
+
+### Aye（贊成）、Nay（反對）、Abstain（棄權）是什麼意思
+
+每項公投必須同時跨過 **Approval（贊成率）** 和 **Support（支持率）** 兩道門檻並持續走完確認期才會通過。贊成率看正反雙方加權票數的比例，支持率看實際參與表決的本金佔全網活躍發行量的比例。三種票向對兩道門檻的作用如下。
+
+| 票向 | 對贊成率（Approval）的作用 | 對支持率（Support）的作用 | 適用場景 |
+| --- | --- | --- | --- |
+| **Aye（贊成）** | 增加贊成票重（金額乘以 Conviction 倍數），推高贊成率 | 增加支持率分子（按實際投入 NUMN 本金計算，不乘倍數） | 支持該公投通過 |
+| **Nay（反對）** | 增加反對票重（金額乘以 Conviction 倍數），拉低贊成率 | 不計入支持率分子，避免投反對票反而幫冷門提案湊夠參與度 | 反對該公投通過 |
+| **Abstain（棄權）** | 不計入贊成也不計入反對，贊成率保持不變 | 增加支持率分子（按實際投入 NUMN 本金計算），無倍數且公投結束後不鎖倉 | 支持該公投通過但不想參與贊成率爭奪 |
+
+### Conviction 是什麼意思
+
+**Conviction**（信念鎖倉倍數）讓你用公投結束後的鎖倉時間換取更高的計票權重。承諾鎖倉越久，同一筆 NUMN 在計算贊成率（Approval）時的票重就越大。
+
+| 選項 | 計票權重 | 公投結束後鎖多久 |
+| --- | --- | --- |
+| `0.1x` | 0.1 倍 | 不鎖倉 |
+| `1x` | 1 倍 | 7 天 |
+| `2x` | 2 倍 | 14 天 |
+| `3x` | 3 倍 | 28 天 |
+| `4x` | 4 倍 | 56 天 |
+| `5x` | 5 倍 | 112 天 |
+| `6x` | 6 倍 | 224 天 |
+
+- 倍數只放大 **Aye** 與 **Nay** 在贊成率（Approval）中的票重，支持率（Support）始終按實際投入的 NUMN 本金計算，選 **Abstain** 時無此選項。
+- 投票期間 NUMN 始終留在你自己的帳戶內，已經處於鎖定狀態的餘額（如線性鎖倉餘額）同樣可以用來投票。
+- 同一帳戶同時給多筆公投投票時，鏈上只按單筆最大票額鎖定一次而非累加。
+- 鎖倉天數從公投結束之日起算（若中途點 **Take back** 撤回 `1x` 及以上選票，則從撤票之時起算），期滿後需手動執行一次[解鎖已到期的投票鎖倉](/zh-tw/wallet/governance/#解鎖已到期的投票鎖倉)將鎖定餘額轉回可用狀態。
+
+### 我的幣會鎖定多久
+
+公投進行期間，投票所用的幣始終處於鎖定狀態。公投結束或撤票後，這筆幣還會按你所選的 Conviction 倍數繼續鎖定對應天數。

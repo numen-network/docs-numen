@@ -1,0 +1,71 @@
+---
+title: Proxies
+description: Otorga y utiliza proxies en cadena en la billetera web.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un proxy en cadena permite que una billetera fría delegue permisos de firma acotados en una clave caliente de uso diario (hasta 32 proxies por cuenta principal).
+
+## Otorgar acceso de proxy en cadena desde la cuenta principal
+
+Primero, abre **Add proxy** desde el menú de la tarjeta de la cuenta principal.
+
+<Steps>
+
+1. En **Accounts**, haz clic en el botón de menú `⋮` arriba a la derecha de la tarjeta de la cuenta principal.
+2. Haz clic en **Add proxy** bajo **Delegate**.
+
+</Steps>
+
+![Abre el menú de la tarjeta de la cuenta principal y haz clic en Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Segundo, elige la cuenta caliente delegada y el alcance de los permisos.
+
+<Steps>
+
+1. Selecciona o pega la dirección de Numen de la cuenta caliente delegada en **Proxy account**.
+2. Elige qué puede ejecutar el proxy en **Allowed to do**.
+3. Introduce la contraseña de la cuenta principal en **Account password**.
+4. Haz clic en **Sign and send**. La cuenta principal bloquea un depósito reembolsable de 5.37 NUMN por el primer proxy más 0.37 NUMN por cada proxy adicional. Para revocar un proxy más adelante y recuperar el depósito, abre el menú `⋮` de la tarjeta principal y elige **Remove proxy**.
+
+</Steps>
+
+![Selecciona Proxy account y Allowed to do, introduce la contraseña de la cuenta principal y haz clic en Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Añadir y usar una tarjeta representada en la billetera del delegado
+
+Una vez que la cuenta principal otorga el proxy en la cadena, añade una tarjeta representada en la billetera que contiene la clave caliente delegada.
+
+Primero, haz clic en **Proxied** en la barra de herramientas.
+
+<Steps>
+
+1. En **Accounts**, dentro de la billetera que contiene la clave caliente delegada, haz clic en **Proxied** en la barra de herramientas superior.
+
+</Steps>
+
+![Haz clic en Proxied en la barra de herramientas](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Segundo, vincula la dirección de la cuenta principal con tu clave caliente local.
+
+<Steps>
+
+1. Introduce una etiqueta para la tarjeta en **Name**.
+2. Pega la dirección `nu…` de la cuenta principal en **Acting for**.
+3. Elige la clave caliente delegada guardada en esta billetera en **Acting through**.
+4. Haz clic en **Add**. Cualquier acción iniciada desde esa tarjeta se firmará ahora con tu clave caliente y se ejecutará en la cadena en nombre de la cuenta principal (la cadena rechaza las llamadas que queden fuera del alcance otorgado).
+
+</Steps>
+
+![Completa Name, Acting for y Acting through, y luego haz clic en Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Alcances de permisos de proxy
+
+| Alcance | Llamadas permitidas |
+| --- | --- |
+| **Any, the whole account** | Todas las llamadas, incluidas transferencias y llamadas a contratos inteligentes |
+| **Everything but moving funds** | Identidad en cadena, puesto de validador, gobernanza y desbloqueo de participaciones vencidas de adquisición lineal (bloquea transferencias, llamadas a contratos y nuevos planes de adquisición) |
+| **Governance only** | Votación, delegación de votos, referéndums, gastos de tesorería y recompensas |

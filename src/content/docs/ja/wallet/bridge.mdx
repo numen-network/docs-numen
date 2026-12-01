@@ -1,0 +1,50 @@
+---
+title: ブリッジ
+description: ウェブウォレットで Hyperlane を通じて NUMN を Numen から Base へ、または Base から Numen へブリッジする方法。
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">トークンのブリッジにはまだ対応していません。</Aside>
+
+ウォレットヘッダーの **Bridge** タブでは、Hyperlane を通じて Numen と Base の間（テストネットウォレットでは Numen Testnet と Base Sepolia の間）で NUMN を双方向に移動できます。Numen から送り出すと Numen 上のネイティブ NUMN がロックされ、Base 上で 18 桁精度の ERC-20 NUMN がミントされます。逆方向に戻すと Base 上のトークンがバーンされ、Numen 上のネイティブ NUMN のロックが解除されます。
+
+## はじめる前に
+
+- ブラウザの EVM ウォレット拡張機能（MetaMask、Rabby、SubWallet など）のロックを解除しておきます。すべてのブリッジトランザクションは EVM ウォレットで署名します。
+- NUMN がまだ Numen の `nu…` アカウントにある場合は、先に[ご自身の EVM ウォレットの `0x` アドレスへ送金](/ja/wallet/transfer/#単一アドレスへの-numn-送金)してください。
+- Base へブリッジする際は、ブリッジ手数料と Numen のガス代を支払うため、送金元の `0x` アドレスに余分の NUMN を残しておいてください。Numen へ戻す際は、Base のガス代とブリッジ手数料を支払うため、同じ `0x` アドレスに少量の Base ETH を用意しておいてください。
+
+## Numen から Base へのブリッジ
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Bridge** をクリックし、**From** を **Numen**、**To** を **Base** のままにします（ウォレットがまだ接続されていない場合は、**Signer** で EVM ウォレットを選択して **Connect** をクリックします）。
+2. **Recipient on Base** に、ご自身で秘密鍵を管理している Base の自己管理型 `0x` アドレスを入力します（右側の **Self** をクリックすると送金元の `0x` アドレスが自動入力されます）。
+3. **Amount** にブリッジ数量を入力し（**MAX** をクリックするとブリッジ手数料と推定ガス代を差し引いた最大送金可能額が入力されます）、下の **You receive**、**Bridge fee**、**Total debited** を確認します。
+4. **Bridge to Base** をクリックし（ウォレットがまだ Numen ネットワークに切り替わっていない場合は、先に **Use Numen** をクリックしてネットワークを切り替えます）、EVM ウォレットのポップアップで署名を確認します。
+
+</Steps>
+
+![ヘッダーの Bridge をクリックし、Recipient on Base と Amount を入力して Bridge to Base をクリック](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">**Recipient on Base** には取引所の入金アドレスを絶対に入力しないでください。また、Numen の `nu…` アカウントから派生した `0x` アドレスも入力しないでください。ネイティブ Numen の鍵では Base 上で署名できないため、資金ロックを防ぐ目的でウォレットは派生アドレスをブロックします。</Aside>
+
+Numen のブロックが GRANDPA ファイナリティに達すると（約 1 分）、Hyperlane リレイヤーが Base 上で ERC-20 NUMN を自動的にミントします。
+
+右側の **Route** カード内にある **Add Base** をクリックすると 1 クリックで Base ネットワークをウォレットに追加でき、**Import Base NUMN** をクリックするとトークン残高を表示できます。
+
+## Base から Numen へのブリッジ
+
+<Steps>
+
+1. 上部ナビゲーションバーの **Bridge** をクリックし、**From** と **To** の間にある切り替えボタン（`⇄`）をクリックして、**From** を **Base**、**To** を **Numen** にします。
+2. **Recipient on Numen** に受取用の Numen `0x` アドレスを入力します（ご自身の EVM アドレスを入力するには **Self** をクリックするか、有効化済みの Numen アカウントの `0x` アドレスを貼り付けます。`nu…` 文字列や取引所の入金アドレスは絶対に入力しないでください）。
+3. **Amount** に戻す数量を入力します。
+4. EVM ウォレットがまだ Base ネットワークに切り替わっていない場合は、下部の **Use Base** をクリックしてネットワークを切り替え、続いて **Bridge to Numen** をクリックしてウォレットのポップアップで署名を確認します。Base のトランザクションが確定すると、その `0x` アドレス配下にネイティブ NUMN のロックが解除されます。
+
+</Steps>
+
+![切り替えボタンをクリックして Base から Numen に変更し、Recipient on Numen と Amount を入力してネットワークを切り替え送信](../../../../assets/screenshots/wallet-bridge-reverse.png)
