@@ -49,6 +49,12 @@ sidebar:
 | Mineur | Téléchargement | Guide |
 | --- | --- | --- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
+| numen-desktop-miner | [GitHub](https://github.com/numen-network/numen-desktop-miner) | [GitHub](https://github.com/numen-network/numen-desktop-miner/releases) |
+| FCKHash | [GitHub](https://github.com/fearke85/fckhash-miner) | [GitHub](https://github.com/fearke85/fckhash-miner/blob/main/coins/numen/README.md) |
+| axehub-miner | [GitHub](https://github.com/dwespl/axehub-miner) | [GitHub](https://github.com/dwespl/axehub-miner/blob/main/README.md) |
+| nekominer | [GitHub](https://github.com/nr800/nekominer) | [GitHub](https://github.com/nr800/nekominer/blob/main/README.md) |
+| gpuminer-rplant | [GitHub](https://github.com/rplant-pool/gpuminer-rplant) | [GitHub](https://github.com/rplant-pool/gpuminer-rplant/blob/main/README.md) |
+| cpuminer-rplant | [GitHub](https://github.com/rplant-pool/cpuminer-rplant) | [GitHub](https://github.com/rplant-pool/cpuminer-rplant/blob/master/README.md) |
 
 ## Pools de minage (liste non exhaustive)
 
