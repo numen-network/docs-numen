@@ -44,13 +44,13 @@ sidebar:
 | Base NUMN (`ERC-20`) | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7) |
 | Base Uniswap NUMN/USDC 풀 | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0) |
 
-## 주요 채굴 프로그램
+## 채굴 프로그램 (일부)
 
 | 채굴 프로그램 | 다운로드 | 가이드 |
 | --- | --- | --- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
 
-## 주요 채굴 풀
+## 채굴 풀 (일부)
 
 | 채굴 풀 | 웹사이트 |
 | --- | --- |

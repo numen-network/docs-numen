@@ -44,13 +44,13 @@ sidebar:
 | Base NUMN（`ERC-20`） | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7) |
 | Base Uniswap NUMN/USDC プール | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0) |
 
-## 主なマイナー
+## マイナー（一部）
 
 | マイナー | ダウンロード | ガイド |
 | --- | --- | --- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
 
-## 主なマイニングプール
+## マイニングプール（一部）
 
 | マイニングプール | ウェブサイト |
 | --- | --- |

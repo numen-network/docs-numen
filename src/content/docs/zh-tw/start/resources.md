@@ -44,13 +44,13 @@ sidebar:
 | Base NUMN（`ERC-20`）       | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7)                 |
 | Base Uniswap NUMN/USDC 池   | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0)               |
 
-## 部分礦工程式
+## 礦工程式（部分）
 
 | 礦工程式    | 下載地址                                               | 教學地址                                                                     |
 | ----------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
 
-## 部分礦池地址
+## 礦池（部分）
 
 | 礦池        | 網站                                                                    |
 | ----------- | ----------------------------------------------------------------------- |

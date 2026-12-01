@@ -44,13 +44,13 @@ sidebar:
 | عملة NUMN على Base (`ERC-20`) | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7) |
 | مجمع سيولة NUMN/USDC على Base Uniswap | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0) |
 
-## برامج التعدين المختارة
+## برامج التعدين (قائمة جزئية)
 
 | برنامج التعدين | التنزيل | الدليل |
 | --- | --- | --- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
 
-## أحواض التعدين المختارة
+## أحواض التعدين (قائمة جزئية)
 
 | الحوض | الموقع الإلكتروني |
 | --- | --- |

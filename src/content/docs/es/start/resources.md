@@ -44,13 +44,13 @@ sidebar:
 | NUMN en Base (`ERC-20`) | [`0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7`](https://sepolia.basescan.org/token/0xBAE196C3AC1488263681eD6225EA0bCE4f68CCd7) |
 | Pool NUMN/USDC en Uniswap (Base) | [`0x432e812ED9E99cfB4b39C9A15566A078b566dBa0`](https://sepolia.basescan.org/address/0x432e812ED9E99cfB4b39C9A15566A078b566dBa0) |
 
-## Mineros destacados
+## Mineros (lista parcial)
 
 | Minero | Descarga | Guía |
 | --- | --- | --- |
 | numen-miner | [GitHub](https://github.com/numen-network/numen-miner) | [GitHub](https://github.com/numen-network/numen-miner/blob/master/README.md) |
 
-## Pools de minería destacados
+## Pools de minería (lista parcial)
 
 | Pool | Sitio web |
 | --- | --- |
