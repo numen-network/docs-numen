@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">Das Übertragen von ERC-20-Token über die Bridge wird noch nicht unterstützt. Diese Seite bewegt ausschließlich native NUMN.</Aside>
 
 Über den Reiter **Bridge** in der Kopfzeile der Wallet verschieben Sie NUMN über Hyperlane in beide Richtungen zwischen Numen und Base (oder zwischen Numen Testnet und Base Sepolia). Beim Übertragen nach Base werden native NUMN auf Numen gesperrt und ERC-20-NUMN mit 18 Dezimalstellen auf Base geprägt. Beim Zurückübertragen werden die Token auf Base verbrannt und die nativen NUMN auf Numen wieder freigegeben.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Warum Sie eine EVM-Wallet als Zwischenstation brauchen
 

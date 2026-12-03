@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">Перевод токенов ERC-20 через мост пока не поддерживается. Эта страница переводит только нативные NUMN.</Aside>
 
 Вкладка **Bridge** в шапке кошелька переводит NUMN в обе стороны между Numen и Base (или между Numen Testnet и Base Sepolia) через Hyperlane. При переводе из Numen нативные монеты NUMN блокируются в сети Numen, а в сети Base выпускаются 18-значные токены ERC-20 NUMN. При обратном переводе токены в сети Base сжигаются, а нативные NUMN разблокируются в сети Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Зачем нужен EVM-кошелёк как промежуточное звено
 

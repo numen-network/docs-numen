@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">ERC-20 token bridging isn't supported yet. This page moves native NUMN only.</Aside>
 
 The **Bridge** tab in the wallet header moves NUMN both ways between Numen and Base (or Numen Testnet and Base Sepolia) over Hyperlane. Bridging out locks native NUMN on Numen and mints 18-decimal ERC-20 NUMN on Base. Bridging back burns the Base token and unlocks native NUMN on Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Why you need an EVM wallet as a relay
 

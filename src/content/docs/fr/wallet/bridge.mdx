@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">Le transfert de jetons ERC-20 par pont n'est pas encore pris en charge. Cette page déplace uniquement les NUMN natifs.</Aside>
 
 L'onglet **Bridge** dans l'en-tête du portefeuille permet de transférer des NUMN dans les deux sens entre Numen et Base (ou entre Numen Testnet et Base Sepolia) via Hyperlane. Le transfert sortant verrouille des NUMN natifs sur Numen et émet des NUMN ERC-20 à 18 décimales sur Base. Le transfert retour brûle le jeton sur Base et déverrouille les NUMN natifs sur Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Pourquoi un portefeuille EVM relais est indispensable
 

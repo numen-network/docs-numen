@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">Przenoszenie tokenów ERC-20 przez most nie jest jeszcze obsługiwane. Ta strona obsługuje wyłącznie natywne NUMN.</Aside>
 
 Karta **Bridge** w nagłówku portfela pozwala przenosić NUMN w obie strony między sieciami Numen i Base (lub Numen Testnet i Base Sepolia) przez Hyperlane. Przeniesienie z Numen blokuje natywne NUMN w sieci Numen i wybija 18-miejscowe tokeny ERC-20 NUMN w sieci Base. Przeniesienie powrotne spala token w sieci Base i odblokowuje natywne NUMN w sieci Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Dlaczego potrzebny jest portfel EVM jako pośrednik
 

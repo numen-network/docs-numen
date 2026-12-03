@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">ERC-20 トークンのブリッジにはまだ対応していません。このページではネイティブ NUMN のみ移動できます。</Aside>
 
 ウォレットヘッダーの **Bridge** タブでは、Hyperlane を通じて Numen と Base の間（テストネットでは Numen Testnet と Base Sepolia の間）で NUMN を双方向に移動できます。Numen から送り出すと Numen 上のネイティブ NUMN がロックされ、Base 上で 18 桁精度の ERC-20 NUMN がミントされます。逆方向に戻すと Base 上のトークンがバーンされ、Numen 上のネイティブ NUMN のロックが解除されます。
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## 中継用の EVM ウォレットが必須である理由
 

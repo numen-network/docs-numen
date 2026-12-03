@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+NUMN zwischen Numen und Base zu übertragen funktioniert anders als eine normale Überweisung.
+
+00:00:06.025 --> 00:00:10.692
+Ein natives Numen nu-Konto kann EVM-Bridge-Transaktionen nicht selbst signieren,
+
+00:00:11.000 --> 00:00:14.530
+und seine Numen-eigene 0x-Adresse hat auf Base keinen privaten Schlüssel.
+
+00:00:14.750 --> 00:00:19.642
+Deshalb nutzen Sie eine Browser-EVM-Wallet wie MetaMask als Zwischenstation.
+
+00:00:19.850 --> 00:00:25.155
+Auf dem Hinweg senden Sie Coins von Ihrem nu-Konto an MetaMask und dann über die Bridge nach Base.
+
+00:00:25.375 --> 00:00:29.055
+Auf Base können Sie NUMN auf Uniswap handeln,
+
+00:00:29.275 --> 00:00:32.368
+und auf dem Rückweg direkt an Ihr nu-Konto zurücksenden.
+
+00:00:32.600 --> 00:00:38.230
+Halten Sie auf Numen extra NUMN für Gebühren bereit und auf Base etwas ETH für Gas.
+
+00:00:39.367 --> 00:00:43.859
+Im ersten Schritt senden Sie NUMN von Ihrem nu-Konto an MetaMask.
+
+00:00:44.079 --> 00:00:48.097
+Öffnen Sie MetaMask in der Symbolleiste und kopieren Sie Ihre 0x-Adresse.
+
+00:00:48.329 --> 00:00:53.935
+Dieselbe 0x-Adresse funktioniert sofort auf Numen, Sie müssen das Netzwerk noch nicht wechseln.
+
+00:00:54.155 --> 00:00:57.809
+Öffnen Sie in Numen Wallet die Seite Accounts, klicken Sie bei Ihrem nu-Konto auf Send,
+
+00:00:58.029 --> 00:01:05.385
+fügen Sie Ihre MetaMask 0x-Adresse ein und geben Sie den Betrag plus extra NUMN für Bridge-Gebühr und Gas ein.
+
+00:01:05.605 --> 00:01:10.785
+Geben Sie Ihr Passwort ein, klicken Sie auf Sign and send und warten Sie auf die Bestätigung.
+
+00:01:11.833 --> 00:01:14.888
+Im zweiten Schritt übertragen Sie von MetaMask nach Base.
+
+00:01:15.121 --> 00:01:20.313
+Klicken Sie oben auf Bridge, lassen Sie From auf Numen und To auf Base, und klicken Sie auf Connect MetaMask.
+
+00:01:20.533 --> 00:01:25.038
+Bestätigen Sie die Verbindung in MetaMask, dann erscheint oben Ihr Numen-Guthaben.
+
+00:01:25.271 --> 00:01:30.938
+Recipient on Base füllt Ihre MetaMask 0x-Adresse automatisch aus.
+
+00:01:31.158 --> 00:01:36.601
+Geben Sie niemals eine Börsen-Einzahlungsadresse oder die abgeleitete 0x-Adresse eines nu-Kontos ein.
+
+00:01:36.808 --> 00:01:42.825
+Geben Sie den Betrag ein, prüfen Sie Empfangsbetrag und Bridge-Gebühr darunter, und klicken Sie auf Bridge to Base.
+
+00:01:43.058 --> 00:01:49.001
+Bestätigen Sie das Hinzufügen von Numen, erteilen Sie bei Bedarf Berechtigungen und signieren Sie in MetaMask.
+
+00:01:50.000 --> 00:01:55.905
+Ihre Übertragung erscheint rechts unter Session transfers mit direkten Links zur On-Chain-Prüfung.
+
+00:01:56.125 --> 00:02:02.005
+Um die Tokens in MetaMask anzuzeigen, klicken Sie in der Route-Karte auf Add Base und bestätigen Sie,
+
+00:02:02.312 --> 00:02:05.892
+klicken Sie dann auf Import Base NUMN und bestätigen Sie Add token.
+
+00:02:06.125 --> 00:02:14.680
+Nach etwa einer Minute erreicht Numen GRANDPA-Finalität und Hyperlane prägt automatisch ERC-20 NUMN auf Base.
+
+00:02:14.888 --> 00:02:21.605
+Um den Eingang in MetaMask zu prüfen, öffnen Sie den Tab Tokens, öffnen Sie den Netzwerkfilter und wählen Sie Base.
+
+00:02:21.812 --> 00:02:26.842
+Ihr übertragenes NUMN-Guthaben erscheint direkt neben Ihrem Base ETH,
+
+00:02:27.062 --> 00:02:31.655
+und über denselben Filter können Sie jederzeit zu Numen wechseln, um Ihr natives Guthaben zu prüfen.
+
+00:02:32.655 --> 00:02:35.947
+Sobald Ihre NUMN auf Base sind, können Sie sie auf Uniswap handeln.
+
+00:02:36.205 --> 00:02:42.109
+Kopieren Sie zuerst die offizielle Base NUMN-Vertragsadresse aus der Route-Karte in Numen Wallet,
+
+00:02:42.217 --> 00:02:43.897
+damit Sie nie einen gefälschten Token auswählen.
+
+00:02:44.129 --> 00:02:49.785
+Öffnen Sie app.uniswap.org, verbinden Sie MetaMask und achten Sie darauf, dass Base aktiv ist.
+
+00:02:49.992 --> 00:02:54.252
+Öffnen Sie das Token-Menü, fügen Sie die Base NUMN-Vertragsadresse ein,
+
+00:02:54.292 --> 00:02:58.247
+wählen Sie NUMN aus und kombinieren Sie es mit USDC oder ETH.
+
+00:02:58.479 --> 00:03:02.922
+Mit dem Pfeil in der Mitte wechseln Sie jederzeit zwischen dem Verkaufen und Kaufen von NUMN.
+
+00:03:03.129 --> 00:03:06.335
+Geben Sie einen Betrag ein, prüfen Sie das Angebot und klicken Sie auf Review.
+
+00:03:06.617 --> 00:03:12.172
+Beim ersten Tausch fordert MetaMask vor der Swap-Signatur eine einmalige Token-Freigabe an,
+
+00:03:12.392 --> 00:03:14.585
+beides wird in Base ETH als Gas bezahlt.
+
+00:03:14.805 --> 00:03:19.847
+Bestätigen Sie in MetaMask, und Ihre USDC landen direkt in Ihrer Wallet auf Base.
+
+00:03:20.933 --> 00:03:24.605
+Um NUMN zurück nach Numen zu übertragen, kehren Sie zum Tab Bridge zurück
+
+00:03:24.645 --> 00:03:28.651
+und klicken Sie auf die Tauschtaste, sodass From zu Base und To zu Numen wird.
+
+00:03:28.845 --> 00:03:32.851
+Klicken Sie auf Recipient on Numen, um Ihr natives nu-Konto direkt aus der Liste zu wählen,
+
+00:03:33.095 --> 00:03:37.088
+oder lassen Sie MetaMask ausgewählt, wenn die Coins dort bleiben sollen.
+
+00:03:37.333 --> 00:03:41.388
+Die Wallet wandelt Ihre nu-Adresse im Hintergrund automatisch um.
+
+00:03:41.608 --> 00:03:45.651
+Geben Sie den Betrag ein, klicken Sie auf Use Base, falls MetaMask noch nicht auf Base steht,
+
+00:03:45.733 --> 00:03:49.263
+klicken Sie dann auf Bridge to Numen und bestätigen Sie in MetaMask.
+
+00:03:49.495 --> 00:03:54.763
+Sobald Base finalisiert ist, werden native NUMN direkt in Ihrem nu-Konto freigegeben,
+
+00:03:55.033 --> 00:03:57.775
+und Sie können das neue Guthaben auf der Seite Accounts prüfen.
+
+00:03:58.733 --> 00:04:00.325
+Das war der komplette Hin- und Rückweg.
+
+00:04:00.545 --> 00:04:04.188
+Senden Sie NUMN vom nu-Konto über MetaMask nach Base,
+
+00:04:04.283 --> 00:04:07.013
+prüfen Sie Ihr Guthaben unter dem Base-Filter in MetaMask,
+
+00:04:07.058 --> 00:04:10.375
+handeln Sie auf Uniswap mit dem offiziellen Vertrag aus der Route-Karte
+
+00:04:10.545 --> 00:04:12.638
+und senden Sie direkt zurück an Ihr nu-Konto.

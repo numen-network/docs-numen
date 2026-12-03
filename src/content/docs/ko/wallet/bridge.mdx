@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">ERC-20 토큰 브릿지는 아직 지원되지 않으며 이 페이지에서는 네이티브 NUMN만 이동할 수 있습니다.</Aside>
 
 지갑 상단 헤더의 **Bridge** 탭은 Hyperlane을 통해 Numen과 Base 사이(테스트넷에서는 Numen Testnet과 Base Sepolia 사이)에서 양방향으로 NUMN을 이동합니다. 외부로 브릿지하면 Numen의 네이티브 NUMN이 잠기고 Base에서 소수점 18자리 ERC-20 NUMN이 발행됩니다. 다시 Numen으로 브릿지하면 Base의 토큰이 소각되고 Numen의 네이티브 NUMN 잠금이 해제됩니다.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## EVM 지갑을 중계 지갑으로 꼭 써야 하는 이유
 

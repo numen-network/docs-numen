@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">ERC-20 token köprüleme henüz desteklenmemektedir. Bu sayfa yalnızca yerel NUMN aktarır.</Aside>
 
 Cüzdan üst bilgisindeki **Bridge** sekmesi, Hyperlane üzerinden Numen ile Base arasında (veya Numen Testnet ile Base Sepolia arasında) iki yönlü NUMN aktarımı sağlar. Dışarı köprüleme Numen üzerinde yerel NUMN kilitler ve Base üzerinde 18 ondalıklı ERC-20 NUMN basar. Geri köprüleme ise Base üzerindeki tokenı yakar ve Numen üzerinde yerel NUMN kilidini açar.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Neden ara aktarma için bir EVM cüzdanı gerekir
 

@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">暫不支援 ERC-20 代幣跨鏈，本頁僅支援原生 NUMN。</Aside>
 
 錢包頂部的 **Bridge** 分頁透過 Hyperlane 在 Numen 與 Base 之間（測試網為 Numen Testnet 與 Base Sepolia）雙向跨鏈 NUMN。跨出時在 Numen 鎖定原生 NUMN 並在 Base 鑄造 18 位小數的 ERC-20 NUMN，跨回時在 Base 銷毀代幣並在 Numen 解鎖原生 NUMN。
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## 必須先用 EVM 錢包做中轉
 

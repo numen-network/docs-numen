@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+Numen ile Base arasında NUMN köprülemek normal bir transferden farklı işler.
+
+00:00:06.025 --> 00:00:10.692
+Yerel bir Numen nu hesabı tek başına EVM köprü işlemlerini imzalayamaz,
+
+00:00:11.000 --> 00:00:14.530
+Numen'e özel 0x adresinin de Base üzerinde anahtarı yoktur.
+
+00:00:14.750 --> 00:00:19.642
+Bunun yerine MetaMask gibi bir tarayıcı EVM cüzdanını ara aktarma için kullanırsınız.
+
+00:00:19.850 --> 00:00:25.155
+Çıkışta coin'leriniz nu hesabınızdan MetaMask'a gider, oradan Base'e geçer.
+
+00:00:25.375 --> 00:00:29.055
+Base üzerinde Uniswap'ta NUMN alıp satabilir,
+
+00:00:29.275 --> 00:00:32.368
+geri dönerken doğrudan nu hesabınıza gönderebilirsiniz.
+
+00:00:32.600 --> 00:00:38.230
+Çıkış ücretleri için Numen'de ekstra NUMN, gas için Base'de az miktarda ETH bulundurun.
+
+00:00:39.367 --> 00:00:43.859
+İlk adım NUMN bakiyesini nu hesabınızdan MetaMask'a taşımaktır.
+
+00:00:44.079 --> 00:00:48.097
+Araç çubuğundan MetaMask'ı açın ve 0x adresinizi kopyalayın.
+
+00:00:48.329 --> 00:00:53.935
+Aynı 0x adresi Numen üzerinde hemen çalışır, şimdilik ağ değiştirmeniz gerekmez.
+
+00:00:54.155 --> 00:00:57.809
+Numen Wallet'taki Accounts sayfasında nu hesabınız için Send düğmesine tıklayın,
+
+00:00:58.029 --> 00:01:05.385
+MetaMask 0x adresinizi yapıştırın ve köprü ücreti ile Numen gas payını ekleyerek tutarı girin.
+
+00:01:05.605 --> 00:01:10.785
+Parolanızı girin, Sign and send düğmesine tıklayın ve zincir üstü onayı bekleyin.
+
+00:01:11.833 --> 00:01:14.888
+İkinci adım MetaMask'tan Base'e köprülemektir.
+
+00:01:15.121 --> 00:01:20.313
+Üst menüden Bridge sekmesine tıklayın, From alanını Numen ve To alanını Base tutup Connect MetaMask'a basın.
+
+00:01:20.533 --> 00:01:25.038
+MetaMask'ta bağlantıyı onaylayın, Numen bakiyeniz üstte görünecektir.
+
+00:01:25.271 --> 00:01:30.938
+Recipient on Base alanının MetaMask 0x adresinizi otomatik doldurduğuna dikkat edin.
+
+00:01:31.158 --> 00:01:36.601
+Asla bir borsa yatırma adresi veya bir nu hesabından türetilmiş 0x adresi girmeyin.
+
+00:01:36.808 --> 00:01:42.825
+Tutarı girin, altta alacağınız miktarı ve köprü ücretini kontrol edip Bridge to Base'e tıklayın.
+
+00:01:43.058 --> 00:01:49.001
+Numen ağını eklemeyi onaylayın, istenirse izinleri verin ve MetaMask'ta işlemi onaylayın.
+
+00:01:50.000 --> 00:01:55.905
+Transferiniz sağdaki Session transfers alanında zincir üstü takip bağlantılarıyla görünür.
+
+00:01:56.125 --> 00:02:02.005
+Köprülenen token'ları MetaMask'ta görmek için Route kartından Add Base'e tıklayıp onaylayın,
+
+00:02:02.312 --> 00:02:05.892
+ardından Import Base NUMN'a tıklayıp Add token'ı onaylayın.
+
+00:02:06.125 --> 00:02:14.680
+Numen yaklaşık bir dakikada GRANDPA kesinliğine ulaşınca Hyperlane, Base üzerinde ERC-20 NUMN'u otomatik basar.
+
+00:02:14.888 --> 00:02:21.605
+Coin'lerin geldiğini MetaMask'ta kontrol etmek için Tokens sekmesini açın, ağ filtresine tıklayıp Base'i seçin.
+
+00:02:21.812 --> 00:02:26.842
+Köprülenen NUMN bakiyeniz Base ETH bakiyenizin hemen yanında görünür,
+
+00:02:27.062 --> 00:02:31.655
+aynı filtreyi istediğiniz zaman Numen'e çevirip yerel Numen bakiyenize de bakabilirsiniz.
+
+00:02:32.655 --> 00:02:35.947
+NUMN Base ağına geçtiğinde Uniswap'ta işlem yapabilirsiniz.
+
+00:02:36.205 --> 00:02:42.109
+Sahte token seçmemek için önce Numen Wallet'taki Route kartından resmi Base NUMN sözleşme adresini kopyalayın.
+
+00:02:42.217 --> 00:02:43.897
+Böylece her zaman doğru token ile işlem yaparsınız.
+
+00:02:44.129 --> 00:02:49.785
+app.uniswap.org adresini açın, MetaMask'ı bağlayın ve Base ağında olduğunuzdan emin olun.
+
+00:02:49.992 --> 00:02:54.252
+Token menüsünü açın, Base NUMN sözleşme adresini yapıştırın,
+
+00:02:54.292 --> 00:02:58.247
+NUMN'u seçin ve USDC veya ETH ile eşleştirin.
+
+00:02:58.479 --> 00:03:02.922
+Ortadaki oka tıklayarak NUMN satma ve alma yönünü değiştirebilirsiniz.
+
+00:03:03.129 --> 00:03:06.335
+Bir tutar girin, teklifi inceleyin ve Review düğmesine tıklayın.
+
+00:03:06.617 --> 00:03:12.172
+İlk takaslarda MetaMask, takas imzasından önce tek seferlik token onayı ister,
+
+00:03:12.392 --> 00:03:14.585
+her iki adımın gas ücreti de Base ETH ile ödenir.
+
+00:03:14.805 --> 00:03:19.847
+MetaMask'ta onayladığınızda USDC doğrudan Base cüzdanınıza ulaşır.
+
+00:03:20.933 --> 00:03:24.605
+NUMN'u Numen'e geri köprülemek için Bridge sekmesine dönün
+
+00:03:24.645 --> 00:03:28.651
+ve From'un Base, To'nun Numen olması için yön değiştirme düğmesine tıklayın.
+
+00:03:28.845 --> 00:03:32.851
+Recipient on Numen'a tıklayıp yerel nu hesabınızı listeden doğrudan seçebilir,
+
+00:03:33.095 --> 00:03:37.088
+coin'lerin MetaMask'ta kalmasını istiyorsanız MetaMask seçimini bırakabilirsiniz.
+
+00:03:37.333 --> 00:03:41.388
+Cüzdan, nu adresinizi arka planda otomatik olarak dönüştürür.
+
+00:03:41.608 --> 00:03:45.651
+Tutarı girin, MetaMask henüz Base'de değilse Use Base'e tıklayın,
+
+00:03:45.733 --> 00:03:49.263
+ardından Bridge to Numen'a basıp MetaMask'ta onaylayın.
+
+00:03:49.495 --> 00:03:54.763
+Base kesinleştikten sonra yerel NUMN doğrudan nu hesabınızda açılır,
+
+00:03:55.033 --> 00:03:57.775
+yeni bakiyeyi Accounts sayfasından doğrulayabilirsiniz.
+
+00:03:58.733 --> 00:04:00.325
+Gidiş dönüş sürecinin tamamı bu kadar.
+
+00:04:00.545 --> 00:04:04.188
+NUMN'u nu hesabınızdan MetaMask üzerinden Base'e taşıyın,
+
+00:04:04.283 --> 00:04:07.013
+MetaMask'ta Base filtresi altında bakiyenizi kontrol edin,
+
+00:04:07.058 --> 00:04:10.375
+Route kartındaki resmi sözleşmeyle Uniswap'ta işlem yapın
+
+00:04:10.545 --> 00:04:12.638
+ve doğrudan nu hesabınıza geri köprüleyin.

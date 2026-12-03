@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">نقل رموز ERC-20 عبر الجسر غير مدعوم حتى الآن. تنقل هذه الصفحة عملة NUMN الأصلية فقط.</Aside>
 
 يتيح تبويب **Bridge** في ترويسة المحفظة نقل عملات NUMN في الاتجاهين بين شبكتي Numen و Base (أو بين Numen Testnet و Base Sepolia) عبر بروتوكول Hyperlane. يؤدي النقل إلى الخارج إلى قفل عملات NUMN الأصلية على شبكة Numen وسكّ رموز ERC-20 NUMN بدقة 18 خانة عشرية على شبكة Base. بينما يؤدي النقل العكسي إلى حرق رموز Base وفك قفل عملات NUMN الأصلية على شبكة Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## لماذا تحتاج إلى محفظة EVM كمحطة وسيطة
 

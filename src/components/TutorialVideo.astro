@@ -1,0 +1,97 @@
+---
+interface Props {
+	src: string;
+	subtitleBase: string;
+	poster?: string;
+	title?: string;
+}
+
+const LOCALES = [
+	{ locale: 'en', srclang: 'en', label: 'English' },
+	{ locale: 'zh-cn', srclang: 'zh-CN', label: '简体中文' },
+	{ locale: 'zh-tw', srclang: 'zh-TW', label: '繁體中文' },
+	{ locale: 'ja', srclang: 'ja', label: '日本語' },
+	{ locale: 'ko', srclang: 'ko', label: '한국어' },
+	{ locale: 'es', srclang: 'es', label: 'Español' },
+	{ locale: 'fr', srclang: 'fr', label: 'Français' },
+	{ locale: 'de', srclang: 'de', label: 'Deutsch' },
+	{ locale: 'ru', srclang: 'ru', label: 'Русский' },
+	{ locale: 'tr', srclang: 'tr', label: 'Türkçe' },
+	{ locale: 'pl', srclang: 'pl', label: 'Polski' },
+	{ locale: 'ar', srclang: 'ar', label: 'العربية' },
+] as const;
+
+const CAPTION_HINTS: Record<string, string> = {
+	en: "Switch subtitle language or turn captions off from the player's captions menu (⋮ or CC).",
+	'zh-cn': '在播放器字幕菜单（⋮ 或 CC）中可切换字幕语言或关闭字幕。',
+	'zh-tw': '在播放器字幕選單（⋮ 或 CC）中可切換字幕語言或關閉字幕。',
+	ja: 'プレーヤーの字幕メニュー（⋮ または CC）から言語の切り替えや非表示ができます。',
+	ko: '플레이어의 자막 메뉴(⋮ 또는 CC)에서 자막 언어를 바꾸거나 끌 수 있습니다.',
+	es: 'Cambia el idioma de los subtítulos u ocúltalos desde el menú de subtítulos del reproductor (⋮ o CC).',
+	fr: 'Changez la langue des sous-titres ou masquez-les depuis le menu des sous-titres du lecteur (⋮ ou CC).',
+	de: 'Über das Untertitelmenü des Players (⋮ oder CC) können Sie die Sprache wechseln oder Untertitel ausblenden.',
+	ru: 'Сменить язык субтитров или скрыть их можно в меню субтитров плеера (⋮ или CC).',
+	tr: 'Oynatıcının altyazı menüsünden (⋮ veya CC) altyazı dilini değiştirebilir veya kapatabilirsiniz.',
+	pl: 'Zmień język napisów lub je ukryj w menu napisów odtwarzacza (⋮ lub CC).',
+	ar: 'يمكنك تبديل لغة الترجمة أو إخفائها من قائمة الترجمة في المشغّل (⋮ أو CC).',
+};
+
+const { src, subtitleBase, poster, title } = Astro.props;
+const segment = Astro.url.pathname.split('/').filter(Boolean)[0]?.toLowerCase() ?? 'en';
+const activeLocale = LOCALES.some((item) => item.locale === segment) ? segment : 'en';
+const hint = CAPTION_HINTS[activeLocale] ?? CAPTION_HINTS.en;
+---
+
+<figure class="not-content tutorial-video">
+	<div class="tutorial-video__frame">
+		<video
+			src={src}
+			poster={poster}
+			aria-label={title}
+			controls
+			playsinline
+			preload="metadata"
+		>
+			{LOCALES.map((track) => (
+				<track
+					kind="subtitles"
+					src={`/subtitles/${subtitleBase}.${track.locale}.vtt`}
+					srclang={track.srclang}
+					label={track.label}
+					default={track.locale === activeLocale}
+				/>
+			))}
+		</video>
+	</div>
+	<figcaption class="tutorial-video__hint">{hint}</figcaption>
+</figure>
+
+<style>
+	.tutorial-video {
+		margin: 1.5rem 0;
+	}
+
+	.tutorial-video__frame {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		overflow: hidden;
+		background: #0b1120;
+		box-shadow: 0 6px 24px -12px rgba(15, 23, 42, 0.28);
+	}
+
+	.tutorial-video__frame video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		height: auto;
+		background: #0b1120;
+	}
+
+	.tutorial-video__hint {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-xs);
+		line-height: 1.5;
+		color: var(--sl-color-gray-3);
+		text-align: start;
+	}
+</style>

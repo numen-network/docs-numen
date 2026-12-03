@@ -6,10 +6,17 @@ sidebar:
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
 
 <Aside type="note">El puente de tokens ERC-20 aún no está disponible. Esta página solo mueve NUMN nativos.</Aside>
 
 La pestaña **Bridge** en el encabezado de la billetera mueve NUMN en ambos sentidos entre Numen y Base (o entre Numen Testnet y Base Sepolia) a través de Hyperlane. Al transferir hacia fuera, se bloquean NUMN nativos en Numen y se acuñan NUMN ERC-20 de 18 decimales en Base. Al transferir de vuelta, se quema el token en Base y se desbloquean NUMN nativos en Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
 
 ## Por qué necesitas una billetera EVM como intermediaria
 
