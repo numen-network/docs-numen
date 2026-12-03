@@ -25,41 +25,51 @@ Başka bir Numen web cüzdanından, bir madenciden, musluktan veya yerel Numen a
 
 ![Alıcı kartınızın altındaki Receive düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-open.png)
 
-İkinci olarak soldaki **Numen address** değerini kopyalayın.
+İkinci olarak **Numen address** değerini kopyalayın.
 
 <Steps>
 
-1. Soldaki **Numen address** altında bulunan **Copy** düğmesine tıklayın (veya göndericinin QR kodunu taramasını sağlayın) ve bu `nu…` adresini paylaşın.
+1. **Numen address** altında bulunan **Copy** düğmesine tıklayın (veya göndericinin QR kodunu taramasını sağlayın) ve bu `nu…` adresini paylaşın.
 2. Pencereyi kapatmak için **Done** düğmesine tıklayın. Gelen transferler bir bloğa dahil edildiği anda doğrudan kart bakiyenizde görünür.
 
 </Steps>
 
-![Soldaki Numen address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-numn.png)
+![Numen address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-numn.png)
 
 ### Bir EVM cüzdanından `0x` adresine NUMN alma
 
-Gönderici MetaMask veya yalnızca `0x` adreslerini kabul eden başka bir EVM cüzdanından ödeme yapıyorsa sağdaki **EVM address** değerini kullanın.
+Gönderici Numen ağındaki MetaMask veya yalnızca `0x` adreslerini kabul eden başka bir EVM cüzdanından ödeme yapıyorsa hesabınızın yalnızca Numen ağında geçerli `0x` adresini kullanın. Bağlı bir EVM uzantı kartında ise bunun yerine doğrudan **Receive** düğmesine tıklayıp **EVM address** değerini kopyalayın.
 
-Önce alıcı hesap kartındaki **Receive** düğmesine tıklayın.
+Önce alıcı kartınızdan yalnızca Numen ağında geçerli `0x` adresi akışını açın.
 
 <Steps>
 
-1. **Accounts** sayfasında alıcı kartınızı bulun ve alt kısımdaki **Receive** düğmesine tıklayın.
+1. **Accounts** sayfasında alıcı kartınızı bulun ve `nu…` adresinin altındaki **View Numen-only 0x address** seçeneğine tıklayın (veya **Receive** düğmesine tıklayıp **Receive from MetaMask or an EVM app** seçeneğini seçin).
 
 </Steps>
 
-![Alıcı kartınızın altındaki Receive düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-open.png)
+![Numen hesap kartınızdaki View Numen-only 0x address seçeneğine tıklayın](../../../../assets/screenshots/wallet-receive-evm-open.png)
 
-İkinci olarak sağdaki **EVM address** değerini kopyalayın.
+İkinci olarak transferin Numen ağından geldiğini onaylayın.
 
 <Steps>
 
-1. Sağdaki **EVM address** altında bulunan **Copy** düğmesine tıklayın ve bu `0x` adresini paylaşın. Burada **Not activated** yazıyorsa hesap henüz zincir üzerinde mevcut değildir ve önce `nu…` adresine herhangi bir miktarda NUMN göndermek hesabı otomatik olarak etkinleştirir. Birisi etkinleştirmeden önce bu `0x` adresine zaten NUMN gönderdiyse kart üzerinde kırmızı renkli **You have NUMN to claim** uyarısı görünür. Bu bakiyeyi aşağıdaki [Etkinleştirmeden önce türetilmiş 0x adresine gönderilen NUMN'leri talep etme](/tr/wallet/transfer/#etkinleştirmeden-önce-türetilmiş-0x-adresine-gönderilen-numnleri-talep-etme) adımlarını izleyerek hesabınıza çekin.
+1. **Check sender's network** ekranında **Numen network** seçeneğine tıklayın. Bu türetilmiş `0x` adresi yalnızca Numen ağında çalışır ve Ethereum, Base, diğer zincirler veya borsalardan transfer alamaz.
+
+</Steps>
+
+![Check sender's network ekranında Numen network seçeneğini seçin](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Üçüncü olarak yalnızca Numen ağında geçerli `0x` adresini kopyalayın.
+
+<Steps>
+
+1. **0x address** altında bulunan **Copy** düğmesine tıklayın ve bu `0x` adresini paylaşın. Burada **Not activated** yazıyorsa hesap henüz zincir üzerinde mevcut değildir ve önce `nu…` adresine herhangi bir miktarda NUMN göndermek hesabı otomatik olarak etkinleştirir. Birisi etkinleştirmeden önce bu `0x` adresine zaten NUMN gönderdiyse kart üzerinde kırmızı renkli **You have NUMN to claim** uyarısı görünür. Bu bakiyeyi aşağıdaki [Etkinleştirmeden önce türetilmiş 0x adresine gönderilen NUMN'leri talep etme](/tr/wallet/transfer/#etkinleştirmeden-önce-türetilmiş-0x-adresine-gönderilen-numnleri-talep-etme) adımlarını izleyerek hesabınıza çekin.
 2. Pencereyi kapatmak için **Done** düğmesine tıklayın.
 
 </Steps>
 
-![Sağdaki EVM address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-evm.png)
+![0x address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ### Etkinleştirmeden önce türetilmiş `0x` adresine gönderilen NUMN'leri talep etme
 
@@ -107,7 +117,7 @@ Birisi yepyeni bir hesabın türetilmiş `0x` adresine, ilgili `nu…` hesabı h
 
 <Steps>
 
-1. **Address** alanından alıcının `nu…` adresini veya Numen EVM `0x` adresini seçin ya da yapıştırın.
+1. **Address** alanından alıcının `nu…` adresini veya Numen EVM `0x` adresini seçin ya da yapıştırın. Bir `0x` adresi girdiğinizde eşlenen `Numen account nu…` bilgisi hemen altında görünür, böylece imza penceresinde veya blok gezgininde karşılaştırabilirsiniz.
 2. **Amount** alanına gönderilecek tutarı girin (**MAX** işlem ücretini otomatik olarak ayırır, **Send the full balance, closing this account** kutusunu işaretlemek ise tüm bakiyeyi çekip hesabı kapatır).
 3. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
 4. **Sign and send** düğmesine tıklayın. Pencere kapandıktan sonra köşedeki bildirim bloğa dahil edilme durumunu izler ve GRANDPA kesinliği sağlandığında (**Activity** kenar çubuğunda **FINAL** olarak işaretlenir) **Transfer confirmed** uyarısını gösterir.
@@ -172,26 +182,29 @@ Bağlı bir MetaMask veya başka bir EVM uzantı kartındaki NUMN'leri etkinleş
 
 ## ERC-20 tokenları alma
 
-Önce alıcı hesap kartındaki **Receive** düğmesine tıklayın.
+Başka bir Numen web cüzdanından ERC-20 tokenları alırken [nu… adresine NUMN alma](/tr/wallet/transfer/#nu-adresine-numn-alma) bölümündeki adımlarla `nu…` adresinizi paylaşın. Gönderici MetaMask veya yalnızca `0x` adreslerini kabul eden başka bir EVM cüzdanından ödeme yapıyorsa aşağıdaki adımlarla yalnızca Numen ağında geçerli `0x` adresinizi paylaşın (bağlı bir EVM uzantı kartında doğrudan **Receive** düğmesine tıklayıp **EVM address** değerini kopyalayın).
+
+Önce yalnızca Numen ağında geçerli `0x` adresi akışını açın ve ağı onaylayın.
 
 <Steps>
 
-1. **Accounts** sayfasında alıcı kartınızı bulun ve alt kısımdaki **Receive** düğmesine tıklayın.
+1. **Accounts** sayfasında alıcı kartınızdaki **View Numen-only 0x address** seçeneğine tıklayın.
+2. **Check sender's network** ekranında **Numen network** seçeneğine tıklayın.
 
 </Steps>
 
-![Alıcı kartınızın altındaki Receive düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-open.png)
+![Check sender's network ekranında Numen network seçeneğini seçin](../../../../assets/screenshots/wallet-receive-evm-check.png)
 
-İkinci olarak sağdaki **EVM address** değerini kopyalayın.
+İkinci olarak yalnızca Numen ağında geçerli `0x` adresini kopyalayın.
 
 <Steps>
 
-1. Sağdaki **EVM address** altında bulunan **Copy** düğmesine tıklayın ve bu `0x` adresini paylaşın. Yeni bir Numen hesabında burada **Not activated** yazsa bile gelen tokenlar sözleşme defterine güvenle kaydedilir. Daha sonra bu tokenları dışarı aktarmak istediğinizde hesabın `nu…` adresine çok küçük bir miktar NUMN göndermeniz yeterlidir.
+1. **0x address** altında bulunan **Copy** düğmesine tıklayın ve bu `0x` adresini paylaşın. Yeni bir Numen hesabında burada **Not activated** yazsa bile gelen tokenlar sözleşme defterine güvenle kaydedilir. Daha sonra bu tokenları dışarı aktarmak istediğinizde hesabın `nu…` adresine çok küçük bir miktar NUMN göndermeniz yeterlidir.
 2. Pencereyi kapatmak için **Done** düğmesine tıklayın.
 
 </Steps>
 
-![Sağdaki EVM address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-evm.png)
+![0x address altında bulunan Copy düğmesine ve ardından Done düğmesine tıklayın](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ## ERC-20 tokenları gönderme
 
@@ -221,18 +234,18 @@ Token gönderimlerinde işlem ücreti NUMN cinsinden ödenir, bu yüzden gönder
 
 <Aside type="note">Tokenınız henüz listede görünmüyorsa görünür hale getirmek için [bu rehberi izleyin](/tr/wallet/tokens/#erc-20-tokenlarını-ekleme-ve-görüntüleme).</Aside>
 
-Üçüncü olarak alıcı `0x` adresini, tutarı ve parolayı girip gönderin.
+Üçüncü olarak alıcı adresini, tutarı ve parolayı girip gönderin.
 
 <Steps>
 
-1. **To** alanından alıcının EVM `0x` adresini seçin veya yapıştırın (panonuzdaki hesaplar `0x` adresleriyle listelenir).
+1. **To** alanından alıcının Numen `nu…` adresini veya Numen EVM `0x` adresini seçin ya da yapıştırın (panonuzdaki yerel hesaplar `nu…` adresleriyle listelenir ve gönderim sırasında türetilmiş `0x` adreslerine çözümlenir).
 2. **Amount** alanına kaç token göndereceğinizi girin (**MAX** tüm token bakiyenizi doldurur).
 3. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
 4. **Sign and send** düğmesine tıklayın.
 
 </Steps>
 
-![Alıcı 0x adresini, Amount ve Account password alanlarını doldurun, ardından Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-token-send.png)
+![Alıcı To adresini, Amount ve Account password alanlarını doldurun, ardından Sign and send düğmesine tıklayın](../../../../assets/screenshots/wallet-token-send.png)
 
 ### EVM uzantı hesabından ERC-20 tokenları gönderme
 
@@ -246,15 +259,15 @@ Token gönderimlerinde işlem ücreti NUMN cinsinden ödenir, bu yüzden gönder
 
 ![Bağlı EVM cüzdan kartınızın sol altındaki Send düğmesine tıklayın](../../../../assets/screenshots/evm-move-open.png)
 
-İkinci olarak tokenı seçin, alıcı `0x` adresini girin ve cüzdan eklentinizde onaylayın.
+İkinci olarak tokenı seçin, alıcı adresini girin ve cüzdan eklentinizde onaylayın.
 
 <Steps>
 
 1. **Token** alanına tıklayın ve göndermek istediğiniz ERC-20 tokenını seçin.
-2. **To** alanından alıcının EVM `0x` adresini seçin veya yapıştırın.
+2. **To** alanından alıcının Numen `nu…` adresini veya Numen EVM `0x` adresini seçin ya da yapıştırın.
 3. **Amount** alanına kaç token göndereceğinizi girin (**MAX** tüm token bakiyenizi doldurur).
 4. **Ask MetaMask** (bağlı cüzdanınızın adını taşır) düğmesine tıklayın ve açılan cüzdan penceresinde imzayı onaylayın.
 
 </Steps>
 
-![ERC-20 tokenını seçin, alıcı 0x adresini ve Amount alanını doldurun ve Ask MetaMask düğmesine tıklayın](../../../../assets/screenshots/wallet-evm-token-send.png)
+![ERC-20 tokenını seçin, alıcı To adresini ve Amount alanını doldurun ve Ask MetaMask düğmesine tıklayın](../../../../assets/screenshots/wallet-evm-token-send.png)

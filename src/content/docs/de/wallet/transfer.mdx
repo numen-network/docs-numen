@@ -25,41 +25,51 @@ Klicken Sie zunächst auf der empfangenden Kontokarte auf **Receive**.
 
 ![Unten auf der empfangenden Karte auf Receive klicken](../../../../assets/screenshots/wallet-receive-open.png)
 
-Kopieren Sie als Nächstes links die **Numen address**.
+Kopieren Sie als Nächstes die **Numen address**.
 
 <Steps>
 
-1. Klicken Sie links unter **Numen address** auf **Copy** (oder lassen Sie den Absender den QR-Code scannen) und geben Sie diese `nu…`-Adresse weiter.
+1. Klicken Sie unter **Numen address** auf **Copy** (oder lassen Sie den Absender den QR-Code scannen) und geben Sie diese `nu…`-Adresse weiter.
 2. Klicken Sie auf **Done**, um den Dialog zu schließen. Eingehende Überweisungen erscheinen sofort im Guthaben Ihrer Karte, sobald sie in einen Block aufgenommen wurden.
 
 </Steps>
 
-![Links unter Numen address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-numn.png)
+![Unter Numen address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-numn.png)
 
 ### NUMN von einer EVM-Wallet auf einer `0x`-Adresse empfangen
 
-Verwenden Sie rechts die **EVM address**, wenn der Absender aus MetaMask oder einer anderen EVM-Wallet zahlt, die ausschließlich `0x`-Adressen akzeptiert.
+Verwenden Sie die Numen-exklusive `0x`-Adresse Ihres Kontos, wenn der Absender aus MetaMask oder einer anderen EVM-Wallet im Numen-Netzwerk zahlt, die ausschließlich `0x`-Adressen akzeptiert. Klicken Sie bei einer verbundenen EVM-Erweiterungskarte stattdessen auf **Receive** und kopieren Sie **EVM address** direkt.
 
-Klicken Sie zunächst auf der empfangenden Kontokarte auf **Receive**.
+Öffnen Sie zunächst auf Ihrer empfangenden Kontokarte die Ansicht für die Numen-exklusive `0x`-Adresse.
 
 <Steps>
 
-1. Suchen Sie unter **Accounts** die empfangende Karte und klicken Sie unten auf **Receive**.
+1. Suchen Sie unter **Accounts** die empfangende Karte und klicken Sie unter ihrer `nu…`-Adresse auf **View Numen-only 0x address** (oder klicken Sie auf **Receive** und wählen Sie **Receive from MetaMask or an EVM app**).
 
 </Steps>
 
-![Unten auf der empfangenden Karte auf Receive klicken](../../../../assets/screenshots/wallet-receive-open.png)
+![Auf der Numen-Kontokarte auf View Numen-only 0x address klicken](../../../../assets/screenshots/wallet-receive-evm-open.png)
 
-Kopieren Sie als Nächstes rechts die **EVM address**.
+Bestätigen Sie als Nächstes, dass die Überweisung aus dem Numen-Netzwerk kommt.
 
 <Steps>
 
-1. Klicken Sie rechts unter **EVM address** auf **Copy** und geben Sie diese `0x`-Adresse weiter. Steht dort **Not activated**, existiert das Konto noch nicht auf der Chain. Wenn Sie zuerst einen beliebigen NUMN-Betrag an die zugehörige `nu…`-Adresse senden, wird es automatisch aktiviert. Falls bereits vor der Aktivierung NUMN an diese `0x`-Adresse gesendet wurden, erscheint auf der Karte ein roter Hinweis **You have NUMN to claim**. Fordern Sie dieses Guthaben wie unten unter [Vor der Aktivierung an eine abgeleitete 0x-Adresse gesendete NUMN einfordern](/de/wallet/transfer/#vor-der-aktivierung-an-eine-abgeleitete-0x-adresse-gesendete-numn-einfordern) beschrieben ein.
+1. Klicken Sie unter **Check sender's network** auf **Numen network**. Diese abgeleitete `0x`-Adresse funktioniert ausschließlich im Numen-Netzwerk und kann keine Zahlungen von Ethereum, Base, anderen Chains oder Börsen empfangen.
+
+</Steps>
+
+![Unter Check sender's network auf Numen network klicken](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Kopieren Sie abschließend die Numen-exklusive `0x`-Adresse.
+
+<Steps>
+
+1. Klicken Sie unter **0x address** auf **Copy** und geben Sie diese `0x`-Adresse weiter. Steht dort **Not activated**, existiert das Konto noch nicht auf der Chain. Wenn Sie zuerst einen beliebigen NUMN-Betrag an die zugehörige `nu…`-Adresse senden, wird es automatisch aktiviert. Falls bereits vor der Aktivierung NUMN an diese `0x`-Adresse gesendet wurden, erscheint auf der Karte ein roter Hinweis **You have NUMN to claim**. Fordern Sie dieses Guthaben wie unten unter [Vor der Aktivierung an eine abgeleitete 0x-Adresse gesendete NUMN einfordern](/de/wallet/transfer/#vor-der-aktivierung-an-eine-abgeleitete-0x-adresse-gesendete-numn-einfordern) beschrieben ein.
 2. Klicken Sie auf **Done**, um den Dialog zu schließen.
 
 </Steps>
 
-![Rechts unter EVM address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-evm.png)
+![Unter 0x address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ### Vor der Aktivierung an eine abgeleitete `0x`-Adresse gesendete NUMN einfordern
 
@@ -107,7 +117,7 @@ Tragen Sie als Nächstes Zieladresse, Betrag und Passwort ein und senden Sie die
 
 <Steps>
 
-1. Wählen Sie in **Address** die `nu…`-Adresse oder die Numen-EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein.
+1. Wählen Sie in **Address** die `nu…`-Adresse oder die Numen-EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein. Wenn Sie eine `0x`-Adresse eingeben, wird darunter `Numen account nu…` angezeigt, sodass Sie die Zuordnung in Ihrer Signaturabfrage oder im Explorer abgleichen können.
 2. Geben Sie in **Amount** den Überweisungsbetrag ein (**MAX** hält die Gebühr automatisch zurück, und das Kontrollkästchen **Send the full balance, closing this account** überweist das gesamte Guthaben).
 3. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
 4. Klicken Sie auf **Sign and send**. Nach dem Schließen des Dialogs zeigt eine Benachrichtigung in der Ecke die Blockaufnahme an, bis mit der GRANDPA-Finalität **Transfer confirmed** erscheint (in der Seitenleiste **Activity** als **FINAL** markiert).
@@ -172,26 +182,29 @@ Wählen Sie als Nächstes das empfangende `nu…`-Konto aus und bestätigen Sie 
 
 ## ERC-20-Token empfangen
 
-Klicken Sie zunächst auf der empfangenden Kontokarte auf **Receive**.
+Wenn Sie ERC-20-Token von einer anderen Numen-Web-Wallet empfangen, geben Sie Ihre `nu…`-Adresse wie unter [NUMN auf einer nu…-Adresse empfangen](/de/wallet/transfer/#numn-auf-einer-nu-adresse-empfangen) beschrieben weiter. Zahlt der Absender aus MetaMask oder einer anderen EVM-Wallet, die ausschließlich `0x`-Adressen akzeptiert, geben Sie unten Ihre Numen-exklusive `0x`-Adresse weiter (klicken Sie bei einer verbundenen EVM-Erweiterungskarte auf **Receive** und kopieren Sie **EVM address** direkt).
+
+Öffnen Sie zunächst die Ansicht für die Numen-exklusive `0x`-Adresse und bestätigen Sie das Netzwerk.
 
 <Steps>
 
-1. Suchen Sie unter **Accounts** die empfangende Karte und klicken Sie unten auf **Receive**.
+1. Klicken Sie unter **Accounts** auf Ihrer empfangenden Karte auf **View Numen-only 0x address**.
+2. Klicken Sie unter **Check sender's network** auf **Numen network**.
 
 </Steps>
 
-![Unten auf der empfangenden Karte auf Receive klicken](../../../../assets/screenshots/wallet-receive-open.png)
+![Unter Check sender's network auf Numen network klicken](../../../../assets/screenshots/wallet-receive-evm-check.png)
 
-Kopieren Sie als Nächstes rechts die **EVM address**.
+Kopieren Sie als Nächstes die Numen-exklusive `0x`-Adresse.
 
 <Steps>
 
-1. Klicken Sie rechts unter **EVM address** auf **Copy** und geben Sie diese `0x`-Adresse weiter. Selbst wenn bei einem neuen Numen-Konto hier **Not activated** steht, werden eingehende Token sicher im Contract-Register verbucht. Senden Sie später einfach einen kleinen Betrag NUMN an die zugehörige `nu…`-Adresse, sobald Sie die Token weiterüberweisen möchten.
+1. Klicken Sie unter **0x address** auf **Copy** und geben Sie diese `0x`-Adresse weiter. Selbst wenn bei einem neuen Numen-Konto hier **Not activated** steht, werden eingehende Token sicher im Contract-Register verbucht. Senden Sie später einfach einen kleinen Betrag NUMN an die zugehörige `nu…`-Adresse, sobald Sie die Token weiterüberweisen möchten.
 2. Klicken Sie auf **Done**, um den Dialog zu schließen.
 
 </Steps>
 
-![Rechts unter EVM address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-evm.png)
+![Unter 0x address auf Copy und dann auf Done klicken](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ## ERC-20-Token senden
 
@@ -221,18 +234,18 @@ Klicken Sie als Nächstes in der Zeile des gewünschten Tokens auf das Senden-Sy
 
 <Aside type="note">Falls Ihr Token noch nicht aufgeführt ist, [folgen Sie dieser Anleitung](/de/wallet/tokens/#erc-20-token-hinzufügen-und-anzeigen), um ihn einzublenden.</Aside>
 
-Geben Sie abschließend die `0x`-Empfängeradresse, den Betrag und Ihr Passwort ein und senden Sie die Transaktion ab.
+Geben Sie abschließend die Empfängeradresse, den Betrag und Ihr Passwort ein und senden Sie die Transaktion ab.
 
 <Steps>
 
-1. Wählen Sie in **To** die EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein (Konten aus Ihrer Übersicht werden mit ihren `0x`-Adressen vorgeschlagen).
+1. Wählen Sie in **To** die Numen-`nu…`-Adresse oder Numen-EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein (native Konten aus Ihrer Übersicht erscheinen unter ihren `nu…`-Adressen und werden beim Senden in ihre abgeleiteten `0x`-Adressen aufgelöst).
 2. Geben Sie in **Amount** die Anzahl der zu sendenden Token ein (**MAX** trägt Ihr gesamtes Token-Guthaben ein).
 3. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
 4. Klicken Sie auf **Sign and send**.
 
 </Steps>
 
-![0x-Empfängeradresse, Amount und Account password ausfüllen und auf Sign and send klicken](../../../../assets/screenshots/wallet-token-send.png)
+![Empfängeradresse in To, Amount und Account password ausfüllen und auf Sign and send klicken](../../../../assets/screenshots/wallet-token-send.png)
 
 ### ERC-20-Token von einem EVM-Erweiterungskonto senden
 
@@ -246,15 +259,15 @@ Klicken Sie zunächst unter **Accounts** auf der Karte Ihrer verbundenen EVM-Wal
 
 ![Unten links auf der verbundenen EVM-Wallet-Karte auf Send klicken](../../../../assets/screenshots/evm-move-open.png)
 
-Wählen Sie als Nächstes den Token aus, geben Sie die `0x`-Empfängeradresse ein und bestätigen Sie die Transaktion in Ihrem Wallet-Plugin.
+Wählen Sie als Nächstes den Token aus, geben Sie die Empfängeradresse ein und bestätigen Sie die Transaktion in Ihrem Wallet-Plugin.
 
 <Steps>
 
 1. Klicken Sie auf **Token** und wählen Sie den zu sendenden ERC-20-Token aus.
-2. Wählen Sie in **To** die EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein.
+2. Wählen Sie in **To** die Numen-`nu…`-Adresse oder Numen-EVM-`0x`-Adresse des Empfängers aus oder fügen Sie sie ein.
 3. Geben Sie in **Amount** die Anzahl der zu sendenden Token ein (**MAX** trägt Ihr gesamtes Token-Guthaben ein).
 4. Klicken Sie auf **Ask MetaMask** (benannt nach Ihrer verbundenen Wallet) und bestätigen Sie die Signatur im Popup der Wallet.
 
 </Steps>
 
-![ERC-20-Token auswählen, 0x-Empfängeradresse und Amount ausfüllen und auf Ask MetaMask klicken](../../../../assets/screenshots/wallet-evm-token-send.png)
+![ERC-20-Token auswählen, Empfängeradresse in To und Amount ausfüllen und auf Ask MetaMask klicken](../../../../assets/screenshots/wallet-evm-token-send.png)

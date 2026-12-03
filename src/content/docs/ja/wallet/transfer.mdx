@@ -25,41 +25,51 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
 
-次に、左側の **Numen address** をコピーします。
+次に、**Numen address** をコピーします。
 
 <Steps>
 
-1. 左側の **Numen address** の下にある **Copy** をクリックし（または送金者に QR コードをスキャンしてもらい）、その `nu…` アドレスを共有します。
+1. **Numen address** の下にある **Copy** をクリックし（または送金者に QR コードをスキャンしてもらい）、その `nu…` アドレスを共有します。
 2. **Done** をクリックしてダイアログを閉じます。着金がブロックに取り込まれると、カードの残高に直接反映されます。
 
 </Steps>
 
-![左側の Numen address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-numn.png)
+![Numen address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-numn.png)
 
 ### `0x` アドレスでの EVM ウォレットからの NUMN 受取
 
-送金者が MetaMask など `0x` アドレスのみを受け付ける EVM ウォレットから送金する場合は、右側の **EVM address** を使用します。
+送金者が Numen 上の MetaMask など `0x` アドレスのみを受け付ける EVM ウォレットから送金する場合は、アカウントの Numen 専用 `0x` アドレスを使用します。接続済みの EVM 拡張機能カードの場合は、**Receive** をクリックして **EVM address** を直接コピーしてください。
 
-まず、受取用アカウントカードの **Receive** をクリックします。
+まず、受取用カードから Numen 専用 `0x` アドレスの画面を開きます。
 
 <Steps>
 
-1. **Accounts** で受け取るカードを見つけ、下部の **Receive** をクリックします。
+1. **Accounts** で受け取るカードを見つけ、`nu…` アドレスの下にある **View Numen-only 0x address** をクリックします（または **Receive** をクリックして **Receive from MetaMask or an EVM app** を選びます）。
 
 </Steps>
 
-![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
+![Numen アカウントカードの View Numen-only 0x address をクリック](../../../../assets/screenshots/wallet-receive-evm-open.png)
 
-次に、右側の **EVM address** をコピーします。
+次に、送金元が Numen ネットワークであることを確認します。
 
 <Steps>
 
-1. 右側の **EVM address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。**Not activated** と表示されている場合、そのアカウントはまだオンチェーンに存在しません。先に `nu…` アドレスへ任意の数量の NUMN を送金すると自動的に有効化されます。有効化前に誰かがその `0x` アドレスへ NUMN を送金していた場合は、カードに赤字で **You have NUMN to claim** という通知が表示されます。下の[有効化前に派生 0x アドレスへ送られた NUMN の請求](/ja/wallet/transfer/#有効化前に派生-0x-アドレスへ送られた-numn-の請求)の手順で回収してください。
+1. **Check sender's network** で **Numen network** をクリックします。この派生 `0x` アドレスは Numen 専用であり、Ethereum、Base、その他のチェーンや取引所からの送金は受け取れません。
+
+</Steps>
+
+![Check sender's network で Numen network を選択](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+最後に、Numen 専用 `0x` アドレスをコピーします。
+
+<Steps>
+
+1. **0x address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。**Not activated** と表示されている場合、そのアカウントはまだオンチェーンに存在しません。先に `nu…` アドレスへ任意の数量の NUMN を送金すると自動的に有効化されます。有効化前に誰かがその `0x` アドレスへ NUMN を送金していた場合は、カードに赤字で **You have NUMN to claim** という通知が表示されます。下の[有効化前に派生 0x アドレスへ送られた NUMN の請求](/ja/wallet/transfer/#有効化前に派生-0x-アドレスへ送られた-numn-の請求)の手順で回収してください。
 2. **Done** をクリックしてダイアログを閉じます。
 
 </Steps>
 
-![右側の EVM address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
+![0x address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ### 有効化前に派生 `0x` アドレスへ送られた NUMN の請求
 
@@ -107,7 +117,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Address** に受取人の `nu…` アドレスまたは Numen EVM の `0x` アドレスを選択または貼り付けます。
+1. **Address** に受取人の `nu…` アドレスまたは Numen EVM の `0x` アドレスを選択または貼り付けます。`0x` アドレスを入力すると、対応する `Numen account nu…` がすぐ下に表示されるため、署名ポップアップやエクスプローラーで照合できます。
 2. **Amount** に送金数量を入力します（**MAX** をクリックすると手数料が自動的に差し引かれ、**Send the full balance, closing this account** にチェックを入れると残高を全額送金します）。
 3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
 4. **Sign and send** をクリックします。ダイアログが閉じた後、画面端の通知でブロック取り込み状況が追跡され、GRANDPA ファイナリティに達すると **Transfer confirmed** が表示されます（**Activity** サイドバー内では **FINAL** と表示されます）。
@@ -172,26 +182,29 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ## ERC-20 トークンの受取
 
-まず、受取用アカウントカードの **Receive** をクリックします。
+他の Numen ウェブウォレットから ERC-20 トークンを受け取る場合は、[nu… アドレスでの NUMN 受取](/ja/wallet/transfer/#nu-アドレスでの-numn-受取)の手順で `nu…` アドレスを共有します。送金者が MetaMask など `0x` アドレスのみを受け付ける EVM ウォレットから送金する場合は、以下の手順で Numen 専用 `0x` アドレスを共有してください（接続済みの EVM 拡張機能カードでは、**Receive** をクリックして **EVM address** を直接コピーします）。
+
+まず、Numen 専用 `0x` アドレスの画面を開いてネットワークを確認します。
 
 <Steps>
 
-1. **Accounts** で受け取るカードを見つけ、下部の **Receive** をクリックします。
+1. **Accounts** で受け取るカードの **View Numen-only 0x address** をクリックします。
+2. **Check sender's network** で **Numen network** をクリックします。
 
 </Steps>
 
-![受取カード下部の Receive をクリック](../../../../assets/screenshots/wallet-receive-open.png)
+![Check sender's network で Numen network を選択](../../../../assets/screenshots/wallet-receive-evm-check.png)
 
-次に、右側の **EVM address** をコピーします。
+次に、Numen 専用 `0x` アドレスをコピーします。
 
 <Steps>
 
-1. 右側の **EVM address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。新規 Numen アカウントでここに **Not activated** と表示されていても、届いたトークンはコントラクト台帳に安全に記録されます。後からそのトークンを送金したくなった時点で、`nu…` アドレスへごく少量の NUMN を送金してください。
+1. **0x address** の下にある **Copy** をクリックし、その `0x` アドレスを共有します。新規 Numen アカウントでここに **Not activated** と表示されていても、届いたトークンはコントラクト台帳に安全に記録されます。後からそのトークンを送金したくなった時点で、`nu…` アドレスへごく少量の NUMN を送金してください。
 2. **Done** をクリックしてダイアログを閉じます。
 
 </Steps>
 
-![右側の EVM address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
+![0x address 下の Copy をクリックし Done をクリック](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ## ERC-20 トークンの送金
 
@@ -221,18 +234,18 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Aside type="note">目的のトークンがまだ一覧に表示されていない場合は、[ERC-20 トークンの追加と表示](/ja/wallet/tokens/#erc-20-トークンの追加と表示)の手順に従って表示を有効にしてください。</Aside>
 
-最後に、受取人の `0x` アドレス、数量、パスワードを入力して送信します。
+最後に、受取人のアドレス、数量、パスワードを入力して送信します。
 
 <Steps>
 
-1. **To** に受取人の EVM `0x` アドレスを選択または貼り付けます（一覧にあるアカウントはその `0x` アドレスで候補に表示されます）。
+1. **To** に受取人の Numen `nu…` アドレスまたは Numen EVM の `0x` アドレスを選択または貼り付けます（一覧にあるネイティブアカウントは `nu…` アドレスで表示され、送信時に派生 `0x` アドレスへ自動変換されます）。
 2. **Amount** に送金するトークン数量を入力します（**MAX** をクリックするとトークン残高の全額が入力されます）。
 3. **Account password** にパスワードを入力します（拡張機能アカウントは拡張機能側で署名するため、この入力欄はありません）。
 4. **Sign and send** をクリックします。
 
 </Steps>
 
-![受取人の 0x アドレス、Amount、Account password を入力し Sign and send をクリック](../../../../assets/screenshots/wallet-token-send.png)
+![受取人の To アドレス、Amount、Account password を入力し Sign and send をクリック](../../../../assets/screenshots/wallet-token-send.png)
 
 ### EVM 拡張機能アカウントからの ERC-20 トークン送金
 
@@ -246,15 +259,15 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![接続済み EVM ウォレットカード左下の Send をクリック](../../../../assets/screenshots/evm-move-open.png)
 
-次に、トークンを選択し、受取人の `0x` アドレスを入力してウォレット拡張機能で確認します。
+次に、トークンを選択し、受取人のアドレスを入力してウォレット拡張機能で確認します。
 
 <Steps>
 
 1. **Token** をクリックし、送金する ERC-20 トークンを選択します。
-2. **To** に受取人の EVM `0x` アドレスを選択または貼り付けます。
+2. **To** に受取人の Numen `nu…` アドレスまたは Numen EVM の `0x` アドレスを選択または貼り付けます。
 3. **Amount** に送金するトークン数量を入力します（**MAX** をクリックするとトークン残高の全額が入力されます）。
 4. **Ask MetaMask**（接続中のウォレット名が表示されます）をクリックし、ウォレットのポップアップで署名を確認します。
 
 </Steps>
 
-![ERC-20 トークンを選択し、受取人の 0x アドレスと Amount を入力して Ask MetaMask をクリック](../../../../assets/screenshots/wallet-evm-token-send.png)
+![ERC-20 トークンを選択し、受取人の To アドレスと Amount を入力して Ask MetaMask をクリック](../../../../assets/screenshots/wallet-evm-token-send.png)

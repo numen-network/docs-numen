@@ -25,41 +25,51 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![点击收款卡片底部的 Receive 按钮](../../../../assets/screenshots/wallet-receive-open.png)
 
-第二步，复制左侧的 **Numen address**。
+第二步，复制 **Numen address**。
 
 <Steps>
 
-1. 点击左侧 **Numen address** 下方的 **Copy**（或直接让付款方扫描上方二维码），将该 `nu…` 地址发给付款方。
+1. 点击 **Numen address** 下方的 **Copy**（或直接让付款方扫描上方二维码），将该 `nu…` 地址发给付款方。
 2. 点击 **Done** 关闭窗口。对方转账上链后，金额会直接计入卡片余额。
 
 </Steps>
 
-![点击左侧 Numen address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-numn.png)
+![点击 Numen address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-numn.png)
 
 ### 用 `0x` 地址接收来自 EVM 钱包的 NUMN
 
-如果付款方在 MetaMask 等只识别 `0x` 地址的 EVM 钱包里向你转账，使用右侧的 **EVM address**。
+如果付款方在 MetaMask 等只识别 `0x` 地址的 EVM 钱包里向你转账（且对方在 Numen 网络发起），使用账户的 Numen 专用 `0x` 地址。若是已连接的 EVM 扩展卡片，直接点 **Receive** 复制 **EVM address** 即可。
 
-第一步，点击收款账户卡片上的 **Receive**。
+第一步，点击收款账户卡片上的 **View Numen-only 0x address**。
 
 <Steps>
 
-1. 在 **Accounts** 页找到收款卡片，点击卡片底部的 **Receive** 按钮。
+1. 在 **Accounts** 页找到收款卡片，点击 `nu…` 地址下方的 **View Numen-only 0x address**（或点底部 **Receive** 再选 **Receive from MetaMask or an EVM app**）。
 
 </Steps>
 
-![点击收款卡片底部的 Receive 按钮](../../../../assets/screenshots/wallet-receive-open.png)
+![点击 Numen 账户卡片上的 View Numen-only 0x address](../../../../assets/screenshots/wallet-receive-evm-open.png)
 
-第二步，复制右侧的 **EVM address**。
+第二步，确认付款来源为 Numen 网络。
 
 <Steps>
 
-1. 点击右侧 **EVM address** 下方的 **Copy**，将该 `0x` 地址发给付款方。若此处提示 **Not activated**，代表该账户尚未在链上建户，先往其 `nu…` 地址转入任意数量的 NUMN 即可自动激活。若激活前对方已将 NUMN 打入该 `0x` 地址，卡片会出现红字 **You have NUMN to claim**，按下一节[认领激活前打入派生 0x 地址的 NUMN](/zh-cn/wallet/transfer/#认领激活前打入派生-0x-地址的-numn)领回即可。
+1. 在 **Check sender's network** 中点击 **Numen network**。该派生 `0x` 地址仅在 Numen 网络有效，不能用于接收 Ethereum、Base、其他链或交易所提币。
+
+</Steps>
+
+![在 Check sender's network 中选择 Numen network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+第三步，复制 Numen 专用 `0x` 地址。
+
+<Steps>
+
+1. 点击 **0x address** 下方的 **Copy**，将该 `0x` 地址发给付款方。若此处提示 **Not activated**，代表该账户尚未在链上建户，先往其 `nu…` 地址转入任意数量的 NUMN 即可自动激活。若激活前对方已将 NUMN 打入该 `0x` 地址，卡片会出现红字 **You have NUMN to claim**，按下一节[认领激活前打入派生 0x 地址的 NUMN](/zh-cn/wallet/transfer/#认领激活前打入派生-0x-地址的-numn)领回即可。
 2. 点击 **Done** 关闭窗口。
 
 </Steps>
 
-![点击右侧 EVM address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-evm.png)
+![点击 0x address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ### 认领激活前打入派生 `0x` 地址的 NUMN
 
@@ -107,7 +117,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. 在 **Address** 选择或粘贴收款方的 `nu…` 地址或 Numen 网络 EVM `0x` 地址。
+1. 在 **Address** 选择或粘贴收款方的 `nu…` 地址或 Numen 网络 EVM `0x` 地址。输入 `0x` 地址时，下方会同步显示映射的 `Numen account nu…`，方便你在签名弹窗和浏览器里核对。
 2. 在 **Amount** 输入转账数量（点 **MAX** 会自动预留手续费并填入最大可转金额，勾选 **Send the full balance, closing this account** 则会将账户余额一次性全部转空）。
 3. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
 4. 点击 **Sign and send**。窗口关闭后，页面角落的进度卡片会跟踪区块打包，直到 GRANDPA 终局弹出 **Transfer confirmed**（右侧 **Activity** 面板记录显示 **FINAL**）。
@@ -172,26 +182,29 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ## 接收 ERC-20 代币
 
-第一步，点击收款账户卡片上的 **Receive**。
+从其他 Numen 网页钱包接收 ERC-20 代币时，直接按[用 nu… 地址接收 NUMN](/zh-cn/wallet/transfer/#用-nu-地址接收-numn)提供 `nu…` 地址即可。若付款方从 MetaMask 等只认 `0x` 的 EVM 钱包打币，按下面步骤复制 Numen 专用 `0x` 地址（已连接的 EVM 扩展卡片直接点 **Receive** 复制 **EVM address**）。
+
+第一步，打开 Numen 专用 `0x` 地址入口并确认网络。
 
 <Steps>
 
-1. 在 **Accounts** 页找到收款卡片，点击卡片底部的 **Receive** 按钮。
+1. 在 **Accounts** 页点击收款卡片上的 **View Numen-only 0x address**。
+2. 在 **Check sender's network** 中点击 **Numen network**。
 
 </Steps>
 
-![点击收款卡片底部的 Receive 按钮](../../../../assets/screenshots/wallet-receive-open.png)
+![在 Check sender's network 中选择 Numen network](../../../../assets/screenshots/wallet-receive-evm-check.png)
 
-第二步，复制右侧的 **EVM address**。
+第二步，复制 Numen 专用 `0x` 地址。
 
 <Steps>
 
-1. 点击右侧 **EVM address** 下方的 **Copy**，将该 `0x` 地址发给付款方。如果是新建的 Numen 账户此处会显示 **Not activated**，对方打入的代币会正确记在合约账本里不会丢失，等往 `nu…` 地址转入极少量 NUMN 后即可正常转出。
+1. 点击 **0x address** 下方的 **Copy**，将该 `0x` 地址发给付款方。如果是新建的 Numen 账户此处会显示 **Not activated**，对方打入的代币会正确记在合约账本里不会丢失，等往 `nu…` 地址转入极少量 NUMN 后即可正常转出。
 2. 点击 **Done** 关闭窗口。
 
 </Steps>
 
-![点击右侧 EVM address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-evm.png)
+![点击 0x address 下方的 Copy 并点击 Done](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ## 发送 ERC-20 代币
 
@@ -221,18 +234,18 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Aside type="note">如果列表中没有目标代币，请按[添加并显示 ERC-20 代币](/zh-cn/wallet/tokens/#%E6%B7%BB%E5%8A%A0%E5%B9%B6%E6%98%BE%E7%A4%BA-erc-20-%E4%BB%A3%E5%B8%81)开启显示。</Aside>
 
-第三步，填写收款方 `0x` 地址、金额与密码并发送。
+第三步，填写收款地址、金额与密码并发送。
 
 <Steps>
 
-1. 在 **To** 选择或粘贴收款方的 EVM `0x` 地址（看板上已有账户会自动按其 `0x` 地址供选择）。
+1. 在 **To** 选择或粘贴收款方的 Numen `nu…` 地址或 Numen 网络 EVM `0x` 地址（看板上的原生账户会按 `nu…` 地址列出，发送时自动解析到对应的派生 `0x` 地址）。
 2. 在 **Amount** 输入发送数量（点 **MAX** 填入全部代币余额）。
 3. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
 4. 点击 **Sign and send**。
 
 </Steps>
 
-![填写收款 0x 地址、数量与账户密码并点击 Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+![填写收款地址、数量与账户密码并点击 Sign and send](../../../../assets/screenshots/wallet-token-send.png)
 
 ### 从 EVM 扩展账户发送 ERC-20 代币
 
@@ -246,15 +259,15 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![点击已连接 EVM 钱包卡片左下角的 Send 按钮](../../../../assets/screenshots/evm-move-open.png)
 
-第二步，选择代币、填写收款 `0x` 地址并在钱包插件中确认。
+第二步，选择代币、填写收款地址并在钱包插件中确认。
 
 <Steps>
 
 1. 点击 **Token** 下拉框选择要转出的 ERC-20 代币。
-2. 在 **To** 选择或粘贴收款方的 EVM `0x` 地址。
+2. 在 **To** 选择或粘贴收款方的 Numen `nu…` 地址或 Numen 网络 EVM `0x` 地址。
 3. 在 **Amount** 输入发送数量（点 **MAX** 填入全部代币余额）。
 4. 点击 **Ask MetaMask**（按钮名称随所连钱包变化），在弹出的钱包窗口确认签名。
 
 </Steps>
 
-![选择 ERC-20 代币、填写收款 0x 地址与数量并点击 Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)
+![选择 ERC-20 代币、填写收款地址与数量并点击 Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

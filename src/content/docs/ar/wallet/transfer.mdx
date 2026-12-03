@@ -25,41 +25,51 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![انقر على Receive في أسفل بطاقة حساب الاستلام](../../../../assets/screenshots/wallet-receive-open.png)
 
-ثانياً، انسخ **Numen address** الموجود على اليسار.
+ثانياً، انسخ **Numen address**.
 
 <Steps>
 
-1. انقر على **Copy** أسفل **Numen address** على اليسار (أو اطلب من المرسل مسح رمز QR الخاص به)، وشارك عنوان `nu…` هذا.
+1. انقر على **Copy** أسفل **Numen address** (أو اطلب من المرسل مسح رمز QR الخاص به)، وشارك عنوان `nu…` هذا.
 2. انقر على **Done** لإغلاق النافذة. تظهر التحويلات الواردة مباشرة في رصيد بطاقتك بمجرد إدراجها في كتلة.
 
 </Steps>
 
-![انقر على Copy أسفل Numen address على اليسار ثم انقر على Done](../../../../assets/screenshots/wallet-receive-numn.png)
+![انقر على Copy أسفل Numen address ثم انقر على Done](../../../../assets/screenshots/wallet-receive-numn.png)
 
 ### استلام NUMN من محفظة EVM على عنوان `0x`
 
-استخدم **EVM address** الموجود على اليمين عندما يدفع المرسل من MetaMask أو من أي محفظة EVM أخرى لا تقبل سوى عناوين `0x`.
+استخدم عنوان `0x` الخاص بشبكة Numen فقط التابع لحسابك عندما يدفع المرسل من MetaMask أو من أي محفظة EVM أخرى على Numen لا تقبل سوى عناوين `0x`. أما في بطاقة إضافة EVM المتصلة، فانقر على **Receive** وانسخ **EVM address** مباشرة.
 
-أولاً، انقر على **Receive** في بطاقة حساب الاستلام.
+أولاً، افتح خيار عنوان `0x` الخاص بشبكة Numen فقط من بطاقة حساب الاستلام.
 
 <Steps>
 
-1. في صفحة **Accounts**، ابحث عن بطاقة حساب الاستلام وانقر على **Receive** في الأسفل.
+1. في صفحة **Accounts**، ابحث عن بطاقة حساب الاستلام وانقر على **View Numen-only 0x address** أسفل عنوان `nu…` الخاص بها (أو انقر على **Receive** واختر **Receive from MetaMask or an EVM app**).
 
 </Steps>
 
-![انقر على Receive في أسفل بطاقة حساب الاستلام](../../../../assets/screenshots/wallet-receive-open.png)
+![انقر على View Numen-only 0x address في بطاقة حساب Numen](../../../../assets/screenshots/wallet-receive-evm-open.png)
 
-ثانياً، انسخ **EVM address** الموجود على اليمين.
+ثانياً، أكد أن التحويل قادم من شبكة Numen.
 
 <Steps>
 
-1. انقر على **Copy** أسفل **EVM address** على اليمين وشارك عنوان `0x` هذا. إذا ظهرت عبارة **Not activated**، فهذا يعني أن الحساب غير موجود على السلسلة بعد، وإرسال أي مبلغ من NUMN إلى عنوان `nu…` الخاص به أولاً يفعّله تلقائياً. أما إذا أرسل شخص ما عملات NUMN إلى عنوان `0x` هذا قبل التفعيل، فسيظهر إشعار أحمر بعبارة **You have NUMN to claim** على البطاقة. اسحبها عبر قسم [المطالبة بعملات NUMN المرسلة إلى عنوان 0x مشتق قبل التفعيل](/ar/wallet/transfer/#المطالبة-بعملات-numn-المرسلة-إلى-عنوان-0x-مشتق-قبل-التفعيل) أدناه.
+1. في شاشة **Check sender's network**، انقر على **Numen network**. يعمل عنوان `0x` المشتق هذا على شبكة Numen فقط، ولا يمكنه الاستلام من Ethereum أو Base أو السلاسل الأخرى أو منصات التداول.
+
+</Steps>
+
+![اختر Numen network في شاشة Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+ثالثاً، انسخ عنوان `0x` الخاص بشبكة Numen فقط.
+
+<Steps>
+
+1. انقر على **Copy** أسفل **0x address** وشارك عنوان `0x` هذا. إذا ظهرت عبارة **Not activated**، فهذا يعني أن الحساب غير موجود على السلسلة بعد، وإرسال أي مبلغ من NUMN إلى عنوان `nu…` الخاص به أولاً يفعّله تلقائياً. أما إذا أرسل شخص ما عملات NUMN إلى عنوان `0x` هذا قبل التفعيل، فسيظهر إشعار أحمر بعبارة **You have NUMN to claim** على البطاقة. اسحبها عبر قسم [المطالبة بعملات NUMN المرسلة إلى عنوان 0x مشتق قبل التفعيل](/ar/wallet/transfer/#المطالبة-بعملات-numn-المرسلة-إلى-عنوان-0x-مشتق-قبل-التفعيل) أدناه.
 2. انقر على **Done** لإغلاق النافذة.
 
 </Steps>
 
-![انقر على Copy أسفل EVM address على اليمين ثم انقر على Done](../../../../assets/screenshots/wallet-receive-evm.png)
+![انقر على Copy أسفل 0x address ثم انقر على Done](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ### المطالبة بعملات NUMN المرسلة إلى عنوان `0x` مشتق قبل التفعيل
 
@@ -107,7 +117,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. اختر أو الصق عنوان `nu…` الخاص بالمستلم أو عنوان Numen EVM بصيغة `0x` في حقل **Address**.
+1. اختر أو الصق عنوان `nu…` الخاص بالمستلم أو عنوان Numen EVM بصيغة `0x` في حقل **Address**. عند إدخال عنوان `0x`، يظهر الحساب المقابل بصيغة `Numen account nu…` تحته مباشرة حتى تتمكن من مطابقته في نافذة التوقيع أو في مستكشف الكتل.
 2. أدخل قيمة التحويل في حقل **Amount** (يحجز زر **MAX** الرسوم تلقائياً، وتفعيل خيار **Send the full balance, closing this account** يسحب الرصيد بالكامل).
 3. أدخل كلمة المرور في حقل **Account password** (توقّع حسابات الإضافات من داخل الإضافة ولا يظهر لها هذا المربع).
 4. انقر على **Sign and send**. بعد إغلاق النافذة، يتتبع إشعار في الزاوية إدراج المعاملة في الكتلة حتى تكتمل نهائية GRANDPA ويظهر إشعار **Transfer confirmed** (تُميَّز المعاملة بعلامة **FINAL** داخل الشريط الجانبي **Activity**).
@@ -172,26 +182,29 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ## استلام رموز ERC-20
 
-أولاً، انقر على **Receive** في بطاقة حساب الاستلام.
+عند استلام رموز ERC-20 من محفظة ويب Numen أخرى، شارك عنوان `nu…` الخاص بك باتباع قسم [استلام NUMN على عنوان nu…](/ar/wallet/transfer/#استلام-numn-على-عنوان-nu). أما عندما يدفع المرسل من MetaMask أو من محفظة EVM أخرى لا تقبل سوى عناوين `0x`، فشارك عنوان `0x` الخاص بشبكة Numen فقط أدناه (وفي بطاقة إضافة EVM المتصلة، انقر على **Receive** وانسخ **EVM address** مباشرة).
+
+أولاً، افتح خيار عنوان `0x` الخاص بشبكة Numen فقط وأكد الشبكة.
 
 <Steps>
 
-1. في صفحة **Accounts**، ابحث عن بطاقة حساب الاستلام وانقر على **Receive** في الأسفل.
+1. في صفحة **Accounts**، انقر على **View Numen-only 0x address** في بطاقة حساب الاستلام.
+2. في شاشة **Check sender's network**، انقر على **Numen network**.
 
 </Steps>
 
-![انقر على Receive في أسفل بطاقة حساب الاستلام](../../../../assets/screenshots/wallet-receive-open.png)
+![اختر Numen network في شاشة Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
 
-ثانياً، انسخ **EVM address** الموجود على اليمين.
+ثانياً، انسخ عنوان `0x` الخاص بشبكة Numen فقط.
 
 <Steps>
 
-1. انقر على **Copy** أسفل **EVM address** على اليمين وشارك عنوان `0x` هذا. حتى لو ظهرت عبارة **Not activated** هنا لحساب Numen جديد، فإن الرموز الواردة تُسجَّل بأمان في سجل العقد الذكي. أرسل مبلغاً صغيراً من NUMN إلى عنوان `nu…` الخاص به لاحقاً عندما ترغب في تحويل تلك الرموز إلى الخارج.
+1. انقر على **Copy** أسفل **0x address** وشارك عنوان `0x` هذا. حتى لو ظهرت عبارة **Not activated** هنا لحساب Numen جديد، فإن الرموز الواردة تُسجَّل بأمان في سجل العقد الذكي. أرسل مبلغاً صغيراً من NUMN إلى عنوان `nu…` الخاص به لاحقاً عندما ترغب في تحويل تلك الرموز إلى الخارج.
 2. انقر على **Done** لإغلاق النافذة.
 
 </Steps>
 
-![انقر على Copy أسفل EVM address على اليمين ثم انقر على Done](../../../../assets/screenshots/wallet-receive-evm.png)
+![انقر على Copy أسفل 0x address ثم انقر على Done](../../../../assets/screenshots/wallet-receive-evm.png)
 
 ## إرسال رموز ERC-20
 
@@ -221,18 +234,18 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Aside type="note">إذا لم يكن رمزك مدرجاً بعد، [اتبع هذا الدليل](/ar/wallet/tokens/#إضافة-وعرض-رموز-erc-20) لتفعيله.</Aside>
 
-ثالثاً، أدخل عنوان المستلم بصيغة `0x` والمبلغ وكلمة المرور، ثم أرسل المعاملة.
+ثالثاً، أدخل عنوان المستلم والمبلغ وكلمة المرور، ثم أرسل المعاملة.
 
 <Steps>
 
-1. اختر أو الصق عنوان EVM الخاص بالمستلم بصيغة `0x` في حقل **To** (تُعرض الحسابات الموجودة في لوحتك بعناوين `0x` الخاصة بها).
+1. اختر أو الصق عنوان Numen `nu…` الخاص بالمستلم أو عنوان Numen EVM بصيغة `0x` في حقل **To** (تظهر الحسابات الأصلية الموجودة في لوحتك بعناوين `nu…` الخاصة بها وتُحوَّل تلقائياً إلى عناوين `0x` المشتقة عند الإرسال).
 2. أدخل كمية الرموز المراد إرسالها في حقل **Amount** (يملأ زر **MAX** كامل رصيدك من الرمز).
 3. أدخل كلمة المرور في حقل **Account password** (توقّع حسابات الإضافات من داخل الإضافة ولا يظهر لها هذا المربع).
 4. انقر على **Sign and send**.
 
 </Steps>
 
-![املأ عنوان المستلم 0x و Amount و Account password ثم انقر على Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+![املأ عنوان المستلم في To و Amount و Account password ثم انقر على Sign and send](../../../../assets/screenshots/wallet-token-send.png)
 
 ### إرسال رموز ERC-20 من حساب إضافة EVM
 
@@ -246,15 +259,15 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ![انقر على Send في أسفل يسار بطاقة محفظة EVM المتصلة](../../../../assets/screenshots/evm-move-open.png)
 
-ثانياً، اختر الرمز، وأدخل عنوان المستلم بصيغة `0x`، وأكد المعاملة في إضافة المحفظة.
+ثانياً، اختر الرمز، وأدخل عنوان المستلم، وأكد المعاملة في إضافة المحفظة.
 
 <Steps>
 
 1. انقر على **Token** واختر رمز ERC-20 المراد إرساله.
-2. اختر أو الصق عنوان EVM الخاص بالمستلم بصيغة `0x` في حقل **To**.
+2. اختر أو الصق عنوان Numen `nu…` الخاص بالمستلم أو عنوان Numen EVM بصيغة `0x` في حقل **To**.
 3. أدخل كمية الرموز المراد إرسالها في حقل **Amount** (يملأ زر **MAX** كامل رصيدك من الرمز).
 4. انقر على **Ask MetaMask** (يتغير الاسم بحسب المحفظة المتصلة) وأكد التوقيع في النافذة المنبثقة للمحفظة.
 
 </Steps>
 
-![اختر رمز ERC-20 واملأ عنوان المستلم 0x و Amount ثم انقر على Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)
+![اختر رمز ERC-20 واملأ عنوان المستلم في To و Amount ثم انقر على Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)
