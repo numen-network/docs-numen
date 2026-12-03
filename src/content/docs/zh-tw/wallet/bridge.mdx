@@ -22,9 +22,9 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 | 方向 | 資金路徑 | 手續費與 Gas |
 | --- | --- | --- |
 | Numen 到 Base | Numen `nu…` 帳戶 → 你的 EVM 錢包 `0x`（Numen 網） → Base `0x` | 在 EVM 錢包 `0x`（Numen 網）多留一點 NUMN 付跨鏈費與 Numen gas |
-| Base 到 Numen | Base `0x` → 你的 EVM 錢包 `0x`（Numen 網） → Numen `nu…` 帳戶（選用） | 在 EVM 錢包 `0x`（Base 網）準備少量 Base ETH 付 Base gas 與跨鏈費 |
+| Base 到 Numen | Base `0x` → Numen `nu…` 帳戶或你的 EVM 錢包 `0x`（Numen 網） | 在 EVM 錢包 `0x`（Base 網）準備少量 Base ETH 付 Base gas 與跨鏈費 |
 
-開始前先在瀏覽器解鎖你的 EVM 錢包。如果你想在 **Accounts** 頁直接看到該 EVM 錢包的 Numen 餘額，或後續把跨回來的 NUMN 轉回 `nu…` 帳戶，可先[將該 EVM 錢包接入網頁錢包](/zh-tw/wallet/create-an-account/#匯入瀏覽器錢包擴充功能中的帳戶)。
+開始前先在瀏覽器解鎖你的 EVM 錢包。如果你想在 **Accounts** 頁直接看到該 EVM 錢包的 Numen 餘額，或後續把留在 EVM 錢包裡的 NUMN 轉進 `nu…` 帳戶，可先[將該 EVM 錢包接入網頁錢包](/zh-tw/wallet/create-an-account/#匯入瀏覽器錢包擴充功能中的帳戶)。
 
 ## 從 Numen 跨鏈到 Base
 
@@ -45,7 +45,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 <Steps>
 
 1. 點擊頂部導覽列的 **Bridge**，保持 **From** 為 **Numen**、**To** 為 **Base**。若尚未連線 EVM 錢包，點擊 **Sender** 右側的 **Connect**（或底部的 **Connect MetaMask** 按鈕，按鈕名隨所連錢包變化）並在彈窗核准連線。瀏覽器裝有多個 EVM 錢包擴充功能時，先在 **Signer** 選擇要用的錢包。連線後頂部會顯示該 EVM 錢包在 Numen 上的 NUMN 餘額。
-2. 在 **Recipient on Base** 填入你在 Base 上自己掌握私鑰的 `0x` 地址。直接點右側 **Self** 會填入你當前的 EVM 錢包 `0x` 地址，跨鏈後的代幣會落到同一個錢包的 Base 網路裡。
+2. 核對 **Recipient on Base**。連上錢包後它會自動填入目前 EVM 錢包的 `0x` 地址，並在你切換 **Sender** 時同步更新。保持預設即可收進同一個錢包的 Base 網路，也可以手動改成你在 Base 上自己掌握私鑰的其他 `0x` 地址。想切回目前發送地址時點右側 **Self**。
 3. 在 **Amount** 輸入跨鏈數量，並在下方核對 **You receive**、**Bridge fee** 與 **Total debited**。點 **MAX** 會自動扣除跨鏈費，若 EVM 錢包此時已切到 Numen 網路還會一併預留預估 gas（未切到 Numen 時手動留少量 NUMN 作 gas）。
 4. 點擊 **Bridge to Base**。如果 EVM 錢包當前不在 Numen 網路，先在彈窗中核准新增或切換到 Numen 網路，接著在下一個彈窗確認跨鏈交易簽名。
 
@@ -63,26 +63,26 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 操作前，確保待跨回的 ERC-20 NUMN 以及少量用於支付 Base gas 和跨鏈費的 Base ETH 都在你瀏覽器 EVM 錢包的同一個 `0x` 地址上。
 
-### 1. 從 Base 跨鏈到 Numen 的 `0x` 地址
+### 1. 從 Base 跨回 Numen 帳戶
 
 <Steps>
 
 1. 點擊頂部導覽列的 **Bridge**，再點擊 **From** 與 **To** 中間的雙向切換按鈕（`⇄`），使 **From** 變為 **Base**、**To** 變為 **Numen**。若尚未連線 EVM 錢包，先點擊 **Connect** 完成連線。
-2. 在 **Recipient on Numen** 填入收款用的 Numen `0x` 地址。建議直接點右側 **Self**，先跨回你自己的 EVM 錢包 `0x` 地址做中轉。你也可以貼上一個已在鏈上啟用的 `nu…` 帳戶的衍生 `0x` 地址（在卡片上點 **View Numen-only 0x address** 取得）直接入帳。切勿填 `nu…` 字串或交易所入金地址。
+2. 核對 **Recipient on Numen**。它預設選中目前連線的 EVM 錢包，並在你切換 **Sender** 時自動跟隨。保持預設即可跨回你的 EVM 錢包（Numen 網路），也可以點開地址選擇器直接選錢包裡的原生 `nu…` 帳戶，或貼上任意 `nu…` 與 `0x` 地址。原生 `nu…` 地址會在後台自動轉為對應的 Numen `0x` 地址，無需再去查看衍生 `0x`。切勿填寫交易所入金地址。
 3. 在 **Amount** 輸入跨回數量。如果錢包已切到 Base 網路，可以點 **MAX** 填入全部 Base NUMN 餘額。
 4. 如果 EVM 錢包當前不在 Base 網路，底部按鈕會顯示 **Use Base**，點擊並在彈窗核准切換網路，頁面隨即讀取你的 Base 餘額與跨鏈費，底部按鈕變為 **Bridge to Numen**。核對下方費用後點擊 **Bridge to Numen**，在錢包彈窗確認簽名。
 
 </Steps>
 
-![點擊雙向切換按鈕切到 Base 轉 Numen、填寫收款 0x 地址與數量並切換網路提交](../../../../assets/screenshots/wallet-bridge-reverse.png)
+![點擊雙向切換按鈕切到 Base 轉 Numen、在地址選擇器選中收款帳戶、輸入數量並切換網路提交](../../../../assets/screenshots/wallet-bridge-reverse.png)
 
-簽名發送後，右側 **Session transfers** 卡片會新增一條記錄。等 Base 交易終局，Hyperlane 中繼器會自動把原生 NUMN 解鎖到你填寫的 `0x` 地址，可點擊記錄裡的 **Numen** 連結或切回 **Accounts** 查看餘額。
+簽名發送後，右側 **Session transfers** 卡片會新增一條記錄。等 Base 交易終局，Hyperlane 中繼器會自動把原生 NUMN 解鎖到你選中的收款帳戶，可點擊記錄裡的 **Numen** 連結或切回 **Accounts** 查看餘額。
 
-<Aside type="note">如果你在 **Recipient on Numen** 填寫了尚未啟用的 `nu…` 帳戶衍生 `0x` 地址，該卡片會出現紅字 **You have NUMN to claim**，按[認領啟用前打入衍生 0x 地址的 NUMN](/zh-tw/wallet/transfer/#認領啟用前打入衍生-0x-地址的-numn)領回即可。</Aside>
+<Aside type="note">如果你選中或貼上了尚未啟用的 `nu…` 帳戶，簽名前 **Recipient on Numen** 下方會顯示紅字提醒。跨回的 NUMN 到帳後會在該帳戶卡片出現紅字 **You have NUMN to claim**，等帳戶持有用於付 gas 的 NUMN 後，按[認領啟用前打入衍生 0x 地址的 NUMN](/zh-tw/wallet/transfer/#認領啟用前打入衍生-0x-地址的-numn)領回即可。</Aside>
 
 ### 2. 把 NUMN 從 EVM 錢包轉回 `nu…` 帳戶（選用）
 
-如果你上一步點了 **Self**，解鎖後的原生 NUMN 此時停在你的 EVM 錢包（Numen 網路）裡。想長期放在 EVM 錢包裡可以到此結束，想轉回原生 `nu…` 帳戶則按下面兩步完成最後一程。
+如果你上一步保留了預設的 EVM 錢包收款，解鎖後的原生 NUMN 此時停在你的 EVM 錢包（Numen 網路）裡。想長期放在 EVM 錢包裡可以到此結束，想轉回原生 `nu…` 帳戶則按下面兩步完成最後一程。
 
 <Steps>
 

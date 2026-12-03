@@ -22,9 +22,9 @@ Başlamadan önce fon rotasını ve gereken gas tokenlarını kontrol edin.
 | Yön | Fon rotası | Ücret ve gas tokenı |
 | --- | --- | --- |
 | Numen ağından Base ağına | Numen `nu…` hesabı → EVM cüzdan `0x` adresiniz (Numen) → Base `0x` | Köprü ücreti ve Numen gas için EVM `0x` adresinizde (Numen) fazladan NUMN |
-| Base ağından Numen ağına | Base `0x` → EVM cüzdan `0x` adresiniz (Numen) → Numen `nu…` hesabı (isteğe bağlı) | Base gas ve köprü ücreti için EVM `0x` adresinizde (Base) az miktarda Base ETH |
+| Base ağından Numen ağına | Base `0x` → Numen `nu…` hesabı veya EVM cüzdan `0x` adresiniz (Numen) | Base gas ve köprü ücreti için EVM `0x` adresinizde (Base) az miktarda Base ETH |
 
-Başlamadan önce tarayıcınızdaki EVM cüzdan uzantısının kilidini açın. Numen bakiyesini **Accounts** sayfasında görmek veya geri köprülenen NUMN'leri daha sonra bir `nu…` hesabına taşımak isterseniz önce [EVM cüzdanını web cüzdanına bağlayın](/tr/wallet/create-an-account/#tarayıcı-cüzdan-uzantısından-hesap-içe-aktarma).
+Başlamadan önce tarayıcınızdaki EVM cüzdan uzantısının kilidini açın. Numen bakiyesini **Accounts** sayfasında görmek veya EVM cüzdanınızdaki NUMN'leri daha sonra bir `nu…` hesabına taşımak isterseniz önce [EVM cüzdanını web cüzdanına bağlayın](/tr/wallet/create-an-account/#tarayıcı-cüzdan-uzantısından-hesap-içe-aktarma).
 
 ## Numen ağından Base ağına köprüleme
 
@@ -45,7 +45,7 @@ Köprülemek istediğiniz NUMN zaten Numen ağındaki EVM cüzdanınızdaysa bu 
 <Steps>
 
 1. Üst gezinme çubuğundaki **Bridge** sekmesine tıklayın ve **From** alanını **Numen**, **To** alanını **Base** olarak bırakın. EVM cüzdanınız henüz bağlı değilse **Sender** yanındaki **Connect** düğmesine (veya alttaki cüzdan adınıza göre görünen **Connect MetaMask** düğmesine) tıklayıp açılır pencerede bağlantıyı onaylayın. İki veya daha fazla EVM cüzdanı kuruluysa önce **Signer** alanından kullanacağınız cüzdanı seçin. Bağlandığında EVM cüzdanınızın Numen bakiyesi üstte görünür.
-2. **Recipient on Base** alanına kontrolünüz altındaki kişisel bir Base `0x` adresi girin. Sağdaki **Self** düğmesine tıkladığınızda mevcut EVM cüzdan `0x` adresiniz doldurulur ve tokenlar Base ağında aynı cüzdana ulaşır.
+2. **Recipient on Base** alanını kontrol edin. Bağlı EVM cüzdanınızın `0x` adresi otomatik doldurulur ve **Sender** değiştirdikçe güncellenir. Aynı cüzdanın Base ağına almak için olduğu gibi bırakın veya kontrolünüz altındaki başka bir kişisel Base `0x` adresi girin. İstediğiniz zaman sağdaki **Self** düğmesine tıklayıp mevcut göndericiye dönebilirsiniz.
 3. **Amount** alanına transfer tutarını girip aşağıdaki **You receive**, **Bridge fee** ve **Total debited** satırlarını kontrol edin. **MAX** düğmesi köprü ücretini düşer, EVM cüzdanınız zaten Numen ağındaysa tahmini gas tutarını da ayırır (başka bir ağdaysa gas için elinizle az miktarda NUMN bırakın).
 4. **Bridge to Base** düğmesine tıklayın. EVM cüzdanınız henüz Numen ağında değilse önce açılır pencerede Numen ağını eklemeyi veya geçiş yapmayı onaylayın, ardından köprü işlemi imzasını onaylayın.
 
@@ -63,26 +63,26 @@ Yeni bakiyeyi EVM cüzdanınızın içinde görmek için sağdaki **Route** kart
 
 Hem Base ERC-20 NUMN bakiyenizi hem de az miktarda Base ETH'yi (Base gas ve köprü ücreti için) tarayıcı EVM cüzdanınızdaki aynı `0x` adresinde bulundurun.
 
-### 1. Base ağından bir Numen `0x` adresine köprüleyin
+### 1. Base ağından bir Numen hesabına köprüleyin
 
 <Steps>
 
 1. Üst gezinme çubuğundaki **Bridge** sekmesine tıklayın, ardından **From** alanı **Base** ve **To** alanı **Numen** olacak şekilde yön değiştirme düğmesine (`⇄`) tıklayın. EVM cüzdanınız henüz bağlı değilse önce **Connect** ile bağlayın.
-2. **Recipient on Numen** alanına bir Numen `0x` adresi girin. Ara aktarma olarak kendi EVM cüzdan `0x` adresinize almak için **Self** düğmesine tıklayın. Doğrudan bir hesaba aktarmak isterseniz zaten etkinleştirilmiş bir `nu…` hesabının türetilmiş `0x` adresini (kartındaki **View Numen-only 0x address** bölümünden) de yapıştırabilirsiniz. Asla bir `nu…` dizgesi veya borsa yatırma adresi yapıştırmayın.
+2. **Recipient on Numen** alanını kontrol edin. Varsayılan olarak bağlı EVM cüzdanınız otomatik seçilir ve **Sender** değiştirdikçe onu izler. Numen ağındaki EVM cüzdanınıza almak için olduğu gibi bırakabilir ya da adres seçiciyi açıp cüzdanınızdaki yerel bir `nu…` hesabını seçebilir veya herhangi bir `nu…` ya da `0x` adresi yapıştırabilirsiniz. Yerel `nu…` adresleri arka planda otomatik olarak Numen `0x` adresine dönüştürülür, ayrıca bakmanız gerekmez. Asla bir borsa yatırma adresi girmeyin.
 3. **Amount** alanına geri köprülemek istediğiniz tutarı girin (cüzdanınız Base ağındayken **MAX** tüm Base NUMN bakiyenizi doldurur).
 4. EVM cüzdanınız henüz Base ağında değilse alttaki düğme **Use Base** olarak görünür. Tıklayıp ağ değişikliğini onaylayın, sayfa Base bakiyenizi ve köprü ücretini yükler ve düğme **Bridge to Numen** olur. Özeti kontrol edin, **Bridge to Numen** düğmesine tıklayın ve cüzdan açılır penceresinde imzayı onaylayın.
 
 </Steps>
 
-![Base ile Numen yönüne geçmek için yön değiştirme düğmesine tıklayın, Recipient on Numen ve Amount alanlarını doldurun ve göndermek için ağı değiştirin](../../../../assets/screenshots/wallet-bridge-reverse.png)
+![Base ile Numen yönüne geçmek için yön değiştirme düğmesine tıklayın, Recipient on Numen içinden hesap seçip Amount girin ve göndermek için ağı değiştirin](../../../../assets/screenshots/wallet-bridge-reverse.png)
 
-İmzalandıktan sonra transfer sağdaki **Session transfers** kartında görünür. Base işlemi kesinleştiğinde Hyperlane aktarıcısı yerel NUMN'leri otomatik olarak belirttiğiniz `0x` adresinde serbest bırakır. Bakiyeyi kontrol etmek için kayıttaki **Numen** bağlantısına tıklayın veya **Accounts** sayfasına geçin.
+İmzalandıktan sonra transfer sağdaki **Session transfers** kartında görünür. Base işlemi kesinleştiğinde Hyperlane aktarıcısı yerel NUMN'leri otomatik olarak seçtiğiniz alıcı hesapta serbest bırakır. Bakiyeyi kontrol etmek için kayıttaki **Numen** bağlantısına tıklayın veya **Accounts** sayfasına geçin.
 
-<Aside type="note">**Recipient on Numen** alanına henüz etkinleştirilmemiş bir `nu…` hesabının türetilmiş `0x` adresini girdiyseniz o hesap kartında kırmızı **You have NUMN to claim** uyarısı görünür. Fonları [Etkinleştirmeden önce türetilmiş 0x adresine gönderilen NUMN'leri talep etme](/tr/wallet/transfer/#etkinleştirmeden-önce-türetilmiş-0x-adresine-gönderilen-numnleri-talep-etme) adımlarıyla alın.</Aside>
+<Aside type="note">Henüz etkinleştirilmemiş bir `nu…` hesabı seçer veya yapıştırırsanız imzadan önce **Recipient on Numen** altında kırmızı bir uyarı görünür. Köprülenen NUMN ulaştığında o hesap kartında kırmızı **You have NUMN to claim** bildirimi çıkar. Hesapta gas için NUMN bulunduğunda fonları [Etkinleştirmeden önce türetilmiş 0x adresine gönderilen NUMN'leri talep etme](/tr/wallet/transfer/#etkinleştirmeden-önce-türetilmiş-0x-adresine-gönderilen-numnleri-talep-etme) adımlarıyla alın.</Aside>
 
 ### 2. NUMN bakiyesini EVM cüzdanınızdan `nu…` hesabınıza taşıyın (isteğe bağlı)
 
-Yukarıda **Self** seçtiyseniz kilidi açılan NUMN bakiyesi Numen ağındaki EVM cüzdanınızda durur. İsterseniz orada bırakabilir ya da iki adımda `nu…` hesabınıza geri aktarabilirsiniz.
+Yukarıda alıcı olarak bağlı EVM cüzdanınızı bıraktıysanız kilidi açılan NUMN bakiyesi Numen ağındaki EVM cüzdanınızda durur. İsterseniz orada bırakabilir ya da iki adımda `nu…` hesabınıza geri aktarabilirsiniz.
 
 <Steps>
 

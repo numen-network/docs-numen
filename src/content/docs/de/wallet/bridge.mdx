@@ -22,9 +22,9 @@ Prüfen Sie vorab den Weg der Mittel und die nötigen Gas-Token.
 | Richtung | Weg der Mittel | Gebühren und Gas |
 | --- | --- | --- |
 | Numen nach Base | Numen-`nu…`-Konto → Ihre EVM-Wallet `0x` (auf Numen) → Base `0x` | Zusätzliche NUMN auf Ihrer EVM-`0x`-Adresse (Numen) für Bridge-Gebühr und Numen-Gas |
-| Base nach Numen | Base `0x` → Ihre EVM-Wallet `0x` (auf Numen) → Numen-`nu…`-Konto (optional) | Etwas Base-ETH auf Ihrer EVM-`0x`-Adresse (Base) für Base-Gas und Bridge-Gebühr |
+| Base nach Numen | Base `0x` → Numen-`nu…`-Konto oder Ihre EVM-Wallet `0x` (auf Numen) | Etwas Base-ETH auf Ihrer EVM-`0x`-Adresse (Base) für Base-Gas und Bridge-Gebühr |
 
-Entsperren Sie zuerst Ihre EVM-Wallet-Erweiterung im Browser. Wenn Sie ihr Numen-Guthaben unter **Accounts** sehen oder zurückgeholte NUMN später in ein `nu…`-Konto verschieben möchten, [verbinden Sie die EVM-Wallet zuerst mit der Web-Wallet](/de/wallet/create-an-account/#konto-aus-einer-browser-wallet-erweiterung-importieren).
+Entsperren Sie zuerst Ihre EVM-Wallet-Erweiterung im Browser. Wenn Sie ihr Numen-Guthaben unter **Accounts** sehen oder NUMN später aus dieser EVM-Wallet in ein `nu…`-Konto verschieben möchten, [verbinden Sie die EVM-Wallet zuerst mit der Web-Wallet](/de/wallet/create-an-account/#konto-aus-einer-browser-wallet-erweiterung-importieren).
 
 ## Von Numen nach Base übertragen
 
@@ -45,7 +45,7 @@ Entsperren Sie zuerst Ihre EVM-Wallet-Erweiterung im Browser. Wenn Sie ihr Numen
 <Steps>
 
 1. Klicken Sie in der oberen Navigationsleiste auf **Bridge** und belassen Sie **From** auf **Numen** sowie **To** auf **Base**. Ist Ihre EVM-Wallet noch nicht verbunden, klicken Sie neben **Sender** auf **Connect** (oder unten auf **Connect MetaMask**, benannt nach Ihrer Wallet) und bestätigen Sie das Popup. Sind zwei oder mehr EVM-Wallets installiert, wählen Sie zuerst Ihre Wallet unter **Signer**. Nach der Verbindung erscheint oben Ihr Numen-Guthaben der EVM-Wallet.
-2. Geben Sie in **Recipient on Base** eine selbst verwaltete Base-`0x`-Adresse unter Ihrer Kontrolle ein. Ein Klick auf **Self** rechts trägt Ihre aktuelle EVM-`0x`-Adresse ein, sodass die Token in derselben Wallet auf Base ankommen.
+2. Prüfen Sie **Recipient on Base**. Nach der Verbindung wird automatisch die `0x`-Adresse Ihrer verbundenen EVM-Wallet eingetragen und bei jedem Wechsel von **Sender** mitgeführt. Belassen Sie sie für den Empfang in derselben Wallet auf Base oder geben Sie eine andere selbst verwaltete Base-`0x`-Adresse unter Ihrer Kontrolle ein. Ein Klick auf **Self** rechts stellt jederzeit die aktuelle Absenderadresse wieder her.
 3. Geben Sie den Betrag in **Amount** ein und prüfen Sie darunter **You receive**, **Bridge fee** und **Total debited**. **MAX** zieht die Bridge-Gebühr ab und hält zusätzlich geschätztes Gas zurück, sofern Ihre EVM-Wallet bereits auf Numen steht (auf einem anderen Netzwerk lassen Sie manuell etwas NUMN für Gas übrig).
 4. Klicken Sie auf **Bridge to Base**. Ist Ihre EVM-Wallet noch nicht auf Numen, bestätigen Sie im Popup zuerst das Hinzufügen oder Wechseln zu Numen und anschließend die Signatur der Bridge-Transaktion.
 
@@ -63,26 +63,26 @@ Um das Guthaben direkt in Ihrer EVM-Wallet zu sehen, klicken Sie rechts in der K
 
 Halten Sie sowohl Ihre Base-ERC-20-NUMN als auch etwas Base-ETH (für Base-Gas und Bridge-Gebühr) auf derselben `0x`-Adresse Ihrer Browser-EVM-Wallet bereit.
 
-### 1. Von Base an eine Numen-`0x`-Adresse übertragen
+### 1. Von Base an ein Numen-Konto übertragen
 
 <Steps>
 
 1. Klicken Sie in der oberen Navigationsleiste auf **Bridge** und dann auf die Tauschschaltfläche (`⇄`) zwischen **From** und **To**, sodass **From** auf **Base** und **To** auf **Numen** steht. Verbinden Sie Ihre EVM-Wallet zuerst über **Connect**, falls sie noch nicht verbunden ist.
-2. Geben Sie in **Recipient on Numen** eine Numen-`0x`-Adresse ein. Klicken Sie auf **Self**, um über Ihre eigene EVM-`0x`-Adresse als Zwischenstation zu empfangen. Alternativ können Sie die abgeleitete `0x`-Adresse eines bereits aktivierten `nu…`-Kontos einfügen (über **View Numen-only 0x address** auf dessen Karte), um direkt dort zuzustellen. Geben Sie niemals eine `nu…`-Adresse oder eine Börsen-Einzahlungsadresse ein.
+2. Prüfen Sie **Recipient on Numen**. Standardmäßig ist Ihre verbundene EVM-Wallet ausgewählt und folgt automatisch jedem Wechsel von **Sender**. Belassen Sie die Auswahl für den Empfang in Ihrer EVM-Wallet auf Numen oder öffnen Sie die Adressauswahl, um direkt ein natives `nu…`-Konto aus Ihrer Wallet zu wählen oder eine beliebige `nu…`- oder `0x`-Adresse einzufügen. Native `nu…`-Adressen werden im Hintergrund automatisch in ihre Numen-`0x`-Adresse umgewandelt, ohne dass Sie diese nachsehen müssen. Geben Sie niemals eine Börsen-Einzahlungsadresse ein.
 3. Geben Sie den Rückbetrag in **Amount** ein (**MAX** füllt Ihr volles Base-NUMN-Guthaben aus, sobald die Wallet auf Base steht).
 4. Steht Ihre EVM-Wallet noch nicht auf Base, zeigt die untere Schaltfläche **Use Base**. Klicken Sie darauf und bestätigen Sie den Netzwerkwechsel. Die Seite lädt dann Ihr Base-Guthaben samt Bridge-Gebühr und ändert die Schaltfläche zu **Bridge to Numen**. Prüfen Sie die Übersicht, klicken Sie auf **Bridge to Numen** und bestätigen Sie die Signatur im Wallet-Popup.
 
 </Steps>
 
-![Auf die Tauschschaltfläche klicken, um auf Base nach Numen zu wechseln, Recipient on Numen und Amount ausfüllen und zum Absenden das Netzwerk wechseln](../../../../assets/screenshots/wallet-bridge-reverse.png)
+![Auf die Tauschschaltfläche klicken, um auf Base nach Numen zu wechseln, ein Konto unter Recipient on Numen wählen, Amount ausfüllen und zum Absenden das Netzwerk wechseln](../../../../assets/screenshots/wallet-bridge-reverse.png)
 
-Nach der Signatur erscheint ein Eintrag unter **Session transfers** rechts. Sobald die Base-Transaktion finalisiert ist, gibt der Hyperlane-Relayer die nativen NUMN automatisch auf der angegebenen Numen-`0x`-Adresse frei. Prüfen Sie den Eingang über den Link **Numen** im Eintrag oder unter **Accounts**.
+Nach der Signatur erscheint ein Eintrag unter **Session transfers** rechts. Sobald die Base-Transaktion finalisiert ist, gibt der Hyperlane-Relayer die nativen NUMN automatisch auf dem gewählten Empfangskonto frei. Prüfen Sie den Eingang über den Link **Numen** im Eintrag oder unter **Accounts**.
 
-<Aside type="note">Haben Sie die abgeleitete `0x`-Adresse eines noch nicht aktivierten `nu…`-Kontos angegeben, erscheint auf dieser Kontokarte der rote Hinweis **You have NUMN to claim**. Holen Sie die Mittel nach [Vor der Aktivierung an eine abgeleitete 0x-Adresse gesendete NUMN einfordern](/de/wallet/transfer/#vor-der-aktivierung-an-eine-abgeleitete-0x-adresse-gesendete-numn-einfordern) ab.</Aside>
+<Aside type="note">Wählen oder fügen Sie ein noch nicht aktiviertes `nu…`-Konto ein, erscheint vor der Signatur eine rote Warnung unter **Recipient on Numen**. Nach dem Eingang zeigt die Kontokarte den roten Hinweis **You have NUMN to claim**. Sobald das Konto etwas NUMN für Gas enthält, holen Sie die Mittel nach [Vor der Aktivierung an eine abgeleitete 0x-Adresse gesendete NUMN einfordern](/de/wallet/transfer/#vor-der-aktivierung-an-eine-abgeleitete-0x-adresse-gesendete-numn-einfordern) ab.</Aside>
 
 ### 2. NUMN aus Ihrer EVM-Wallet in Ihr `nu…`-Konto verschieben (optional)
 
-Haben Sie im ersten Schritt **Self** gewählt, liegen die freigegebenen NUMN nun in Ihrer EVM-Wallet auf Numen. Sie können sie dort belassen oder in zwei Schritten zurück in Ihr `nu…`-Konto verschieben.
+Haben Sie im ersten Schritt Ihre verbundene EVM-Wallet als Empfänger belassen, liegen die freigegebenen NUMN nun in Ihrer EVM-Wallet auf Numen. Sie können sie dort belassen oder in zwei Schritten zurück in Ihr `nu…`-Konto verschieben.
 
 <Steps>
 
