@@ -1,30 +1,53 @@
 ---
 title: Most
-description: Przenoś NUMN z sieci Numen do Base lub z powrotem z Base do Numen przez Hyperlane w portfelu internetowym.
+description: Przenoś NUMN między sieciami Numen i Base przez Hyperlane z wykorzystaniem portfela EVM w przeglądarce jako pośrednika.
 sidebar:
   order: 4
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<Aside type="note">Przenoszenie innych tokenów przez most nie jest jeszcze obsługiwane.</Aside>
+<Aside type="note">Przenoszenie tokenów ERC-20 przez most nie jest jeszcze obsługiwane. Ta strona obsługuje wyłącznie natywne NUMN.</Aside>
 
-Karta **Bridge** w nagłówku portfela pozwala przenosić NUMN w obie strony między sieciami Numen i Base (lub między Numen Testnet a Base Sepolia w portfelu sieci testowej) za pośrednictwem Hyperlane. Przeniesienie z Numen blokuje natywne NUMN w sieci Numen i wybija 18-miejscowy token ERC-20 NUMN w sieci Base. Przeniesienie powrotne spala token w sieci Base i odblokowuje natywne NUMN w sieci Numen.
+Karta **Bridge** w nagłówku portfela pozwala przenosić NUMN w obie strony między sieciami Numen i Base (lub Numen Testnet i Base Sepolia) przez Hyperlane. Przeniesienie z Numen blokuje natywne NUMN w sieci Numen i wybija 18-miejscowe tokeny ERC-20 NUMN w sieci Base. Przeniesienie powrotne spala token w sieci Base i odblokowuje natywne NUMN w sieci Numen.
 
-## Zanim zaczniesz
+## Dlaczego potrzebny jest portfel EVM jako pośrednik
 
-- Odblokuj rozszerzenie portfela EVM w przeglądarce (na przykład MetaMask, Rabby lub SubWallet). Każda transakcja mostu jest podpisywana przez portfel EVM.
-- Jeśli Twoje NUMN znajdują się jeszcze na koncie Numen `nu…`, najpierw [wyślij je na adres `0x` swojego portfela EVM](/pl/wallet/transfer/#wysyłanie-numn-na-pojedynczy-adres).
-- Podczas przenoszenia do Base zachowaj na adresie wysyłającym `0x` zapas NUMN na opłatę mostu i gas w sieci Numen. Podczas powrotu do Numen zachowaj na tym samym adresie `0x` niewielką ilość ETH w sieci Base na pokrycie gasu Base oraz opłaty mostu.
+Natywne konto Numen `nu…` nie może samodzielnie korzystać z mostu. Potrzebujesz rozszerzenia portfela EVM w przeglądarce (na przykład MetaMask, Rabby lub SubWallet), które posłuży jako punkt pośredni między kontem `nu…` a siecią Base. Twój portfel EVM używa tego samego adresu `0x` w sieciach Numen i Base.
+
+<Aside type="caution">Adres `0x` wyłącznie dla sieci Numen widoczny pod przyciskiem **View Numen-only 0x address** na karcie konta `nu…` nie ma klucza prywatnego EVM. Nie podpiszesz nim transferu mostu w MetaMask i nie obsłużysz nim środków w sieci Base. Nigdy nie używaj go do wysyłki przez most ani jako odbiorcy w sieci Base.</Aside>
+
+Przed startem sprawdź ścieżkę środków i wymagane tokeny na gas.
+
+| Kierunek | Ścieżka środków | Opłaty i gas |
+| --- | --- | --- |
+| Numen do Base | Konto Numen `nu…` → Twój portfel EVM `0x` (w Numen) → Base `0x` | Zapas NUMN na adresie EVM `0x` (Numen) na opłatę mostu i gas w Numen |
+| Base do Numen | Base `0x` → Twój portfel EVM `0x` (w Numen) → konto Numen `nu…` (opcjonalnie) | Niewielka ilość Base ETH na adresie EVM `0x` (Base) na gas w Base i opłatę mostu |
+
+Zanim zaczniesz, odblokuj rozszerzenie portfela EVM w przeglądarce. Jeśli chcesz widzieć jego saldo w sieci Numen na karcie **Accounts** lub później przelać zwrócone NUMN na konto `nu…`, najpierw [podłącz portfel EVM do portfela internetowego](/pl/wallet/create-an-account/#import-konta-z-rozszerzenia-portfela-w-przeglądarce).
 
 ## Przeniesienie z Numen do Base
 
+### 1. Prześlij NUMN z konta `nu…` do portfela EVM
+
+Pomiń tę część, jeśli środki NUMN przeznaczone do mostu znajdują się już w Twoim portfelu EVM w sieci Numen.
+
 <Steps>
 
-1. Kliknij **Bridge** na górnym pasku nawigacji i pozostaw pole **From** ustawione na **Numen**, a **To** na **Base** (jeśli portfel nie jest jeszcze podłączony, wybierz swój portfel EVM w polu **Signer** i kliknij **Connect**).
-2. W polu **Recipient on Base** wpisz kontrolowany przez siebie adres własnego portfela `0x` w sieci Base (kliknij **Self** po prawej stronie, aby wstawić własny adres wysyłający `0x`).
-3. W polu **Amount** wpisz kwotę transferu (przycisk **MAX** wstawia maksymalną kwotę możliwą do przesłania po odjęciu opłaty mostu i szacowanego gasu) oraz sprawdź poniżej pozycje **You receive**, **Bridge fee** i **Total debited**.
-4. Kliknij **Bridge to Base** (jeśli Twój portfel nie jest jeszcze przełączony na sieć Numen, kliknij najpierw **Use Numen**, aby zmienić sieć) i potwierdź podpis w wyskakującym oknie portfela EVM.
+1. Otwórz portfel EVM w przeglądarce (na przykład MetaMask) i skopiuj jego adres `0x`. Ten sam adres `0x` działa w sieci Numen, więc na tym etapie nie musisz jeszcze przełączać sieci w portfelu EVM.
+2. Na stronie **Accounts** wykonaj instrukcję [Wysyłanie NUMN na pojedynczy adres](/pl/wallet/transfer/#wysyłanie-numn-na-pojedynczy-adres) i prześlij NUMN ze swojego konta `nu…` na ten adres `0x`. Wyślij nieco więcej NUMN, aby wystarczyło na opłatę mostu i gas w Numen.
+3. Poczekaj na potwierdzenie przelewu. Środki znajdują się teraz w Twoim portfelu EVM w sieci Numen i są gotowe do przeniesienia przez most.
+
+</Steps>
+
+### 2. Przenieś środki z portfela EVM do Base
+
+<Steps>
+
+1. Kliknij **Bridge** na górnym pasku nawigacji i pozostaw **From** ustawione na **Numen**, a **To** na **Base**. Jeśli portfel EVM nie jest jeszcze podłączony, kliknij **Connect** obok **Sender** (lub dolny przycisk **Connect MetaMask** o nazwie Twojego portfela) i zatwierdź połączenie w oknie rozszerzenia. Gdy zainstalowane są co najmniej dwa portfele EVM, wybierz najpierw właściwy w polu **Signer**. Po połączeniu u góry pojawi się saldo NUMN portfela EVM w sieci Numen.
+2. W polu **Recipient on Base** wpisz kontrolowany przez siebie adres własnego portfela `0x` w sieci Base. Kliknij **Self** po prawej, aby wstawić bieżący adres `0x` portfela EVM i otrzymać tokeny w tym samym portfelu w sieci Base.
+3. W polu **Amount** wpisz kwotę i sprawdź poniżej **You receive**, **Bridge fee** oraz **Total debited**. Przycisk **MAX** odlicza opłatę mostu, a gdy portfel EVM jest już przełączony na Numen, rezerwuje też szacowany gas (na innej sieci zostaw ręcznie niewielką ilość NUMN na gas).
+4. Kliknij **Bridge to Base**. Jeśli portfel EVM nie działa jeszcze w sieci Numen, najpierw zatwierdź dodanie lub przełączenie na Numen w wyskakującym oknie, a następnie potwierdź podpis transakcji mostu.
 
 </Steps>
 
@@ -32,19 +55,38 @@ Karta **Bridge** w nagłówku portfela pozwala przenosić NUMN w obie strony mi�
 
 <Aside type="danger">Nigdy nie wpisuj w polu **Recipient on Base** adresu depozytowego giełdy ani adresu `0x` wyprowadzonego z konta Numen `nu…`. Natywne klucze Numen nie mogą podpisywać transakcji w sieci Base, dlatego portfel blokuje adresy pochodne, aby zapobiec utracie dostępu do środków.</Aside>
 
-Gdy blok Numen osiągnie finalizację GRANDPA (około 1 minuty), relayer Hyperlane automatycznie wybije tokeny ERC-20 NUMN w sieci Base.
+Po podpisaniu transfer pojawi się po prawej na karcie **Session transfers** z linkami **Tx** (transakcja w Numen) oraz **Base** (strona salda w Base). Gdy blok Numen osiągnie finalizację GRANDPA (około 1 minuty), relayer Hyperlane automatycznie wybije 18-miejscowe tokeny ERC-20 NUMN w sieci Base.
 
-Kliknij **Add Base** na karcie **Route** po prawej stronie, aby jednym kliknięciem dodać sieć Base do portfela, a następnie kliknij **Import Base NUMN**, aby wyświetlić saldo tokena.
+Aby zobaczyć nowe saldo w portfelu EVM, kliknij **Add Base** na karcie **Route** po prawej w celu dodania sieci Base, a następnie kliknij **Import Base NUMN**, aby wyświetlić token.
 
 ## Powrót przez most z Base do Numen
 
+Upewnij się, że na tym samym adresie `0x` w portfelu EVM w przeglądarce masz zarówno ERC-20 NUMN w sieci Base, jak i niewielką ilość Base ETH na pokrycie gasu Base oraz opłaty mostu.
+
+### 1. Przenieś środki z Base na adres `0x` w sieci Numen
+
 <Steps>
 
-1. Kliknij **Bridge** na górnym pasku nawigacji, a następnie kliknij przycisk zamiany (`⇄`) między polami **From** i **To**, tak aby w polu **From** pojawiło się **Base**, a w **To** pojawiło się **Numen**.
-2. W polu **Recipient on Numen** wpisz docelowy adres `0x` w sieci Numen (kliknij **Self**, aby użyć własnego adresu EVM, albo wklej adres `0x` aktywowanego konta Numen, nigdy ciąg `nu…` ani adres depozytowy giełdy).
-3. W polu **Amount** wpisz kwotę, którą chcesz przenieść z powrotem.
-4. Jeśli Twój portfel EVM nie jest jeszcze przełączony na sieć Base, kliknij u dołu **Use Base**, aby zmienić sieć, a następnie kliknij **Bridge to Numen** i potwierdź podpis w wyskakującym oknie portfela. Po sfinalizowaniu transakcji w sieci Base natywne NUMN zostaną odblokowane pod tym adresem `0x`.
+1. Kliknij **Bridge** na górnym pasku nawigacji, a następnie przycisk zamiany (`⇄`) między **From** i **To**, aby **From** zmieniło się na **Base**, a **To** na **Numen**. Jeśli portfel EVM nie jest jeszcze połączony, najpierw kliknij **Connect**.
+2. W polu **Recipient on Numen** wpisz adres `0x` w sieci Numen. Kliknij **Self**, aby odebrać środki na własny adres `0x` portfela EVM jako pośrednika. Możesz też wkleić pochodny adres `0x` już aktywowanego konta `nu…` (dostępny przez **View Numen-only 0x address** na jego karcie), aby środki trafiły tam bezpośrednio. Nigdy nie wklejaj ciągu `nu…` ani adresu depozytowego giełdy.
+3. W polu **Amount** wpisz kwotę powrotną (**MAX** wstawia całe saldo Base NUMN, gdy portfel jest na sieci Base).
+4. Jeśli portfel EVM nie jest jeszcze przełączony na Base, dolny przycisk pokaże **Use Base**. Kliknij go i zatwierdź przełączenie sieci, dzięki czemu strona pobierze saldo i opłatę na Base, a przycisk zmieni się na **Bridge to Numen**. Sprawdź podsumowanie, kliknij **Bridge to Numen** i potwierdź podpis w oknie portfela.
 
 </Steps>
 
 ![Kliknij przycisk zamiany, aby przełączyć kierunek z Base do Numen, uzupełnij Recipient on Numen oraz Amount i zmień sieć, aby wysłać](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Po podpisaniu wpis pojawi się po prawej na karcie **Session transfers**. Po sfinalizowaniu transakcji w sieci Base relayer Hyperlane automatycznie odblokuje natywne NUMN pod wskazanym adresem `0x`. Sprawdź wpływ przez link **Numen** przy wpisie albo na stronie **Accounts**.
+
+<Aside type="note">Jeśli w polu **Recipient on Numen** wpisałeś pochodny adres `0x` nieaktywowanego jeszcze konta `nu…`, na jego karcie pojawi się czerwony komunikat **You have NUMN to claim**. Odbierz środki zgodnie z instrukcją [Odbiór NUMN wysłanych na pochodny adres 0x przed aktywacją](/pl/wallet/transfer/#odbiór-numn-wysłanych-na-pochodny-adres-0x-przed-aktywacją).</Aside>
+
+### 2. Przenieś NUMN z portfela EVM na konto `nu…` (opcjonalnie)
+
+Jeśli wcześniej wybrałeś **Self**, odblokowane NUMN znajdują się w Twoim portfelu EVM w sieci Numen. Możesz je tam zostawić albo przenieść z powrotem na konto `nu…` w dwóch krokach.
+
+<Steps>
+
+1. Jeśli portfela EVM nie ma jeszcze na stronie **Accounts**, najpierw [podłącz go jako konto rozszerzenia przeglądarki](/pl/wallet/create-an-account/#import-konta-z-rozszerzenia-portfela-w-przeglądarce).
+2. Wykonaj [Wysyłanie NUMN z konta rozszerzenia EVM](/pl/wallet/transfer/#wysyłanie-numn-z-konta-rozszerzenia-evm), aby przesłać NUMN z karty portfela EVM na swoje konto `nu…`.
+
+</Steps>

@@ -1,30 +1,53 @@
 ---
 title: Puente
-description: Transfiere NUMN de Numen a Base o de Base de vuelta a Numen mediante Hyperlane en la billetera web.
+description: Transfiere NUMN entre Numen y Base mediante Hyperlane usando una billetera EVM de navegador como puente intermedio.
 sidebar:
   order: 4
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<Aside type="note">El puente de tokens aún no está disponible.</Aside>
+<Aside type="note">El puente de tokens ERC-20 aún no está disponible. Esta página solo mueve NUMN nativos.</Aside>
 
-La pestaña **Bridge** en el encabezado de la billetera mueve NUMN en ambos sentidos entre Numen y Base (o entre Numen Testnet y Base Sepolia en la billetera de testnet) a través de Hyperlane. Al transferir hacia fuera, se bloquean NUMN nativos en Numen y se acuñan NUMN ERC-20 de 18 decimales en Base. Al transferir de vuelta, se quema el token en Base y se desbloquean NUMN nativos en Numen.
+La pestaña **Bridge** en el encabezado de la billetera mueve NUMN en ambos sentidos entre Numen y Base (o entre Numen Testnet y Base Sepolia) a través de Hyperlane. Al transferir hacia fuera, se bloquean NUMN nativos en Numen y se acuñan NUMN ERC-20 de 18 decimales en Base. Al transferir de vuelta, se quema el token en Base y se desbloquean NUMN nativos en Numen.
 
-## Antes de empezar
+## Por qué necesitas una billetera EVM como intermediaria
 
-- Desbloquea una extensión de billetera EVM en tu navegador (como MetaMask, Rabby o SubWallet). Cada transacción del puente se firma con una billetera EVM.
-- Si tus NUMN todavía están en una cuenta `nu…` de Numen, [envíalos primero a la dirección `0x` de tu billetera EVM](/es/wallet/transfer/#enviar-numn-a-una-sola-dirección).
-- Mantén NUMN adicionales en tu dirección `0x` emisora para la comisión del puente y el gas de Numen al transferir hacia Base. Mantén un poco de ETH de Base en la misma dirección `0x` para el gas de Base y la comisión del puente al transferir de vuelta a Numen.
+Una cuenta nativa `nu…` de Numen no puede usar el puente por sí sola. Necesitas una extensión de billetera EVM en el navegador (como MetaMask, Rabby o SubWallet) que actúe como punto intermedio entre tu cuenta `nu…` y Base. Tu billetera EVM usa la misma dirección `0x` tanto en Numen como en Base.
+
+<Aside type="caution">La dirección `0x` exclusiva de Numen que aparece en **View Numen-only 0x address** dentro de una tarjeta `nu…` no tiene clave privada EVM. No puedes firmar transferencias del puente con ella en MetaMask ni controla fondos en Base. Nunca la uses para enviar hacia fuera ni como destinataria en Base.</Aside>
+
+Revisa la ruta de los fondos y el token de gas antes de empezar.
+
+| Dirección | Ruta de fondos | Comisiones y gas |
+| --- | --- | --- |
+| Numen a Base | Cuenta Numen `nu…` → tu billetera EVM `0x` (en Numen) → Base `0x` | NUMN extra en tu `0x` de EVM (Numen) para la comisión del puente y el gas de Numen |
+| Base a Numen | Base `0x` → tu billetera EVM `0x` (en Numen) → cuenta Numen `nu…` (opcional) | Un poco de ETH de Base en tu `0x` de EVM (Base) para el gas de Base y la comisión del puente |
+
+Desbloquea tu extensión de billetera EVM antes de empezar. Si quieres ver su saldo en Numen dentro de **Accounts** o mover después los NUMN de vuelta a una cuenta `nu…`, [conecta primero la billetera EVM a la billetera web](/es/wallet/create-an-account/#importar-una-cuenta-desde-una-extensión-de-billetera-del-navegador).
 
 ## Transferir de Numen a Base
 
+### 1. Mueve NUMN de tu cuenta `nu…` a tu billetera EVM
+
+Omite esta sección si los NUMN que quieres transferir ya están en tu billetera EVM en Numen.
+
 <Steps>
 
-1. Haz clic en **Bridge** en la barra de navegación superior y mantén **From** en **Numen** y **To** en **Base** (si tu billetera aún no está conectada, elige tu billetera EVM en **Signer** y haz clic en **Connect**).
-2. Introduce una dirección `0x` de autocustodia en Base que controles en **Recipient on Base** (haz clic en **Self** a la derecha para completar tu propia dirección `0x` emisora).
-3. Introduce el importe de la transferencia en **Amount** (**MAX** completa tu importe máximo transferible tras descontar la comisión del puente y el gas estimado) y revisa **You receive**, **Bridge fee** y **Total debited** debajo.
-4. Haz clic en **Bridge to Base** (si tu billetera aún no está en Numen, haz clic primero en **Use Numen** para cambiar de red) y confirma la firma en la ventana emergente de tu billetera EVM.
+1. Abre tu billetera EVM del navegador (como MetaMask) y copia su dirección `0x`. Esa misma dirección `0x` funciona en Numen, así que todavía no hace falta cambiar de red en tu billetera EVM.
+2. En **Accounts**, sigue [Enviar NUMN a una sola dirección](/es/wallet/transfer/#enviar-numn-a-una-sola-dirección) para enviar NUMN desde tu cuenta `nu…` a esa dirección `0x`. Incluye NUMN extra para cubrir la comisión del puente y el gas de Numen.
+3. Espera a que se confirme la transferencia. Tus NUMN ya estarán en tu billetera EVM dentro de Numen, listos para cruzar el puente.
+
+</Steps>
+
+### 2. Transfiere desde tu billetera EVM a Base
+
+<Steps>
+
+1. Haz clic en **Bridge** en la barra de navegación superior y mantén **From** en **Numen** y **To** en **Base**. Si tu billetera EVM aún no está conectada, haz clic en **Connect** junto a **Sender** (o en el botón inferior **Connect MetaMask**, con el nombre de tu billetera) y aprueba la ventana emergente. Si tienes dos o más billeteras EVM instaladas, elige primero la tuya en **Signer**. Al conectarse, tu saldo de Numen en la billetera EVM aparecerá en la parte superior.
+2. Introduce una dirección `0x` de autocustodia en Base que controles en **Recipient on Base**. Haz clic en **Self** a la derecha para completar la dirección `0x` actual de tu billetera EVM y recibir los tokens en la misma billetera en Base.
+3. Introduce el importe en **Amount** y revisa **You receive**, **Bridge fee** y **Total debited** debajo. **MAX** descuenta la comisión del puente y también reserva el gas estimado cuando tu billetera EVM ya está en Numen (si sigue en otra red, deja manualmente una pequeña cantidad de NUMN para gas).
+4. Haz clic en **Bridge to Base**. Si tu billetera EVM aún no está en Numen, aprueba primero añadir o cambiar a Numen en la ventana emergente y luego confirma la firma de la transacción del puente.
 
 </Steps>
 
@@ -32,19 +55,38 @@ La pestaña **Bridge** en el encabezado de la billetera mueve NUMN en ambos sent
 
 <Aside type="danger">Nunca introduzcas una dirección de depósito de un exchange en **Recipient on Base**, ni tampoco una dirección `0x` derivada de una cuenta `nu…` de Numen. Las claves nativas de Numen no pueden firmar en Base, por lo que la billetera bloquea las direcciones derivadas para evitar que los fondos queden inmovilizados.</Aside>
 
-Una vez que el bloque de Numen alcanza la finalidad GRANDPA (aproximadamente 1 minuto), el relayer de Hyperlane acuña automáticamente NUMN ERC-20 en Base.
+Una vez firmada, la transferencia aparece a la derecha en **Session transfers** con enlaces a **Tx** (transacción en Numen) y **Base** (página de saldo en Base). Cuando el bloque de Numen alcanza la finalidad GRANDPA (alrededor de 1 minuto), el relayer de Hyperlane acuña automáticamente NUMN ERC-20 de 18 decimales en Base.
 
-Haz clic en **Add Base** dentro de la tarjeta **Route** a la derecha para añadir la red Base a tu billetera en un clic, y haz clic en **Import Base NUMN** para mostrar tu saldo del token.
+Para ver el saldo nuevo en tu billetera EVM, haz clic en **Add Base** en la tarjeta **Route** a la derecha para añadir la red Base y luego en **Import Base NUMN** para mostrar el token.
 
 ## Transferir de vuelta de Base a Numen
 
+Asegúrate de tener tanto tus NUMN ERC-20 de Base como una pequeña cantidad de ETH de Base (para el gas de Base y la comisión del puente) en la misma dirección `0x` de tu billetera EVM del navegador.
+
+### 1. Transfiere desde Base a una dirección `0x` de Numen
+
 <Steps>
 
-1. Haz clic en **Bridge** en la barra de navegación superior y luego pulsa el botón de intercambio (`⇄`) entre **From** y **To** para que **From** pase a ser **Base** y **To** pase a ser **Numen**.
-2. Introduce tu dirección `0x` receptora de Numen en **Recipient on Numen** (haz clic en **Self** para usar tu propia dirección EVM, o pega la dirección `0x` de una cuenta de Numen activada, nunca una cadena `nu…` ni una dirección de depósito de un exchange).
-3. Introduce el importe que quieres transferir de vuelta en **Amount**.
-4. Si tu billetera EVM aún no está en Base, haz clic en **Use Base** en la parte inferior para cambiar de red, luego haz clic en **Bridge to Numen** y confirma la firma en la ventana emergente de tu billetera. Una vez finalizada la transacción en Base, los NUMN nativos se desbloquean bajo esa dirección `0x`.
+1. Haz clic en **Bridge** en la barra de navegación superior y pulsa el botón de intercambio (`⇄`) entre **From** y **To** para que **From** pase a ser **Base** y **To** pase a ser **Numen**. Conecta primero tu billetera EVM si todavía no lo está.
+2. Introduce una dirección `0x` de Numen en **Recipient on Numen**. Haz clic en **Self** para recibir en tu propia dirección `0x` de la billetera EVM como intermediaria. También puedes pegar la dirección `0x` derivada de una cuenta `nu…` ya activada (desde **View Numen-only 0x address** en su tarjeta) para entregar directamente ahí. Nunca pegues una cadena `nu…` ni una dirección de depósito de un exchange.
+3. Introduce la cantidad a devolver en **Amount** (**MAX** rellena todo tu saldo de NUMN en Base cuando tu billetera está en Base).
+4. Si tu billetera EVM aún no está en Base, el botón inferior mostrará **Use Base**. Haz clic y aprueba el cambio de red para cargar tu saldo y la comisión de Base, tras lo cual el botón pasará a **Bridge to Numen**. Revisa el resumen, haz clic en **Bridge to Numen** y confirma la firma en la ventana emergente de tu billetera.
 
 </Steps>
 
 ![Haz clic en el botón de intercambio para pasar de Base a Numen, completa Recipient on Numen y Amount, y cambia de red para enviar](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Tras firmar, la transferencia aparece a la derecha en **Session transfers**. Una vez finalizada la transacción en Base, el relayer de Hyperlane desbloquea automáticamente NUMN nativos en la dirección `0x` indicada. Haz clic en el enlace **Numen** de esa entrada o cambia a **Accounts** para comprobar el saldo.
+
+<Aside type="note">Si introdujiste una dirección `0x` derivada de una cuenta `nu…` todavía sin activar, aparecerá el aviso rojo **You have NUMN to claim** en su tarjeta. Recupéralos siguiendo [Reclamar NUMN enviados a una dirección 0x derivada antes de la activación](/es/wallet/transfer/#reclamar-numn-enviados-a-una-dirección-0x-derivada-antes-de-la-activación).</Aside>
+
+### 2. Mueve NUMN de tu billetera EVM a tu cuenta `nu…` (opcional)
+
+Si elegiste **Self** en el paso anterior, los NUMN desbloqueados quedan en tu billetera EVM dentro de Numen. Puedes mantenerlos ahí o devolverlos a tu cuenta `nu…` en dos pasos.
+
+<Steps>
+
+1. Si tu billetera EVM todavía no aparece en **Accounts**, [conéctala primero como cuenta de extensión del navegador](/es/wallet/create-an-account/#importar-una-cuenta-desde-una-extensión-de-billetera-del-navegador).
+2. Sigue [Enviar NUMN desde una cuenta de extensión EVM](/es/wallet/transfer/#enviar-numn-desde-una-cuenta-de-extensión-evm) para mover los NUMN desde la tarjeta de tu billetera EVM hacia tu cuenta `nu…`.
+
+</Steps>

@@ -1,30 +1,53 @@
 ---
 title: Bridge
-description: Bridge NUMN from Numen to Base or from Base back to Numen over Hyperlane in the web wallet.
+description: Bridge NUMN between Numen and Base over Hyperlane using a browser EVM wallet as a relay.
 sidebar:
   order: 4
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<Aside type="note">Token bridging isn't supported yet.</Aside>
+<Aside type="note">ERC-20 token bridging isn't supported yet. This page moves native NUMN only.</Aside>
 
-The **Bridge** tab in the wallet header moves NUMN both ways between Numen and Base (or between Numen Testnet and Base Sepolia on the testnet wallet) over Hyperlane. Bridging out locks native NUMN on Numen and mints 18-decimal ERC-20 NUMN on Base. Bridging back burns the Base token and unlocks native NUMN on Numen.
+The **Bridge** tab in the wallet header moves NUMN both ways between Numen and Base (or Numen Testnet and Base Sepolia) over Hyperlane. Bridging out locks native NUMN on Numen and mints 18-decimal ERC-20 NUMN on Base. Bridging back burns the Base token and unlocks native NUMN on Numen.
 
-## Before you start
+## Why you need an EVM wallet as a relay
 
-- Unlock an EVM wallet extension in your browser (such as MetaMask, Rabby or SubWallet). Every bridge transaction is signed by an EVM wallet.
-- If your NUMN still sits on a Numen `nu…` account, [send it to your EVM wallet's `0x` address](/en/wallet/transfer/#send-numn-to-a-single-address) first.
-- Keep extra NUMN on your sending `0x` address for the bridge fee and Numen gas when bridging to Base. Keep a little Base ETH on the same `0x` address for Base gas and the bridge fee when bridging back to Numen.
+A native Numen `nu…` account can't bridge on its own. You need a browser EVM wallet extension (such as MetaMask, Rabby or SubWallet) to act as a relay between your `nu…` account and Base. Your EVM wallet uses the same `0x` address on both Numen and Base.
+
+<Aside type="caution">The Numen-only `0x` address under **View Numen-only 0x address** on a `nu…` card has no EVM private key. You can't sign bridge transfers with it in MetaMask, and it controls nothing on Base. Never use it to bridge out or as a Base recipient.</Aside>
+
+Check the route and gas tokens before you start.
+
+| Direction | Fund route | Fee and gas token |
+| --- | --- | --- |
+| Numen to Base | Numen `nu…` account → your EVM wallet `0x` (on Numen) → Base `0x` | Extra NUMN on your EVM `0x` (Numen) for the bridge fee and Numen gas |
+| Base to Numen | Base `0x` → your EVM wallet `0x` (on Numen) → Numen `nu…` account (optional) | Small amount of Base ETH on your EVM `0x` (Base) for Base gas and the bridge fee |
+
+Unlock your EVM wallet extension before starting. If you want to see its Numen balance on **Accounts** or move bridged-back NUMN into a `nu…` account later, [connect the EVM wallet to the web wallet](/en/wallet/create-an-account/#import-an-account-from-a-browser-wallet-extension) first.
 
 ## Bridge from Numen to Base
 
+### 1. Move NUMN from your `nu…` account to your EVM wallet
+
+Skip this section if the NUMN you want to bridge already sits in your EVM wallet on Numen.
+
 <Steps>
 
-1. Click **Bridge** in the top navigation bar and keep **From** on **Numen** and **To** on **Base** (if your wallet isn't connected yet, pick your EVM wallet in **Signer** and click **Connect**).
-2. Enter a self-custody Base `0x` address you control in **Recipient on Base** (click **Self** on the right to fill your sending `0x` address).
-3. Enter the transfer size in **Amount** (**MAX** fills your maximum transferable amount after the bridge fee and estimated gas), and check **You receive**, **Bridge fee** and **Total debited** below.
-4. Click **Bridge to Base** (if your wallet isn't on Numen yet, click **Use Numen** first to switch networks) and confirm the signature in your EVM wallet popup.
+1. Open your browser EVM wallet (such as MetaMask) and copy its `0x` address. That same `0x` address works on Numen, so you don't need to switch networks in your EVM wallet yet.
+2. On **Accounts**, follow [Send NUMN to a single address](/en/wallet/transfer/#send-numn-to-a-single-address) to send NUMN from your `nu…` account to that `0x` address. Include extra NUMN for the bridge fee and Numen gas.
+3. Wait for the transfer to confirm. Your NUMN now sits in your EVM wallet on Numen and is ready to bridge.
+
+</Steps>
+
+### 2. Bridge from your EVM wallet to Base
+
+<Steps>
+
+1. Click **Bridge** in the top navigation bar and keep **From** on **Numen** and **To** on **Base**. If your EVM wallet isn't connected yet, click **Connect** next to **Sender** (or the bottom **Connect MetaMask** button, named after your wallet) and approve the popup. If two or more EVM wallets are installed, pick yours in **Signer** first. Once connected, your EVM wallet's Numen balance appears at the top.
+2. Enter a self-custody Base `0x` address you control in **Recipient on Base**. Click **Self** on the right to fill your current EVM wallet `0x` address so the tokens land in the same wallet on Base.
+3. Enter the transfer size in **Amount**, and check **You receive**, **Bridge fee** and **Total debited** below. **MAX** reserves the bridge fee, plus estimated gas once your EVM wallet is already on Numen (if it's still on another network, leave a small amount of NUMN for gas manually).
+4. Click **Bridge to Base**. If your EVM wallet isn't on Numen yet, approve adding or switching to Numen in the popup first, then confirm the bridge transaction signature.
 
 </Steps>
 
@@ -32,19 +55,38 @@ The **Bridge** tab in the wallet header moves NUMN both ways between Numen and B
 
 <Aside type="danger">Never enter an exchange deposit address in **Recipient on Base**, and don't enter a `0x` address derived from a Numen `nu…` account. Native Numen keys can't sign on Base, so the wallet blocks derived addresses to prevent locked funds.</Aside>
 
-Once the Numen block reaches GRANDPA finality (about 1 minute), the Hyperlane relayer mints ERC-20 NUMN on Base automatically.
+Once signed, the transfer shows up in **Session transfers** on the right with **Tx** (Numen transaction) and **Base** (Base balance page) links. After the Numen block reaches GRANDPA finality (about 1 minute), the Hyperlane relayer mints 18-decimal ERC-20 NUMN on Base automatically.
 
-Click **Add Base** inside the **Route** card on the right to add the Base network to your wallet in one click, and click **Import Base NUMN** to display your token balance.
+To see the new balance inside your EVM wallet, click **Add Base** in the **Route** card on the right to add the Base network, then click **Import Base NUMN** to display the token.
 
 ## Bridge back from Base to Numen
 
+Keep both your Base ERC-20 NUMN and a small amount of Base ETH (for Base gas and the bridge fee) on the same `0x` address in your browser EVM wallet.
+
+### 1. Bridge from Base to a Numen `0x` address
+
 <Steps>
 
-1. Click **Bridge** in the top navigation bar, then click the swap button (`⇄`) between **From** and **To** so **From** becomes **Base** and **To** becomes **Numen**.
-2. Enter your receiving Numen `0x` address in **Recipient on Numen** (click **Self** for your own EVM address, or paste an activated Numen account's `0x` address, never a `nu…` string or an exchange deposit address).
-3. Enter the amount to bridge back in **Amount**.
-4. If your EVM wallet isn't on Base yet, click **Use Base** at the bottom to switch networks, then click **Bridge to Numen** and confirm the signature in your wallet popup. Once the Base transaction finalizes, native NUMN unlocks under that `0x` address.
+1. Click **Bridge** in the top navigation bar, then click the swap button (`⇄`) between **From** and **To** so **From** becomes **Base** and **To** becomes **Numen**. Connect your EVM wallet first if it isn't connected yet.
+2. Enter a Numen `0x` address in **Recipient on Numen**. Click **Self** to receive on your own EVM wallet `0x` address as a relay. You can also paste an already activated `nu…` account's derived `0x` address (from **View Numen-only 0x address** on its card) to deliver straight into that account. Never paste a `nu…` string or an exchange deposit address.
+3. Enter the amount to bridge back in **Amount** (**MAX** fills your full Base NUMN balance once your wallet is on Base).
+4. If your EVM wallet isn't on Base yet, click **Use Base** at the bottom and approve the network switch. The page loads your Base balance and bridge fee, and the button changes to **Bridge to Numen**. Check the quote, click **Bridge to Numen**, and confirm the signature in your wallet popup.
 
 </Steps>
 
 ![Click the swap button to switch to Base to Numen, fill Recipient on Numen and Amount, and switch networks to submit](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Once signed, the transfer appears in **Session transfers** on the right. After the Base transaction finalizes, the Hyperlane relayer unlocks native NUMN to your receiving `0x` address automatically. Click the **Numen** link on that entry or switch to **Accounts** to check the balance.
+
+<Aside type="note">If you entered a derived `0x` address belonging to an unactivated `nu…` account, a red **You have NUMN to claim** notice appears on that account card. Sweep the funds in via [Claim NUMN sent to a derived 0x address before activation](/en/wallet/transfer/#claim-numn-sent-to-a-derived-0x-address-before-activation).</Aside>
+
+### 2. Move NUMN from your EVM wallet to your `nu…` account (optional)
+
+If you clicked **Self** above, the unlocked NUMN sits in your EVM wallet on Numen. Keep it there if you want, or move it back into your `nu…` account in two steps.
+
+<Steps>
+
+1. If your EVM wallet isn't listed on **Accounts** yet, [connect it as a browser extension account](/en/wallet/create-an-account/#import-an-account-from-a-browser-wallet-extension) first.
+2. Follow [Send NUMN from an EVM extension account](/en/wallet/transfer/#send-numn-from-an-evm-extension-account) to send the NUMN from your EVM wallet card into your `nu…` account.
+
+</Steps>

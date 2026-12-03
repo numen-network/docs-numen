@@ -1,30 +1,53 @@
 ---
 title: 跨链转账
-description: 在网页钱包中通过 Hyperlane 将 NUMN 从 Numen 跨链到 Base，或从 Base 跨回 Numen。
+description: 通过浏览器 EVM 钱包中转，在网页钱包中用 Hyperlane 将 NUMN 从 Numen 跨链到 Base，或从 Base 跨回 Numen。
 sidebar:
   order: 4
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-<Aside type="note">暂不支持代币跨链转账。</Aside>
+<Aside type="note">暂不支持 ERC-20 代币跨链，本页仅支持原生 NUMN。</Aside>
 
-钱包顶部的 **Bridge** 页签通过 Hyperlane 在 Numen 与 Base 之间（测试网钱包为 Numen Testnet 与 Base Sepolia 之间）双向跨链 NUMN。跨出时在 Numen 锁定原生 NUMN 并在 Base 铸造 18 位小数的 ERC-20 NUMN，跨回时在 Base 销毁代币并在 Numen 解锁原生 NUMN。
+钱包顶部的 **Bridge** 页签通过 Hyperlane 在 Numen 与 Base 之间（测试网为 Numen Testnet 与 Base Sepolia）双向跨链 NUMN。跨出时在 Numen 锁定原生 NUMN 并在 Base 铸造 18 位小数的 ERC-20 NUMN，跨回时在 Base 销毁代币并在 Numen 解锁原生 NUMN。
 
-## 开始之前
+## 必须先用 EVM 钱包做中转
 
-- 解锁浏览器中的 EVM 钱包扩展（如 MetaMask、Rabby 或 SubWallet）。所有跨链交易均由 EVM 钱包签名。
-- 如果你的 NUMN 还在 Numen `nu…` 账户里，先把它[转到你 EVM 钱包的 `0x` 地址](/zh-cn/wallet/transfer/#向单个地址转账-numn)。
-- 从 Numen 跨往 Base 时，在付款 `0x` 地址多留一点 NUMN 支付跨链费与 Numen gas。从 Base 跨回 Numen 时，在同一 `0x` 地址准备少量 Base ETH 支付 Base gas 与跨链费。
+原生 Numen `nu…` 账户无法直接跨链，你必须准备一个浏览器 EVM 钱包扩展（如 MetaMask、Rabby 或 SubWallet）充当中转站。你在该 EVM 钱包里的同一个 `0x` 地址在 Numen 和 Base 两条链上通用。
+
+<Aside type="caution">原生 `nu…` 账户在 **View Numen-only 0x address** 里看到的 Numen 专用 `0x` 地址没有对应的 EVM 私钥，无法在 MetaMask 里发起跨链签名，也不能在 Base 链上控制资产，不能拿它来跨出或充当 Base 收款地址。</Aside>
+
+双向资金路径与手续费要求如下。
+
+| 方向 | 资金路径 | 手续费与 Gas |
+| --- | --- | --- |
+| Numen 到 Base | Numen `nu…` 账户 → 你的 EVM 钱包 `0x`（Numen 网） → Base `0x` | 在 EVM 钱包 `0x`（Numen 网）多留一点 NUMN 付跨链费与 Numen gas |
+| Base 到 Numen | Base `0x` → 你的 EVM 钱包 `0x`（Numen 网） → Numen `nu…` 账户（可选） | 在 EVM 钱包 `0x`（Base 网）准备少量 Base ETH 付 Base gas 与跨链费 |
+
+开始前先在浏览器解锁你的 EVM 钱包。如果你想在 **Accounts** 页直接看到该 EVM 钱包的 Numen 余额，或后续把跨回来的 NUMN 转回 `nu…` 账户，可先[将该 EVM 钱包接入网页钱包](/zh-cn/wallet/create-an-account/#导入浏览器钱包扩展中的账户)。
 
 ## 从 Numen 跨链到 Base
 
+### 1. 先把 NUMN 从 `nu…` 账户转进 EVM 钱包
+
+如果你的 NUMN 已经在 EVM 钱包里（Numen 网络），跳过本节，直接看第 2 节。
+
 <Steps>
 
-1. 点击顶部导航栏的 **Bridge**，保持 **From** 为 **Numen**、**To** 为 **Base**（若尚未连接钱包，先在 **Signer** 选择你的 EVM 钱包并点击 **Connect**）。
-2. 在 **Recipient on Base** 填入你在 Base 上自己掌握私钥的 `0x` 地址（点右侧 **Self** 可直接填入当前付款 `0x` 地址）。
-3. 在 **Amount** 输入跨链数量（点 **MAX** 自动填入扣除跨链费与预估 gas 后的最大可转数量），并在下方核对到账金额（**You receive**）、跨链费（**Bridge fee**）与总扣款（**Total debited**）。
-4. 点击 **Bridge to Base**（若钱包当前不在 Numen 网络，先点 **Use Numen** 切换网络），在弹出的 EVM 钱包窗口确认签名。
+1. 打开你的浏览器 EVM 钱包（如 MetaMask），复制它的 `0x` 地址。同一个 `0x` 地址在 Numen 网络同样有效，此时还不需要在 EVM 钱包里切换网络。
+2. 切到网页钱包的 **Accounts** 页，按[向单个地址转账 NUMN](/zh-cn/wallet/transfer/#向单个地址转账-numn) 把 NUMN 从你的 `nu…` 账户转到这个 `0x` 地址。记得多转一点 NUMN 用于支付接下来的跨链费和 Numen gas。
+3. 等待转账确认。到账后，这笔 NUMN 就停在你的 EVM 钱包里，可以开始跨链。
+
+</Steps>
+
+### 2. 从 EVM 钱包跨链到 Base
+
+<Steps>
+
+1. 点击顶部导航栏的 **Bridge**，保持 **From** 为 **Numen**、**To** 为 **Base**。若尚未连接 EVM 钱包，点击 **Sender** 右侧的 **Connect**（或底部的 **Connect MetaMask** 按钮，按钮名随所连钱包变化）并在弹窗批准连接。浏览器装有多个 EVM 钱包扩展时，先在 **Signer** 选择要用的钱包。连接后顶部会显示该 EVM 钱包在 Numen 上的 NUMN 余额。
+2. 在 **Recipient on Base** 填入你在 Base 上自己掌握私钥的 `0x` 地址。直接点右侧 **Self** 会填入你当前的 EVM 钱包 `0x` 地址，跨链后的代币会落到同一个钱包的 Base 网络里。
+3. 在 **Amount** 输入跨链数量，并在下方核对 **You receive**、**Bridge fee** 与 **Total debited**。点 **MAX** 会自动扣除跨链费，若 EVM 钱包此时已切到 Numen 网络还会一并预留预估 gas（未切到 Numen 时手动留少量 NUMN 作 gas）。
+4. 点击 **Bridge to Base**。如果 EVM 钱包当前不在 Numen 网络，先在弹窗中批准添加或切换到 Numen 网络，接着在下一个弹窗确认跨链交易签名。
 
 </Steps>
 
@@ -32,19 +55,38 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Aside type="danger">严禁在 **Recipient on Base** 填写交易所充值地址，也不要填写由 Numen `nu…` 账户派生出的 `0x` 地址。Numen 原生私钥无法在 Base 链上签名，钱包会主动拦截这类派生地址以防资金锁死。</Aside>
 
-等 Numen 区块完成 GRANDPA 终局（约 1 分钟），Hyperlane 中继器会自动在 Base 铸造 ERC-20 NUMN。
+签名发送后，右侧 **Session transfers** 卡片会新增一条记录，提供 **Tx**（Numen 交易）与 **Base**（Base 持仓页）链接方便追踪。等 Numen 区块完成 GRANDPA 终局（约 1 分钟），Hyperlane 中继器会自动在 Base 铸造 18 位小数的 ERC-20 NUMN。
 
-点击右侧 **Route** 卡片里的 **Add Base** 可把 Base 网络一键加进钱包，点 **Import Base NUMN** 可导入代币合约显示余额。
+要在 EVM 钱包里直接看到刚到账的 Base NUMN，点击右侧 **Route** 卡片里的 **Add Base** 添加 Base 网络，再点 **Import Base NUMN** 导入代币合约。
 
 ## 从 Base 跨回 Numen
 
+操作前，确保待跨回的 ERC-20 NUMN 以及少量用于支付 Base gas 和跨链费的 Base ETH 都在你浏览器 EVM 钱包的同一个 `0x` 地址上。
+
+### 1. 从 Base 跨链到 Numen 的 `0x` 地址
+
 <Steps>
 
-1. 点击顶部导航栏的 **Bridge**，再点击 **From** 与 **To** 中间的双向切换按钮（`⇄`），使 **From** 变为 **Base**、**To** 变为 **Numen**。
-2. 在 **Recipient on Numen** 填入收款用的 Numen `0x` 地址（点 **Self** 填自己的 EVM 地址，或粘贴已激活 Numen 账户的 `0x` 地址，切勿填 `nu…` 字符串或交易所充值地址）。
-3. 在 **Amount** 输入跨回数量。
-4. 如果 EVM 钱包当前不在 Base 网络，先点击底部按钮 **Use Base** 批准切换网络，随后按钮变为 **Bridge to Numen**，点击并在钱包弹窗中确认签名。Base 交易终局后，原生 NUMN 即解锁到该 `0x` 地址名下。
+1. 点击顶部导航栏的 **Bridge**，再点击 **From** 与 **To** 中间的双向切换按钮（`⇄`），使 **From** 变为 **Base**、**To** 变为 **Numen**。若尚未连接 EVM 钱包，先点击 **Connect** 完成连接。
+2. 在 **Recipient on Numen** 填入收款用的 Numen `0x` 地址。建议直接点右侧 **Self**，先跨回你自己的 EVM 钱包 `0x` 地址做中转。你也可以粘贴一个已在链上激活的 `nu…` 账户的派生 `0x` 地址（在卡片上点 **View Numen-only 0x address** 获取）直接入账。切勿填 `nu…` 字符串或交易所充值地址。
+3. 在 **Amount** 输入跨回数量。如果钱包已切到 Base 网络，可以点 **MAX** 填入全部 Base NUMN 余额。
+4. 如果 EVM 钱包当前不在 Base 网络，底部按钮会显示 **Use Base**，点击并在弹窗批准切换网络，页面随即读取你的 Base 余额与跨链费，底部按钮变为 **Bridge to Numen**。核对下方费用后点击 **Bridge to Numen**，在钱包弹窗确认签名。
 
 </Steps>
 
 ![点击双向切换按钮切到 Base 转 Numen、填写收款 0x 地址与数量并切换网络提交](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+签名发送后，右侧 **Session transfers** 卡片会新增一条记录。等 Base 交易终局，Hyperlane 中继器会自动把原生 NUMN 解锁到你填写的 `0x` 地址，可点击记录里的 **Numen** 链接或切回 **Accounts** 查看余额。
+
+<Aside type="note">如果你在 **Recipient on Numen** 填写了尚未激活的 `nu…` 账户派生 `0x` 地址，该卡片会出现红字 **You have NUMN to claim**，按[认领激活前打入派生 0x 地址的 NUMN](/zh-cn/wallet/transfer/#认领激活前打入派生-0x-地址的-numn)领回即可。</Aside>
+
+### 2. 把 NUMN 从 EVM 钱包转回 `nu…` 账户（可选）
+
+如果你上一步点了 **Self**，解锁后的原生 NUMN 此时停在你的 EVM 钱包（Numen 网络）里。想长期放在 EVM 钱包里可以到此结束，想转回原生 `nu…` 账户则按下面两步完成最后一程。
+
+<Steps>
+
+1. 如果该 EVM 钱包还没出现在 **Accounts** 页，先按[导入浏览器钱包扩展中的账户](/zh-cn/wallet/create-an-account/#导入浏览器钱包扩展中的账户)将它接入网页钱包。
+2. 按[从 EVM 扩展账户转账 NUMN](/zh-cn/wallet/transfer/#从-evm-扩展账户转账-numn)把 NUMN 从 EVM 钱包卡片转进你的 `nu…` 账户。
+
+</Steps>
