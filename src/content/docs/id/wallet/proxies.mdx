@@ -1,0 +1,71 @@
+---
+title: Proksi
+description: Berikan dan gunakan proksi on-chain di dompet web.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Proksi on-chain memungkinkan cold wallet menyerahkan hak tanda tangan yang dibatasi cakupannya ke hot key sehari-hari (hingga 32 proksi per akun utama).
+
+## Berikan akses proksi on-chain dari akun utama
+
+Pertama, buka **Add proxy** dari menu kartu akun utama.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun utama.
+2. Klik **Add proxy** di bawah **Delegate**.
+
+</Steps>
+
+[Buka menu kartu akun utama dan klik Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Kedua, pilih akun hot delegasi dan cakupan izin.
+
+<Steps>
+
+1. Pilih atau tempelkan alamat Numen akun hot delegasi di **Proxy account**.
+2. Pilih apa yang boleh dijalankan proksi di **Allowed to do**.
+3. Masukkan kata sandi akun utama di **Account password**.
+4. Klik **Sign and send**. Akun utama mengunci deposit yang dapat dikembalikan sebesar 5,37 NUMN untuk proksi pertama ditambah 0,37 NUMN untuk setiap proksi tambahan. Untuk mencabut proksi nanti dan mereklamasi deposit, buka menu `⋮` kartu utama dan pilih **Remove proxy**.
+
+</Steps>
+
+[Pilih Proxy account dan Allowed to do, masukkan kata sandi akun utama, lalu klik Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Tambah dan gunakan kartu proxied di dompet delegasi
+
+Setelah akun utama memberikan proksi secara on-chain, tambahkan kartu proxied di dompet yang memegang hot key delegasi.
+
+Pertama, klik **Proxied** di toolbar.
+
+<Steps>
+
+1. Di **Accounts** pada dompet yang memegang hot key delegasi, klik **Proxied** di toolbar atas.
+
+</Steps>
+
+[Klik Proxied di toolbar](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Kedua, pasangkan alamat akun utama dengan hot key lokal Anda.
+
+<Steps>
+
+1. Masukkan label kartu di **Name**.
+2. Tempelkan alamat `nu…` akun utama di **Acting for**.
+3. Pilih hot key delegasi yang disimpan di dompet ini di **Acting through**.
+4. Klik **Add**. Aksi apa pun yang dimulai pada kartu tersebut kini ditandatangani dengan hot key Anda dan dieksekusi secara on-chain sebagai akun utama (panggilan di luar cakupan yang diberikan akan ditolak oleh chain).
+
+</Steps>
+
+[Isi Name, Acting for, dan Acting through, lalu klik Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Cakupan izin proksi
+
+| Cakupan | Panggilan yang diizinkan |
+| --- | --- |
+| **Any, the whole account** | Setiap panggilan, termasuk transfer dan panggilan smart contract |
+| **Everything but moving funds** | Identitas on-chain, kursi validator, tata kelola, dan membuka kunci saham vesting yang sudah matang (memblokir transfer, panggilan kontrak, dan hibah vesting baru) |
+| **Governance only** | Voting, delegasi vote, referendum, belanja treasury, dan bounty |

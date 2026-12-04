@@ -1,0 +1,57 @@
+---
+title: Aktivitas
+description: Lihat transaksi terbaru dan edit serta ulangi panggilan yang gagal.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Setiap transaksi yang dikirim dari tab browser saat ini muncul di sidebar **Activity** di kanan atas. Menutup tab akan menghapus daftar ini, sedangkan riwayat permanen yang lengkap tetap tersimpan di [explorer](https://explorer.numen-network.org).
+
+## Lihat riwayat transaksi
+
+Pertama, klik **Activity** di kanan atas halaman.
+
+<Steps>
+
+1. Klik **Activity** di ujung kanan bilah navigasi atas.
+
+</Steps>
+
+[Klik Activity di kanan atas dompet](../../../../assets/screenshots/wallet-activity-open.png)
+
+Kedua, periksa transfer Anda yang sudah terkonfirmasi di bawah **History**.
+
+<Steps>
+
+1. Di bawah **History**, periksa kartu **Transfer** untuk melihat lencana status, penerima, jumlah, dan hash transaksi (salin hash tersebut atau klik untuk membuka explorer).
+
+</Steps>
+
+[Periksa entri transfer yang sudah final di bawah History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Edit dan ulangi transaksi yang gagal
+
+Ketika sebuah transaksi gagal karena kata sandi yang salah atau saldo yang kurang, lencana hitungan berwarna merah akan muncul di **Activity** di kanan atas.
+
+Pertama, klik **Activity** di kanan atas halaman.
+
+<Steps>
+
+1. Klik **Activity** dengan lencana hitungan merah di header kanan atas.
+
+</Steps>
+
+[Klik Activity dengan lencana merah di kanan atas](../../../../assets/screenshots/wallet-activity-open.png)
+
+Kedua, periksa alasan kesalahan dan buka kembali formulir dengan input Anda sebelumnya yang masih tersimpan.
+
+<Steps>
+
+1. Baca pesan kegagalan berwarna merah di bawah **Needs attention**.
+2. Klik **Edit and retry** untuk membuka kembali formulir dengan penerima dan jumlah Anda yang masih tersimpan sehingga Anda dapat memperbaiki masalahnya dan mengirim ulang (atau klik **Dismiss** untuk menghapus pemberitahuan).
+
+</Steps>
+
+[Baca pesan kegagalan merah di bawah Needs attention dan klik Edit and retry](../../../../assets/screenshots/wallet-activity.png)
