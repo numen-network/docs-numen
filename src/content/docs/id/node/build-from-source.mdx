@@ -1,0 +1,253 @@
+---
+title: Build dari source
+description: Kompilasi binary numen dengan Rust di Linux, macOS, atau Windows.
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Building membutuhkan 20 hingga 60 menit dan memerlukan RAM 6 GB dan disk 12 GB.
+
+## Instal dependensi build
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple silicon memerlukan Rosetta 2 untuk tool `protoc`, diinstal dengan `softwareupdate --install-rosetta`. Build-nya sendiri tetap native.
+
+</TabItem>
+<TabItem label="Windows">
+
+Instal [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) dengan workload Desktop development with C++. Instal Git, LLVM, `protoc`, dan Strawberry Perl di PowerShell dengan `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Buka jendela PowerShell baru agar `git` dan `protoc` ada di `PATH`. Matikan konversi CRLF Git dan pemeriksaan path NTFS sebelum cloning.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 dengan langkah Ubuntu / Debian juga bisa digunakan.
+
+</TabItem>
+</Tabs>
+
+## Instal Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Buka jendela PowerShell baru agar `rustup` dan `cargo` ada di `PATH`, lalu tambahkan toolchain dan target `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` seharusnya mencantumkan `wasm32v1-none` di antara target yang terinstal. Tidak diperlukan toolchain nightly.
+
+## Build
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Binary berada di `target/release/numen`. Jalankan dengan cara yang sama seperti [yang diunduh](/en/node/run-a-node/#run).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Binary berada di `target/release/numen`. Jalankan dengan cara yang sama seperti [yang diunduh](/en/node/run-a-node/#run).
+
+</TabItem>
+<TabItem label="Windows">
+
+Atur variabel lingkungan build dan clone repo. `polkadot-sdk` memiliki folder `aux` yang dicadangkan Windows, jadi lewati path test tersebut pada fetch pertama sebelum building.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Binary berada di `target\release\numen.exe`. Jalankan dengan cara yang sama seperti [yang diunduh](/en/node/run-a-node/#run).
+
+</TabItem>
+</Tabs>
+
+## Mereproduksi binary rilis
+
+Binary yang dipublikasikan menggunakan profil `production` (fat LTO, single codegen unit) dan fitur `metadata-hash`. Fitur tersebut menyematkan hash metadata runtime ke dalam WASM untuk verifikasi hardware wallet. Perkirakan waktu jauh lebih dari satu jam pada cache dingin.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Binary berada di `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Binary berada di `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Jalankan ini di jendela PowerShell yang sama dengan variabel lingkungan dan dependensi yang telah di-fetch di atas.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Binary berada di `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Build eth-rpc
+
+Jika node Anda akan melayani Ethereum JSON-RPC, build `eth-rpc` dari commit Polkadot SDK persis yang di-pin di `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Binary berada di `target/eth-rpc/bin/eth-rpc`. Pasangkan dengan `numen` seperti ditunjukkan di [Menjalankan node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Binary berada di `target/eth-rpc/bin/eth-rpc`. Pasangkan dengan `numen` seperti ditunjukkan di [Menjalankan node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+Jalankan skrip melalui Git Bash dari jendela PowerShell yang sama.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Binary berada di `target\eth-rpc\bin\eth-rpc.exe`. Pasangkan dengan `numen` seperti ditunjukkan di [Menjalankan node](/en/node/run-a-node/#serve-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

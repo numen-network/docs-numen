@@ -1,0 +1,50 @@
+---
+title: Penambangan solo
+description: Menambang NUMN secara mandiri di rig Anda sendiri dan memverifikasi sinkronisasi serta reward block di log.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Siapkan alamat payout
+
+[Buat akun Numen di dompet web](/en/wallet/create-an-account/) dan klik **Copy** pada kartu untuk menyalin alamat `nu…`-nya, atau [buat akun secara offline dengan node CLI](/en/node/run-a-node/#cli-wallet-creation-and-key-tools). Simpan frasa 12 kata Anda secara offline di perangkat pribadi, dan berikan hanya alamat publik `nu…` ke `--miner`.
+
+## Mulai node
+
+Jalankan node untuk membagikan tugas mining, membuat block, dan mengkreditkan reward block. Jika Anda terhubung ke mining pool, pool yang menjalankan node dan Anda bisa melewati bagian ini.
+
+[Unduh dan ekstrak arsip rilis](/en/node/run-a-node/#download) atau [build node dari source](/en/node/build-from-source/), lalu jalankan `numen` dengan `--miner`. Mining hanya memerlukan alamat payout publik `nu…` Anda. Jangan pernah menaruh secret key atau mnemonic Anda di rig mining.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Reward block masuk ke alamat mana pun yang diatur `--miner` pada node. Binary miner tidak bisa mengalihkan payout, jadi jangan pernah mengarahkan rig Anda ke node yang tidak tepercaya atau Anda akan menambang untuk orang lain.</Aside>
+
+| Flag | Peran |
+| --- | --- |
+| `--miner <SS58>` | Atur alamat payout mining dan aktifkan [RPC mining](/en/developers/mining-rpc/) lokal |
+| `--node-miner` | Jalankan loop scan CPU bawaan di semua core |
+| `--node-miner <threads>` | Batasi mining CPU bawaan hingga jumlah thread yang diberikan |
+
+`--node-miner` hanya dimaksudkan untuk pengujian. Hashrate-nya terlalu rendah untuk mining live.
+
+## Mulai miner
+
+Periksa manual miner Anda untuk flag startup, atau [telusuri miner yang mendukung Numen](/en/start/resources/#miners-partial-list).
+
+## Periksa log
+
+Verifikasi tiga langkah ini pada output terminal Anda setelah peluncuran.
+
+<Steps>
+
+1. Periksa saat startup bahwa `Miner` mencetak alamat payout `nu…` Anda.
+2. Tunggu sinkronisasi block selesai hingga `Syncing` berhenti dan baris `Idle` tercetak di ujung chain. Block yang ditambang sebelum mengejar ketertinggalan adalah orphan dan tidak membayar apa pun.
+3. Setiap kali rig Anda menemukan block yang valid, log mencetak `Successfully mined block` diikuti `Imported #<height>`, dan reward langsung masuk ke alamat payout Anda.
+
+</Steps>
+
+[Periksa alamat payout miner Anda, status Idle yang sudah tersinkronisasi, dan baris block yang ditambang di log](../../../../assets/screenshots/mining-node-logs.png)

@@ -1,0 +1,99 @@
+---
+title: Jembatan
+description: Jembatani NUMN antara Numen dan Base melalui Hyperlane menggunakan dompet EVM browser sebagai relay.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+<Aside type="note">Bridging token ERC-20 belum didukung. Halaman ini hanya memindahkan NUMN native.</Aside>
+
+Tab **Bridge** di header dompet memindahkan NUMN dua arah antara Numen dan Base (atau Numen Testnet dan Base Sepolia) melalui Hyperlane. Bridging keluar mengunci NUMN native di Numen dan mencetak ERC-20 NUMN 18 desimal di Base. Bridging kembali membakar token Base dan membuka kunci NUMN native di Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
+
+## Mengapa Anda membutuhkan dompet EVM sebagai relay
+
+Akun Numen native `nu…` tidak dapat melakukan bridging sendiri. Anda membutuhkan ekstensi dompet EVM browser (seperti MetaMask, Rabby, atau SubWallet) untuk bertindak sebagai relay antara akun `nu…` Anda dan Base. Dompet EVM Anda menggunakan alamat `0x` yang sama di Numen maupun di Base.
+
+<Aside type="caution">Alamat `0x` khusus Numen di bawah **View Numen-only 0x address** pada kartu `nu…` tidak memiliki kunci privat EVM. Anda tidak dapat menandatangani transfer bridge dengannya di MetaMask, dan alamat itu tidak mengendalikan apa pun di Base. Jangan pernah menggunakannya untuk bridging keluar atau sebagai penerima di Base.</Aside>
+
+Periksa rute dan token gas sebelum Anda memulai.
+
+| Arah | Rute dana | Token biaya dan gas |
+| --- | --- | --- |
+| Numen ke Base | Akun Numen `nu…` → dompet EVM `0x` Anda (di Numen) → `0x` Base | NUMN ekstra di `0x` EVM Anda (Numen) untuk biaya bridge dan gas Numen |
+| Base ke Numen | `0x` Base → akun Numen `nu…` atau dompet EVM `0x` Anda (di Numen) | Sejumlah kecil Base ETH di `0x` EVM Anda (Base) untuk gas Base dan biaya bridge |
+
+Buka kunci ekstensi dompet EVM Anda sebelum memulai. Jika Anda ingin melihat saldo Numen-nya di **Accounts** atau mengirim NUMN darinya ke akun `nu…` nanti, [hubungkan dompet EVM ke dompet web](/en/wallet/create-an-account/#import-an-account-from-a-browser-wallet-extension) terlebih dahulu.
+
+## Bridge dari Numen ke Base
+
+### 1. Pindahkan NUMN dari akun `nu…` Anda ke dompet EVM Anda
+
+Lewati bagian ini jika NUMN yang ingin Anda bridge sudah berada di dompet EVM Anda di Numen.
+
+<Steps>
+
+1. Buka dompet EVM browser Anda (seperti MetaMask) dan salin alamat `0x`-nya. Alamat `0x` yang sama itu berlaku di Numen, jadi Anda belum perlu mengganti jaringan di dompet EVM Anda.
+2. Di **Accounts**, ikuti [Kirim NUMN ke satu alamat](/en/wallet/transfer/#send-numn-to-a-single-address) untuk mengirim NUMN dari akun `nu…` Anda ke alamat `0x` tersebut. Sertakan NUMN ekstra untuk biaya bridge dan gas Numen.
+3. Tunggu hingga transfer terkonfirmasi. NUMN Anda kini berada di dompet EVM Anda di Numen dan siap untuk di-bridge.
+
+</Steps>
+
+### 2. Bridge dari dompet EVM Anda ke Base
+
+<Steps>
+
+1. Klik **Bridge** di bilah navigasi atas dan biarkan **From** tetap di **Numen** dan **To** di **Base**. Jika dompet EVM Anda belum terhubung, klik **Connect** di samping **Sender** (atau tombol **Connect MetaMask** di bawah, yang namanya mengikuti dompet Anda) dan setujui popup-nya. Jika dua atau lebih dompet EVM terpasang, pilih dompet Anda di **Signer** terlebih dahulu. Setelah terhubung, saldo Numen dompet EVM Anda akan muncul di atas.
+2. Periksa **Recipient on Base**. Kolom ini terisi alamat `0x` dompet EVM Anda yang terhubung secara otomatis dan diperbarui setiap kali Anda mengganti **Sender**. Biarkan apa adanya untuk menerima di dompet yang sama di Base, atau masukkan alamat `0x` Base kustodi mandiri lain yang Anda kendalikan. Klik **Self** di kanan kapan saja untuk kembali ke pengirim Anda saat ini.
+3. Masukkan ukuran transfer di **Amount**, dan periksa **You receive**, **Bridge fee**, dan **Total debited** di bawahnya. **MAX** akan menyisihkan biaya bridge, ditambah estimasi gas setelah dompet EVM Anda sudah berada di Numen (jika masih berada di jaringan lain, sisakan sejumlah kecil NUMN untuk gas secara manual).
+4. Klik **Bridge to Base**. Jika dompet EVM Anda belum berada di Numen, setujui penambahan atau pergantian ke Numen di popup terlebih dahulu, lalu konfirmasi tanda tangan transaksi bridge.
+
+</Steps>
+
+[Klik Bridge di header, isi Recipient on Base dan Amount, lalu klik Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Jangan pernah memasukkan alamat deposit exchange di **Recipient on Base**, dan jangan memasukkan alamat `0x` yang diturunkan dari akun Numen `nu…`. Kunci Numen native tidak dapat menandatangani di Base, sehingga dompet memblokir alamat turunan untuk mencegah dana terkunci.</Aside>
+
+Setelah ditandatangani, transfer akan muncul di **Session transfers** di kanan dengan tautan **Tx** (transaksi Numen) dan **Base** (halaman saldo Base). Setelah blok Numen mencapai finalitas GRANDPA (sekitar 1 menit), relayer Hyperlane akan mencetak ERC-20 NUMN 18 desimal di Base secara otomatis.
+
+Untuk melihat saldo baru di dalam dompet EVM Anda, klik **Add Base** di kartu **Route** di kanan untuk menambahkan jaringan Base, lalu klik **Import Base NUMN** untuk menampilkan token.
+
+## Bridge kembali dari Base ke Numen
+
+Simpan ERC-20 NUMN Base Anda dan sejumlah kecil Base ETH (untuk gas Base dan biaya bridge) di alamat `0x` yang sama di dompet EVM browser Anda.
+
+### 1. Bridge dari Base ke akun Numen
+
+<Steps>
+
+1. Klik **Bridge** di bilah navigasi atas, lalu klik tombol tukar (`⇄`) di antara **From** dan **To** sehingga **From** menjadi **Base** dan **To** menjadi **Numen**. Hubungkan dompet EVM Anda terlebih dahulu jika belum terhubung.
+2. Periksa **Recipient on Numen**. Kolom ini memilih dompet EVM Anda yang terhubung secara otomatis dan diperbarui setiap kali Anda mengganti **Sender**. Biarkan apa adanya untuk menerima di dompet EVM Anda di Numen, atau klik pemilih untuk memilih akun `nu…` native dari dompet Anda atau menempelkan alamat `nu…` atau `0x` apa pun. Alamat `nu…` native dikonversi ke alamat `0x` Numen-nya di latar belakang, jadi Anda tidak perlu mencarinya. Jangan pernah memasukkan alamat deposit exchange.
+3. Masukkan jumlah yang akan di-bridge kembali di **Amount** (**MAX** mengisi seluruh saldo NUMN Base Anda setelah dompet Anda berada di Base).
+4. Jika dompet EVM Anda belum berada di Base, klik **Use Base** di bawah dan setujui pergantian jaringan. Halaman akan memuat saldo Base dan biaya bridge Anda, dan tombol berubah menjadi **Bridge to Numen**. Periksa kuotasinya, klik **Bridge to Numen**, dan konfirmasi tanda tangan di popup dompet Anda.
+
+</Steps>
+
+[Klik tombol tukar untuk beralih ke Base ke Numen, pilih Recipient on Numen, masukkan Amount, dan ganti jaringan untuk mengirim](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Setelah ditandatangani, transfer akan muncul di **Session transfers** di kanan. Setelah transaksi Base terfinalisasi, relayer Hyperlane akan membuka kunci NUMN native ke akun penerima Anda secara otomatis. Klik tautan **Numen** pada entri tersebut atau beralih ke **Accounts** untuk memeriksa saldo.
+
+<Aside type="note">Jika Anda memilih atau menempelkan akun `nu…` yang belum diaktivasi, peringatan merah akan muncul di bawah **Recipient on Numen** sebelum Anda menandatangani. NUMN yang di-bridge tetap akan tiba, dan pemberitahuan merah **You have NUMN to claim** akan muncul pada kartu akun tersebut. Sapu dana tersebut melalui [Klaim NUMN yang dikirim ke alamat 0x turunan sebelum aktivasi](/en/wallet/transfer/#claim-numn-sent-to-a-derived-0x-address-before-activation) setelah akun tersebut memiliki NUMN untuk gas.</Aside>
+
+### 2. Pindahkan NUMN dari dompet EVM Anda ke akun `nu…` Anda (opsional)
+
+Jika Anda mempertahankan dompet EVM Anda yang terhubung sebagai penerima di atas, NUMN yang terbuka kuncinya berada di dompet EVM Anda di Numen. Biarkan di sana jika Anda mau, atau pindahkan ke akun `nu…` dalam dua langkah.
+
+<Steps>
+
+1. Jika dompet EVM Anda belum tercantum di **Accounts**, [hubungkan sebagai akun ekstensi browser](/en/wallet/create-an-account/#import-an-account-from-a-browser-wallet-extension) terlebih dahulu.
+2. Ikuti [Kirim NUMN dari akun ekstensi EVM](/en/wallet/transfer/#send-numn-from-an-evm-extension-account) untuk mengirim NUMN dari kartu dompet EVM Anda ke akun `nu…` Anda.
+
+</Steps>

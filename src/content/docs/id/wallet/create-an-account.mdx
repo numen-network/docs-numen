@@ -1,0 +1,177 @@
+---
+title: Pembuatan, impor, dan pencadangan akun
+description: Buat akun lokal, hubungkan ekstensi browser, impor seed atau cadangan JSON, ekspor cadangan, dan turunkan akun turunan di dompet web Numen.
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Buat atau impor akun
+
+### Buat akun lokal
+
+Pertama, buka dialog tambah akun di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik **Account** di toolbar atas.
+
+</Steps>
+
+[Klik Account di toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Kedua, pilih **New account** dan atur nama serta kata sandi.
+
+<Steps>
+
+1. Pilih **New account** di bawah **Source**.
+2. Masukkan label akun di **Name**.
+3. Masukkan dan konfirmasi kata sandi enkripsi di **Password** dan **Repeat password**.
+4. Klik **Create** untuk berpindah ke layar pencadangan seed.
+
+</Steps>
+
+[Pilih New account, isi Name dan Password, lalu klik Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Ketiga, salin mnemonic secara offline dan simpan akun.
+
+<Steps>
+
+1. Tuliskan 12 kata bahasa Inggris di dalam **Mnemonic seed** dari kiri ke kanan dan dari atas ke bawah pada kertas atau penyimpanan offline.
+2. Centang **I have written the seed down somewhere safe**.
+3. Klik **Done**. Kartu akun terenkripsi Anda kini muncul di **Accounts**.
+
+</Steps>
+
+[Tuliskan mnemonic secara offline, centang kotak, lalu klik Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Jika Anda kehilangan kata sandi sekaligus mnemonic, dana Anda hilang untuk selamanya.</Aside>
+
+### Impor akun dari ekstensi dompet browser
+
+Dompet web mengimpor akun dari ekstensi dompet `substrate` dan `EIP-6963`. Jika Anda hanya ingin menandatangani pesan, voting dalam tata kelola, atau melakukan bridge tanpa menambahkan kartu ke **Accounts**, Anda dapat menghubungkan ekstensi Anda langsung di dalam dialog-dialog tersebut.
+
+Pertama, buka dialog tambah akun di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Account** di toolbar atas.
+
+</Steps>
+
+[Klik Account di toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Kedua, pilih ekstensi dompet Anda dan setujui akses.
+
+<Steps>
+
+1. Biarkan **Browser extension** tetap terpilih di bawah **Source**.
+2. Pilih ekstensi Anda di **Extension** jika lebih dari satu ekstensi dompet terpasang.
+3. Klik **Connect** dan setujui akses di popup ekstensi.
+
+</Steps>
+
+[Biarkan Browser extension terpilih, pilih ekstensi dompet Anda, lalu klik Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Tambahkan Numen ke MetaMask atau dompet EVM lain
+
+Setelah ekstensi dompet EVM terhubung, tambahkan jaringan Numen dalam dua klik, atau masukkan detail jaringan secara manual di pengaturan dompet Anda.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu dompet EVM Anda yang terhubung.
+2. Klik **Add Numen to MetaMask** (namanya mengikuti dompet Anda yang terhubung) dan konfirmasi penambahan jaringan di popup.
+
+</Steps>
+
+[Buka menu kartu dompet EVM dan klik Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Untuk menambahkan jaringan secara manual di dalam pengaturan dompet EVM Anda, gunakan nilai di bawah ini.
+
+| Kolom | Mainnet | Testnet |
+| --- | --- | --- |
+| Nama jaringan | `Numen` | `Numen Testnet` |
+| URL RPC | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| ID Rantai | `32026` | `320261` |
+| Simbol mata uang | `NUMN` | `tNUMN` |
+| Penjelajah blok | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Impor akun dari frasa seed
+
+Pertama, buka dialog tambah akun di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Account** di toolbar atas.
+
+</Steps>
+
+[Klik Account di toolbar](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Kedua, tempelkan frasa seed Anda dan atur kata sandi enkripsi lokal.
+
+<Steps>
+
+1. Pilih **From seed** di bawah **Source**.
+2. Tempelkan mnemonic atau secret seed Anda ke **Seed** (jalur `//path` opsional didukung).
+3. Masukkan label akun di **Name**.
+4. Atur kata sandi enkripsi lokal di **Password** dan **Repeat password**.
+5. Klik **Add** untuk menempatkan kartu di **Accounts**.
+
+</Steps>
+
+[Pilih From seed, tempelkan frasa Anda, atur kata sandi, lalu klik Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Cadangkan dan pulihkan akun
+
+### Ekspor file cadangan terenkripsi untuk akun lokal
+
+Akun ekstensi tidak dapat dicadangkan di sini. Cadangkan akun tersebut di dalam ekstensi itu sendiri.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun yang tersimpan di browser (`LOCAL`).
+2. Klik **Create a backup file**, masukkan kata sandi akun Anda untuk mengunduh file `.json`, dan simpan file tersebut terpisah dari mnemonic Anda.
+
+</Steps>
+
+[Buka menu kartu akun lokal dan klik Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Pulihkan akun dari file cadangan
+
+<Steps>
+
+1. Di **Accounts**, klik **From JSON** di toolbar, pilih file cadangan `.json` yang diekspor dari dompet ini atau polkadot-js, dan masukkan kata sandi file tersebut untuk memulihkannya.
+
+</Steps>
+
+[Klik From JSON di toolbar untuk memulihkan file cadangan](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Turunkan akun turunan dari akun utama lokal
+
+Pertama, buka dialog derivasi dari menu kartu utama.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun utama lokal Anda.
+2. Klik **Derive an account**.
+
+</Steps>
+
+[Buka menu kartu akun utama dan klik Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Kedua, isi jalur derivasi dan kata sandi.
+
+<Steps>
+
+1. Masukkan jalur seperti `//0` di **Derivation path**.
+2. Masukkan label akun turunan di **Name**.
+3. Masukkan kata sandi akun utama (**Password for**), lalu ketik kata sandi akun turunan dua kali (**New account password** dan **Repeat**).
+4. Klik **Derive**.
+
+</Steps>
+
+[Isi Derivation path, Name, dan kata sandi, lalu klik Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Simpan salinan jalur derivasi. Memulihkan akun turunan nanti membutuhkan jalur tersebut.</Aside>
