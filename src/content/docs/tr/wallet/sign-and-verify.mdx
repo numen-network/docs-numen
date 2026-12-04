@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Mesaj imzalama ve doğrulama işlemlerinin her ikisi de hiçbir zincir üstü işlem göndermeden ve hiçbir ücret ödemeden zincir dışında çalışır.
+Mesaj imzalama ve doğrulama işlemlerinin her ikisi de hiçbir zincir üstü işlem göndermeden ve hiçbir ücret ödemeden zincir dışında çalışır. Hem Numen `nu…` hesapları hem de EVM `0x` tarayıcı cüzdanları (`EIP-191`) desteklenir ve önce uzantıyı **Accounts** sayfasına içe aktarmanız gerekmez.
 
 ## Hesabınızla mesaj imzalama
 
@@ -25,7 +25,7 @@ Mesaj imzalama ve doğrulama işlemlerinin her ikisi de hiçbir zincir üstü i�
 
 <Steps>
 
-1. **Sign** sekmesinde kalın ve **Signed by** alanında imzalayan hesabı seçin.
+1. **Sign** sekmesinde kalın ve **Signed by** alanında imzalayan hesabı seçin. Tarayıcı uzantınız henüz içe aktarılmadıysa **Signed by** alanından (veya açılır listedeki **Browser extensions** bölümünden) uzantınızı seçip **Connect** düğmesine tıklayın ve uzantı penceresinden erişimi onaylayın. **Accounts** sayfasına kart eklenmeden bu sekme boyunca imzalama yapabilirsiniz.
 2. **Message** alanına mesaj metnini birebir yazın.
 3. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
 4. İmzayı üretmek için **Sign it** düğmesine tıklayın.
@@ -54,7 +54,7 @@ Mesaj imzalama ve doğrulama işlemlerinin her ikisi de hiçbir zincir üstü i�
 <Steps>
 
 1. Pencerenin sağ üst köşesindeki **Verify** sekmesine tıklayın.
-2. **Signed by** alanından imzaladığı iddia edilen kişinin adresini seçin veya yapıştırın.
+2. **Signed by** alanından imzaladığı iddia edilen kişinin `nu…` veya `0x` adresini seçin veya yapıştırın.
 3. **Message** alanına mesaj metnini birebir yapıştırın (her karakter önemlidir, fazladan bir boşluk veya satır sonu doğrulamanın başarısız olmasına yol açar).
 4. **Signature** alanına `0x…` onaltılık imzasını yapıştırın.
 5. Doğrulamak için **Check it** düğmesine tıklayın.

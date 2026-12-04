@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 Die Web-Wallet konzentriert sich auf das Signieren von Governance-Aktionen und hält die Kennzahlen auf dem Bildschirm bewusst kompakt. Vollständige On-Chain-Aufzeichnungen und Diagramme finden Sie im [Explorer](https://explorer.numen-network.org/governance).
 
+<Aside type="tip">Sie müssen eine Browser-Wallet-Erweiterung vor der Teilnahme an der Governance nicht erst in **Accounts** importieren. Öffnen Sie einen beliebigen Governance-Dialog, wählen Sie Ihre Erweiterung unter **Voting as** (oder im Auswahlmenü unter **Browser extensions**) und klicken Sie auf **Connect**, um für diesen Tab direkt zu signieren, ohne eine Karte zu **Accounts** hinzuzufügen. Zum Einreichen eines Referendums ist weiterhin ein Substrate-Konto oder eine Substrate-Erweiterung (`nu…`) mit qualifizierter On-Chain-Identität erforderlich.</Aside>
+
 ## Über Referenden abstimmen
 
 ### Über ein einzelnes Referendum abstimmen
@@ -28,7 +30,7 @@ Wählen Sie als Nächstes Ihr Abstimmungskonto, die Stimmrichtung, den Überzeug
 
 <Steps>
 
-1. Wählen Sie unter **Voting as** das Konto aus, das die Stimme abgibt.
+1. Wählen Sie unter **Voting as** das Konto aus, das die Stimme abgibt, oder klicken Sie auf **Connect**, um direkt mit einer nicht importierten Browser-Erweiterung zu signieren.
 2. Wählen Sie unter **VOTE** die Option **Aye**, **Nay** oder **Abstain**.
 3. Wählen Sie unter **Conviction** einen Sperrmultiplikator (wird ausgeblendet, wenn **Abstain** gewählt ist).
 4. Geben Sie in **Amount** ein, wie viele NUMN Sie für die Stimme einsetzen möchten (**MAX** trägt Ihr gesamtes abstimmungsfähiges Guthaben ein).
@@ -58,7 +60,7 @@ Wählen Sie als Nächstes Ihr Abstimmungskonto, legen Sie für jede Zeile eine S
 
 <Steps>
 
-1. Wählen Sie unter **Voting as** das Konto aus, das die Sammelabstimmung abgibt.
+1. Wählen Sie unter **Voting as** das Konto aus, das die Sammelabstimmung abgibt, oder klicken Sie auf **Connect**, um direkt mit einer nicht importierten Browser-Erweiterung zu signieren.
 2. Ändern Sie rechts neben jedem Referendum, über das Sie abstimmen möchten, das Auswahlmenü von **Skip** auf **Aye**, **Nay** oder **Abstain** (Zeilen, die auf **Skip** bleiben, werden nicht mitabgestimmt).
 3. Wählen Sie unten links unter **Conviction** einen Sperrmultiplikator (gilt für jede Auswahl mit **Aye** und **Nay** in dieser Sammelabstimmung).
 4. Geben Sie unten rechts in **Amount** ein, wie viele NUMN Sie auf jedes Referendum setzen möchten.

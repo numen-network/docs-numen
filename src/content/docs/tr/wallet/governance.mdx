@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 Web cüzdanı yönetişim işlemlerini imzalamaya odaklanır ve ekrandaki istatistikleri kısa tutar. Zincir üstü kayıtların ve grafiklerin tamamı için [blok gezgini](https://explorer.numen-network.org/governance) sayfasını inceleyin.
 
+<Aside type="tip">Yönetişime katılmadan önce tarayıcı cüzdan uzantısını **Accounts** sayfasına içe aktarmanız gerekmez. Herhangi bir yönetişim penceresini açıp **Voting as** alanından (veya açılır listedeki **Browser extensions** bölümünden) uzantınızı seçin ve **Connect** düğmesine tıklayarak **Accounts** sayfasına kart eklemeden bu sekmede doğrudan imzalayın. Referandum açmak için ise nitelikli zincir üstü kimliğe sahip bir Substrate hesabı veya uzantısı (`nu…`) gerekir.</Aside>
+
 ## Referandumlarda nasıl oy kullanılır
 
 ### Tek bir referandumda oy kullanma
@@ -28,7 +30,7 @@ Web cüzdanı yönetişim işlemlerini imzalamaya odaklanır ve ekrandaki istati
 
 <Steps>
 
-1. **Voting as** alanında oyu hangi hesabın kullanacağını seçin.
+1. **Voting as** alanında oyu hangi hesabın kullanacağını seçin veya içe aktarılmamış bir tarayıcı uzantısıyla doğrudan imzalamak için **Connect** düğmesine tıklayın.
 2. **VOTE** altında **Aye**, **Nay** veya **Abstain** seçeneğini belirleyin.
 3. **Conviction** alanında bir kilitleme çarpanı seçin (**Abstain** seçildiğinde gizlenir).
 4. **Amount** alanına oya bağlanacak NUMN tutarını girin (**MAX** oy kullanılabilir tüm bakiyenizi doldurur).
@@ -58,7 +60,7 @@ Web cüzdanı yönetişim işlemlerini imzalamaya odaklanır ve ekrandaki istati
 
 <Steps>
 
-1. **Voting as** alanında toplu oyu hangi hesabın kullanacağını seçin.
+1. **Voting as** alanında toplu oyu hangi hesabın kullanacağını seçin veya içe aktarılmamış bir tarayıcı uzantısıyla doğrudan imzalamak için **Connect** düğmesine tıklayın.
 2. Oy vermek istediğiniz her referandumun sağındaki açılır menüyü **Skip** değerinden **Aye**, **Nay** veya **Abstain** değerine değiştirin (**Skip** olarak bırakılan satırlarda oy kullanılmaz).
 3. Sol alttaki **Conviction** alanında bir kilitleme çarpanı seçin (bu toplu işlemdeki tüm **Aye** ve **Nay** oylarına uygulanır).
 4. Sağ alttaki **Amount** alanına her referanduma bağlanacak NUMN tutarını girin.

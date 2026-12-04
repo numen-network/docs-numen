@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 网页钱包仅作为操作平台，所提供信息简陋，完整链上数据请查阅[区块浏览器](https://explorer.numen-network.org/governance)。
 
+<Aside type="tip">参与治理无需先把浏览器扩展导入 **Accounts**。打开任意治理弹窗，在 **Voting as** 里选扩展并点击 **Connect**（或从下拉列表底部的 **Browser extensions** 中连接），即可在当前标签页直接签名且不往 **Accounts** 添加卡片。发起公投仍需具备合格链上身份的 Substrate 账户或扩展（`nu…`）。</Aside>
+
 ## 怎么给公投投票
 
 ### 给单笔公投投票
@@ -28,7 +30,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. 在 **Voting as** 选择用来投票的账户。
+1. 在 **Voting as** 选择用来投票的账户，或直接点击 **Connect** 连接未导入的浏览器扩展。
 2. 在 **VOTE** 一栏选中 **Aye**（赞成）、**Nay**（反对）或 **Abstain**（弃权）。
 3. 在 **Conviction** 选择锁仓倍增系数（选 **Abstain** 时无此项）。
 4. 在 **Amount** 输入投入的 NUMN 数量（点 **MAX** 填入全部可投额度）。
@@ -58,7 +60,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. 在 **Voting as** 选择用来投票的账户。
+1. 在 **Voting as** 选择用来投票的账户，或直接点击 **Connect** 连接未导入的浏览器扩展。
 2. 在公投列表中，把你要表态的公投右侧下拉框从 **Skip** 改为 **Aye**、**Nay** 或 **Abstain**（保持 **Skip** 的公投本次跳过不投）。
 3. 在左下角 **Conviction** 选择锁仓倍增系数（对该批选了 **Aye** 或 **Nay** 的公投生效）。
 4. 在右下角 **Amount** 输入每项公投投入的 NUMN 数量。

@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Zarówno podpisywanie wiadomości, jak i weryfikacja podpisów odbywają się poza łańcuchem, bez wysyłania transakcji i bez żadnych opłat.
+Zarówno podpisywanie wiadomości, jak i weryfikacja podpisów odbywają się poza łańcuchem, bez wysyłania transakcji i bez żadnych opłat. Obsługiwane są zarówno konta Numen `nu…`, jak i przeglądarkowe portfele EVM `0x` (`EIP-191`), bez konieczności wcześniejszego importu rozszerzenia do **Accounts**.
 
 ## Podpisanie wiadomości swoim kontem
 
@@ -25,7 +25,7 @@ Następnie wpisz wiadomość, podpisz ją i skopiuj podpis dla odbiorcy.
 
 <Steps>
 
-1. Pozostań na karcie **Sign** i wybierz konto podpisujące w polu **Signed by**.
+1. Pozostań na karcie **Sign** i wybierz konto podpisujące w polu **Signed by**. Jeśli rozszerzenie przeglądarki nie zostało jeszcze zaimportowane, wybierz je w **Signed by** (lub w sekcji **Browser extensions** na liście rozwijanej), kliknij **Connect** i zatwierdź dostęp w oknie rozszerzenia. Pozostaje ono aktywne w tej karcie przeglądarki bez dodawania karty do **Accounts**.
 2. W polu **Message** wpisz dokładną treść wiadomości.
 3. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
 4. Kliknij **Sign it**, aby wygenerować podpis.
@@ -54,7 +54,7 @@ Następnie przełącz na kartę **Verify** i wklej adres, wiadomość oraz podpi
 <Steps>
 
 1. Kliknij kartę **Verify** w prawym górnym rogu okna.
-2. W polu **Signed by** wybierz lub wklej adres rzekomego nadawcy podpisu.
+2. W polu **Signed by** wybierz lub wklej adres `nu…` lub `0x` rzekomego nadawcy podpisu.
 3. W polu **Message** wklej dokładną treść wiadomości (liczy się każdy znak, a dodatkowa spacja lub znak nowej linii spowoduje niepowodzenie weryfikacji).
 4. W polu **Signature** wklej szesnastkowy podpis `0x…`.
 5. Kliknij **Check it**, aby zweryfikować podpis.

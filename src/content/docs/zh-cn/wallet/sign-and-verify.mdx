@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-消息签名与验签都在链下完成，不发交易也不扣手续费。
+消息签名与验签都在链下完成，不发交易也不扣手续费。支持 Numen `nu…` 账户和 EVM `0x` 浏览器扩展（`EIP-191`），无需先把扩展导入 **Accounts**。
 
 ## 用自己的账户签名一条消息
 
@@ -25,7 +25,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. 保持在 **Sign** 页签，在 **Signed by** 选择用来签名的账户。
+1. 保持在 **Sign** 页签，在 **Signed by** 选择用来签名的账户。如果浏览器扩展尚未导入，可直接在 **Signed by** 选扩展并点击 **Connect**（或在下拉列表底部的 **Browser extensions** 中点击对应扩展）并在弹窗授权，仅在当前标签页生效，不会向 **Accounts** 添加卡片。
 2. 在 **Message** 输入要签名的消息原文。
 3. 在 **Account password** 输入密码（浏览器扩展账户由扩展本身处理，无此输入框）。
 4. 点击 **Sign it** 生成签名。
@@ -54,7 +54,7 @@ import { Steps } from '@astrojs/starlight/components';
 <Steps>
 
 1. 点击窗口右上角的 **Verify** 页签。
-2. 在 **Signed by** 选择或粘贴对方声称签名的账户地址。
+2. 在 **Signed by** 选择或粘贴对方声称签名的 `nu…` 或 `0x` 地址。
 3. 在 **Message** 原样粘贴对方发来的消息原文（必须是原文，多一个空格或换行都会验签失败）。
 4. 在 **Signature** 粘贴对方发来的 `0x…` 十六进制签名。
 5. 点击 **Check it** 执行核验。

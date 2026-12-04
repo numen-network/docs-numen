@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-메시지 서명과 검증은 모두 온체인 트랜잭션이나 수수료 없이 오프체인에서 실행됩니다.
+메시지 서명과 검증은 모두 온체인 트랜잭션이나 수수료 없이 오프체인에서 실행됩니다. Numen `nu…` 계정과 EVM `0x` 브라우저 확장 지갑(`EIP-191`)을 모두 지원하며, 확장 지갑을 **Accounts**에 먼저 가져올 필요가 없습니다.
 
 ## 본인 계정으로 메시지에 서명
 
@@ -25,7 +25,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Sign** 탭에 머문 상태에서 **Signed by**에서 서명할 계정을 선택합니다.
+1. **Sign** 탭에 머문 상태에서 **Signed by**에서 서명할 계정을 선택합니다. 브라우저 확장 지갑을 아직 가져오지 않았다면 **Signed by**(또는 드롭다운의 **Browser extensions**)에서 확장 지갑을 선택하고 **Connect**를 누른 뒤 확장 팝업에서 접근을 승인합니다. **Accounts**에 카드를 추가하지 않고 현재 탭에서 바로 서명할 수 있습니다.
 2. **Message**에 서명할 정확한 메시지 텍스트를 입력합니다.
 3. **Account password**에 비밀번호를 입력합니다(확장 지갑 계정은 확장 프로그램에서 서명하므로 이 입력란이 표시되지 않습니다).
 4. **Sign it**을 클릭하여 서명을 생성합니다.
@@ -54,7 +54,7 @@ import { Steps } from '@astrojs/starlight/components';
 <Steps>
 
 1. 창 오른쪽 위의 **Verify** 탭을 클릭합니다.
-2. **Signed by**에서 서명자라고 주장하는 주소를 선택하거나 붙여넣습니다.
+2. **Signed by**에서 서명자라고 주장하는 `nu…` 또는 `0x` 주소를 선택하거나 붙여넣습니다.
 3. **Message**에 정확한 메시지 텍스트를 붙여넣습니다(모든 문자가 일치해야 하며 공백이나 줄바꿈이 하나라도 다르면 검증에 실패함).
 4. **Signature**에 `0x…` 16진수 서명을 붙여넣습니다.
 5. **Check it**을 클릭하여 검증합니다.

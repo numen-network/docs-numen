@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ウェブウォレットはガバナンス操作の署名に特化しており、画面上の統計表示は簡潔にまとめられています。完全なオンチェーン記録やチャートについては[エクスプローラー](https://explorer.numen-network.org/governance)を確認してください。
 
+<Aside type="tip">ガバナンスに参加する前にブラウザ拡張ウォレットを **Accounts** へインポートする必要はありません。任意のガバナンスダイアログを開き、**Voting as**（またはドロップダウン内の **Browser extensions**）から拡張機能を選んで **Connect** をクリックすれば、**Accounts** にカードを追加せずこのタブで直接署名できます。なお、レファレンダムの作成には適格なオンチェーン身元確認済みの Substrate アカウントまたは拡張機能（`nu…`）が必要です。</Aside>
+
 ## レファレンダムへの投票方法
 
 ### 単一のレファレンダムへの投票
@@ -28,7 +30,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Voting as** で投票に使用するアカウントを選択します。
+1. **Voting as** で投票に使用するアカウントを選択するか、**Connect** をクリックして未インポートのブラウザ拡張機能で直接署名します。
 2. **VOTE** で **Aye**（賛成）、**Nay**（反対）、または **Abstain**（棄権）を選択します。
 3. **Conviction** でロックアップ倍率を選択します（**Abstain** を選んだ場合は非表示になります）。
 4. **Amount** に投票に充てる NUMN の数量を入力します（**MAX** をクリックすると投票可能残高の全額が入力されます）。
@@ -58,7 +60,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Voting as** で一括投票を行うアカウントを選択します。
+1. **Voting as** で一括投票を行うアカウントを選択するか、**Connect** をクリックして未インポートのブラウザ拡張機能で直接署名します。
 2. 投票したい各レファレンダムの右側にあるドロップダウンを **Skip** から **Aye**、**Nay**、または **Abstain** に変更します（**Skip** のままにした行には投票されません）。
 3. 左下の **Conviction** でロックアップ倍率を選択します（この一括投票内のすべての **Aye** と **Nay** に適用されます）。
 4. 右下の **Amount** に各レファレンダムへ充てる NUMN の数量を入力します。

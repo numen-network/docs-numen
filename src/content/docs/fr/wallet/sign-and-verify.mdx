@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-La signature et la vérification de messages s'effectuent toutes deux hors chaîne, sans aucune transaction ni aucuns frais.
+La signature et la vérification de messages s'effectuent toutes deux hors chaîne, sans aucune transaction ni aucuns frais. Les comptes Numen `nu…` et les portefeuilles EVM `0x` du navigateur (`EIP-191`) sont tous deux pris en charge, sans avoir à importer d'extension dans **Accounts** au préalable.
 
 ## Signer un message avec votre compte
 
@@ -25,7 +25,7 @@ Saisissez ensuite le message, signez-le et copiez la signature pour le destinata
 
 <Steps>
 
-1. Restez sur l'onglet **Sign** et choisissez le compte signataire dans **Signed by**.
+1. Restez sur l'onglet **Sign** et choisissez le compte signataire dans **Signed by**. Si votre extension de navigateur n'est pas encore importée, sélectionnez-la dans **Signed by** (ou sous **Browser extensions** dans la liste déroulante), cliquez sur **Connect** et approuvez l'accès dans la fenêtre de l'extension. Elle reste disponible pour cet onglet sans ajouter de carte à **Accounts**.
 2. Saisissez le texte exact du message dans **Message**.
 3. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
 4. Cliquez sur **Sign it** pour générer la signature.
@@ -54,7 +54,7 @@ Passez ensuite sur **Verify** et collez l'adresse, le message et la signature.
 <Steps>
 
 1. Cliquez sur l'onglet **Verify** en haut à droite de la boîte de dialogue.
-2. Sélectionnez ou collez l'adresse du signataire annoncé dans **Signed by**.
+2. Sélectionnez ou collez l'adresse `nu…` ou `0x` du signataire annoncé dans **Signed by**.
 3. Collez le texte exact du message dans **Message** (chaque caractère compte, et un espace ou un saut de ligne supplémentaire fait échouer la vérification).
 4. Collez la signature hexadécimale `0x…` dans **Signature**.
 5. Cliquez sur **Check it** pour vérifier.

@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Sowohl das Signieren als auch das Überprüfen von Nachrichten erfolgt vollständig außerhalb der Chain, ohne Transaktionen und ohne Gebühren.
+Sowohl das Signieren als auch das Überprüfen von Nachrichten erfolgt vollständig außerhalb der Chain, ohne Transaktionen und ohne Gebühren. Unterstützt werden sowohl Numen-`nu…`-Konten als auch EVM-`0x`-Browser-Wallets (`EIP-191`), ohne die Erweiterung vorher in **Accounts** importieren zu müssen.
 
 ## Nachricht mit Ihrem Konto signieren
 
@@ -25,7 +25,7 @@ Geben Sie als Nächstes die Nachricht ein, signieren Sie sie und kopieren Sie di
 
 <Steps>
 
-1. Bleiben Sie auf dem Reiter **Sign** und wählen Sie unter **Signed by** das signierende Konto aus.
+1. Bleiben Sie auf dem Reiter **Sign** und wählen Sie unter **Signed by** das signierende Konto aus. Wenn Ihre Browser-Erweiterung noch nicht importiert ist, wählen Sie sie unter **Signed by** (oder im Auswahlmenü unter **Browser extensions**), klicken Sie auf **Connect** und bestätigen Sie die Freigabe im Erweiterungsfenster. Sie bleibt für diesen Tab verbunden, ohne eine Karte zu **Accounts** hinzuzufügen.
 2. Geben Sie in **Message** den exakten Nachrichtentext ein.
 3. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
 4. Klicken Sie auf **Sign it**, um die Signatur zu erzeugen.
@@ -54,7 +54,7 @@ Wechseln Sie als Nächstes zu **Verify** und fügen Sie Adresse, Nachricht und S
 <Steps>
 
 1. Klicken Sie oben rechts im Dialog auf den Reiter **Verify**.
-2. Wählen Sie in **Signed by** die Adresse des angeblichen Unterzeichners aus oder fügen Sie sie ein.
+2. Wählen Sie in **Signed by** die `nu…`- oder `0x`-Adresse des angeblichen Unterzeichners aus oder fügen Sie sie ein.
 3. Fügen Sie den exakten Nachrichtentext in **Message** ein (jedes Zeichen zählt, und schon ein zusätzliches Leerzeichen oder ein Zeilenumbruch lässt die Überprüfung fehlschlagen).
 4. Fügen Sie die `0x…`-Hex-Signatur in **Signature** ein.
 5. Klicken Sie zur Überprüfung auf **Check it**.

@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 The web wallet focuses on signing governance actions and keeps on-screen stats brief. For full on-chain records and charts, check the [explorer](https://explorer.numen-network.org/governance).
 
+<Aside type="tip">You don't need to import a browser wallet extension onto **Accounts** before taking part in governance. Open any governance dialog, pick your extension in **Voting as** (or under **Browser extensions** in the dropdown), and click **Connect** to sign for this tab without adding a card to **Accounts**. Opening a referendum still requires a Substrate account or extension (`nu…`) with a qualified on-chain identity.</Aside>
+
 ## How to vote on referenda
 
 ### Vote on a single referendum
@@ -28,7 +30,7 @@ Second, choose your voting account, vote direction, conviction multiplier and am
 
 <Steps>
 
-1. Pick which account casts the vote in **Voting as**.
+1. Pick which account casts the vote in **Voting as**, or click **Connect** to sign directly with an unimported browser extension.
 2. Select **Aye**, **Nay** or **Abstain** under **VOTE**.
 3. Pick a lockup multiplier in **Conviction** (hidden when **Abstain** is selected).
 4. Enter how much NUMN to put behind the vote in **Amount** (**MAX** fills your full votable balance).
@@ -58,7 +60,7 @@ Second, pick your voting account, set a vote on each row, and choose a shared co
 
 <Steps>
 
-1. Pick which account casts the batch in **Voting as**.
+1. Pick which account casts the batch in **Voting as**, or click **Connect** to sign directly with an unimported browser extension.
 2. Change the dropdown on the right of each referendum you want to vote on from **Skip** to **Aye**, **Nay** or **Abstain** (rows left on **Skip** aren't voted on).
 3. Pick a lockup multiplier in **Conviction** at the bottom left (applies to every **Aye** and **Nay** in this batch).
 4. Enter how much NUMN to put on each referendum in **Amount** at the bottom right.

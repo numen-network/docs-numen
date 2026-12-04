@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Tanto la firma como la verificación de mensajes se ejecutan fuera de la cadena, sin transacciones y sin comisiones.
+Tanto la firma como la verificación de mensajes se ejecutan fuera de la cadena, sin transacciones y sin comisiones. Admite cuentas Numen `nu…` y billeteras EVM `0x` del navegador (`EIP-191`) sin necesidad de importar primero la extensión a **Accounts**.
 
 ## Firmar un mensaje con tu cuenta
 
@@ -25,7 +25,7 @@ Segundo, escribe el mensaje, fírmalo y copia la firma para el destinatario.
 
 <Steps>
 
-1. Quédate en la pestaña **Sign** y elige la cuenta firmante en **Signed by**.
+1. Quédate en la pestaña **Sign** y elige la cuenta firmante en **Signed by**. Si todavía no has importado tu extensión del navegador, selecciónala en **Signed by** (o en **Browser extensions** dentro del menú desplegable), haz clic en **Connect** y aprueba el acceso en la ventana emergente de la extensión. Seguirá disponible en esta pestaña sin añadir ninguna tarjeta a **Accounts**.
 2. Escribe el texto exacto del mensaje en **Message**.
 3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
 4. Haz clic en **Sign it** para generar la firma.
@@ -54,7 +54,7 @@ Segundo, cambia a **Verify** y pega la dirección, el mensaje y la firma.
 <Steps>
 
 1. Haz clic en la pestaña **Verify** arriba a la derecha del diálogo.
-2. Selecciona o pega la dirección del supuesto firmante en **Signed by**.
+2. Selecciona o pega la dirección `nu…` o `0x` del supuesto firmante en **Signed by**.
 3. Pega el texto exacto del mensaje en **Message** (cada carácter cuenta, y un espacio o salto de línea adicional hará que falle la verificación).
 4. Pega la firma hexadecimal `0x…` en **Signature**.
 5. Haz clic en **Check it** para verificar.

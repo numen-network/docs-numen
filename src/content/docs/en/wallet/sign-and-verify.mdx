@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-Signing and verifying messages both run off chain with zero transactions and zero fees.
+Signing and verifying messages both run off chain with zero transactions and zero fees. Both Numen `nu…` accounts and EVM `0x` browser wallets (`EIP-191`) are supported, with no need to import an extension onto **Accounts** first.
 
 ## Sign a message with your account
 
@@ -25,7 +25,7 @@ Second, enter the message, sign it, and copy the signature for the recipient.
 
 <Steps>
 
-1. Stay on the **Sign** tab and choose the signing account in **Signed by**.
+1. Stay on the **Sign** tab and pick the signing account in **Signed by**. If your browser extension isn't imported yet, select it in **Signed by** (or under **Browser extensions** in the dropdown), click **Connect**, and approve access in the extension popup. It stays available for this tab without adding a card to **Accounts**.
 2. Type the exact message text in **Message**.
 3. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
 4. Click **Sign it** to generate the signature.
@@ -54,7 +54,7 @@ Second, switch to **Verify** and paste the address, message and signature.
 <Steps>
 
 1. Click the **Verify** tab in the top right of the dialog.
-2. Select or paste the claimed signer's address in **Signed by**.
+2. Select or paste the claimed signer's `nu…` or `0x` address in **Signed by**.
 3. Paste the exact message text into **Message** (every character counts, and an extra space or newline fails verification).
 4. Paste the `0x…` hex signature into **Signature**.
 5. Click **Check it** to verify.

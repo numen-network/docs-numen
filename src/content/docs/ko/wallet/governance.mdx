@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 웹 지갑은 거버넌스 작업 서명에 집중하며 화면 통계는 간결하게 표시합니다. 전체 온체인 기록과 차트는 [익스플로러](https://explorer.numen-network.org/governance)에서 확인하세요.
 
+<Aside type="tip">거버넌스에 참여하기 전에 브라우저 확장 지갑을 **Accounts**에 먼저 가져올 필요가 없습니다. 아무 거버넌스 창이나 열어 **Voting as**(또는 드롭다운의 **Browser extensions**)에서 확장 지갑을 선택하고 **Connect**를 누르면 **Accounts**에 카드를 추가하지 않고 현재 탭에서 바로 서명할 수 있습니다. 국민투표를 새로 열려면 적격 온체인 신원이 있는 Substrate 계정이나 확장 지갑(`nu…`)이 필요합니다.</Aside>
+
 ## 국민투표에 투표하는 방법
 
 ### 단일 국민투표에 투표
@@ -28,7 +30,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Voting as**에서 투표할 계정을 선택합니다.
+1. **Voting as**에서 투표할 계정을 선택하거나 **Connect**를 눌러 가져오지 않은 브라우저 확장 지갑으로 바로 서명합니다.
 2. **VOTE** 아래에서 **Aye**, **Nay** 또는 **Abstain**을 선택합니다.
 3. **Conviction**에서 잠금 배수를 선택합니다(**Abstain**을 선택하면 숨겨짐).
 4. **Amount**에 투표에 사용할 NUMN 수량을 입력합니다(**MAX**는 투표 가능한 전체 잔액을 채움).
@@ -58,7 +60,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. **Voting as**에서 일괄 투표를 행사할 계정을 선택합니다.
+1. **Voting as**에서 일괄 투표를 행사할 계정을 선택하거나 **Connect**를 눌러 가져오지 않은 브라우저 확장 지갑으로 바로 서명합니다.
 2. 투표하려는 각 국민투표 오른쪽의 드롭다운을 **Skip**에서 **Aye**, **Nay** 또는 **Abstain**으로 변경합니다(**Skip**으로 남겨 둔 행에는 투표하지 않음).
 3. 왼쪽 아래 **Conviction**에서 잠금 배수를 선택합니다(이번 일괄 투표의 모든 **Aye**와 **Nay**에 적용됨).
 4. 오른쪽 아래 **Amount**에 각 국민투표에 투입할 NUMN 수량을 입력합니다.

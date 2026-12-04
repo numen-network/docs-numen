@@ -9,6 +9,8 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 Portfel internetowy skupia się na podpisywaniu operacji zarządzania i prezentuje skrócone statystyki. Pełną historię on-chain oraz wykresy znajdziesz w [eksploratorze](https://explorer.numen-network.org/governance).
 
+<Aside type="tip">Przed udziałem w zarządzaniu nie musisz najpierw importować rozszerzenia portfela do **Accounts**. Otwórz dowolne okno zarządzania, wybierz rozszerzenie w **Voting as** (lub w sekcji **Browser extensions** na liście rozwijanej) i kliknij **Connect**, aby podpisywać w tej karcie bez dodawania karty do **Accounts**. Złożenie nowego referendum nadal wymaga konta lub rozszerzenia Substrate (`nu…`) ze zweryfikowaną tożsamością on-chain.</Aside>
+
 ## Jak głosować w referendach
 
 ### Głosowanie w pojedynczym referendum
@@ -28,7 +30,7 @@ Następnie wybierz konto głosujące, kierunek głosu, mnożnik przekonania oraz
 
 <Steps>
 
-1. W polu **Voting as** wskaż konto oddające głos.
+1. W polu **Voting as** wskaż konto oddające głos lub kliknij **Connect**, aby podpisać bezpośrednio niezaimportowanym rozszerzeniem przeglądarki.
 2. W sekcji **VOTE** wybierz **Aye**, **Nay** lub **Abstain**.
 3. W polu **Conviction** wybierz mnożnik okresu blokady (ukryty po wybraniu **Abstain**).
 4. W polu **Amount** wpisz kwotę NUMN przeznaczoną na głos (przycisk **MAX** wstawia pełne saldo dostępne do głosowania).
@@ -58,7 +60,7 @@ Następnie wybierz konto głosujące, ustaw głos w poszczególnych wierszach or
 
 <Steps>
 
-1. W polu **Voting as** wskaż konto oddające głosy zbiorcze.
+1. W polu **Voting as** wskaż konto oddające głosy zbiorcze lub kliknij **Connect**, aby podpisać bezpośrednio niezaimportowanym rozszerzeniem przeglądarki.
 2. W wierszu każdego referendum, w którym chcesz zagłosować, zmień listę rozwijaną po prawej stronie z **Skip** na **Aye**, **Nay** lub **Abstain** (wiersze pozostawione na **Skip** zostaną pominięte).
 3. W lewym dolnym rogu w polu **Conviction** wybierz mnożnik okresu blokady (dotyczy każdego głosu **Aye** oraz **Nay** w tym pakiecie).
 4. W prawym dolnym rogu w polu **Amount** wpisz kwotę NUMN przypisaną do każdego referendum.
