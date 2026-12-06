@@ -108,7 +108,7 @@ Pedir `totalCount` sobre un conjunto filtrado muy grande puede superar los 3 seg
 
 ## Cambios en el esquema
 
-Los campos y entidades solo se amplían. Eliminar o renombrar alguno rompería las consultas existentes, por lo que cualquier cambio de ese tipo se anuncia en esta página antes de desplegarse. El esquema se encuentra en [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) dentro del repositorio del explorador.
+El esquema no tiene garantía de compatibilidad. Los campos y entidades pueden cambiar, renombrarse o eliminarse sin previo aviso, lo que puede romper las consultas existentes. Consulta [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) en el repositorio del explorador para ver el esquema actual.
 
 ## Despliegue propio
 

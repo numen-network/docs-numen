@@ -108,7 +108,7 @@ const { data, errors } = await res.json();
 
 ## Schema 變更
 
-欄位和實體只增不刪。刪除或改名會讓已有的查詢出錯，所以這類變更上線前會先在本頁公告。schema 定義在區塊瀏覽器儲存庫的 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) 裡。
+Schema 不保證相容。欄位和實體可能隨時修改、改名或刪除，不會提前公告，已有查詢可能因此失效。最新定義見區塊瀏覽器儲存庫的 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql)。
 
 ## 自建
 

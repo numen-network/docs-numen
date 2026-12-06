@@ -108,7 +108,7 @@ Index mengikuti block terbaru, termasuk block yang belum difinalisasi oleh GRAND
 
 ## Perubahan skema
 
-Field dan entitas hanya pernah ditambahkan. Menghapus atau mengganti namanya akan merusak query yang sudah ada, sehingga hal itu diumumkan di halaman ini sebelum dirilis. Skema berada di [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) di repo explorer.
+Skema tidak memiliki jaminan kompatibilitas. Field dan entitas dapat diubah, diganti namanya, atau dihapus tanpa pemberitahuan, sehingga query yang sudah ada bisa rusak. Periksa [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) di repo explorer untuk melihat skema terbaru.
 
 ## Menjalankan milik sendiri
 

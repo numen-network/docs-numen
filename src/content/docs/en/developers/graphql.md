@@ -108,7 +108,7 @@ The index follows the newest blocks, including ones GRANDPA hasn't finalized yet
 
 ## Schema changes
 
-Fields and entities are only ever added. Removing or renaming one would break existing queries, so it gets announced on this page before it ships. The schema lives in [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) in the explorer repo.
+The schema has no compatibility guarantee. Fields and entities can be changed, renamed, or removed without notice, and existing queries may break. Check [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) in the explorer repo for the current schema.
 
 ## Running your own
 

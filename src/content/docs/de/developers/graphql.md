@@ -108,7 +108,7 @@ Ein `totalCount` auf einer großen gefilterten Ergebnismenge kann länger als 3 
 
 ## Schema-Änderungen
 
-Felder und Entitäten werden grundsätzlich nur ergänzt. Da das Entfernen oder Umbenennen bestehende Abfragen brechen würde, werden solche Änderungen vorab auf dieser Seite angekündigt. Das Schema liegt unter [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) im Explorer-Repository.
+Für das Schema gibt es keine Kompatibilitätsgarantie. Felder und Entitäten können ohne Vorankündigung geändert, umbenannt oder entfernt werden, wodurch bestehende Abfragen fehlschlagen können. Das aktuelle Schema findest du unter [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) im Explorer-Repository.
 
 ## Eigenen Indexer betreiben
 

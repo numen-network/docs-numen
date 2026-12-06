@@ -108,7 +108,7 @@ Odpytanie o `totalCount` na dużym przefiltrowanym zbiorze może przekroczyć li
 
 ## Zmiany schematu
 
-Pola oraz encje są wyłącznie dodawane. Usunięcie lub zmiana nazwy popsułyby istniejące zapytania, dlatego takie zmiany są ogłaszane na tej stronie przed wdrożeniem. Schemat znajduje się w pliku [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) w repozytorium eksploratora.
+Schemat nie ma gwarancji kompatybilności. Pola i encje mogą zostać zmienione, przemianowane lub usunięte bez zapowiedzi, co może zepsuć istniejące zapytania. Aktualny schemat znajdziesz w pliku [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) w repozytorium eksploratora.
 
 ## Uruchomienie własnej instancji
 

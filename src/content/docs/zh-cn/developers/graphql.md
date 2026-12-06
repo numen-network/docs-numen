@@ -108,7 +108,7 @@ const { data, errors } = await res.json();
 
 ## Schema 变更
 
-字段和实体只增不删。删除或改名会让已有的查询出错，所以这类变更上线前会先在本页公告。schema 定义在区块浏览器仓库的 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) 里。
+Schema 不保证兼容。字段和实体可能随时修改、改名或删除，不会提前公告，已有查询可能因此失效。最新定义见区块浏览器仓库的 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql)。
 
 ## 自建
 

@@ -108,7 +108,7 @@ const { data, errors } = await res.json();
 
 ## スキーマの変更
 
-フィールドとエンティティは原則として追加のみ行われます。削除やリネームは既存のクエリを壊すため、実施する場合は事前にこのページで告知されます。スキーマ定義はエクスプローラーリポジトリの [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) にあります。
+スキーマの互換性は保証されません。フィールドやエンティティは予告なく変更・リネーム・削除されることがあり、既存のクエリが動作しなくなる場合があります。現在のスキーマはエクスプローラーリポジトリの [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) で確認できます。
 
 ## 自前での運用
 

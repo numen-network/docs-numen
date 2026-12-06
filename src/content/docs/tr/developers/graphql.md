@@ -108,7 +108,7 @@ Geniş bir filtrelenmiş küme üzerinde `totalCount` sorgulamak 3 saniyeyi aşa
 
 ## Şema değişiklikleri
 
-Alanlar ve varlıklar yalnızca eklenir. Bir alanı kaldırmak veya yeniden adlandırmak mevcut sorguları bozacağından, böyle bir değişiklik yayına alınmadan önce bu sayfada duyurulur. Şema, blok gezgini deposundaki [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) dosyasında yer alır.
+Şema için uyumluluk garantisi yoktur. Alanlar ve varlıklar önceden duyurulmaksızın değiştirilebilir, yeniden adlandırılabilir veya kaldırılabilir; bu da mevcut sorguların bozulmasına yol açabilir. Güncel şema için blok gezgini deposundaki [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) dosyasını kontrol edin.
 
 ## Kendi indeksleyicinizi çalıştırma
 

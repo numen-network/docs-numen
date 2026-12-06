@@ -108,7 +108,7 @@ const { data, errors } = await res.json();
 
 ## 스키마 변경
 
-필드와 엔티티는 추가만 이루어집니다. 기존 쿼리가 깨질 수 있는 삭제나 이름 변경이 필요한 경우에는 배포 전에 이 페이지에 먼저 공지됩니다. 전체 스키마 정의는 익스플로러 저장소의 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql)에 있습니다.
+스키마 호환성은 보장되지 않습니다. 필드와 엔티티는 사전 공지 없이 변경되거나 이름이 바뀌거나 삭제될 수 있으며, 이로 인해 기존 쿼리가 깨질 수 있습니다. 현재 스키마는 익스플로러 저장소의 [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql)에서 확인할 수 있습니다.
 
 ## 자체 인덱서 운영
 

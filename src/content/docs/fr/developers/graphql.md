@@ -108,7 +108,7 @@ Demander `totalCount` sur un vaste ensemble filtré peut dépasser la limite de 
 
 ## Évolutions du schéma
 
-Les champs et entités sont uniquement ajoutés. La suppression ou le renommage d'un champ casserait les requêtes existantes, toute modification de ce type est donc annoncée sur cette page avant sa mise en ligne. Le schéma est défini dans [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) au sein du dépôt de l'explorateur.
+Le schéma n'offre aucune garantie de compatibilité. Les champs et entités peuvent être modifiés, renommés ou supprimés sans préavis, ce qui peut casser les requêtes existantes. Consultez [`squid/schema.graphql`](https://github.com/numen-network/explorer/blob/master/squid/schema.graphql) dans le dépôt de l'explorateur pour voir le schéma actuel.
 
 ## Héberger votre propre instance
 
