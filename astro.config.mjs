@@ -29,6 +29,9 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			disable404Route: true,
 			routeMiddleware: ['./src/routeData.ts'],
+			components: {
+				LanguageSelect: './src/components/LanguageSelect.astro',
+			},
 			defaultLocale: 'en',
 			locales: {
 				en: { label: 'English' },

@@ -1,0 +1,58 @@
+---
+import config from 'virtual:starlight/user-config';
+import Select from '@astrojs/starlight/components/Select.astro';
+import { getDocIds, hasLocalizedRoute } from '../utils/localeRoutes';
+
+const docIds = await getDocIds();
+const { id, locale } = Astro.locals.starlightRoute;
+const subpath = locale && id.startsWith(`${locale}/`) ? id.slice(locale.length + 1) : '';
+const locales = config.locales ?? {};
+
+const options = Object.entries(locales).map(([code, entry]) => {
+	const path =
+		subpath && hasLocalizedRoute(docIds, code, subpath) ? `/${code}/${subpath}/` : `/${code}/`;
+	return {
+		value: path,
+		selected: code === locale,
+		label: entry!.label,
+	};
+});
+---
+
+{
+	config.isMultilingual && (
+		<starlight-lang-select>
+			<Select
+				icon="translate"
+				label={Astro.locals.t('languageSelect.accessibleLabel')}
+				options={options}
+				width="7em"
+			/>
+		</starlight-lang-select>
+	)
+}
+
+<script>
+	class StarlightLanguageSelect extends HTMLElement {
+		constructor() {
+			super();
+			const select = this.querySelector('select');
+			if (select) {
+				select.addEventListener('change', (e) => {
+					if (e.currentTarget instanceof HTMLSelectElement) {
+						window.location.pathname = e.currentTarget.value;
+					}
+				});
+				window.addEventListener('pageshow', (event) => {
+					if (!event.persisted) return;
+					const markupSelectedIndex =
+						select.querySelector<HTMLOptionElement>('option[selected]')?.index;
+					if (markupSelectedIndex !== select.selectedIndex) {
+						select.selectedIndex = markupSelectedIndex ?? 0;
+					}
+				});
+			}
+		}
+	}
+	customElements.define('starlight-lang-select', StarlightLanguageSelect);
+</script>
