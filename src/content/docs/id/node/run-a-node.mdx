@@ -1,0 +1,731 @@
+---
+title: Menjalankan node
+description: Sinkronkan chain Numen dari binary prebuilt, pasangkan eth-rpc, dan jalankan keduanya sebagai layanan latar belakang.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Node Numen menyinkronkan chain, melayani RPC lokal, dan meneruskan block ke peer tanpa memerlukan akun, stake, atau registrasi.
+
+## Persyaratan
+
+| Tier | CPU | RAM | Disk |
+| --- | --- | --- | --- |
+| Minimum | 1 core | 1 GB | 5 GB |
+| Direkomendasikan | 4 cores | 4 GB | 20 GB |
+
+Buka TCP 30333 di firewall Anda agar peer dapat menjangkau Anda. Izinkan UDP 123 masuk dan keluar agar NTP menjaga jam sistem Anda akurat. Runtime menolak block yang timestamp-nya melenceng lebih dari 2 detik dari jam Anda, dan jam yang melenceng membuat node Anda terdampar di fork-nya sendiri.
+
+## Unduh
+
+Unduh arsip untuk Linux `x86_64`, macOS `arm64`, atau Windows `x86_64` dari [halaman rilis](https://github.com/numen-network/numen/releases), atau [build dari source](/id/node/build-from-source/) di platform lain. Setiap arsip membawa binary node, `eth-rpc`, dan `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Ekstrak arsip dan hapus atribut karantina browser agar Gatekeeper mengizinkan binary yang tidak ditandatangani untuk berjalan.
+
+</TabItem>
+<TabItem label="Windows">
+
+Instal [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) terlebih dahulu, lalu ekstrak arsip.
+
+</TabItem>
+</Tabs>
+
+## Jalankan
+
+RPC mendengarkan di `ws://127.0.0.1:9944` secara default. Kirimkan `--base-path <dir>` untuk memilih folder data kustom.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Mulai menyinkronkan mainnet dengan pengaturan default. Data chain berada di `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Tambahkan `--state-pruning archive` untuk menyimpan seluruh state historis untuk [explorer](https://github.com/numen-network/explorer) atau query EVM historis.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Unduh [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ke folder yang sama dan kirimkan ke `--chain` untuk menyinkronkan testnet.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Mulai menyinkronkan mainnet dengan pengaturan default. Data chain berada di `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Tambahkan `--state-pruning archive` untuk menyimpan seluruh state historis untuk [explorer](https://github.com/numen-network/explorer) atau query EVM historis.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Unduh [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ke folder yang sama dan kirimkan ke `--chain` untuk menyinkronkan testnet.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Mulai menyinkronkan mainnet dengan pengaturan default. Data chain berada di `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Tambahkan `--state-pruning archive` untuk menyimpan seluruh state historis untuk [explorer](https://github.com/numen-network/explorer) atau query EVM historis.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Unduh [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ke folder yang sama dan kirimkan ke `--chain` untuk menyinkronkan testnet.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Melayani Ethereum JSON-RPC
+
+Pasangkan node dengan `eth-rpc` dari arsip rilis yang sama untuk melayani metode `eth_*`, `net_*`, dan `web3_*`. Jalankan node di satu terminal dengan `--state-pruning archive` dan `--eth-rpc`, lalu buka terminal kedua dan arahkan `eth-rpc` ke port WebSocket node.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Arahkan tool Ethereum ke `http://127.0.0.1:9944` untuk riwayat block lengkap, atau ke `http://127.0.0.1:8545` untuk langsung ke `eth-rpc`. Selalu upgrade binary node dan `eth-rpc` bersamaan dari rilis yang sama.
+
+## Jalankan sebagai layanan latar belakang
+
+Daftarkan node dan `eth-rpc` sebagai layanan latar belakang agar mereka mulai saat boot dan restart saat crash.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Letakkan `numen`, `eth-rpc`, dan `mainnet-raw.json` di `/numen`, lalu simpan `/etc/systemd/system/numen.service` (hilangkan `--state-pruning archive` dan `--eth-rpc` jika Anda tidak memerlukan RPC Ethereum).
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Jika melayani RPC Ethereum, simpan juga `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Aktifkan layanan dan periksa log.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Salin `numen`, `eth-rpc`, dan `mainnet-raw.json` ke `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Simpan `/Library/LaunchDaemons/org.numen.node.plist` (hilangkan baris `--state-pruning`, `archive`, `--eth-rpc`, dan `http://127.0.0.1:8545` jika Anda tidak memerlukan RPC Ethereum).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Jika melayani RPC Ethereum, simpan juga `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Atur izin plist, muat daemon, dan ikuti log.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Buka PowerShell sebagai Admin, salin `numen.exe`, `eth-rpc.exe`, dan `mainnet-raw.json` ke `C:\numen`, dan instal [NSSM](https://nssm.cc/) dengan `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Buka jendela PowerShell Admin baru agar `nssm` ada di `PATH`, lalu daftarkan layanan `numen` (hilangkan baris `--state-pruning archive` dan `--eth-rpc` jika Anda tidak memerlukan RPC Ethereum).
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Jika melayani RPC Ethereum, daftarkan juga `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Jalankan layanan dan pantau log node (kirimkan `C:\numen\eth-rpc.log` sebagai gantinya untuk memeriksa `eth-rpc`).
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Verifikasi empat tonggak ini pada output log.
+
+<Steps>
+
+1. Konfirmasi `numen` membuka server JSON-RPC-nya di `127.0.0.1:9944`.
+2. Pantau `Syncing` yang memajukan `best` menuju `target` saat block diimpor.
+3. Tunggu hingga baris `Idle` muncul di ujung chain saat ini, yang menunjukkan node Anda telah sepenuhnya tersinkronisasi.
+4. Konfirmasi `eth-rpc` membuka server JSON-RPC-nya di `127.0.0.1:8545` (saat menjalankan `eth-rpc`).
+
+</Steps>
+
+![Verifikasi port node 9944, progres Syncing, status Idle yang sudah tersinkronisasi, dan port eth-rpc 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## Upgrade binary
+
+Hentikan layanan, ganti binary dari arsip rilis baru, dan jalankan lagi (data chain yang ada tetap terbawa).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Mengekspos RPC publik dengan aman
+
+Jangan pernah mengekspos RPC localhost default langsung ke internet. Metode admin berbagi port tersebut kecuali dibatasi. Kirimkan `--rpc-external --rpc-methods safe --rpc-cors all` saat melayani klien eksternal, tambahkan `--rpc-rate-limit <calls-per-min>` dan `--rpc-max-connections <n>`, dan terminasi TLS (`wss://`) di depannya dengan Caddy atau Nginx.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Opsi CLI
+
+Setiap flag startup dan subcommand pada `numen` masuk ke salah satu dari 11 grup di bawah. Flag yang berpasangan atau saling meniadakan dibuka dengan kombinasi standarnya.
+
+### Spesifikasi chain, peran, dan path data
+
+Kirimkan path file JSON (`mainnet-raw.json` atau `testnet-raw.json`) ke `--chain` untuk jaringan live. Nama bawaan `mainnet` dan `testnet` membangun genesis baru dari binary saat ini dan membuat node terdampar di chain privat kosong tanpa peer.
+
+`--dev` adalah pintasan single-node lokal. Ia mengaktifkan `--chain dev`, `--alice` (`--name Alice --validator` dengan session key Alice di keystore), `--rpc-cors all`, `--tmp` (kecuali `--base-path` diatur), `--no-mdns`, `--discover-local`, dan `--allow-private-ip`.
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--chain <SPEC>` | Required (except with `--dev`) | Path JSON chain spec, atau preset dev bawaan (`dev`, `local`, `integration`). Selalu kirimkan `mainnet-raw.json` atau `testnet-raw.json` untuk jaringan live, jangan pernah nama bawaan `mainnet` atau `testnet` |
+| `--dev` | Off | Jalankan preset chain dev single-node lokal |
+| `-d, --base-path <PATH>` | OS data dir | Folder root kustom untuk DB chain, network key, dan keystore |
+| `--tmp` | Off (auto-enabled by `--dev` without `--base-path`) | Gunakan folder temp acak dan hapus DB, network key, dan keystore saat keluar |
+| `--name <NAME>` | Random name | Nama node yang ditampilkan ke peer dan telemetry, hingga 64 karakter |
+| `--validator` | Off | Mulai dalam peran `AUTHORITY` untuk voting finalitas GRANDPA, alihkan listener P2P default ke TCP mentah, dan aktifkan offchain worker |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Off | Pintasan validator dev. Setara dengan `--name <Role> --validator` dengan session key akun test tersebut yang sudah dimuat sebelumnya ke keystore |
+| `-h, --help` | None | Cetak bantuan singkat (`-h`) atau bantuan lengkap (`--help`) dan keluar |
+| `-V, --version` | None | Cetak versi binary dan keluar |
+
+### Pembuatan dompet CLI dan tool key
+
+`numen key` membuat akun secara offline, memeriksa alamat, menulis session key ke keystore, dan mengelola key identitas jaringan P2P tanpa memulai node. Binary secara default menggunakan prefix SS58 `14240`, sehingga `generate` mencetak alamat `nu…` yang siap pakai. Gunakan di server headless untuk membuat alamat payout untuk `--miner`. Impor 12 kata ke dompet web nanti melalui [Buat akun](/id/wallet/create-an-account/) saat Anda ingin mengirim dana.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` dan `key inspect` mencetak secret ke terminal Anda dan tidak menulis apa pun ke disk, bahkan jika Anda mengirimkan `--keystore-path`. Cadangkan frasa secara offline sebelum menutup jendela. Di kedua perintah, `--password` menambahkan passphrase derivasi BIP39 (`seed///password`) yang mengubah alamat `nu…` hasil derivasi. Jika Anda mengatur password di sini, tambahkan `///password` tepat setelah 12 kata saat mengimpor melalui **From seed** di dompet web. Menghilangkannya akan mendarat di alamat kosong yang berbeda.</Aside>
+
+| Subcommand | Tujuan |
+| --- | --- |
+| `key generate` | Buat akun dompet acak secara offline dan cetak mnemonic, hex seed, public key, dan alamat `nu…`-nya |
+| `key inspect [URI]` | Turunkan public key dan alamat `nu…` dari mnemonic (dengan opsional `//hard`, `/soft`, atau `///password`), hex seed, alamat `nu…`, public key, atau path file. Meminta input jika `[URI]` dihilangkan |
+| `key insert` | Simpan secret key ke keystore on-disk node di bawah tipe session key (satu-satunya subcommand `key` yang menulis ke keystore) |
+| `key generate-node-key` | Hasilkan key jaringan P2P `ed25519` yang mengatur `PeerId` node. Tidak menyimpan dana dan bukan akun dompet |
+| `key inspect-node-key` | Baca key jaringan P2P dan cetak `PeerId`-nya |
+
+Flag untuk subcommand `numen key` muncul di bawah. `key insert` juga menerima flag `--chain`, `--dev`, `--base-path`, dan logging untuk menemukan folder chain.
+
+| Flag | Subcommand | Default | Tujuan |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Jumlah kata untuk mnemonic (12, 15, 18, 21, atau 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Kurva tanda tangan (wajib di `insert`), `sr25519`, `ed25519`, atau `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Format output (`text` atau `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Timpa prefix alamat SS58 (no-op yang sudah usang di `inspect-node-key`) |
+| `--public` | `inspect` | Off | Perlakukan `[URI]` sebagai public key hex `0x…` bukan sebagai frasa secret atau seed |
+| `--expect-public <KEY>` | `inspect` | Off | Periksa bahwa mnemonic telanjang (tanpa path derivasi) cocok dengan public key atau alamat ini. Berkonflik dengan `--public` |
+| `--key-type <TYPE>` | `insert` | Required | Tag keystore empat karakter seperti `gran` untuk GRANDPA atau `imon` untuk heartbeat |
+| `--suri <SURI>` | `insert` | Prompt | Frasa secret, hex seed, atau path file yang akan dimasukkan |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | None | Passphrase dari argumen CLI, file, atau prompt, dicampur ke derivasi key (mengubah key dan alamat yang dihasilkan) |
+| `--keystore-path <PATH>` | `insert` | Chain keystore | Folder keystore kustom untuk `insert` (default ke `<chain-dir>/keystore`, diabaikan oleh `generate` dan `inspect`) |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Stdio | Path file untuk key node P2P. Tanpa flag file atau base-path, pembuatan menulis secret ke stdout dan `PeerId` ke stderr, sementara pemeriksaan membaca stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Off | Baca atau tulis key node P2P sebagai 32 byte mentah (teks hex secara default) |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Off | Pasangkan dengan `--chain <SPEC>` untuk menulis key node di bawah subdir `network` folder data tersebut. Menolak menimpa key yang sudah ada |
+
+### Kombinasi flag mining
+
+`--miner` dan `--node-miner` mengontrol pembuatan template block, RPC mining eksternal, dan thread scan CPU in-process. Mengirimkan `--node-miner` tanpa `--miner` membatalkan startup dengan error.
+
+| Mode | Kombinasi | Perilaku node |
+| --- | --- | --- |
+| Node sinkronisasi reguler | Tidak ada flag | Hanya menyinkronkan dan meneruskan block. Tidak ada template block yang dibuat, tidak ada RPC `mining_*` yang diekspos |
+| Miner eksternal atau pool | `--miner <SS58>` | Membayar reward block ke alamat `nu…` tersebut dan mengekspos `mining_getTask`, `mining_subscribeTask`, dan `mining_submitSeal` untuk `numen-miner`, dengan `0` thread scan lokal |
+| Mining CPU bawaan penuh | `--miner <SS58> --node-miner` | Menjalankan thread scan lokal di semua core CPU logis (sama seperti `--node-miner 0`), sambil tetap membuka `mining_*` |
+| Mining CPU bawaan terbatas | `--miner <SS58> --node-miner <N>` | Menjalankan `<N>` thread scan lokal sambil tetap membuka `mining_*` |
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--miner <SS58>` | Off | Atur alamat reward block SS58 `nu…` dan ekspos JSON-RPC mining eksternal |
+| `--node-miner [<THREADS>]` | Off | Memerlukan `--miner`. Mulai loop PoScan in-process di semua core (flag telanjang atau `0`) atau core `<THREADS>` |
+
+### Kombinasi penerusan RPC Ethereum
+
+`--eth-rpc` memasang `eth_*`, `net_*`, `web3_*`, dan `eth_subscribe` langsung di port JSON-RPC node (`9944` secara default). Memasangkannya dengan pruning archive membuka riwayat block awal di port yang sama.
+
+| Mode | Kombinasi | Cakupan query |
+| --- | --- | --- |
+| Block runtime baru dan terbaru | `--eth-rpc http://127.0.0.1:8545` | Meneruskan setiap panggilan Ethereum ke `eth-rpc`. Block dari sebelum peralihan `pallet-revive` tidak tersedia |
+| Riwayat lengkap genesis hingga tip | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Mengindeks dan menjawab block Frontier pra-peralihan di dalam node sambil menyerahkan block dan subscription pasca-peralihan ke `eth-rpc`. Menaikkan `--runtime-cache-size` menghindari churn cache runtime di seluruh era historis |
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Off | URL server `eth-rpc` upstream (`http://`, `https://`, `ws://`, atau `wss://`) |
+
+### Kombinasi pruning, database, dan sinkronisasi
+
+Mode pruning state terkunci ke database pada run pertama. Anda tidak bisa membalik DB yang sudah ada antara pruned dan archive saat restart (hanya jendela retensi numerik yang bisa berubah, dan menaikkannya tidak akan mengembalikan block yang sudah di-prune). Jalankan `purge-chain` sebelum mengganti mode.
+
+| Profil | Kombinasi | Perilaku sinkronisasi dan disk |
+| --- | --- | --- |
+| Node penuh pruned default | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Memutar ulang setiap block dan menyimpan state untuk 256 block final terakhir ditambah body block kanonis. Jejak disk terkecil |
+| Node penuh fast-sync | `--state-pruning 256`<br />`--sync fast` | Melewati eksekusi historis dan mengunduh state terbaru dengan bukti Merkle untuk mengejar ketertinggalan dengan cepat |
+| Node arsip penuh | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Menyimpan semua state dan body block sejak genesis untuk explorer, panggilan EVM historis, dan ekspor mesh. Melarang sinkronisasi `fast` dan `fast-unsafe` |
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Mode retensi state (`archive` untuk semua block, `archive-canonical` untuk block kanonis yang difinalisasi, atau `<N>` block yang difinalisasi) |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Retensi body block dan justifikasi (`archive`, `archive-canonical`, atau `<N>`) |
+| `--sync <MODE>` | `full` | Mode sinkronisasi (`full` eksekusi block, `fast` unduhan state dengan bukti pada node pruned, atau `fast-unsafe` tanpa bukti). Numen tidak mengonfigurasi warp provider, sehingga `warp` error saat startup |
+| `--database <DB>` | `rocksdb` | Mesin penyimpanan (`rocksdb`, `paritydb`, atau `auto` yang mempertahankan DB yang ada dan mengatur default DB baru ke ParityDb. `paritydb-experimental` adalah alias usang untuk `paritydb`) |
+| `--db-cache <MiB>` | `1024` | Batas cache memori database dalam MiB (berlaku untuk RocksDB) |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Ukuran cache trie state dalam byte. Kirimkan `0` untuk menonaktifkan |
+| `--warm-up-trie-cache [<MODE>]` | Off | Hangatkan cache trie setelah startup. Flag telanjang memilih `non-blocking`, atau kirimkan `non-blocking` atau `blocking` (hindari `blocking` di produksi) |
+
+### JSON-RPC, eksposur publik, dan rate limiting
+
+Secara default node hanya mendengarkan di port localhost `9944` dengan panggilan admin diaktifkan. Gunakan kombinasi di bawah untuk endpoint publik, reverse proxy, atau port admin dan publik yang terpisah.
+
+| Pengaturan | Kombinasi | Efek |
+| --- | --- | --- |
+| RPC publik aman | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Mengikat semua interface, memblokir metode key dan admin yang tidak aman, dan menerima permintaan browser dari origin mana pun |
+| Rate limit IP proxy | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Menegakkan batas panggilan per menit di belakang Caddy atau Nginx menggunakan header IP proxy, sambil mengecualikan subnet indexer internal |
+| Port terpisah | Ulangi `--experimental-rpc-endpoint <KV>` | Mempertahankan RPC localhost tanpa batas di satu port dan melayani endpoint aman yang dibatasi rate di port lain dalam satu proses |
+
+Contoh di bawah membuka port admin lokal bersama port publik yang dibatasi rate dalam satu proses. Setiap string yang dipisahkan koma memerlukan `listen-addr=<ip:port>` dan menerima key opsional `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, dan `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Sebelum mengaktifkan `--rpc-rate-limit-trust-proxy-headers`, firewall port RPC node agar hanya reverse proxy lokal Anda yang dapat menjangkaunya. Penelepon langsung jika tidak bisa memalsukan `X-Forwarded-For` atau `X-Real-IP` untuk melewati rate limit dan whitelist IP.</Aside>
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Port TCP untuk HTTP dan WebSocket JSON-RPC |
+| `--rpc-external` | Off | Dengarkan di semua interface dan catat peringatan keamanan |
+| `--unsafe-rpc-external` | Off | Sama seperti `--rpc-external`, tanpa peringatan |
+| `--rpc-methods <SET>` | `auto` | Set metode (`auto` melayani semua di localhost dan `safe` secara eksternal, atau pilih `safe` atau `unsafe`) |
+| `--rpc-cors <ORIGINS>` | Localhost | Daftar `Origin` yang diizinkan (default ke localhost dan `https://polkadot.js.org`, atau `all` di bawah `--dev`). Kirimkan `all` untuk melewati pemeriksaan |
+| `--rpc-max-connections <N>` | `100` | Batas koneksi RPC bersamaan |
+| `--rpc-max-request-size <MB>` | `15` | Payload permintaan HTTP dan WS maksimum dalam MB |
+| `--rpc-max-response-size <MB>` | `15` | Payload respons HTTP dan WS maksimum dalam MB (dibagikan dengan `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Subscription aktif maksimum per koneksi |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Batas pesan antrean per koneksi sebelum pembacaan dijeda |
+| `--rpc-disable-batch-requests` | Off | Tolak array batch JSON-RPC |
+| `--rpc-max-batch-request-len <N>` | Unlimited | Panggilan maksimum di dalam satu batch JSON-RPC |
+| `--rpc-rate-limit <N>` | Off | Panggilan maksimum per menit per koneksi |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Empty | Rentang CIDR yang dikecualikan dari rate limit |
+| `--rpc-rate-limit-trust-proxy-headers` | Off | Percayai header penerusan proxy untuk pemeriksaan IP klien dan whitelist |
+| `--experimental-rpc-endpoint <KV>...` | Off | Pengaturan multi-endpoint yang dapat diulang yang menggantikan flag single-port, lihat key di atas |
+
+### Jaringan P2P dan peering
+
+Jaringan P2P berjalan di `litep2p` melalui port `30333` secara default. Pasangkan flag di bawah untuk sentry peering, traversal NAT, atau penyajian Bitswap.
+
+| Pengaturan | Kombinasi | Efek |
+| --- | --- | --- |
+| Peering sentry atau privat | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Mematikan penemuan peer DHT dan menyinkronkan block hanya dengan peer yang dicadangkan (validator masih dapat terhubung ke validator lain) |
+| Iklankan alamat publik di balik NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Mengikat alamat soket lokal sambil mengiklankan Multiaddr eksternal yang harus dihubungi peer |
+| Penyajian transaksi Bitswap IPFS | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Melayani transaksi yang terindeks melalui Bitswap. Memerlukan `--network-backend litep2p` default (gagal saat startup dengan `libp2p`) |
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Port listen TCP P2P |
+| `--listen-addr <ADDR>...` | Raw TCP for validators, WS and WebRTC otherwise | Multiaddr listen kustom (dapat diulang). Sufiks `/p2p/<PeerId>` atau `/certhash/<Hash>` apa pun diverifikasi terhadap key node lokal |
+| `--public-addr <ADDR>...` | Empty | Multiaddr eksternal yang diiklankan ke peer (dapat diulang) |
+| `--bootnodes <ADDR>...` | Chain spec list | Multiaddr peer bootstrap tambahan |
+| `--reserved-nodes <ADDR>...` | Empty | Peer prioritas untuk mempertahankan koneksi persisten |
+| `--reserved-only` | Off | Sinkronkan hanya dengan `--reserved-nodes` dan nonaktifkan penemuan peer otomatis |
+| `--out-peers <N>` | `8` | Koneksi peer outbound yang dipertahankan |
+| `--in-peers <N>` | `32` | Peer full-node inbound maksimum |
+| `--in-peers-light <N>` | `500` | Peer light-client inbound maksimum |
+| `--no-private-ip` | On for mainnet and testnet | Blokir koneksi ke IP privat RFC1918 (tidak memengaruhi `--bootnodes` atau `--reserved-nodes`) |
+| `--allow-private-ip` | On for `local` chains and `--dev` | Izinkan koneksi ke alamat IPv4 dan IPv6 privat |
+| `--no-mdns` | Off (auto-enabled by `--dev`) | Nonaktifkan penemuan peer mDNS LAN |
+| `--discover-local` | Off on live nets (on for `local` and `--dev`) | Temukan peer LAN privat melalui DHT |
+| `--force-enable-webrtc` | Off | Tetap buka listener WebRTC UDP bahkan dengan `--validator` (memerlukan `litep2p` dan tanpa `--listen-addr` kustom) |
+| `--network-backend <BACKEND>` | `litep2p` | Stack P2P (`litep2p` untuk CPU lebih rendah ditambah dukungan WebRTC dan IPFS, atau `libp2p` lama) |
+| `--max-parallel-downloads <N>` | `5` | Peer maksimum yang ditanya secara paralel untuk block yang diumumkan yang sama |
+| `--max-blocks-per-request <N>` | `64` | Block maksimum yang diambil per permintaan sinkronisasi. Turunkan ini jika link lambat timeout |
+| `--kademlia-disjoint-query-paths` | Off | Gunakan path pencarian S/Kademlia yang terpisah untuk ketahanan yang lebih kuat terhadap routing adversarial |
+| `--kademlia-replication-factor <N>` | `20` | Jumlah peer terdekat yang harus direplikasi oleh rekaman DHT |
+| `--ipfs-server` | Off | Gabung IPFS dan layani transaksi yang terindeks melalui Bitswap (hanya `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Empty | Multiaddr bootstrap untuk IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Batas wall-clock dalam ms per panggilan runtime light-client (`0` menonaktifkan, timeout mengembalikan bukti kosong) |
+| `--light-request-call-workers <N>` | Half of CPU cores (up to `4`) | Jumlah worker paralel untuk panggilan light-client (~128 MiB RAM per worker) |
+
+### Kombinasi key jaringan node dan keystore
+
+Startup menggunakan dua set key lokal yang terpisah. `--node-key*` mengatur `PeerId` P2P (`--node-key` menimpa `--node-key-file`, yang menimpa `<chain-dir>/network/secret_ed25519`). `--keystore-path` dan tiga flag password membuka session key `grandpa` dan `im_online` validator di disk. Jangan biarkan `--unsafe-force-node-key-generation` aktif di validator produksi, atau mount yang hilang bisa diam-diam merotasi `PeerId`-nya.
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Cipher key identitas P2P (`ed25519`) |
+| `--node-key <HEX>` | Off | Kirimkan secret node Ed25519 hex 64 karakter langsung di baris perintah (terlihat di daftar proses, hanya dev/test, menimpa `--node-key-file`) |
+| `--node-key-file <FILE>` | Chain network dir | Baca secret node P2P dari file 32-byte mentah atau hex (default ke `<chain-dir>/network/secret_ed25519`, dibuat otomatis pada non-validator jika hilang) |
+| `--unsafe-force-node-key-generation` | Off | Hasilkan key node baru alih-alih gagal jika `--node-key-file` hilang pada validator. Hapus sebelum restart berikutnya |
+| `--keystore-path <PATH>` | Chain keystore | Folder kustom untuk session key validator (default ke `<chain-dir>/keystore`) |
+| `--password <PWD>` | None | Password derivasi keystore yang dikirimkan langsung di CLI |
+| `--password-filename <PATH>` | None | Baca password derivasi keystore dari file |
+| `--password-interactive` | Off | Minta password keystore secara interaktif saat startup |
+
+### Pool transaksi, eksekutor WASM, dan offchain worker
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Transaksi maksimum yang ditahan di pool |
+| `--pool-kbytes <KB>` | `20480` | Batas memori total untuk transaksi yang di-pool dalam KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Durasi ban dalam detik untuk transaksi tidak valid |
+| `--pool-type <TYPE>` | `fork-aware` | Implementasi pool (`fork-aware` atau `single-state` lama) |
+| `--pool-best-blocks-only` | Off | Pertahankan pool `fork-aware` hanya pada block terbaik dan abaikan fork samping (jalan keluar darurat fallback, lebih lambat saat fork, diabaikan pada `single-state`) |
+| `--wasm-execution <METHOD>` | `compiled` | Mesin WASM (`compiled` melalui Wasmtime, atau `interpreted-i-know-what-i-do` yang lambat dan sudah usang) |
+| `--wasmtime-instantiation-strategy <STRAT>` | Pooled CoW | Strategi Wasmtime, default ke `pooling-copy-on-write` (tercepat, CoW di Linux), atau `recreate-instance-copy-on-write`, `pooling`, atau `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Jumlah instance WASM yang di-pool per runtime yang di-cache, maks `32` |
+| `--runtime-cache-size <N>` | `2` | Versi runtime berbeda yang disimpan di memori (atur `4` pada node RPC arsip yang mencakup upgrade) |
+| `--wasm-runtime-overrides <PATH>` | Off | Folder blob WASM lokal yang menimpa runtime `spec_version` on-chain yang cocok (hanya debugging lokal, jangan pernah di node konsensus live) |
+| `--offchain-worker <MODE>` | `when-authority` | Kebijakan offchain worker (`when-authority` di bawah `--validator`, `always`, atau `never`) |
+| `--enable-offchain-indexing <BOOL>` | `false` | Biarkan runtime menulis ke penyimpanan offchain lokal selama impor block (`true` atau `false`) |
+
+### Logging, tracing, Prometheus, dan telemetry
+
+| Flag | Default | Tujuan |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Filter log global atau per-target (seperti `-l error,pow=debug`), di seluruh `error`, `warn`, `info`, `debug`, dan `trace` |
+| `--detailed-log-output` | Off | Sertakan target log, level, dan nama thread di setiap baris (diaktifkan otomatis di atas `info`) |
+| `--disable-log-color` | Off | Hapus kode warna ANSI dari output log |
+| `--enable-log-reloading` | Off | Aktifkan pembaruan filter live melalui RPC `system_addLogFilter` dan `system_resetLogFilter` (membawa penalti throughput yang berat) |
+| `--tracing-targets <TARGETS>` | Off | Filter profiling menggunakan sintaks `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Sink output profiling (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Port TCP untuk pengekspor metrik Prometheus |
+| `--prometheus-external` | Off | Ikat pengekspor Prometheus di semua interface (localhost secara default) |
+| `--no-prometheus` | Off | Matikan endpoint metrik Prometheus default |
+| `--no-telemetry` | Off | Nonaktifkan pelaporan ke endpoint telemetry yang tercantum di chain spec |
+| `--telemetry-url <SPEC>` | Chain spec list | Endpoint telemetry kustom dan verbositas `0` hingga `9` (seperti `'wss://example.com/submit 0'`, dapat diulang) |
+
+### Flag no-op warisan dan subcommand pemeliharaan
+
+8 flag di bawah berasal dari struct CLI Polkadot SDK bersama dan tidak berpengaruh di Numen.
+
+| Flag | Perilaku di Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | Eksekusi runtime native telah dihapus di upstream dan setiap block berjalan di WASM. Keenam flag hanya mencetak peringatan deprecation |
+| `--no-grandpa` | Tidak terhubung di Numen. Node selalu memulai tugas voter atau observer GRANDPA-nya |
+| `--force-authoring` | Dibuat untuk konsensus berbasis slot. Mining PoW di Numen hanya berhenti selama sinkronisasi besar dan sudah membuat block secara offline tanpa flag ini |
+
+Di samping `key`, `numen` membawa 9 subcommand untuk pemeliharaan database, impor/ekspor block, dan pemeriksaan hardware. Semua kecuali `export-chain-spec` berbagi flag `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache`, dan logging untuk memilih database target. Flag unik dan argumen posisional muncul di bawah.
+
+| Subcommand | Argumen dan flag unik | Tujuan |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Hapus database block chain (membiarkan keystore dan network key tetap utuh). Tambahkan `-y` untuk melewati konfirmasi, berguna sebelum mengubah `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (default `256`) | Kembalikan block yang belum difinalisasi dari ujung database |
+| `chain-info` | No extra flags | Cetak statistik metadata kolom untuk database chain |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Eksekusi ulang dan verifikasi satu block dari database lokal berdasarkan hash atau height |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (default stdout)<br />`--from <BLOCK>` (default `1`)<br />`--to <BLOCK>` (default best)<br />`--binary` | Ekspor rentang block sebagai JSON atau binary (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (default stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Impor dan verifikasi block dari JSON atau binary (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (default best) | Buang state pada sebuah block ke JSON chain spec |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Ekspor JSON chain spec (`--raw` mengeluarkan key penyimpanan genesis mentah, mencetak ke stdout tanpa `--output`) |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Suite benchmarking. Binary rilis dapat menjalankan `numen benchmark machine --chain mainnet-raw.json` langsung untuk memeriksa CPU, RAM, dan disk terhadap hardware referensi (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). `pallet` dan `storage` memerlukan build dari source dengan `--features runtime-benchmarks` |

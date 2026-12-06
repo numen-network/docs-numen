@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+Menjembatani NUMN antara Numen dan Base bekerja berbeda dari transfer biasa.
+
+00:00:06.025 --> 00:00:10.692
+Akun nu Numen native tidak dapat menandatangani transaksi bridge EVM sendiri,
+
+00:00:11.000 --> 00:00:14.530
+dan alamat 0x khusus Numen-nya tidak memiliki kunci di Base.
+
+00:00:14.750 --> 00:00:19.642
+Sebagai gantinya, Anda menggunakan dompet EVM browser seperti MetaMask sebagai perantara Anda.
+
+00:00:19.850 --> 00:00:25.155
+Saat keluar, koin Anda berpindah dari akun nu Anda ke MetaMask, lalu melintasi ke Base.
+
+00:00:25.375 --> 00:00:29.055
+Di Base, Anda dapat memperdagangkan NUMN di Uniswap,
+
+00:00:29.275 --> 00:00:32.368
+dan saat Anda menjembatani kembali, Anda dapat mengirim langsung ke akun nu Anda.
+
+00:00:32.600 --> 00:00:38.230
+Simpan NUMN ekstra di Numen untuk biaya keluar, dan sedikit ETH di Base untuk gas.
+
+00:00:39.367 --> 00:00:43.859
+Langkah pertama adalah memindahkan NUMN dari akun nu Anda ke MetaMask.
+
+00:00:44.079 --> 00:00:48.097
+Buka MetaMask dari toolbar dan salin alamat 0x Anda.
+
+00:00:48.329 --> 00:00:53.935
+Alamat 0x yang sama itu langsung berfungsi di Numen, jadi Anda belum perlu mengganti jaringan.
+
+00:00:54.155 --> 00:00:57.809
+Di halaman Accounts di Numen Wallet, klik Send pada akun nu Anda,
+
+00:00:58.029 --> 00:01:05.385
+tempel alamat 0x MetaMask Anda, dan masukkan jumlah dengan NUMN ekstra untuk biaya bridge dan gas Numen.
+
+00:01:05.605 --> 00:01:10.785
+Masukkan kata sandi Anda, klik Sign and send, dan tunggu konfirmasi on-chain.
+
+00:01:11.833 --> 00:01:14.888
+Langkah kedua adalah menjembatani dari MetaMask ke Base.
+
+00:01:15.121 --> 00:01:20.313
+Klik Bridge di header, biarkan From di Numen dan To di Base, dan klik Connect MetaMask.
+
+00:01:20.533 --> 00:01:25.038
+Setujui koneksi di MetaMask, dan saldo Numen Anda muncul di atas.
+
+00:01:25.271 --> 00:01:30.938
+Perhatikan bahwa Recipient on Base terisi alamat 0x MetaMask Anda secara otomatis.
+
+00:01:31.158 --> 00:01:36.601
+Jangan pernah memasukkan alamat deposit exchange atau alamat 0x turunan dari akun nu.
+
+00:01:36.808 --> 00:01:42.825
+Masukkan jumlah Anda, periksa jumlah yang diterima dan biaya bridge di bawah, lalu klik Bridge to Base.
+
+00:01:43.058 --> 00:01:49.001
+Setujui penambahan Numen, berikan izin jika diminta, dan konfirmasi transaksi di MetaMask.
+
+00:01:50.000 --> 00:01:55.905
+Transfer Anda sekarang muncul di Session transfers di sebelah kanan, dengan tautan langsung untuk melacaknya on-chain.
+
+00:01:56.125 --> 00:02:02.005
+Untuk menampilkan token hasil bridge Anda di dalam MetaMask, klik Add Base di kartu Route dan setujui,
+
+00:02:02.312 --> 00:02:05.892
+lalu klik Import Base NUMN dan konfirmasi Add token.
+
+00:02:06.125 --> 00:02:14.680
+Setelah Numen mencapai finalitas GRANDPA dalam waktu sekitar satu menit, Hyperlane mencetak ERC-20 NUMN di Base secara otomatis.
+
+00:02:14.888 --> 00:02:21.605
+Untuk memeriksa bahwa koin Anda telah tiba di MetaMask, buka tab Tokens, buka filter jaringan, dan pilih Base.
+
+00:02:21.812 --> 00:02:26.842
+Saldo NUMN hasil bridge Anda muncul tepat di samping ETH Base Anda,
+
+00:02:27.062 --> 00:02:31.655
+dan Anda dapat mengganti filter yang sama itu ke Numen kapan saja untuk memeriksa saldo Numen native Anda.
+
+00:02:32.655 --> 00:02:35.947
+Setelah NUMN Anda berada di Base, Anda dapat memperdagangkannya di Uniswap.
+
+00:02:36.205 --> 00:02:42.109
+Pertama, salin alamat kontrak Base NUMN resmi dari kartu Route di Numen Wallet
+
+00:02:42.217 --> 00:02:43.897
+agar Anda tidak pernah memilih token palsu.
+
+00:02:44.129 --> 00:02:49.785
+Buka app.uniswap.org, hubungkan MetaMask, dan pastikan Anda berada di Base.
+
+00:02:49.992 --> 00:02:54.252
+Klik menu token, tempel alamat kontrak Base NUMN,
+
+00:02:54.292 --> 00:02:58.247
+pilih NUMN, dan pasangkan dengan USDC atau ETH.
+
+00:02:58.479 --> 00:03:02.922
+Anda dapat mengklik panah tengah untuk beralih antara menjual dan membeli NUMN.
+
+00:03:03.129 --> 00:03:06.335
+Masukkan jumlah, tinjau penawaran, dan klik Review.
+
+00:03:06.617 --> 00:03:12.172
+Swap pertama kali akan meminta MetaMask untuk persetujuan token satu kali sebelum tanda tangan swap,
+
+00:03:12.392 --> 00:03:14.585
+keduanya dibayar dengan gas ETH Base.
+
+00:03:14.805 --> 00:03:19.847
+Konfirmasi di MetaMask, dan USDC Anda akan tiba langsung di dompet Anda di Base.
+
+00:03:20.933 --> 00:03:24.605
+Untuk menjembatani NUMN kembali ke Numen, kembali ke tab Bridge
+
+00:03:24.645 --> 00:03:28.651
+dan klik tombol swap sehingga From menjadi Base dan To menjadi Numen.
+
+00:03:28.845 --> 00:03:32.851
+Klik Recipient on Numen untuk memilih akun nu native Anda langsung dari daftar,
+
+00:03:33.095 --> 00:03:37.088
+atau biarkan akun MetaMask Anda terpilih jika Anda ingin koin tetap berada di MetaMask.
+
+00:03:37.333 --> 00:03:41.388
+Dompet akan mengonversi alamat nu Anda secara otomatis di latar belakang.
+
+00:03:41.608 --> 00:03:45.651
+Masukkan jumlahnya, klik Use Base jika MetaMask belum berada di Base,
+
+00:03:45.733 --> 00:03:49.263
+lalu klik Bridge to Numen dan konfirmasi di MetaMask.
+
+00:03:49.495 --> 00:03:54.763
+Setelah Base terfinalisasi, NUMN native akan terbuka langsung ke akun nu Anda,
+
+00:03:55.033 --> 00:03:57.775
+dan Anda dapat memverifikasi saldo baru di halaman Accounts.
+
+00:03:58.733 --> 00:04:00.325
+Itulah perjalanan pulang-pergi yang lengkap.
+
+00:04:00.545 --> 00:04:04.188
+Pindahkan NUMN dari akun nu Anda melalui MetaMask ke Base,
+
+00:04:04.283 --> 00:04:07.013
+periksa saldo Anda di bawah filter Base di MetaMask,
+
+00:04:07.058 --> 00:04:10.375
+trading di Uniswap dengan kontrak resmi dari kartu Route,
+
+00:04:10.545 --> 00:04:12.638
+dan jembatani langsung kembali ke akun nu Anda.

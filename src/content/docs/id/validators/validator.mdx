@@ -1,0 +1,533 @@
+---
+title: Manajemen Validator
+description: Deploy node validator, daftarkan session key, kunci stake, dan jalankan vote finalitas GRANDPA untuk Numen.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Sebelum Anda mulai
+
+| Item | Persyaratan |
+| --- | --- |
+| Server | 2 core CPU, RAM 4 GB, SSD 10 GB, link publik stabil, buka TCP 30333, dan buka UDP 123 masuk dan keluar untuk NTP |
+| Location | Pusat data, jangan pernah broadband rumahan atau situs edge kecil. Pilih hub peering besar (Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore, Hong Kong). Pilih penyedia cloud dan benua dengan validator aktif yang lebih sedikit |
+| Account | Akun Numen dengan [identitas on-chain terverifikasi](/id/wallet/on-chain-identity/) yang dinilai `Reasonable` atau `KnownGood` |
+| Invitation | Kursi validator berdasarkan undangan. Kirim pesan ke `@numen_motoz` di [Telegram](https://t.me/numen_motoz) atau [Discord](https://discord.gg/ajPKdvrvJK) dengan lokasi server yang direncanakan dan alamat akun validator Anda sebelum Anda mulai |
+
+## Jaga dua tipe key Anda tetap terpisah
+
+- **Account key (offline).** Memegang dana, mengunci stake, dan menandatangani panggilan admin langka (identitas, session key, bergabung, keluar). Simpan di komputer atau dompet Anda sendiri, dan **jangan pernah** meletakkannya di server validator.
+- **Session keys (di server).** Key worker `grandpa` dan `im_online` lokal yang dihasilkan di server untuk vote finalitas dan heartbeat tanpa henti. Jangan kirim koin apa pun kepada mereka. Perlakukan sebagai key sekali pakai tanpa perlu backup. Gunakan satu pasang per mesin dan jangan pernah gunakan ulang key di seluruh server, atau Anda berisiko double signing.
+
+## Siapkan dan sinkronkan node validator
+
+Unduh arsip rilis untuk platform Anda dari [Menjalankan node](/id/node/run-a-node/). Buka TCP 30333 ke internet publik di firewall Anda, dan tetap ikat JSON-RPC ke `127.0.0.1` agar orang asing tidak dapat memukul metode pembuatan key dari luar.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Letakkan `numen` dan `mainnet-raw.json` di `/numen` di server Anda, lalu siapkan dan jalankan layanan `systemd` di bawah. Ganti `<path>` dengan path folder data absolut seperti `/numen/data`.
+
+<Steps>
+
+1. **Hasilkan key jaringan node persisten pada penyiapan pertama.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Buat `/etc/systemd/system/numen.service` dengan `--validator` diaktifkan.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Jalankan layanan dan ikuti log-nya.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Letakkan binary `numen` yang sudah diekstrak dan tidak dikarantina dan `mainnet-raw.json` di `/usr/local/numen`, lalu siapkan dan muat daemon `launchd` di bawah. Ganti `<path>` dengan path folder data absolut seperti `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Hasilkan key jaringan node persisten pada penyiapan pertama.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Buat `/Library/LaunchDaemons/org.numen.node.plist` dengan `--validator` diaktifkan.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Atur izin file, muat daemon, dan ikuti log-nya.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Buka PowerShell sebagai Admin, letakkan `numen.exe` dan `mainnet-raw.json` di `C:\numen`, dan instal [NSSM](https://nssm.cc/) dengan `winget`. Buka jendela PowerShell Admin baru agar `nssm` ada di `PATH`, lalu daftarkan dan jalankan layanan di bawah. Ganti `<path>` dengan path folder data absolut seperti `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Hasilkan key jaringan node persisten pada penyiapan pertama.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Daftarkan layanan `numen` dengan `--validator` diaktifkan.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Jalankan layanan dan ikuti log-nya.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Sebelum mendaftarkan key di chain, periksa tiga baris ini di log node Anda.
+
+<Steps>
+
+1. Konfirmasi `Role` mencetak `AUTHORITY` (membuktikan `--validator` aktif).
+2. Konfirmasi `Running JSON-RPC server` hanya mengikat ke `127.0.0.1:9944` dan `[::1]:9944`.
+3. Tunggu hingga `Syncing` mengejar jaringan dan mencetak `Idle` pada height block terbaru.
+
+</Steps>
+
+![Periksa peran AUTHORITY, RPC localhost, dan height Idle yang sudah tersinkronisasi di log validator](../../../../assets/screenshots/validator-node-logs.png)
+
+## Enam kondisi yang diperiksa chain
+
+Bergabung memeriksa keenam kondisi sekaligus.
+
+1. Akun Anda tidak berada di set validator aktif maupun di antrean tertunda
+2. Total validator aktif ditambah yang antre kurang dari 1.000
+3. Session key terdaftar di chain di bawah akun Anda
+4. Identitas on-chain Anda memegang penilaian `Reasonable` atau `KnownGood` dengan handle sosial
+5. Cooldown 1 hari dari kick sebelumnya telah berakhir
+6. Saldo bebas Anda menutupi stake (akun yang dibebaskan tidak memerlukan stake)
+
+## Daftarkan session key dan bergabung ke set validator
+
+Pilih **Wallet** atau **Node.js** di bawah dan jalankan langkah-langkah secara berurutan.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Pertama, buka **Seat and session keys** dari kartu validator Anda di **Accounts**.
+
+<Steps>
+
+1. Di tab **Accounts** di dompet, klik tombol menu `⋮` di kanan atas kartu akun validator Anda.
+2. Klik **Seat and session keys** di bawah **Validator**.
+
+</Steps>
+
+![Buka menu kartu akun validator dan pilih Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Kedua, beralih ke **Session keys**, hasilkan key di server Anda, dan daftarkan di chain.
+
+<Steps>
+
+1. Klik tab **Session keys** di kanan atas dialog.
+2. Hasilkan session key di server validator Anda untuk OS-nya. Contoh output muncul di bawah.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Salin perintah `curl` yang sudah terisi di bawah **Run on the validator node** dan jalankan melalui SSH di server validator Anda.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Salin perintah `curl` yang sudah terisi di bawah **Run on the validator node** dan jalankan di Terminal di server validator Anda.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Salin public key `0x…` yang sudah terisi di bawah **Run on the validator node** ke perintah di bawah dan jalankan di PowerShell di server validator Anda.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Tempel string hex `"keys"` dari balasan server ke **Keys**.
+4. Tempel string hex `"proof"` dari balasan server ke **Proof**.
+5. Periksa bahwa kedua public key yang ter-decode (`grandpa` dan `im_online`) cocok di bawah **Pasted**.
+6. Masukkan password Anda di **Account password** (akun extension masuk di extension dan menghilangkan kotak ini).
+7. Klik **Sign and send** dan tunggu transaksi mendarat di chain.
+
+</Steps>
+
+![Beralih ke Session keys, hasilkan key di server, tempel Keys dan Proof, masukkan password dan klik Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Ketiga, buka kembali **Seat**, periksa keenam gate, dan kunci stake Anda.
+
+<Steps>
+
+1. Klik menu `⋮` kartu validator Anda dan pilih **Seat and session keys** lagi (terbuka di **Seat** secara default). Konfirmasi keenam baris gate (`membership`, `seats`, `session keys`, `identity`, `cooldown`, `balance`) lolos tanpa error merah.
+2. Masukkan password Anda di **Account password** (akun extension masuk di extension dan menghilangkan kotak ini).
+3. Klik **Join the set** dan tunggu transaksi mendarat di chain.
+4. Tunggu 2 sesi, lalu buka kembali **Seat and session keys**. Konfirmasi tombol terbaca **Leave the set** dengan heartbeat terkini, yang menunjukkan kursi Anda aktif melakukan voting.
+
+</Steps>
+
+![Verifikasi keenam gate di Seat, masukkan password dan klik Join the set](../../../../assets/screenshots/validator-seat.png)
+
+![Buka kembali Seat and session keys setelah 2 sesi untuk mengonfirmasi Leave the set dan heartbeat yang diterima](../../../../assets/screenshots/validator-seat-active.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Pertama, cari public key hex akun Anda dan hasilkan session key di server validator Anda.
+
+<Steps>
+
+1. Jalankan `key inspect` di mesin lokal Anda dan salin nilai `0x…` pada baris `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Jalankan numen key inspect dan salin nilai Public key hex](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Letakkan public key `0x…` tersebut di dalam `params` dari `author_rotateKeysWithOwner` dan panggil `http://localhost:9944` di server validator Anda.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Salin string hex `"keys"` dan `"proof"` dari balasan JSON untuk skrip di bawah.
+
+</Steps>
+
+Kedua, jalankan skrip [Polkadot-API](/id/developers/polkadot-api/) di komputer Anda sendiri (jangan pernah di server validator) untuk mendaftarkan key, mengunci stake, dan menunggu kursi Anda mulai melakukan voting.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Simpan ini sebagai `join.js`, isi `MNEMONIC`, `KEYS`, dan `PROOF`, dan jalankan `node join.js`.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+const KEYS = "0x…"
+const PROOF = "0x…"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+const address = ss58Address(keypair.publicKey, 14240)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+console.log("signing as", address)
+
+const registered = await api.tx.Session.set_keys({
+  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
+  proof: fromHex(PROOF),
+}).createAndSubmit(signer)
+if (!registered.ok) throw registered.dispatchError
+
+const locked = await api.tx.Validator.lock().createAndSubmit(signer)
+if (!locked.ok) throw locked.dispatchError
+
+console.log("stake locked, waiting for the handover, 2 sessions")
+
+while (!(await api.query.Session.Validators.getValue()).includes(address)) {
+  await new Promise((wake) => setTimeout(wake, 30_000))
+}
+
+console.log("voting as", address)
+client.destroy()
+```
+
+<Aside type="caution">Hapus `join.js` tepat setelah terminal mencetak `voting as`. Mnemonic teks biasa di disk menyerahkan kendali penuh akun kepada siapa pun yang membaca file tersebut.</Aside>
+
+</TabItem>
+
+</Tabs>
+
+## Waktu handover, penalti, dan migrasi server
+
+- **Kapan voting dimulai.** Anda dapat melihat event `validator.ValidatorLocked` di [explorer](https://explorer.numen-network.org) tepat setelah penguncian. Akun Anda masuk ke set pada batas sesi berikutnya dan mulai melakukan voting satu sesi kemudian.
+- **Penalti downtime dan double-sign.** Numen tidak pernah memotong pokok stake. Melewatkan heartbeat sesi atau double-signing putaran GRANDPA menendang kursi dari set dengan cooldown 1 hari. Stake Anda tetap terkunci di akun Anda sendiri hingga masa penguncian 180 hari berakhir.
+- **Migrasi server dan rotasi key.** Siapkan dan sinkronkan node validator di mesin baru, hasilkan session key baru di sana, dan daftarkan di chain. Tetap biarkan mesin lama online selama handover 2 sesi untuk peralihan yang mulus. Node Anda harus tersinkronisasi dan online sebelum handover, atau melewatkan heartbeat sesi pertama membuat kursi ditendang.
+
+## Keluar dari set validator
+
+Keluar menghentikan pembaruan kunci harian dan menjatuhkan kursi Anda pada batas sesi kedua. Tetap biarkan node Anda online hingga saat itu. Stake yang ada tetap terkunci hingga block kedaluwarsa 180 hari dan dilepas secara otomatis, tanpa buka kunci awal dan tanpa cooldown.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Pertama, buka **Seat and session keys** dari kartu validator Anda di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun validator Anda.
+2. Klik **Seat and session keys** di bawah **Validator**.
+
+</Steps>
+
+![Buka menu kartu validator dan klik Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Kedua, kirim permintaan keluar dan tunggu 2 sesi sebelum mematikan node.
+
+<Steps>
+
+1. Tetap di **Seat** dan catat height block `leaving takes effect` di kartu (akun yang tidak dibebaskan juga menampilkan height block `unlocks`).
+2. Masukkan password Anda di **Account password** (akun extension masuk di extension dan menghilangkan kotak ini).
+3. Klik **Leave the set** dan tunggu transaksi mendarat di chain.
+4. Tetap biarkan node Anda online selama 2 sesi penuh hingga height chain melewati block `leaving takes effect` dari langkah `1`. Buka kembali **Seat and session keys** dan konfirmasi `membership` terbaca `not in the set` dan tombol terbaca **Join the set** sebelum mematikan node.
+
+</Steps>
+
+![Periksa leaving takes effect, masukkan password dan klik Leave the set](../../../../assets/screenshots/validator-leave.png)
+
+![Buka kembali Seat and session keys setelah melewati leaving takes effect untuk mengonfirmasi membership is not in the set](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Simpan ini sebagai `exit.js` di dalam `numen-validator` dan jalankan `node exit.js`. Matikan node setelah handover 2 sesi selesai, dan hapus `exit.js` segera.
+
+```js
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
+
+const MNEMONIC = "your twelve words"
+
+const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
+const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
+
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+
+const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
+if (!done.ok) throw done.dispatchError
+
+console.log("leaving the set, seat stops voting within 2 sessions")
+client.destroy()
+```
+
+</TabItem>
+
+</Tabs>
+
+Setelah kursi Anda keluar dari set, hentikan dan hapus layanan latar belakang di server validator Anda.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

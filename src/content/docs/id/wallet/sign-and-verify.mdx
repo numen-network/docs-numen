@@ -1,0 +1,65 @@
+---
+title: Tanda tangan dan verifikasi
+description: Tandatangani pesan dengan akun Anda dan verifikasi tanda tangan dari orang lain.
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Menandatangani dan memverifikasi pesan keduanya berjalan off-chain tanpa transaksi dan tanpa biaya. Akun Numen `nu…` maupun dompet browser EVM `0x` (`EIP-191`) didukung, tanpa perlu mengimpor ekstensi ke **Accounts** terlebih dahulu.
+
+## Tandatangani pesan dengan akun Anda
+
+Pertama, buka dialog tanda tangan dan verifikasi di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Sign/Verify** di toolbar atas (atau klik **Sign a message** di dalam menu `⋮` kartu akun).
+
+</Steps>
+
+![Klik Sign/Verify di toolbar](../../../../assets/screenshots/wallet-sign-open.png)
+
+Kedua, masukkan pesan, tandatangani, dan salin tanda tangan untuk penerima.
+
+<Steps>
+
+1. Tetap di tab **Sign** dan pilih akun penandatangan di **Signed by**. Jika ekstensi browser Anda belum diimpor, pilih ekstensi tersebut di **Signed by** (atau di bawah **Browser extensions** di dropdown), klik **Connect**, dan setujui akses di popup ekstensi. Ekstensi tersebut tetap tersedia untuk tab ini tanpa menambahkan kartu ke **Accounts**.
+2. Ketik teks pesan yang persis di **Message**.
+3. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+4. Klik **Sign it** untuk menghasilkan tanda tangan.
+5. Klik **Copy the signature** di kanan atas **Signature** untuk menyalin tanda tangan hex `0x…`, dan kirimkan bersama alamat akun Anda dan teks pesan yang persis.
+
+</Steps>
+
+![Pilih Signed by, masukkan Message dan Account password, lalu klik Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Klik Copy the signature untuk menyalin tanda tangan hex](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Verifikasi tanda tangan pesan yang dikirim seseorang kepada Anda
+
+Pertama, buka dialog tanda tangan dan verifikasi di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Sign/Verify** di toolbar atas.
+
+</Steps>
+
+![Klik Sign/Verify di toolbar](../../../../assets/screenshots/wallet-sign-open.png)
+
+Kedua, beralih ke **Verify** dan tempelkan alamat, pesan, dan tanda tangan.
+
+<Steps>
+
+1. Klik tab **Verify** di kanan atas dialog.
+2. Pilih atau tempelkan alamat `nu…` atau `0x` penandatangan yang diklaim di **Signed by**.
+3. Tempelkan teks pesan yang persis ke **Message** (setiap karakter diperhitungkan, dan spasi atau baris baru tambahan akan membuat verifikasi gagal).
+4. Tempelkan tanda tangan hex `0x…` ke **Signature**.
+5. Klik **Check it** untuk memverifikasi.
+6. Baca hasil di bawah. Hijau `That address signed that message` mengonfirmasi tanda tangan yang valid, sedangkan merah berarti tidak cocok.
+
+</Steps>
+
+![Beralih ke Verify, isi alamat, pesan, dan tanda tangan, lalu periksa hasilnya](../../../../assets/screenshots/wallet-verify-message.png)

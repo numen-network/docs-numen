@@ -1,0 +1,216 @@
+---
+title: Identitas on-chain
+description: Verifikasi identitas on-chain secara otomatis atau manual, hapus identitas Anda untuk mereklamasi depositnya, atau kelola sub-akun yang berbagi identitas Anda.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Identitas on-chain mengikat nama tampilan publik dan handle sosial terverifikasi ke akun Numen Anda. Membuka referendum tata kelola dan bergabung dengan set validator keduanya membutuhkan identitas yang memenuhi syarat (penilaian registrar `Reasonable` atau `KnownGood` ditambah handle Telegram, Discord, atau X yang terverifikasi).
+
+## Verifikasi identitas on-chain dengan bot otomatis
+
+Pertama, buka dialog identitas dari menu kartu akun Anda di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik tombol menu `⋮` di kanan atas kartu akun Numen Anda.
+2. Klik **Set an on chain identity** di bawah **Identity** (ditampilkan sebagai **Edit the on chain identity** jika akun sudah memiliki catatan).
+
+</Steps>
+
+![Buka menu kartu akun dan pilih Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Kedua, masukkan nama tampilan, masuk dengan akun sosial Anda, dan kirimkan secara on-chain.
+
+<Steps>
+
+1. Biarkan sakelar kanan atas tetap di **Automatic** dan masukkan nama publik di **Display name** (seperti `Example`). **Avatar** (tautan gambar `https://`) dan **Bio** bersifat opsional.
+2. Pada akun browser lokal, masukkan **Account password** di bawah **terlebih dahulu**. Mengklik tombol verifikasi pada langkah berikutnya akan langsung menandatangani permintaan login dengan kata sandi tersebut (akun ekstensi melewatkan kotak ini).
+3. Klik **Verify with Telegram** atau **Verify with Discord** dan masuk di dalam jendela popup. Setelah popup menutup sendiri, baris tersebut menampilkan username terverifikasi Anda dan hitungan mundur 60 menit.
+4. Periksa tiga baris penagihan (**Sign fee**, **Judgement**, dan **Reserve** yang dapat dikembalikan) dan klik **Sign and send** sebelum hitungan mundur berakhir.
+
+</Steps>
+
+![Isi Display name, masukkan Account password terlebih dahulu, verifikasi Telegram, lalu klik Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Dalam beberapa blok, registrar otomatis menulis penilaian `Reasonable` secara on-chain, dan lencana titik hijau akan menyala di samping nama akun Anda.
+
+<Aside type="caution">Mengubah bidang identitas apa pun nanti akan menghapus penilaian on-chain Anda yang sudah ada dan membutuhkan verifikasi baru. Jika Anda hanya mengubah nama tampilan, avatar, atau bio sambil membiarkan handle Telegram atau Discord yang sudah terverifikasi tidak tersentuh, handle tersebut melewatkan biaya masuk 10 NUMN.</Aside>
+
+## Minta verifikasi identitas manual
+
+Bot otomatis hanya memeriksa Telegram dan Discord dan tidak menerima bidang kontak tambahan. Gunakan bagian ini jika Anda ingin memverifikasi handle **X**, atau menaruh situs web, email, GitHub, atau Matrix Anda secara on-chain bersama permintaan registrar manual.
+
+Pertama, buka dialog identitas dari menu kartu akun Anda di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik tombol menu `⋮` di kanan atas kartu akun Numen Anda.
+2. Klik **Set an on chain identity** di bawah **Identity** (ditampilkan sebagai **Edit the on chain identity** jika akun sudah memiliki catatan).
+
+</Steps>
+
+![Buka menu kartu akun dan pilih Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Kedua, beralih ke **Manual**, isi profil Anda, biarkan pemeriksaan registrar tetap dicentang, dan kirimkan secara on-chain.
+
+<Steps>
+
+1. Klik tab **Manual** di kanan atas dialog.
+2. Masukkan nama publik di **Display name** (wajib, hingga 32 byte) dan bidang profil opsional apa pun. Untuk memenuhi syarat referendum atau kursi validator, isi setidaknya satu dari **X**, **Telegram**, atau **Discord**.
+3. Pilih registrar manual di **Registrar** di bawah **Checking**. Biarkan **Ask this registrar to check it in the same signature** tetap dicentang sehingga pengaturan identitas dan pembayaran biaya masuk dalam satu tx. Jika jaringan belum memiliki registrar manual, formulir mencatat bahwa tidak ada yang tersedia dan Anda dapat menggunakan bot otomatis di atas.
+4. Masukkan kata sandi Anda di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+5. Periksa estimasi biaya dan deposit identitas yang dapat dikembalikan di kiri bawah, lalu klik **Sign and send**.
+
+</Steps>
+
+![Beralih ke Manual, isi Display name dan handle sosial, biarkan pemeriksaan registrar dicentang, lalu klik Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Setelah blok masuk, dialog akan menutup dan ikon tertunda akan muncul di samping nama akun Anda. Buktikan kepemilikan handle Anda yang tercantum secara off-chain mengikuti instruksi registrar tersebut, dan ikon akan berubah menjadi titik hijau setelah registrar menulis `Reasonable` atau `KnownGood` secara on-chain. Untuk membatalkan permintaan yang tertunda dan mereklamasi biaya registrar yang ditahan sebelum penilaian masuk, buka menu `⋮` kartu Anda, klik **Withdraw the request**, dan klik **Withdraw it**.
+
+## Atur identitas tanpa verifikasi
+
+Jika Anda hanya ingin nama tampilan publik atau bio di dompet dan explorer tanpa memenuhi gerbang tata kelola atau validator, simpan identitas tanpa meminta registrar. Anda melewatkan biaya verifikasi dan hanya mengunci deposit identitas yang dapat dikembalikan.
+
+Pertama, buka dialog identitas dari menu kartu akun Anda di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik tombol menu `⋮` di kanan atas kartu akun Numen Anda.
+2. Klik **Set an on chain identity** di bawah **Identity** (ditampilkan sebagai **Edit the on chain identity** jika akun sudah memiliki catatan).
+
+</Steps>
+
+![Buka menu kartu akun dan pilih Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Kedua, beralih ke **Manual**, isi profil publik Anda, hapus centang pemeriksaan registrar, dan kirimkan secara on-chain.
+
+<Steps>
+
+1. Klik tab **Manual** di kanan atas dialog.
+2. Masukkan nama publik di **Display name** (wajib, hingga 32 byte), ditambah avatar, bio, atau bidang kontak opsional apa pun.
+3. Hapus centang **Ask this registrar to check it in the same signature** di bawah **Checking**. Catatan berubah menjadi `No request goes on chain`, sehingga hanya identitas yang ditulis (kotak centang ini tidak ada jika jaringan belum memiliki registrar manual).
+4. Masukkan kata sandi Anda di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+5. Periksa estimasi biaya dan deposit identitas yang dapat dikembalikan di kiri bawah, lalu klik **Sign and send**.
+
+</Steps>
+
+![Beralih ke Manual, isi Display name, hapus centang pemeriksaan registrar, lalu klik Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Setelah blok masuk, dialog akan menutup dan nama tampilan Anda muncul di kartu dan explorer Anda dengan ikon abu-abu yang belum terverifikasi. Identitas yang belum terverifikasi tidak memenuhi syarat untuk membuka referendum atau bergabung dengan set validator. Untuk meminta verifikasi manual nanti tanpa mengedit bidang Anda, buka menu `⋮` kartu Anda dan klik **Ask a registrar**. Untuk memverifikasi dengan bot otomatis, klik **Edit the on chain identity**, beralih kembali ke **Automatic**, dan masuk di sana.
+
+## Hapus identitas on-chain dan reklamasi deposit
+
+Gunakan bagian ini ketika Anda tidak lagi menginginkan identitas on-chain dan ingin deposit **Reserve** Anda yang terkunci kembali ke saldo transferable Anda.
+
+Pertama, buka dialog hapus identitas dari menu kartu akun Anda di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun.
+2. Klik **Clear on chain identity** di bawah **Identity**.
+
+</Steps>
+
+![Buka menu kartu akun dan klik Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Kedua, tandatangani dialog konfirmasi untuk menghapus catatan dan melepaskan deposit Anda.
+
+<Steps>
+
+1. Masukkan kata sandi Anda di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+2. Klik tombol merah **Clear it** di kanan bawah. Setelah blok masuk, dialog akan menutup dan seluruh deposit identitas kembali ke saldo transferable Anda.
+
+</Steps>
+
+![Masukkan Account password dan klik Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Tambah sub-akun yang berbagi identitas Anda
+
+Akun utama yang terverifikasi dapat melampirkan alamat sub-akun di bawah namanya, meneruskan verifikasi registrar-nya ke setiap sub-akun. Setiap sub-akun mengunci deposit pada akun utama untuk mencegah spam, dan sub-akun dapat secara sepihak menolak tautan dan mengambil deposit tersebut.
+
+Pertama, buka **Sub accounts** dari menu kartu utama yang terverifikasi di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun utama yang terverifikasi.
+2. Klik **Sub accounts** di bawah **Identity**.
+
+</Steps>
+
+![Buka menu kartu akun utama dan klik Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Kedua, tambahkan setiap sub-akun ke daftar dan kirimkan secara on-chain.
+
+<Steps>
+
+1. Pilih atau tempelkan alamat Numen `nu…` atau alamat EVM `0x` sub-akun di **Add an account**.
+2. Masukkan label suffix untuk sub-akun tersebut di **Called** (seperti `Payouts`, hingga 32 byte).
+3. Klik **Add** untuk menaruh sub-akun ke daftar di atas (Anda harus mengklik **Add** sebelum menandatangani, dan Anda dapat mengulanginya untuk menambah beberapa sub-akun sekaligus).
+4. Masukkan kata sandi akun utama di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+5. Periksa estimasi biaya dan total deposit sub-akun di kiri bawah, lalu klik **Sign and send**.
+
+</Steps>
+
+![Isi alamat sub-akun dan suffix, klik Add untuk mengantre, lalu klik Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Setelah blok masuk, dialog akan menutup dan kartu sub-akun menampilkan `MainName/Suffix` bersama lencana terverifikasi hijau yang diwarisi dari induk.
+
+## Hapus sub-identitas
+
+Menghapus sub-identitas bekerja dengan dua cara. Menghapusnya dari akun utama mengembalikan deposit secara penuh, sedangkan menolaknya dari sub-akun akan membuat deposit akun utama hangus ke sub-akun.
+
+### Hapus sub-akun dari akun utama dan reklamasi deposit
+
+Gunakan bagian ini sebagai pemegang akun utama untuk melepaskan sub-akun dan mendapatkan kembali deposit sub-akun Anda.
+
+Pertama, buka **Sub accounts** dari menu kartu akun utama di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun utama.
+2. Klik **Sub accounts** di bawah **Identity**.
+
+</Steps>
+
+![Buka menu kartu akun utama dan klik Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Kedua, hapus sub-akun dari daftar dan kirimkan secara on-chain.
+
+<Steps>
+
+1. Temukan sub-akun dalam daftar di atas dan klik ikon tempat sampah di kanannya untuk menghapusnya dari daftar.
+2. Masukkan kata sandi akun utama di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+3. Klik **Sign and send**. Setelah blok masuk, dialog akan menutup, sub-akun akan melepaskan nama induk, dan depositnya kembali penuh ke saldo transferable akun utama.
+
+</Steps>
+
+![Klik ikon tempat sampah pada baris sub-akun, masukkan kata sandi Anda, lalu klik Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Tolak identitas induk dari sub-akun
+
+Jika seseorang melampirkan akun Anda sebagai sub-akun tanpa izin, atau Anda ingin sub-akun memutuskan tautan sendiri tanpa tanda tangan akun utama, ikuti bagian ini.
+
+Pertama, buka dialog penolakan dari menu kartu sub-akun di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu sub-akun.
+2. Klik **Reject the parent identity** di bawah **Identity**.
+
+</Steps>
+
+![Buka menu kartu sub-akun dan klik Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Kedua, tandatangani dialog konfirmasi untuk menolak tautan dan mengklaim deposit induk.
+
+<Steps>
+
+1. Masukkan kata sandi sub-akun di **Account password** di bawah (akun ekstensi melewatkan kotak ini).
+2. Klik tombol merah **Reject it** di kanan bawah. Setelah blok masuk, dialog akan menutup dan tag induk akan hilang dari kartu sub-akun. Deposit yang dikunci oleh akun utama langsung masuk ke sub-akun sebagai penalti.
+
+</Steps>
+
+![Masukkan kata sandi sub-akun dan klik Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

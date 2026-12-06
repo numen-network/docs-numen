@@ -1,0 +1,273 @@
+---
+title: Transfer
+description: Terima dan kirim aset di jaringan Numen di dompet web.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Halaman ini mencakup transfer di dalam jaringan Numen. Untuk transfer lintas rantai, lihat [Bridge](/id/wallet/bridge/). Periksa jaringan penerima dengan cermat sebelum mengirim, atau koin Anda hilang untuk selamanya.</Aside>
+
+## Terima NUMN
+
+### Terima NUMN di alamat `nu…`
+
+Gunakan alamat `nu…` Anda ketika menerima dari dompet web Numen lain, miner, faucet, atau exchange yang mendukung Numen native.
+
+Pertama, klik **Receive** pada kartu akun penerima.
+
+<Steps>
+
+1. Buka dompet di **Accounts**, temukan kartu penerima Anda, dan klik **Receive** di bawah.
+
+</Steps>
+
+![Klik Receive di bawah kartu penerima Anda](../../../../assets/screenshots/wallet-receive-open.png)
+
+Kedua, salin **Numen address**.
+
+<Steps>
+
+1. Klik **Copy** di bawah **Numen address** (atau minta pengirim memindai kode QR), dan bagikan alamat `nu…` tersebut.
+2. Klik **Done** untuk menutup dialog. Transfer yang masuk langsung muncul di saldo kartu Anda setelah masuk ke dalam blok.
+
+</Steps>
+
+![Klik Copy di bawah Numen address dan klik Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Terima NUMN dari dompet EVM di alamat `0x`
+
+Gunakan alamat `0x` khusus Numen akun Anda ketika pengirim membayar dari MetaMask atau dompet EVM lain di Numen yang hanya menerima alamat `0x`. Pada kartu ekstensi EVM yang terhubung, klik **Receive** dan salin **EVM address** secara langsung.
+
+Pertama, buka alur alamat `0x` khusus Numen dari kartu penerima Anda.
+
+<Steps>
+
+1. Di **Accounts**, temukan kartu penerima Anda dan klik **View Numen-only 0x address** di bawah alamat `nu…`-nya (atau klik **Receive** dan pilih **Receive from MetaMask or an EVM app**).
+
+</Steps>
+
+![Klik View Numen-only 0x address pada kartu akun Numen Anda](../../../../assets/screenshots/wallet-receive-evm-open.png)
+
+Kedua, konfirmasi bahwa transfer berasal dari jaringan Numen.
+
+<Steps>
+
+1. Di **Check sender's network**, klik **Numen network**. Alamat `0x` turunan ini hanya berlaku di Numen dan tidak dapat menerima dari Ethereum, Base, rantai lain, atau exchange.
+
+</Steps>
+
+![Pilih Numen network di Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Ketiga, salin alamat `0x` khusus Numen.
+
+<Steps>
+
+1. Klik **Copy** di bawah **0x address** dan bagikan alamat `0x` tersebut. Jika terbaca **Not activated**, akun belum ada secara on-chain, dan mengirimkan sejumlah NUMN ke alamat `nu…`-nya terlebih dahulu akan mengaktifkannya secara otomatis. Jika seseorang sudah mengirim NUMN ke alamat `0x` tersebut sebelum aktivasi, pemberitahuan merah **You have NUMN to claim** akan muncul pada kartu. Sapu melalui [Klaim NUMN yang dikirim ke alamat 0x turunan sebelum aktivasi](/id/wallet/transfer/#klaim-numn-yang-dikirim-ke-alamat-0x-turunan-sebelum-aktivasi) di bawah.
+2. Klik **Done** untuk menutup dialog.
+
+</Steps>
+
+![Klik Copy di bawah 0x address dan klik Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Klaim NUMN yang dikirim ke alamat `0x` turunan sebelum aktivasi
+
+Jika seseorang mengirim NUMN native ke alamat `0x` turunan akun baru sebelum akun `nu…` tersebut ada secara on-chain, kartu akan menampilkan **You have NUMN to claim** berwarna merah.
+
+<Aside type="note">Jika akun `nu…` saat ini memegang nol NUMN transferable, kirimkan sejumlah kecil NUMN langsung ke alamat `nu…`-nya terlebih dahulu untuk menutupi biaya klaim.</Aside>
+
+Pertama, klik **Claim** di samping pemberitahuan merah pada kartu akun Anda.
+
+<Steps>
+
+1. Di **Accounts**, temukan kartu Numen yang menampilkan pemberitahuan merah dan klik **Claim** di kanan.
+
+</Steps>
+
+![Klik Claim di samping pemberitahuan merah pada kartu akun Numen Anda](../../../../assets/screenshots/evm-claim-open.png)
+
+Kedua, periksa jumlahnya dan tandatangani untuk mengklaim.
+
+<Steps>
+
+1. Periksa **EVM address** turunan, akun penampung (**held at**), dan **amount** di kartu ringkasan.
+2. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+3. Klik **Sign and claim**. Setelah ditambang, dana akan berpindah ke saldo transferable Anda dan mengaktifkan pemetaan `0x` pada saat yang sama.
+
+</Steps>
+
+![Periksa ringkasan klaim, masukkan Account password, lalu klik Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Kirim NUMN
+
+### Kirim NUMN ke satu alamat
+
+Pertama, klik **Send** pada kartu akun pengirim di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik **Send** di kiri bawah kartu pengirim.
+
+</Steps>
+
+![Klik Send di kiri bawah kartu pengirim](../../../../assets/screenshots/wallet-send-open.png)
+
+Kedua, isi tujuan, jumlah, dan kata sandi, lalu kirim.
+
+<Steps>
+
+1. Pilih atau tempelkan alamat `nu…` penerima atau alamat EVM Numen `0x` di **Address**. Ketika Anda memasukkan alamat `0x`, `Numen account nu…` yang dipetakan akan muncul di bawahnya sehingga Anda dapat mencocokkannya di prompt penandatanganan atau di explorer.
+2. Masukkan ukuran transfer di **Amount** (**MAX** menyisihkan biaya secara otomatis, dan mencentang **Send the full balance, closing this account** akan menyapu seluruh saldo keluar).
+3. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+4. Klik **Sign and send**. Setelah dialog menutup, pemberitahuan pojok akan melacak inklusi blok hingga finalitas GRANDPA memunculkan **Transfer confirmed** (ditandai **FINAL** di dalam sidebar **Activity**).
+
+</Steps>
+
+![Isi Address penerima, Amount, dan Account password, lalu klik Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Kirim NUMN ke banyak alamat dalam batch
+
+Pengiriman batch membayar beberapa penerima dalam satu tanda tangan sebagai batch atomik (entah setiap pembayaran masuk atau tidak ada yang berlaku).
+
+Pertama, klik **Send** pada kartu akun pengirim di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Send** di kiri bawah kartu pengirim.
+
+</Steps>
+
+![Klik Send di kiri bawah kartu pengirim](../../../../assets/screenshots/wallet-send-open.png)
+
+Kedua, beralih ke **Batch**, isi setiap baris penerima, dan kirim.
+
+<Steps>
+
+1. Klik tab **Batch** di kanan atas dialog.
+2. Isi **Address** dan **Amount** pada setiap baris, klik **Add** untuk setiap penerima tambahan, dan periksa total di kanan bawah daftar.
+3. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+4. Klik **Sign and send**.
+
+</Steps>
+
+![Beralih ke Batch, isi baris penerima, lalu kirim](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Kirim NUMN dari akun ekstensi EVM
+
+Gunakan bagian ini untuk memindahkan NUMN dari kartu MetaMask atau ekstensi EVM lain yang terhubung langsung ke akun `nu…` mana pun, sudah diaktivasi atau belum. Untuk mengirim dari dompet EVM ke alamat `0x` lain, kirim langsung di dalam ekstensi dompet EVM Anda.
+
+Pertama, klik **Send** pada kartu dompet EVM Anda yang terhubung di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, temukan kartu dompet EVM `EXTENSION` Anda dan klik **Send** di kiri bawah.
+
+</Steps>
+
+![Klik Send di kiri bawah kartu dompet EVM Anda yang terhubung](../../../../assets/screenshots/evm-move-open.png)
+
+Kedua, pilih akun `nu…` penerima dan konfirmasi di plugin dompet Anda.
+
+<Steps>
+
+1. Biarkan **Token** tetap di **NUMN** (`tNUMN` di testnet).
+2. Pilih akun `nu…` penerima di papan Anda di **Into** (jika alamat belum ada di papan Anda, klik **Account** di toolbar dan tambahkan terlebih dahulu di bawah **Watch only**).
+3. Masukkan ukuran transfer di **Amount** (**MAX** menahan gas secara otomatis).
+4. Klik **Ask MetaMask** (namanya mengikuti dompet Anda yang terhubung) dan konfirmasi tanda tangan di popup dompet.
+
+</Steps>
+
+![Biarkan Token di NUMN, pilih akun penerima di Into, masukkan Amount, lalu klik Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Terima token ERC-20
+
+Ketika menerima token ERC-20 dari dompet web Numen lain, bagikan alamat `nu…` Anda melalui [Terima NUMN di alamat nu…](/id/wallet/transfer/#terima-numn-di-alamat-nu). Ketika pengirim membayar dari MetaMask atau dompet EVM lain yang hanya menerima alamat `0x`, bagikan alamat `0x` khusus Numen Anda di bawah (pada kartu ekstensi EVM yang terhubung, klik **Receive** dan salin **EVM address** secara langsung).
+
+Pertama, buka alur alamat `0x` khusus Numen dan konfirmasi jaringan.
+
+<Steps>
+
+1. Di **Accounts**, klik **View Numen-only 0x address** pada kartu penerima Anda.
+2. Di **Check sender's network**, klik **Numen network**.
+
+</Steps>
+
+![Pilih Numen network di Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Kedua, salin alamat `0x` khusus Numen.
+
+<Steps>
+
+1. Klik **Copy** di bawah **0x address** dan bagikan alamat `0x` tersebut. Meskipun akun Numen baru terbaca **Not activated** di sini, token yang masuk tetap mendarat dengan aman di ledger kontrak. Kirimkan sejumlah kecil NUMN ke alamat `nu…`-nya nanti ketika Anda ingin mentransfernya keluar.
+2. Klik **Done** untuk menutup dialog.
+
+</Steps>
+
+![Klik Copy di bawah 0x address dan klik Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Kirim token ERC-20
+
+Mengirim token membayar biaya dalam NUMN, jadi simpan NUMN yang cukup di akun pengirim.
+
+### Kirim token ERC-20 dari akun Numen
+
+Pertama, klik **Tokens** pada kartu akun Numen Anda di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, klik **Tokens** di kanan bawah kartu akun Numen Anda.
+
+</Steps>
+
+![Klik Tokens di kanan bawah kartu akun Numen Anda](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Kedua, klik ikon kirim pada baris token.
+
+<Steps>
+
+1. Temukan token di dalam **Token balances** dan klik ikon pesawat kertas kirim di kanan.
+
+</Steps>
+
+![Klik ikon kirim pada baris token di Token balances](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Jika token Anda belum tercantum, [ikuti panduan ini](/id/wallet/tokens/#tambah-dan-tampilkan-token-erc-20) untuk mengaktifkannya.</Aside>
+
+Ketiga, masukkan alamat penerima, jumlah, dan kata sandi, lalu kirim.
+
+<Steps>
+
+1. Pilih atau tempelkan alamat Numen `nu…` atau alamat EVM Numen `0x` penerima di **To** (akun native di papan Anda muncul di bawah alamat `nu…`-nya dan akan diteruskan ke alamat `0x` turunan mereka saat pengiriman).
+2. Masukkan berapa banyak token yang akan dikirim di **Amount** (**MAX** mengisi seluruh saldo token Anda).
+3. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+4. Klik **Sign and send**.
+
+</Steps>
+
+![Isi To penerima, Amount, dan Account password, lalu klik Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Kirim token ERC-20 dari akun ekstensi EVM
+
+Pertama, klik **Send** pada kartu dompet EVM Anda yang terhubung di **Accounts**.
+
+<Steps>
+
+1. Di **Accounts**, temukan kartu dompet EVM `EXTENSION` Anda dan klik **Send** di kiri bawah (atau klik **Tokens** di kanan bawah dan klik ikon kirim pada baris token).
+
+</Steps>
+
+![Klik Send di kiri bawah kartu dompet EVM Anda yang terhubung](../../../../assets/screenshots/evm-move-open.png)
+
+Kedua, pilih token, masukkan alamat penerima, dan konfirmasi di plugin dompet Anda.
+
+<Steps>
+
+1. Klik **Token** dan pilih token ERC-20 yang akan dikirim.
+2. Pilih atau tempelkan alamat Numen `nu…` atau alamat EVM Numen `0x` penerima di **To**.
+3. Masukkan berapa banyak token yang akan dikirim di **Amount** (**MAX** mengisi seluruh saldo token Anda).
+4. Klik **Ask MetaMask** (namanya mengikuti dompet Anda yang terhubung) dan konfirmasi tanda tangan di popup dompet.
+
+</Steps>
+
+![Pilih token ERC-20, isi To penerima dan Amount, lalu klik Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

@@ -1,0 +1,71 @@
+---
+title: Vesting linear
+description: Berikan jadwal vesting linear, buka kunci saham yang sudah matang untuk diri sendiri, atau buka kunci atas nama akun vested yang tidak memiliki dana di dompet web.
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Vesting linear mengunci NUMN pada kurva pelepasan linear blok demi blok sehingga koin yang terkunci tidak dapat dibelanjakan lebih awal. Saham yang sudah matang tetap ditandai sebagai terkunci secara on-chain dan tidak terlepas sendiri sampai seseorang mengirimkan transaksi unlock.
+
+## Berikan jadwal vesting linear
+
+Berikan jadwal vesting linear untuk mengirim koin ke orang lain agar terbuka kuncinya secara bertahap dari waktu ke waktu, atau berikan ke alamat Anda sendiri untuk mengunci saldo Anda sendiri berdasarkan waktu.
+
+<Aside type="caution">Setelah masuk on-chain, hibah vesting tidak dapat dibatalkan atau ditarik kembali. Periksa kembali setiap kolom sebelum mengirim.</Aside>
+
+Pertama, buka **Vesting** pada kartu akun pengirim.
+
+<Steps>
+
+1. Di **Accounts**, temukan kartu yang mengirim dana dan klik tombol menu `⋮`-nya di kanan atas.
+2. Klik **Vesting** di menu.
+
+</Steps>
+
+![Buka menu kartu akun pengirim dan pilih Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Kedua, beralih ke **Grant** dan isi penerima serta hari pelepasan.
+
+<Steps>
+
+1. Klik tab **Grant** di kanan atas dialog.
+2. Pilih atau tempelkan alamat Numen `nu…` atau alamat EVM `0x` penerima di **To** (memilih alamat Anda sendiri akan mengunci saldo Anda sendiri).
+3. Masukkan total hibah di **Amount** (minimum 1 NUMN, hingga 28 jadwal aktif per penerima).
+4. Masukkan berapa hari hibah dilepas di **Unlocks over**.
+5. Masukkan nomor blok awal di **Starts at block** (masa lalu atau masa depan), atau biarkan kosong untuk memulai tepat saat transaksi masuk on-chain.
+6. Periksa laju pelepasan harian dan blok berakhir di kartu ringkasan.
+7. Masukkan kata sandi Anda di **Account password** dan klik **Sign and send**.
+
+</Steps>
+
+![Beralih ke Grant, isi penerima, jumlah, dan hari pelepasan, lalu kirim](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Buka kunci saham yang sudah matang
+
+Anda dapat membuka kunci saham yang sudah matang untuk diri sendiri atau atas nama orang lain. Membuka kunci akan mengirimkan tx on-chain dan dikenakan biaya. Jika akun vested memiliki nol NUMN transferable, kirimkan sejumlah kecil NUMN untuk gas, atau buka kuncinya atas namanya dari kartu yang memiliki dana.
+
+Pertama, buka **Vesting** pada kartu akun pembayar biaya (kartu Anda sendiri saat membuka kunci untuk diri sendiri).
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik tombol menu `⋮` di kanan atas kartu yang membayar biaya (kartu Anda sendiri saat membuka kunci untuk diri sendiri).
+2. Klik **Vesting** di menu.
+
+</Steps>
+
+![Buka menu kartu pembayar biaya atau kartu vested dan pilih Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Kedua, periksa jumlah yang dapat dibuka kuncinya dan kirim.
+
+<Steps>
+
+1. Biarkan sakelar kanan atas tetap di **Unlock**, klik **For**, dan pilih atau tempelkan alamat `nu…` akun vested yang akan dibuka kuncinya (default ke akun kartu saat ini).
+2. Periksa **Unlockable** untuk mengonfirmasi jumlah yang sudah matang lebih besar dari nol.
+3. Masukkan kata sandi Anda di **Account password** pada akun browser lokal (akun ekstensi melewatkan kotak ini).
+4. Klik **Sign and send**. Setelah ditambang, jumlah **Unlockable** akan langsung berpindah ke saldo transferable akun vested tersebut.
+
+</Steps>
+
+![Pilih akun vested di For, periksa Unlockable, lalu tandatangani](../../../../assets/screenshots/wallet-vesting-other.png)

@@ -1,0 +1,561 @@
+---
+title: Tata kelola dan voting
+description: Pahami Aye, Nay, Abstain, dan pengali conviction, berikan vote tunggal atau batch, delegasikan vote, buka referendum di setiap track, klaim belanja treasury, dan reklamasi deposit di dompet web.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Dompet web berfokus pada penandatanganan aksi tata kelola dan menjaga statistik di layar tetap ringkas. Untuk catatan on-chain dan grafik yang lengkap, periksa [explorer](https://explorer.numen-network.org/governance).
+
+<Aside type="tip">Anda tidak perlu mengimpor ekstensi dompet browser ke **Accounts** sebelum ikut serta dalam tata kelola. Buka dialog tata kelola apa pun, pilih ekstensi Anda di **Voting as** (atau di bawah **Browser extensions** di dropdown), dan klik **Connect** untuk menandatangani untuk tab ini tanpa menambahkan kartu ke **Accounts**. Membuka referendum tetap membutuhkan akun Substrate atau ekstensi (`nu…`) dengan identitas on-chain yang memenuhi syarat.</Aside>
+
+## Cara voting pada referendum
+
+### Vote pada satu referendum
+
+Pertama, beralih ke **Governance** dan temukan kartu referendum yang ingin Anda vote.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas. Di bawah tab default **Referenda**, setiap kartu lebar mewakili satu referendum aktif dengan ID, judul, belanja atau panggilan yang diminta, serta angka **Approval** dan **Support** secara langsung.
+2. Klik **Vote** di kiri bawah kartu referendum.
+
+</Steps>
+
+![Klik Governance di header dan klik Vote di kiri bawah kartu referendum](../../../../assets/screenshots/wallet-governance-board.png)
+
+Kedua, pilih akun voting Anda, arah vote, pengali conviction, dan jumlah.
+
+<Steps>
+
+1. Pilih akun mana yang memberikan vote di **Voting as**, atau klik **Connect** untuk menandatangani langsung dengan ekstensi browser yang belum diimpor.
+2. Pilih **Aye**, **Nay**, atau **Abstain** di bawah **VOTE**.
+3. Pilih pengali lockup di **Conviction** (tersembunyi saat **Abstain** dipilih).
+4. Masukkan berapa banyak NUMN yang akan Anda dukung untuk vote di **Amount** (**MAX** mengisi seluruh saldo votable Anda).
+5. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+6. Klik **Sign and send**. Untuk menarik kembali vote yang sudah ada nanti, klik **Take back** pada kartu referendum tersebut dan tandatangani.
+
+</Steps>
+
+![Pilih Voting as, pilih Aye, Nay, atau Abstain, atur Conviction dan Amount, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Vote batch
+
+Ketika dua atau lebih referendum berjalan pada saat yang sama, **Batch vote** memberikan vote di beberapa referendum dalam satu tanda tangan, mengunci jumlah NUMN bersama hanya sekali di semua referendum tersebut.
+
+Pertama, buka **Governance** dan klik **Batch vote**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Batch vote** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Batch vote di toolbar](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Kedua, pilih akun voting Anda, atur vote pada setiap baris, dan pilih conviction serta jumlah bersama.
+
+<Steps>
+
+1. Pilih akun mana yang memberikan batch di **Voting as**, atau klik **Connect** untuk menandatangani langsung dengan ekstensi browser yang belum diimpor.
+2. Ubah dropdown di kanan setiap referendum yang ingin Anda vote dari **Skip** menjadi **Aye**, **Nay**, atau **Abstain** (baris yang dibiarkan di **Skip** tidak di-vote).
+3. Pilih pengali lockup di **Conviction** di kiri bawah (berlaku untuk setiap **Aye** dan **Nay** dalam batch ini).
+4. Masukkan berapa banyak NUMN yang akan dipasang pada setiap referendum di **Amount** di kanan bawah.
+5. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+6. Klik **Sign and send** untuk mengirimkan semua vote sekaligus.
+
+</Steps>
+
+![Pilih Voting as, pilih arah per baris, atur Conviction dan Amount, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Delegasikan vote
+
+Jika Anda ingin saldo Anda terwakili dalam referendum tanpa meninjau setiap proposal sendiri, delegasikan kekuatan voting Anda ke akun lain sehingga vote Anda mengikuti vote mereka.
+
+### Delegasikan kekuatan voting Anda
+
+Pertama, buka **Delegate votes** dari menu kartu akun Anda di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik tombol menu `⋮` di kanan atas kartu akun Anda.
+2. Klik **Delegate votes** di bawah **Delegate**.
+
+</Steps>
+
+![Buka menu kartu akun dan klik Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Kedua, centang track, pilih perwakilan Anda, dan kirim.
+
+<Steps>
+
+1. Centang track tata kelola yang ingin Anda delegasikan di dalam **Tracks** (track yang tidak dicentang tidak mengikuti delegasi).
+2. Pilih atau tempelkan alamat Numen perwakilan Anda di **Delegate to**.
+3. Pilih pengali lockup di **Conviction**.
+4. Masukkan berapa banyak kekuatan voting yang akan didelegasikan di **Amount**.
+5. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+6. Klik **Sign and send**.
+
+</Steps>
+
+![Centang Tracks, pilih Delegate to, atur Conviction dan Amount, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Ambil kembali delegasi
+
+Pertama, buka **Take a delegation back** dari menu kartu akun Anda.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun Anda.
+2. Klik **Take a delegation back** di bawah **Delegate**.
+
+</Steps>
+
+![Buka menu kartu akun dan klik Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Kedua, centang track yang akan direklamasi dan tandatangani.
+
+<Steps>
+
+1. Centang track tata kelola yang ingin Anda berhenti delegasikan di dalam **TRACKS**.
+2. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+3. Klik **Sign and send** (saldo tetap menjalani periode lockup dari pengali conviction aslinya, dan terbuka kuncinya melalui [Buka kunci vote yang kedaluwarsa](/id/wallet/governance/#buka-kunci-vote-yang-kedaluwarsa) setelah kedaluwarsa).
+
+</Steps>
+
+![Centang track tata kelola, masukkan Account password, lalu klik Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Cara membuka referendum tata kelola
+
+Hanya akun Numen yang memegang [identitas on-chain yang memenuhi syarat](/id/wallet/on-chain-identity/) yang dapat membuka referendum tata kelola di bawah ini. Verifikasi identitas Anda sebelum memulai.
+
+<Aside type="caution">Mengirimkan referendum **tidak** langsung memulai penghitungan vote. Seseorang harus mengklik **Place decision deposit** pada kartu referendum dalam 14 hari untuk memulai periode keputusan, atau proposal akan kedaluwarsa secara otomatis.</Aside>
+
+### Buka referendum belanja treasury
+
+Gunakan bagian ini untuk meminta payout tunggal atau payout bertahap per milestone dari treasury.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di kiri toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, isi judul, ringkasan kasus, dan jadwal payout, lalu kirimkan secara on-chain.
+
+<Steps>
+
+1. Biarkan **Track** tetap pada default **Spender** (dompet mencocokkan `Small spender`, `Medium spender`, atau `Big spender` secara otomatis dari total yang diminta).
+2. Masukkan judul proposal hingga 120 karakter di **Title**.
+3. Tuliskan cakupan, milestone, dan rincian anggaran di **Description** (disimpan on-chain dengan deposit yang dapat dikembalikan sebesar 5 NUMN ditambah 0,01 NUMN per byte).
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Isi **Address**, **Amount**, dan tanggal **Release** pada setiap baris payout. Klik **Add** untuk baris milestone tambahan, atau biarkan **Release** kosong sehingga dana dapat diklaim tepat setelah pemberlakuan. Tanggal rilis adalah tanggal kalender, bukan offset dari persetujuan, dan voting memakan waktu hingga 28 hari, jadi beri jeda pada tanggal milestone mendatang.
+6. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+7. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Biarkan Track di Spender, isi Title dan Description, pilih Voting as, isi baris payout, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Ketiga, tempatkan decision deposit pada kartu referendum baru untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu Anda yang baru diposting di bawah **Referenda**, klik **Place decision deposit** di bawah, dan tandatangani (siapa pun dapat menempatkannya).
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum pensinyalan on-chain
+
+Gunakan **Wish for change** untuk mengajukan roadmap jaringan, sikap komunitas, atau aturan tata kelola ke vote publik yang mengikat tanpa memindahkan dana atau mengubah izin. Jajak pendapat umum apa pun yang layak masuk catatan chain cocok untuk track ini.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Wish for change**, tulis teks mosi, dan kirim.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Wish for change**.
+2. Masukkan judul hingga 120 karakter di **Title**.
+3. Tulis teks proposal lengkap di **Description**. Track ini menyematkan judul dan isi ke dalam panggilan remark on-chain yang tidak dapat diedit setelah ditandatangani, jadi periksa kembali sebelum mengirim.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+6. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Wish for change, isi Title dan Description, pilih Voting as, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum baru di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk menambah registrar identitas
+
+Gunakan bagian ini untuk mengusulkan pengangkatan registrar identitas on-chain yang baru.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Identity admin** dan sebutkan akun registrar kandidat.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Identity admin**.
+2. Masukkan judul proposal di **Title**.
+3. Jelaskan proses verifikasi, ketentuan layanan, dan jadwal biaya registrar kandidat di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Biarkan **Change** tetap di **Add a registrar**.
+6. Pilih atau tempelkan alamat Numen `nu…` registrar kandidat di **Account**.
+7. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+8. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Identity admin, pilih Voting as, biarkan Add a registrar, pilih Account, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum baru di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk menghapus registrar identitas
+
+Gunakan bagian ini untuk mengusulkan pemberhentian registrar identitas yang tidak aktif atau lalai.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Identity admin** dan pilih registrar yang akan dihapus.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Identity admin**.
+2. Masukkan judul proposal di **Title**.
+3. Nyatakan alasan dan bukti penghapusan di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Klik **Change** dan pilih **Remove a registrar**.
+6. Klik **Registrar** dan pilih indeks dan alamat registrar yang akan dihapus.
+7. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+8. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Identity admin, pilih Voting as, pilih Remove a registrar dan target Registrar, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum baru di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk menambah otoritas username
+
+Gunakan bagian ini untuk mengotorisasi akun agar membagikan username on-chain di bawah suffix pilihan dan batas alokasi.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Identity admin** dan isi alamat otoritas, suffix, dan alokasi.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Identity admin**.
+2. Masukkan judul proposal di **Title**.
+3. Jelaskan tujuan suffix dan aturan alokasi di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Klik **Change** dan pilih **Add a username authority**.
+6. Pilih atau tempelkan alamat Numen `nu…` otoritas di **Account**.
+7. Masukkan suffix alfanumerik huruf kecil tanpa titik di **Suffix** (jumlah karakter maksimum muncul di kanan).
+8. Masukkan jumlah total username yang dapat diterbitkan otoritas ini di **Allocation**.
+9. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+10. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Identity admin, pilih Voting as, isi Account, Suffix, dan Allocation, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum baru di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk menghapus otoritas username
+
+Gunakan bagian ini untuk mengusulkan pencabutan otoritas username yang sudah ada.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Identity admin** dan pilih otoritas yang akan dicabut.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Identity admin**.
+2. Masukkan judul proposal di **Title**.
+3. Nyatakan alasan otoritas tersebut dicabut di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Klik **Change** dan pilih **Remove a username authority**.
+6. Klik **Authority** dan pilih suffix dan alamat otoritas yang akan dihapus.
+7. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+8. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Identity admin, pilih Voting as, pilih Remove a username authority dan target Authority, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum baru di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk membatalkan referendum
+
+Gunakan **Referendum canceller** ketika referendum yang aktif memiliki kesalahan parameter, menduplikasi mosi lain, atau tidak lagi dibutuhkan dan harus dihentikan tanpa menghukum pengusul. Track ini menggunakan periode keputusan 7 hari, dan jika lolos, deposit pengiriman maupun decision deposit tetap dapat dikembalikan.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Referendum canceller** dan pilih referendum yang sedang berjalan yang akan dibatalkan.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Referendum canceller**.
+2. Masukkan judul pembatalan di **Title**.
+3. Jelaskan mengapa referendum tersebut harus dibatalkan di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Klik **Referendum** dan pilih ID serta judul referendum yang sedang berjalan yang akan dihentikan.
+6. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+7. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Referendum canceller, pilih Voting as, pilih target Referendum, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum pembatalan baru Anda di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 1.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Buka referendum untuk mematikan referendum berbahaya
+
+Gunakan **Referendum killer** ketika referendum yang aktif adalah penipuan, phishing, atau spam. Jika lolos, referendum target akan langsung dihentikan dan deposit pengiriman maupun decision deposit-nya akan disita ke treasury.
+
+Pertama, buka **Governance** dan klik **Referendum**.
+
+<Steps>
+
+1. Klik **Governance** di bilah navigasi atas.
+2. Klik **Referendum** di toolbar.
+
+</Steps>
+
+![Klik Governance di header dan klik Referendum di toolbar](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Kedua, beralih ke **Referendum killer** dan pilih referendum berbahaya yang akan dimatikan.
+
+<Steps>
+
+1. Klik **Track** dan pilih **Referendum killer**.
+2. Masukkan judul mosi pematian di **Title**.
+3. Uraikan bukti penyalahgunaan di **Description**.
+4. Pilih akun pengusul Anda yang identitasnya terverifikasi di **Voting as** (yang menanggung deposit pengiriman dan deposit teks).
+5. Klik **Referendum** dan pilih ID serta judul referendum yang sedang berjalan yang akan dimatikan.
+6. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+7. Klik **Sign and send** (mengunci deposit pengiriman 5 NUMN).
+
+</Steps>
+
+![Pilih Referendum killer, pilih Voting as, pilih target Referendum yang berbahaya, lalu klik Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Ketiga, tempatkan decision deposit untuk memulai penghitungan vote.
+
+<Steps>
+
+1. Temukan kartu referendum pematian baru Anda di bawah **Referenda** dan klik **Place decision deposit** dalam 14 hari untuk mengunci decision deposit 10.000 NUMN dan memulai voting.
+
+</Steps>
+
+![Klik Place decision deposit di bawah kartu referendum baru](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Cara mengklaim belanja treasury yang disetujui
+
+Belanja treasury yang lolos tidak terbayar dengan sendirinya. Siapa pun dapat mengirimkan panggilan payout, dan belanja yang tidak diklaim melewati 30 hari akan kedaluwarsa.
+
+<Steps>
+
+1. Di **Governance**, klik tab **Approved spends**.
+2. Klik **Pay out** di kiri bawah kartu belanja `READY` (atau klik **Claim every ready spend** di toolbar) dan tandatangani untuk mengirim dana ke penerima yang disebutkan dalam referendum.
+
+</Steps>
+
+![Beralih ke Approved spends dan klik Pay out atau Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Cara membuka kunci governance
+
+### Buka kunci vote yang kedaluwarsa
+
+Setelah referendum selesai atau delegasi berakhir dan hari lockup conviction-nya habis, lepaskan jumlah yang terkunci kembali ke saldo transferable Anda.
+
+Pertama, buka **Release vote locks** dari menu kartu akun Anda.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu akun Anda.
+2. Klik **Release vote locks** di bawah **Account**.
+
+</Steps>
+
+![Buka menu kartu akun dan klik Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Kedua, periksa jumlah yang dapat dilepas dan tandatangani.
+
+<Steps>
+
+1. Konfirmasi atau pilih akun yang kunci vote-nya ingin Anda lepaskan di **For** (Anda juga dapat memicu unlock yang kedaluwarsa untuk akun lain).
+2. Periksa rincian kunci per track dan total yang kembali ke saldo transferable di bawahnya.
+3. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
+4. Klik **Sign and send**.
+
+</Steps>
+
+![Konfirmasi akun target di For, periksa total unlock, masukkan kata sandi, lalu klik Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Reklamasi deposit referendum
+
+<Steps>
+
+1. Di **Governance**, klik tab **Deposits to return**.
+2. Klik **Return every deposit** di toolbar untuk menyapu semua deposit yang dapat dikembalikan sekaligus (atau klik **Return it** atau **Clear it** pada satu kartu).
+
+</Steps>
+
+![Beralih ke Deposits to return dan klik Return every deposit di toolbar](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Decision deposit.** Dikembalikan penuh baik referendum lolos, gagal, kedaluwarsa, maupun dibatalkan, dan disita hanya jika dimatikan melalui `Referendum killer`.
+- **Submission deposit (5 NUMN).** Dikembalikan ketika referendum lolos atau dibatalkan, dan ditahan jika ditolak, kedaluwarsa tanpa decision deposit, atau dimatikan melalui `Referendum killer`.
+- **Deposit teks dan preimage panggilan (5 NUMN ditambah 0,01 NUMN per byte).** Dikembalikan setelah dibersihkan begitu referendum selesai.
+
+## FAQ
+
+### Apa arti Aye, Nay, dan Abstain
+
+Setiap referendum harus melewati ambang **Approval** dan **Support** sepanjang periode konfirmasinya untuk lolos. Approval mengukur vote Aye yang dibobot conviction terhadap vote Nay, sedangkan Support mengukur modal partisipan mentah sebagai bagian dari penerbitan aktif jaringan. Ketiga pilihan vote memengaruhi kedua bar tersebut secara berbeda.
+
+| Pilihan | Pengaruh pada Approval | Pengaruh pada Support | Kapan digunakan |
+| --- | --- | --- | --- |
+| **Aye** | Menambah vote Aye yang dibobot conviction (jumlah dikali Conviction) dan menaikkan Approval | Menambah pokok NUMN mentah (tanpa pengali) ke Support | Mendukung referendum |
+| **Nay** | Menambah vote Nay yang dibobot conviction (jumlah dikali Conviction) dan menurunkan Approval | Dikecualikan dari Support sehingga voting menentang mosi yang tipis tidak pernah membantunya melewati kuorum | Menentang referendum |
+| **Abstain** | Dikecualikan dari Aye maupun Nay, sehingga Approval tidak berubah | Menambah pokok NUMN mentah ke Support, tanpa pengali dan tanpa kunci setelah penyelesaian | Membantu referendum melewati Support tanpa menggeser Approval |
+
+### Apa arti Conviction
+
+**Conviction** menukar waktu lockup pasca-referendum dengan bobot voting yang lebih berat. Lockup yang lebih lama memberi saldo NUMN yang sama bobot lebih besar terhadap **Approval**.
+
+| Opsi | Bobot vote | Kunci setelah referendum berakhir |
+| --- | --- | --- |
+| `0.1x` | 0.1x | Tanpa kunci |
+| `1x` | 1x | 7 hari |
+| `2x` | 2x | 14 hari |
+| `3x` | 3x | 28 hari |
+| `4x` | 4x | 56 hari |
+| `5x` | 5x | 112 hari |
+| `6x` | 6x | 224 hari |
+
+- Pengali hanya menskalakan bobot **Aye** dan **Nay** dalam **Approval**. **Support** selalu menghitung pokok NUMN mentah, dan **Abstain** tidak memiliki pemilih conviction.
+- NUMN yang di-vote tetap berada di dalam akun Anda sendiri, dan saldo yang sudah terkunci (seperti saldo vesting) juga dapat ikut voting.
+- Voting di beberapa referendum dari satu akun hanya mengunci vote tunggal terbesar, bukan menjumlahkannya.
+- Hari lockup dihitung sejak hari referendum berakhir (atau sejak Anda menarik vote `1x` atau lebih tinggi melalui **Take back**). Setelah kedaluwarsa, jalankan [Buka kunci vote yang kedaluwarsa](/id/wallet/governance/#buka-kunci-vote-yang-kedaluwarsa) sekali untuk memindahkan saldo yang terkunci kembali ke transferable.
+
+### Berapa lama koin saya terkunci
+
+Koin Anda tetap terkunci selama referendum masih berjalan. Setelah referendum berakhir atau Anda menarik kembali vote Anda, koin tetap terkunci selama durasi yang ditetapkan oleh pengali Conviction yang Anda pilih.

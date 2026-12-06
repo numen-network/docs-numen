@@ -1,0 +1,46 @@
+---
+title: Token
+description: Manajemen token di dompet web.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Token ERC-20 di Numen berada di bawah alamat EVM `0x`. Kartu Numen native `nu…` maupun kartu dompet EVM yang terhubung sama-sama membawa alamat `0x`, sehingga keduanya dapat menerima dan mengirim token langsung di dompet web.
+
+## Tambah dan tampilkan token ERC-20
+
+Pertama, klik **Tokens** di bawah kartu akun apa pun di **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik **Tokens** di kanan bawah kartu akun.
+
+</Steps>
+
+![Klik Tokens di kanan bawah kartu akun](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Kedua, klik **Manage tokens** di kanan atas dialog.
+
+<Steps>
+
+1. Klik **Manage tokens** di kanan atas **Token balances**.
+
+</Steps>
+
+![Klik Manage tokens di kanan atas Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Ketiga, cari kontrak dan nyalakan sakelar tampilannya.
+
+<Steps>
+
+1. Masukkan simbol token, nama, atau alamat kontrak `0x` di **Search**.
+2. Nyalakan sakelar di kanan baris token untuk mengaktifkannya.
+3. Klik **Done**. Token yang diaktifkan akan muncul di setiap kartu akun di jaringan saat ini.
+
+</Steps>
+
+![Cari kontrak token, nyalakan sakelarnya, lalu klik Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Siapa pun dapat men-deploy kontrak token dengan nama dan simbol yang cocok. Verifikasi alamat kontrak di [explorer](https://explorer.numen-network.org) terlebih dahulu, dan hanya aktifkan kontrak yang Anda percaya.</Aside>

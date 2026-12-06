@@ -1,0 +1,96 @@
+---
+title: Multisig
+description: Buat akun multisig, mulai dan salin data panggilan multisig, serta verifikasi dan eksekusi panggilan sebagai co-signer di dompet web.
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Akun multisig berbagi kendali di beberapa kunci sehingga setiap panggilan membutuhkan persetujuan M-of-N sebelum berjalan.
+
+## Buat kartu akun multisig
+
+Pertama, klik **Multisig** di toolbar pada **Accounts**.
+
+<Steps>
+
+1. Buka dompet di **Accounts** dan klik **Multisig** di toolbar atas.
+
+</Steps>
+
+![Klik Multisig di toolbar](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Kedua, masukkan alamat penandatangan dan ambang batas.
+
+<Steps>
+
+1. Masukkan label kartu di **Name** (seperti `Example Multisig`).
+2. Pilih atau tempelkan alamat Numen setiap co-signer pada satu baris di bawah **Signatories** (klik **Add signatory** untuk menambah baris, dari 2 hingga 100 alamat berbeda).
+3. Masukkan jumlah persetujuan minimum yang dibutuhkan di **Threshold**.
+4. Periksa alamat multisig `nu…` turunan di bawah dan klik **Add** untuk menempatkannya di papan Anda.
+
+</Steps>
+
+![Isi Name, Signatories, dan Threshold, lalu klik Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Menambahkan kartu multisig tidak mengirim transaksi on-chain. Minta setiap co-signer memasukkan penandatangan dan ambang batas yang persis sama di dompet mereka sendiri untuk melihat akun multisig yang sama, dan danai alamat multisig tersebut dengan NUMN sebelum memulai panggilan.
+
+## Mulai panggilan multisig dan salin data panggilan untuk co-signer
+
+Ikuti bagian ini ketika Anda adalah penandatangan pertama yang memulai operasi dari kartu multisig.
+
+Mulai aksi pada kartu multisig sama seperti pada kartu biasa, seperti **Send**, **Vote**, atau **Tokens**. Jika dompet Anda memegang beberapa kunci penandatangan, pilih kunci mana yang menandatangani pertama di **Sign with**. Memulai panggilan mengunci deposit yang dapat dikembalikan sebesar 5 NUMN ditambah 0,32 NUMN per jumlah threshold di akun pemula.
+
+Selanjutnya, buka dialog persetujuan kartu multisig untuk menyalin data panggilan.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu multisig.
+2. Klik **Multisig approvals** di bawah **Account**.
+
+    ![Buka menu kartu multisig dan pilih Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Klik **Copy the call data** di dalam kartu yang tertunda dan kirim string hex `0x…` tersebut ke penandatangan lain. Untuk membatalkan panggilan dan mereklamasi deposit Anda, klik **Call it off** di kiri.
+
+    ![Klik Copy the call data di dalam Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Verifikasi data panggilan dan eksekusi sebagai co-signer
+
+Ikuti bagian ini ketika anggota lain memulai panggilan multisig dan mengirimi Anda data panggilan `0x…` untuk disetujui.
+
+Pertama, buka **Multisig approvals** pada kartu multisig di dompet Anda sendiri.
+
+<Steps>
+
+1. Di **Accounts**, klik tombol menu `⋮` di kanan atas kartu multisig.
+2. Klik **Multisig approvals** di bawah **Account**.
+
+</Steps>
+
+![Buka menu kartu multisig dan pilih Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Kedua, tempelkan string `0x…` dan dekode argumennya.
+
+<Steps>
+
+1. Tempelkan string `0x…` dari pemula ke **Call data**.
+2. Klik **Read it**. Dompet memeriksa byte terhadap hash panggilan on-chain dan menguraikan jenis panggilan lengkap dan argumen penerima sehingga Anda dapat memverifikasi semuanya sebelum menandatangani.
+
+</Steps>
+
+![Tempelkan data panggilan hex dan klik Read it untuk mendekode dan memverifikasi](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Ketiga, pilih akun penandatangan Anda, masukkan kata sandi Anda, dan tandatangani untuk menjalankannya.
+
+<Steps>
+
+1. Konfirmasi akun penandatangan Anda sendiri sudah terpilih di **Signing as** di dekat bawah.
+2. Masukkan kata sandi Anda di **Account password** di bawah pada akun browser lokal.
+3. Klik **Sign and run it** di kartu di atas untuk menyelesaikan persetujuan terakhir dan langsung mengeksekusi (tombol terbaca **Add my signature** ketika masih dibutuhkan persetujuan lebih lanjut). Setelah dieksekusi dari saldo multisig, deposit pemula akan kembali secara otomatis.
+
+</Steps>
+
+![Pilih Signing as dan masukkan Account password di bawah, lalu klik Sign and run it di atas](../../../../assets/screenshots/wallet-multisig-run.png)
