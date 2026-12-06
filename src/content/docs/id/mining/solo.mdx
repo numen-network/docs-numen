@@ -9,13 +9,13 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 ## Siapkan alamat payout
 
-[Buat akun Numen di dompet web](/en/wallet/create-an-account/) dan klik **Copy** pada kartu untuk menyalin alamat `nu…`-nya, atau [buat akun secara offline dengan node CLI](/en/node/run-a-node/#cli-wallet-creation-and-key-tools). Simpan frasa 12 kata Anda secara offline di perangkat pribadi, dan berikan hanya alamat publik `nu…` ke `--miner`.
+[Buat akun Numen di dompet web](/id/wallet/create-an-account/) dan klik **Copy** pada kartu untuk menyalin alamat `nu…`-nya, atau [buat akun secara offline dengan node CLI](/id/node/run-a-node/#pembuatan-dompet-cli-dan-tool-key). Simpan frasa 12 kata Anda secara offline di perangkat pribadi, dan berikan hanya alamat publik `nu…` ke `--miner`.
 
 ## Mulai node
 
 Jalankan node untuk membagikan tugas mining, membuat block, dan mengkreditkan reward block. Jika Anda terhubung ke mining pool, pool yang menjalankan node dan Anda bisa melewati bagian ini.
 
-[Unduh dan ekstrak arsip rilis](/en/node/run-a-node/#download) atau [build node dari source](/en/node/build-from-source/), lalu jalankan `numen` dengan `--miner`. Mining hanya memerlukan alamat payout publik `nu…` Anda. Jangan pernah menaruh secret key atau mnemonic Anda di rig mining.
+[Unduh dan ekstrak arsip rilis](/id/node/run-a-node/#unduh) atau [build node dari source](/id/node/build-from-source/), lalu jalankan `numen` dengan `--miner`. Mining hanya memerlukan alamat payout publik `nu…` Anda. Jangan pernah menaruh secret key atau mnemonic Anda di rig mining.
 
 ```bash
 ./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
@@ -25,7 +25,7 @@ Jalankan node untuk membagikan tugas mining, membuat block, dan mengkreditkan re
 
 | Flag | Peran |
 | --- | --- |
-| `--miner <SS58>` | Atur alamat payout mining dan aktifkan [RPC mining](/en/developers/mining-rpc/) lokal |
+| `--miner <SS58>` | Atur alamat payout mining dan aktifkan [RPC mining](/id/developers/mining-rpc/) lokal |
 | `--node-miner` | Jalankan loop scan CPU bawaan di semua core |
 | `--node-miner <threads>` | Batasi mining CPU bawaan hingga jumlah thread yang diberikan |
 
@@ -33,7 +33,7 @@ Jalankan node untuk membagikan tugas mining, membuat block, dan mengkreditkan re
 
 ## Mulai miner
 
-Periksa manual miner Anda untuk flag startup, atau [telusuri miner yang mendukung Numen](/en/start/resources/#miners-partial-list).
+Periksa manual miner Anda untuk flag startup, atau [telusuri miner yang mendukung Numen](/id/start/resources/#miner-daftar-sebagian).
 
 ## Periksa log
 
@@ -47,4 +47,4 @@ Verifikasi tiga langkah ini pada output terminal Anda setelah peluncuran.
 
 </Steps>
 
-[Periksa alamat payout miner Anda, status Idle yang sudah tersinkronisasi, dan baris block yang ditambang di log](../../../../assets/screenshots/mining-node-logs.png)
+![Periksa alamat payout miner Anda, status Idle yang sudah tersinkronisasi, dan baris block yang ditambang di log](../../../../assets/screenshots/mining-node-logs.png)

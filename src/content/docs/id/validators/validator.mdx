@@ -11,7 +11,7 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | --- | --- |
 | Server | 2 core CPU, RAM 4 GB, SSD 10 GB, link publik stabil, buka TCP 30333, dan buka UDP 123 masuk dan keluar untuk NTP |
 | Location | Pusat data, jangan pernah broadband rumahan atau situs edge kecil. Pilih hub peering besar (Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore, Hong Kong). Pilih penyedia cloud dan benua dengan validator aktif yang lebih sedikit |
-| Account | Akun Numen dengan [identitas on-chain terverifikasi](/en/wallet/on-chain-identity/) yang dinilai `Reasonable` atau `KnownGood` |
+| Account | Akun Numen dengan [identitas on-chain terverifikasi](/id/wallet/on-chain-identity/) yang dinilai `Reasonable` atau `KnownGood` |
 | Invitation | Kursi validator berdasarkan undangan. Kirim pesan ke `@numen_motoz` di [Telegram](https://t.me/numen_motoz) atau [Discord](https://discord.gg/ajPKdvrvJK) dengan lokasi server yang direncanakan dan alamat akun validator Anda sebelum Anda mulai |
 
 ## Jaga dua tipe key Anda tetap terpisah
@@ -21,7 +21,7 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Siapkan dan sinkronkan node validator
 
-Unduh arsip rilis untuk platform Anda dari [Menjalankan node](/en/node/run-a-node/). Buka TCP 30333 ke internet publik di firewall Anda, dan tetap ikat JSON-RPC ke `127.0.0.1` agar orang asing tidak dapat memukul metode pembuatan key dari luar.
+Unduh arsip rilis untuk platform Anda dari [Menjalankan node](/id/node/run-a-node/). Buka TCP 30333 ke internet publik di firewall Anda, dan tetap ikat JSON-RPC ke `127.0.0.1` agar orang asing tidak dapat memukul metode pembuatan key dari luar.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">
@@ -205,7 +205,7 @@ Sebelum mendaftarkan key di chain, periksa tiga baris ini di log node Anda.
 
 </Steps>
 
-[Periksa peran AUTHORITY, RPC localhost, dan height Idle yang sudah tersinkronisasi di log validator](../../../../assets/screenshots/validator-node-logs.png)
+![Periksa peran AUTHORITY, RPC localhost, dan height Idle yang sudah tersinkronisasi di log validator](../../../../assets/screenshots/validator-node-logs.png)
 
 ## Enam kondisi yang diperiksa chain
 
@@ -235,7 +235,7 @@ Pertama, buka **Seat and session keys** dari kartu validator Anda di **Accounts*
 
 </Steps>
 
-[Buka menu kartu akun validator dan pilih Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+![Buka menu kartu akun validator dan pilih Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
 Kedua, beralih ke **Session keys**, hasilkan key di server Anda, dan daftarkan di chain.
 
@@ -269,7 +269,7 @@ Kedua, beralih ke **Session keys**, hasilkan key di server Anda, dan daftarkan d
    </TabItem>
    </Tabs>
 
-   [Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+   ![Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
 
 3. Tempel string hex `"keys"` dari balasan server ke **Keys**.
 4. Tempel string hex `"proof"` dari balasan server ke **Proof**.
@@ -279,7 +279,7 @@ Kedua, beralih ke **Session keys**, hasilkan key di server Anda, dan daftarkan d
 
 </Steps>
 
-[Beralih ke Session keys, hasilkan key di server, tempel Keys dan Proof, masukkan password dan klik Sign and send](../../../../assets/screenshots/validator-modal.png)
+![Beralih ke Session keys, hasilkan key di server, tempel Keys dan Proof, masukkan password dan klik Sign and send](../../../../assets/screenshots/validator-modal.png)
 
 Ketiga, buka kembali **Seat**, periksa keenam gate, dan kunci stake Anda.
 
@@ -292,9 +292,9 @@ Ketiga, buka kembali **Seat**, periksa keenam gate, dan kunci stake Anda.
 
 </Steps>
 
-[Verifikasi keenam gate di Seat, masukkan password dan klik Join the set](../../../../assets/screenshots/validator-seat.png)
+![Verifikasi keenam gate di Seat, masukkan password dan klik Join the set](../../../../assets/screenshots/validator-seat.png)
 
-[Buka kembali Seat and session keys setelah 2 sesi untuk mengonfirmasi Leave the set dan heartbeat yang diterima](../../../../assets/screenshots/validator-seat-active.png)
+![Buka kembali Seat and session keys setelah 2 sesi untuk mengonfirmasi Leave the set dan heartbeat yang diterima](../../../../assets/screenshots/validator-seat-active.png)
 
 </TabItem>
 
@@ -330,7 +330,7 @@ Pertama, cari public key hex akun Anda dan hasilkan session key di server valida
    </TabItem>
    </Tabs>
 
-   [Jalankan numen key inspect dan salin nilai Public key hex](../../../../assets/screenshots/validator-cli-inspect.png)
+   ![Jalankan numen key inspect dan salin nilai Public key hex](../../../../assets/screenshots/validator-cli-inspect.png)
 
 2. Letakkan public key `0x…` tersebut di dalam `params` dari `author_rotateKeysWithOwner` dan panggil `http://localhost:9944` di server validator Anda.
 
@@ -365,13 +365,13 @@ Pertama, cari public key hex akun Anda dan hasilkan session key di server valida
    </TabItem>
    </Tabs>
 
-   [Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+   ![Hasilkan session key di server validator dan salin key dan proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
 
 3. Salin string hex `"keys"` dan `"proof"` dari balasan JSON untuk skrip di bawah.
 
 </Steps>
 
-Kedua, jalankan skrip [Polkadot-API](/en/developers/polkadot-api/) di komputer Anda sendiri (jangan pernah di server validator) untuk mendaftarkan key, mengunci stake, dan menunggu kursi Anda mulai melakukan voting.
+Kedua, jalankan skrip [Polkadot-API](/id/developers/polkadot-api/) di komputer Anda sendiri (jangan pernah di server validator) untuk mendaftarkan key, mengunci stake, dan menunggu kursi Anda mulai melakukan voting.
 
 ```bash
 mkdir numen-validator
@@ -454,7 +454,7 @@ Pertama, buka **Seat and session keys** dari kartu validator Anda di **Accounts*
 
 </Steps>
 
-[Buka menu kartu validator dan klik Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+![Buka menu kartu validator dan klik Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
 Kedua, kirim permintaan keluar dan tunggu 2 sesi sebelum mematikan node.
 
@@ -467,9 +467,9 @@ Kedua, kirim permintaan keluar dan tunggu 2 sesi sebelum mematikan node.
 
 </Steps>
 
-[Periksa leaving takes effect, masukkan password dan klik Leave the set](../../../../assets/screenshots/validator-leave.png)
+![Periksa leaving takes effect, masukkan password dan klik Leave the set](../../../../assets/screenshots/validator-leave.png)
 
-[Buka kembali Seat and session keys setelah melewati leaving takes effect untuk mengonfirmasi membership is not in the set](../../../../assets/screenshots/validator-leave-done.png)
+![Buka kembali Seat and session keys setelah melewati leaving takes effect untuk mengonfirmasi membership is not in the set](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 

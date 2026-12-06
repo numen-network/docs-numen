@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Numen menjalankan EVM penuh di `pallet-revive`. RPC publik melayani namespace Ethereum pada URL yang sama dengan namespace Substrate, sehingga tool Ethereum hanya memerlukan entri jaringan. Chain ID dan endpoint untuk kedua jaringan ada di halaman [Sumber Daya](/en/start/resources/).
+Numen menjalankan EVM penuh di `pallet-revive`. RPC publik melayani namespace Ethereum pada URL yang sama dengan namespace Substrate, sehingga tool Ethereum hanya memerlukan entri jaringan. Chain ID dan endpoint untuk kedua jaringan ada di halaman [Sumber Daya](/id/start/resources/).
 
 ## Hardhat
 
@@ -39,7 +39,7 @@ Mainnet Numen (`32026`) dan testnet (`320261`) keduanya terdaftar di [Sourcify](
 
 Koin native terekspos di `0x0000000000000000000000000000000000000802` dengan antarmuka ERC20 standar (`name`, `symbol`, `decimals`, `totalSupply`, `balanceOf`, `transfer`, `transferFrom`, `approve` dan `allowance`), dirutekan langsung ke balances pallet. Kontrak memindahkan NUMN native melaluinya tanpa token wrapped. `balanceOf` cocok dengan `eth_getBalance` untuk akun yang sama, dan `totalSupply` cocok dengan total issuance native.
 
-Kontrak yang sama menambahkan `deposit()` bergaya WETH9 (mengembalikan `msg.value` sehingga saldo bersih tetap tidak berubah sambil meng-emit `Deposit`) dan `permit` EIP-2612 (`permit`, `nonces` dan `DOMAIN_SEPARATOR`). Kontrak ini juga mengekspos `withdraw(bytes32 dest, uint256 amount)` untuk [memindahkan NUMN ke akun Substrate](/en/wallet/transfer/#send-numn-from-an-evm-extension-account).
+Kontrak yang sama menambahkan `deposit()` bergaya WETH9 (mengembalikan `msg.value` sehingga saldo bersih tetap tidak berubah sambil meng-emit `Deposit`) dan `permit` EIP-2612 (`permit`, `nonces` dan `DOMAIN_SEPARATOR`). Kontrak ini juga mengekspos `withdraw(bytes32 dest, uint256 amount)` untuk [memindahkan NUMN ke akun Substrate](/id/wallet/transfer/#kirim-numn-dari-akun-ekstensi-evm).
 
 Precompile standar Ethereum berada di `0x1` hingga `0x8`, sehingga bytecode yang dikompilasi untuk Ethereum bekerja tanpa perubahan.
 

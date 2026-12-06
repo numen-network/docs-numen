@@ -20,7 +20,7 @@ Buka TCP 30333 di firewall Anda agar peer dapat menjangkau Anda. Izinkan UDP 123
 
 ## Unduh
 
-Unduh arsip untuk Linux `x86_64`, macOS `arm64`, atau Windows `x86_64` dari [halaman rilis](https://github.com/numen-network/numen/releases), atau [build dari source](/en/node/build-from-source/) di platform lain. Setiap arsip membawa binary node, `eth-rpc`, dan `mainnet-raw.json`.
+Unduh arsip untuk Linux `x86_64`, macOS `arm64`, atau Windows `x86_64` dari [halaman rilis](https://github.com/numen-network/numen/releases), atau [build dari source](/id/node/build-from-source/) di platform lain. Setiap arsip membawa binary node, `eth-rpc`, dan `mainnet-raw.json`.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">
@@ -403,7 +403,7 @@ Verifikasi empat tonggak ini pada output log.
 
 </Steps>
 
-[Verifikasi port node 9944, progres Syncing, status Idle yang sudah tersinkronisasi, dan port eth-rpc 8545](../../../../assets/screenshots/node-sync-logs.png)
+![Verifikasi port node 9944, progres Syncing, status Idle yang sudah tersinkronisasi, dan port eth-rpc 8545](../../../../assets/screenshots/node-sync-logs.png)
 
 ## Upgrade binary
 
@@ -500,7 +500,7 @@ Kirimkan path file JSON (`mainnet-raw.json` atau `testnet-raw.json`) ke `--chain
 
 ### Pembuatan dompet CLI dan tool key
 
-`numen key` membuat akun secara offline, memeriksa alamat, menulis session key ke keystore, dan mengelola key identitas jaringan P2P tanpa memulai node. Binary secara default menggunakan prefix SS58 `14240`, sehingga `generate` mencetak alamat `nu…` yang siap pakai. Gunakan di server headless untuk membuat alamat payout untuk `--miner`. Impor 12 kata ke dompet web nanti melalui [Buat akun](/en/wallet/create-an-account/) saat Anda ingin mengirim dana.
+`numen key` membuat akun secara offline, memeriksa alamat, menulis session key ke keystore, dan mengelola key identitas jaringan P2P tanpa memulai node. Binary secara default menggunakan prefix SS58 `14240`, sehingga `generate` mencetak alamat `nu…` yang siap pakai. Gunakan di server headless untuk membuat alamat payout untuk `--miner`. Impor 12 kata ke dompet web nanti melalui [Buat akun](/id/wallet/create-an-account/) saat Anda ingin mengirim dana.
 
 ```bash
 ./numen key generate

@@ -66,7 +66,7 @@ export default defineConfig({
 						tr: 'Buradan başlayın',
 						pl: 'Zacznij tutaj',
 						ar: 'ابدأ من هنا',
-						id: 'Mulai disini',
+						id: 'Mulai di sini',
 					},
 					items: [
 						{

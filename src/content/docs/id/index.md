@@ -7,6 +7,6 @@ Numen, Ledger of Things. Sebagai platform blockchain sumber terbuka, Numen merin
 
 ## Numen bersemayam di dalam segala sesuatu
 
-Numen adalah kata dalam bahasa Latin yang merujuk pada keilahian yang dirasakan bangsa Romawi di dalam setiap benda konkret—kehadiran mata air ini, batu ini, ambang pintu ini. Ada dua konotasi yang sengaja disandingkan di sini: noumenon, menurut Kant. dan Númenor, pulau para visioner.
+Numen adalah kata dalam bahasa Latin yang merujuk pada keilahian yang dirasakan bangsa Romawi di dalam setiap benda konkret, kehadiran mata air ini, batu ini, ambang pintu ini. Dua konotasi ikut menyertainya secara sengaja. Noumenon, benda pada dirinya sendiri menurut Kant. Númenor, pulau para visioner.
 
 Rantai ini menepati janji tersebut secara harfiah. Rantai ini mengubah bentuk suatu benda menjadi sidik jari yang stabil dan memberikan kehadiran pada setiap objek konkret di dalam rantai. Dalam kata-kata Fan Zhen, bentuk adalah substansi.

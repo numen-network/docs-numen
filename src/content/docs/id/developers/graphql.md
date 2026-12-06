@@ -34,7 +34,7 @@ Tidak ada subscription. Untuk melihat block baru, lakukan polling ke `squidStatu
 
 ## Mencari akun
 
-ID akun adalah public key 32-byte dalam bentuk hex, bukan alamat SS58. Konversikan alamat dengan [Polkadot-API](/en/developers/polkadot-api/) sebelum melakukan query.
+ID akun adalah public key 32-byte dalam bentuk hex, bukan alamat SS58. Konversikan alamat dengan [Polkadot-API](/id/developers/polkadot-api/) sebelum melakukan query.
 
 ```ts
 import { AccountId } from "polkadot-api";
