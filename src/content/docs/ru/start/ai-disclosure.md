@@ -11,6 +11,7 @@ sidebar:
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Обратная связь
 

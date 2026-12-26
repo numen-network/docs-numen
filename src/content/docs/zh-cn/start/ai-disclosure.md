@@ -11,6 +11,7 @@ Numen 文档的文本生成、翻译与审阅均有 AI 参与。
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## 反馈
 

@@ -11,6 +11,7 @@ Numen 문서의 작성, 번역 및 검토 과정에 AI가 참여합니다.
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## 피드백
 

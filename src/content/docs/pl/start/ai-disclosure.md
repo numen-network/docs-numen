@@ -11,6 +11,7 @@ Przy tworzeniu, tłumaczeniu i przeglądzie dokumentacji Numen wykorzystywana je
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Uwagi i poprawki
 

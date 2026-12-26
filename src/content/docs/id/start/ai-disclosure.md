@@ -11,6 +11,7 @@ Dokumentasi Numen menggunakan AI untuk penulisan, penerjemahan, dan peninjauan.
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Umpan Balik
 

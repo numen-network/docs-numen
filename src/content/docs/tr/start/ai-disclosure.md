@@ -11,6 +11,7 @@ Numen belgelerinin yazımı, çevirisi ve incelenmesi süreçlerinde yapay zekad
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Geri bildirim
 

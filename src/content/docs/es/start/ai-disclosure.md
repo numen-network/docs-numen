@@ -11,6 +11,7 @@ La documentación de Numen utiliza IA en la redacción, traducción y revisión 
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Comentarios
 

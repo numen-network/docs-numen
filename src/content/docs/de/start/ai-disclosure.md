@@ -11,6 +11,7 @@ Bei der Erstellung, Übersetzung und Prüfung der Numen-Dokumentation wird KI ei
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Feedback
 

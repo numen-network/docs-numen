@@ -11,6 +11,7 @@ La documentation Numen recourt à l'IA pour la rédaction, la traduction et la r
 
 - Gemini 4 Argon
 - Gemini 4 Neon
+- GPT 6.3 Astra
 
 ## Retours
 
