@@ -1,9 +1,9 @@
 ---
 title: 驗證者管理
-description: 部署驗證者節點、登記會話金鑰、鎖定質押，為 Numen 執行 GRANDPA 終局投票。
+description: 部署 Numen 驗證者節點，登記 GRANDPA 公鑰，質押和追加資金，核對履職與退出退款進度。
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## 開始之前
 
@@ -12,12 +12,12 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | 伺服器   | 2 核 CPU、4 GB 記憶體、10 GB SSD、穩定公網連線、開放 TCP 30333 與 NTP 校時所需的雙向 UDP 123                                                                          |
 | 選址     | 資料中心機房，禁用家用寬頻與邊緣小站。優先骨幹樞紐城市（法蘭克福、阿姆斯特丹、倫敦、阿什本、紐約、洛杉磯、東京、新加坡、香港），與現有活躍驗證者錯開雲端廠商與大洲    |
 | 帳戶     | 一個具備[合格鏈上身份](/zh-tw/wallet/on-chain-identity/)（註冊商判定 `Reasonable` 或 `KnownGood`）的 Numen 帳戶                                                       |
-| 入場邀請 | 驗證者席位採用邀請制。動工前先在 [Telegram](https://t.me/numen_motoz) 或 [Discord](https://discord.gg/ajPKdvrvJK) 聯繫 `@numen_motoz`，說明擬選機房位置與驗證帳戶地址 |
+| 機房選址 | 可透過 [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) 溝通機房位置和驗證帳戶地址。 |
 
 ## 嚴格隔離兩類金鑰
 
-- **帳戶金鑰（離線保管）。** 持有資金、鎖定質押並簽發少量管理交易（設身份、登記會話金鑰、入場、退出）。只留在你個人電腦或錢包裡，**絕不**放到驗證者伺服器上。
-- **會話金鑰（留在伺服器）。** 節點在伺服器本機產生的 `grandpa` 與 `im_online` 工作金鑰，用於全天候終局投票和發心跳。不要往這類金鑰轉幣，它們屬於用完即棄的臨時金鑰，無需備份。一機一金鑰，不要複用，防止誤雙簽。
+- **帳戶金鑰**留在自己的電腦或錢包中，用於簽署交易。不要放到驗證者伺服器上。
+- **會話金鑰**由驗證者節點產生。Runtime 10400 只用一把 GRANDPA 金鑰投票和提交狀態證明。每臺伺服器各自產生一把金鑰，多個節點共用可能導致雙簽。連線舊鏈時，按 **Session keys** 的提示使用對應節點回傳的完整資料。
 
 ## 部署並同步驗證者節點
 
@@ -211,12 +211,12 @@ winget install -e --id NSSM.NSSM
 
 提交入場時，鏈上會同時核驗以下六條，缺一不可。
 
-1. 當前既不在活躍驗證者集合內，也不在待入佇列中
-2. 在任加待入驗證者總數少於 1,000
-3. 該帳戶名下已登記會話金鑰
-4. 鏈上身份獲得 `Reasonable` 或 `KnownGood` 判定且填有社群管道
-5. 若此前被踢出過，1 天冷卻期已結束
-6. 可用餘額夠付質押（獲得豁免資格的帳戶無需質押）
+1. 帳戶沒有已當選或排隊中的席位，上次的履職任務已結束。
+2. 已當選和排隊的驗證者總數低於鏈上限額。
+3. 帳戶已登記仍然有效的 GRANDPA 公鑰。
+4. 本帳戶或主帳戶的鏈上身分獲評 `Reasonable` 或 `KnownGood`，並填寫了 X、Telegram 或 Discord 聯絡方式。
+5. 上次退出或被移除後的冷卻期已結束。
+6. 可轉餘額足夠轉入質押託管帳戶，並能留足手續費和帳戶最低餘額。
 
 ## 登記會話金鑰並加入驗證者集合
 
@@ -273,28 +273,42 @@ winget install -e --id NSSM.NSSM
 
 3. 把伺服器回傳的 `"keys"` 十六進位字串貼進 **Keys**。
 4. 把伺服器回傳的 `"proof"` 十六進位字串貼進 **Proof**。
-5. 核對下方 **Pasted** 解析出的 `grandpa` 與 `im_online` 公鑰無誤。
+5. 核對 **Pasted** 下的 `grandpa` 是否與節點回傳的 32 位元組 `keys` 一致。
 6. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
-7. 點擊 **Sign and send** 並等待上鏈完成。
+7. 點選 **Sign and send**。對話框關閉後等到 **Session keys registered**，再開啟 **Session keys**，核對 **Registered now**。
 
 </Steps>
 
 ![切到 Session keys 在伺服器產生並登記會話金鑰](../../../../assets/screenshots/validator-modal.png)
 
-第三步，重新打開 **Seat** 頁核對六項條件並鎖定質押入場。
+重新開啟 **Seat and session keys**，切換到 **Seat**。
 
 <Steps>
 
-1. 再次點擊驗證帳戶卡片右上角 `⋮` 選單選擇 **Seat and session keys**（預設落在 **Seat** 頁），確認六行准入檢查（`membership`、`seats`、`session keys`、`identity`、`cooldown`、`balance`）全部通過無紅字報錯。
-2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
-3. 點擊 **Join the set** 並等待上鏈完成。
-4. 等待 2 個 session 完成，再打開 **Seat and session keys** 確認按鈕已變為 **Leave the set** 且顯示本輪心跳，即代表驗證者席位已正式投票。
+1. 在 **Stake amount** 輸入質押額，至少達到 **minimum stake**。
+2. 逐項核對從 `membership` 到 `balance` 的六項條件，先解決以紅字標示的問題。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點選 **Join the set**。對話框關閉後等到 **Queued for the validator set**，再開啟 **Seat**，確認席位為 `queued`，並核對 **in escrow** 的託管金額。
+5. 保持節點在線。通常經過兩次會話切換，席位會變為 `serving`。檢視本輪的 **GRANDPA vote** 和 **state proofs**。
 
 </Steps>
 
-![重新打開 Seat 頁核對六項條件並鎖定質押入場](../../../../assets/screenshots/validator-seat.png)
+![首次質押金額與六項入場檢查](../../../../assets/screenshots/validator-seat.png)
 
-![等待 2 個 session 後確認按鈕變為 Leave the set 且顯示本輪心跳](../../../../assets/screenshots/validator-seat-active.png)
+![本輪投票、狀態證明、權重和未履職會話數](../../../../assets/screenshots/validator-seat-active.png)
+
+**追加質押**
+
+<Steps>
+
+1. 席位排隊、當選或履職期間，在 **Seat** 選擇 **Add stake**。
+2. 在 **Target stake** 輸入追加後的總額，或在 **Amount to add** 輸入本次增量。兩欄會同步更新。`200,000 + 5,000 = 205,000 NUMN`。只有差額轉入託管。核對 **minimum addition** 和 **available**。不支援部分提取。每次至少追加一個權重單位對應的金額，追加後的總額須達到最低質押額。
+3. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
+4. 點選 **Add stake**。對話框關閉後等到 **Validator bond increased**，再開啟 **Seat** 核對 **in escrow** 的新總額。
+
+</Steps>
+
+![目標總額與本次追加金額](../../../../assets/screenshots/validator-add-stake.png)
 
 </TabItem>
 
@@ -371,20 +385,21 @@ winget install -e --id NSSM.NSSM
 
 </Steps>
 
-第二步，在**你自己的電腦**上（絕不要在驗證者伺服器上）用 [Polkadot-API](/zh-tw/developers/polkadot-api/) 腳本一次性完成登記金鑰、鎖定質押與等待入列。
+在**自己的電腦**上設定 [Polkadot-API](/zh-tw/developers/polkadot-api/)。使用驗證者所在網路的 10400 後設資料。
 
 ```bash
 mkdir numen-validator
 cd numen-validator
 npm init -y
 npm pkg set type=module
-npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
 npx papi add numen -w wss://rpc.numen-network.org
 ```
 
-將下面程式碼儲存為 `join.js`，填好 `MNEMONIC`、`KEYS` 與 `PROOF` 後執行 `node join.js`。
+將腳本儲存為 `validator.js`，把 `address` 改為驗證帳戶地址，從同一次回應複製 `KEYS` 和 `PROOF`。首次加入時執行 `node validator.js join`，按鏈上最低額質押。只在本機提示時輸入未使用衍生路徑的 sr25519 帳戶助記詞。
 
 ```js
+import password from "@inquirer/password"
 import { createClient } from "polkadot-api"
 import { getWsProvider } from "polkadot-api/ws"
 import { getTxCreator } from "polkadot-api/tx-creator"
@@ -393,39 +408,81 @@ import { numen } from "@polkadot-api/descriptors"
 import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
 import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
 
-const MNEMONIC = "your twelve words"
+const address = "nu…"
 const KEYS = "0x…"
 const PROOF = "0x…"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-const address = ss58Address(keypair.publicKey, 14240)
-
+const [action, extra] = process.argv.slice(2)
 const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
 const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
 
-console.log("signing as", address)
-
-const registered = await api.tx.Session.set_keys({
-  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
-  proof: fromHex(PROOF),
-}).createAndSubmit(signer)
-if (!registered.ok) throw registered.dispatchError
-
-const locked = await api.tx.Validator.lock().createAndSubmit(signer)
-if (!locked.ok) throw locked.dispatchError
-
-console.log("stake locked, waiting for the handover, 2 sessions")
-
-while (!(await api.query.Session.Validators.getValue()).includes(address)) {
-  await new Promise((wake) => setTimeout(wake, 30_000))
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
 }
 
-console.log("voting as", address)
-client.destroy()
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
 ```
 
-<Aside type="caution">終端機列印出 `voting as` 後立即刪除 `join.js`。檔案裡存著明文助記詞，任何讀到該檔案的人都能控制整個帳戶。</Aside>
+執行 `node validator.js status` 檢視已確認的鏈上狀態。已有有效質押時，`node validator.js add 5000` 表示追加 5,000 NUMN。將 `5000` 換成本次增加的整數枚數，腳本會換算成最小單位。
 
 </TabItem>
 
@@ -433,13 +490,15 @@ client.destroy()
 
 ## 生效時間、掉線懲罰與更換伺服器
 
-- **何時開始投票。** 鎖定上鏈後可在[區塊瀏覽器](https://explorer.numen-network.org)立即看到 `validator.ValidatorLocked` 事件，帳戶在下一個 session 邊界進入集合，再過一個 session 正式投票。
-- **掉線與雙簽懲罰。** Numen 不罰沒質押本金。任一 session 心跳未達標或 GRANDPA 同輪雙簽會被踢出集合並冷卻 1 天，質押則繼續鎖在你自己帳戶裡直到 180 天期滿。
-- **遷移伺服器或更換會話金鑰。** 在新機器裝好並同步驗證者節點，在新機器上產生一副全新的會話金鑰登記上鏈，同時讓舊機器繼續在線撐完交接所需的 2 個 session 即可平滑切換。交接前節點必須在線並已同步，漏掉第一個 session 的心跳就會被踢出。
+- 在[區塊瀏覽器](https://explorer.numen-network.org)查詢 `ValidatorBonded`。排隊後通常經過兩次會話切換開始履職。**voting weight** 和 **reward weight** 在本輪會話內固定。
+- 本輪結束前檢查是否已按要求記錄 GRANDPA 投票，兩份狀態證明是否都已提交且未被質疑。會話中途顯示 `1 of 2` 可能正常。若 **missed sessions** 增加，檢查同步狀態與日誌。多次未履職可能被移除，雙簽或經證實的虛假證明可能導致質押全額罰沒。
+- 遷移時先同步新節點，在新機產生並登記新公鑰。保持舊節點在線，直到新公鑰生效且新節點開始投票。
 
 ## 退出驗證者集合
 
-主動退出會停止質押每日續期，並在第二個 session 邊界移出席位，期間請保持節點在線。已鎖定的質押會保留到當前 180 天到期高度後自動釋放，不可提前解鎖，主動退出不產生冷卻期。
+申請退出即開始計算重新加入的冷卻期。履職結束後才開始計算解押等待期，期滿後的首個會話邊界是最早退款高度。最終確認進度和支付佇列可能延遲自動退款。用 `BondRefunded` 事件和餘額核對入帳。零質押沒有退款。
+
+冷卻期結束後可沿用尚未退回的質押。若已達到最低額，在 **Amount to add** 填 `0` 即可。重新加入成功後，尚未入帳的退款會取消。
 
 <Tabs syncKey="tool">
 
@@ -456,49 +515,30 @@ client.destroy()
 
 ![打開驗證帳戶卡片選單並點擊 Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
-第二步，提交退出並等待 2 個 session 交接完成後關停節點。
-
 <Steps>
 
-1. 保持在 **Seat** 頁，記下卡片裡的停止投票高度 `leaving takes effect`（非豁免帳戶還會一併顯示質押解鎖高度 `unlocks`）。
+1. 在 **Seat** 選擇 **Exit**，核對 **estimated end**、**rejoin cooldown** 和 **earliest refund**。
 2. 在 **Account password** 輸入密碼（瀏覽器擴充功能帳戶由擴充功能本身處理，無此輸入框）。
-3. 點擊 **Leave the set** 並等待上鏈完成。
-4. 保持節點繼續在線執行滿 2 個 session（直到鏈上區塊高度跨過第 `1` 步記下的 `leaving takes effect` 高度），再次打開 **Seat and session keys** 確認 `membership` 顯示 `not in the set` 且按鈕變回 **Join the set**，即可安全關停節點。
+3. 點選 **Leave the set**，對話框關閉後等到 **Leaving the validator set**。
+4. 重新開啟 **Seat**。若 `exit requested` 下仍有履職任務或顯示 `waiting for duties to end`，繼續保持節點在線。**refund** 顯示 `eligible from block` 時可檢視最早退款高度，`awaiting automatic payout` 表示仍在等待自動付款。
 
 </Steps>
 
-![核對停止投票高度、輸入密碼並點擊 Leave the set](../../../../assets/screenshots/validator-leave.png)
+![預計履職結束時間和最早退款高度](../../../../assets/screenshots/validator-leave.png)
 
-![等待 2 個 session 跨過停止投票高度後確認脫離驗證者集合](../../../../assets/screenshots/validator-leave-done.png)
+**已申請退出，仍須履行驗證任務**
+
+![已申請退出，仍須履行驗證任務](../../../../assets/screenshots/validator-leave-pending.png)
+
+**排隊中的席位退出後檢視退款進度**
+
+![排隊中的席位退出後檢視退款進度](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 
 <TabItem label="Node.js">
 
-在 `numen-validator` 目錄儲存以下 `exit.js` 並執行 `node exit.js`，等 2 個 session 交接完成後再關停節點，並立即刪除 `exit.js`。
-
-```js
-import { createClient } from "polkadot-api"
-import { getWsProvider } from "polkadot-api/ws"
-import { getTxCreator } from "polkadot-api/tx-creator"
-import { numen } from "@polkadot-api/descriptors"
-import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
-import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
-
-const MNEMONIC = "your twelve words"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-
-const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
-const api = client.getTypedApi(numen)
-
-const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
-if (!done.ok) throw done.dispatchError
-
-console.log("leaving the set, seat stops voting within 2 sessions")
-client.destroy()
-```
+在 `numen-validator` 目錄執行 `node validator.js exit`。重複執行 `node validator.js status`，等到 `duties` 為 `false` 再停機。有質押時，`unlock_block` 是最早退款高度。
 
 </TabItem>
 

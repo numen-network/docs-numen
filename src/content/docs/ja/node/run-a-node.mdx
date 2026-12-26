@@ -493,7 +493,7 @@ Start-Service numen, numen-eth-rpc
 | `-d, --base-path <PATH>` | OS 標準データディレクトリ | チェーン DB、ネットワーク鍵、キーストアを格納するカスタムルートフォルダ |
 | `--tmp` | オフ（`--base-path` なしの `--dev` で自動有効化） | ランダムな一時フォルダを使用し、終了時に DB、ネットワーク鍵、キーストアを削除します |
 | `--name <NAME>` | ランダム名 | ピアやテレメトリに表示されるノード名（最大 64 文字） |
-| `--validator` | オフ | GRANDPA ファイナリティ投票を行う `AUTHORITY` ロールで起動し、デフォルトの P2P リスナーを生の TCP に切り替え、オフチェーンワーカーを有効化します |
+| `--validator` | オフ | `AUTHORITY` として GRANDPA 投票と状態証明の提出を行い、オフチェーンワーカーを有効化。P2P の既定は TCP 直接接続 |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | オフ | 開発用バリデータのショートカット。該当テストアカウントのセッションキーをキーストアに読み込んだ状態で `--name <Role> --validator` を指定するのと同等です |
 | `-h, --help` | なし | 簡易ヘルプ（`-h`）または詳細ヘルプ（`--help`）を表示して終了します |
 | `-V, --version` | なし | バイナリのバージョンを表示して終了します |
@@ -526,7 +526,7 @@ Start-Service numen, numen-eth-rpc
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | SS58 アドレスプレフィックスの上書き（`inspect-node-key` では非推奨かつ無効） |
 | `--public` | `inspect` | オフ | `[URI]` をシークレットフレーズやシードではなく `0x…` 形式の 16 進公開鍵として扱います |
 | `--expect-public <KEY>` | `inspect` | オフ | 導出パスを除いたベースのニーモニックが指定の公開鍵またはアドレスと一致するか検証します。`--public` とは併用できません |
-| `--key-type <TYPE>` | `insert` | 必須 | GRANDPA 用の `gran` やハートビート用の `imon` など、4 文字のキーストア識別子 |
+| `--key-type <TYPE>` | `insert` | 必須 | キーストア用の 4 文字の識別子。ランタイム 10400 の GRANDPA セッション鍵には `gran` を指定 |
 | `--suri <SURI>` | `insert` | 対話入力 | 登録するシークレットフレーズ、16 進シード、またはファイルパス |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | なし | CLI 引数、ファイル、または対話入力で渡す鍵導出パスフレーズ（導出される鍵とアドレスが変わります） |
 | `--keystore-path <PATH>` | `insert` | チェーンのキーストア | `insert` の保存先カスタムキーストアフォルダ（デフォルトは `<chain-dir>/keystore`、`generate` と `inspect` では無視されます） |
@@ -660,7 +660,9 @@ P2P ネットワークはデフォルトで `litep2p` バックエンドのポ�
 
 ### ノードネットワーク鍵とキーストアの組み合わせ
 
-起動時には 2 種類のローカル鍵セットが使われます。`--node-key*` は P2P の `PeerId` を決定します（優先順位は `--node-key`、`--node-key-file`、`<chain-dir>/network/secret_ed25519` の順）。`--keystore-path` と 3 つのパスワードフラグは、ディスク上のバリデータ用 `grandpa` および `im_online` セッションキーを復号します。本番バリデータでは、マウント不備などで意図せず `PeerId` が変わるのを防ぐため、`--unsafe-force-node-key-generation` を残さないでください。
+起動時には 2 種類のローカル鍵セットが使われます。`--node-key*` は P2P の `PeerId` を決定します（優先順位は `--node-key`、`--node-key-file`、`<chain-dir>/network/secret_ed25519` の順）。`--keystore-path` と 3 つのパスワードフラグは、ディスク上のバリデータ用 `grandpa` セッションキーを復号します。本番バリデータでは、マウント不備などで意図せず `PeerId` が変わるのを防ぐため、`--unsafe-force-node-key-generation` を残さないでください。
+
+[バリデーター運用・管理](/ja/validators/validator/)の手順でセッション鍵を登録し、**Seat** で **GRANDPA vote** と **state proofs** の 2 件を確認します。
 
 | フラグ | デフォルト | 用途 |
 | --- | --- | --- |

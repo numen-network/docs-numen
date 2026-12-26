@@ -493,7 +493,7 @@ Canlı ağlar için `--chain` parametresine bir JSON dosya yolu (`mainnet-raw.js
 | `-d, --base-path <PATH>` | İşletim sistemi veri dizini | Zincir veritabanı, ağ anahtarı ve anahtar deposu için özel kök klasör |
 | `--tmp` | Kapalı (`--base-path` olmadan `--dev` ile otomatik açılır) | Rastgele bir geçici klasör kullanır ve çıkışta veritabanını, ağ anahtarını ve anahtar deposunu siler |
 | `--name <NAME>` | Rastgele ad | Eşlere ve telemetriye gösterilen düğüm adı, en fazla 64 karakter |
-| `--validator` | Kapalı | GRANDPA kesinlik oylaması için `AUTHORITY` rolünde başlar, varsayılan P2P dinleyicilerini ham TCP'ye geçirir ve zincir dışı çalışanları etkinleştirir |
+| `--validator` | Kapalı | GRANDPA oylaması ve durum kanıtı gönderimi için `AUTHORITY` rolünü başlatır. P2P için varsayılan olarak doğrudan TCP kullanır ve zincir dışı çalışanları etkinleştirir. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Kapalı | Geliştirme doğrulayıcısı kısayolları. İlgili test hesabının oturum anahtarları anahtar deposuna önceden yüklenmiş şekilde `--name <Rol> --validator` ile aynıdır |
 | `-h, --help` | Yok | Kısa yardımı (`-h`) veya tam yardımı (`--help`) yazdırır ve çıkar |
 | `-V, --version` | Yok | İkili dosya sürümünü yazdırır ve çıkar |
@@ -526,7 +526,7 @@ Canlı ağlar için `--chain` parametresine bir JSON dosya yolu (`mainnet-raw.js
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | SS58 adres önekini geçersiz kılar (`inspect-node-key` üzerinde kullanımdan kaldırılmıştır ve etkisizdir) |
 | `--public` | `inspect` | Kapalı | `[URI]` değerini gizli ifade veya tohum yerine `0x…` onaltılık açık anahtar olarak ele alır |
 | `--expect-public <KEY>` | `inspect` | Kapalı | Türetme yolu olmayan yalın anımsatıcı ifadenin bu açık anahtar veya adresle eşleştiğini doğrular. `--public` ile çakışır |
-| `--key-type <TYPE>` | `insert` | Zorunlu | GRANDPA için `gran` veya canlılık sinyalleri için `imon` gibi dört karakterli anahtar deposu etiketi |
+| `--key-type <TYPE>` | `insert` | Zorunlu | Dört karakterli anahtar deposu etiketi. Runtime 10400 üzerinde GRANDPA oturum anahtarı için `gran` kullanın. |
 | `--suri <SURI>` | `insert` | İsteme | Eklenecek gizli ifade, onaltılık tohum veya dosya yolu |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Yok | CLI argümanından, dosyadan veya istemden alınan ve anahtar türetimine katılan parola (ortaya çıkan anahtarı ve adresi değiştirir) |
 | `--keystore-path <PATH>` | `insert` | Zincir anahtar deposu | `insert` için özel anahtar deposu klasörü (varsayılan `<zincir-dizini>/keystore`, `generate` ve `inspect` tarafından yoksayılır) |
@@ -660,7 +660,9 @@ P2P ağı varsayılan olarak `30333` portu üzerinden `litep2p` üzerinde çalı
 
 ### Düğüm ağ anahtarı ve anahtar deposu kombinasyonları
 
-Başlatma iki ayrı yerel anahtar kümesi kullanır. `--node-key*` P2P `PeerId` değerini ayarlar (`--node-key`, `--node-key-file` değerini geçersiz kılar; o da `<zincir-dizini>/network/secret_ed25519` dosyasını geçersiz kılar). `--keystore-path` ve üç parola bayrağı ise bir doğrulayıcının diskteki `grandpa` ve `im_online` oturum anahtarlarının kilidini açar. Bir üretim doğrulayıcısında `--unsafe-force-node-key-generation` bayrağını bırakmayın; aksi halde eksik bir bağlama noktası `PeerId` değerini sessizce değiştirebilir.
+Başlatma iki ayrı yerel anahtar kümesi kullanır. `--node-key*` P2P `PeerId` değerini ayarlar (`--node-key`, `--node-key-file` değerini geçersiz kılar; o da `<zincir-dizini>/network/secret_ed25519` dosyasını geçersiz kılar). `--keystore-path` ve üç parola bayrağı ise bir doğrulayıcının diskteki `grandpa` oturum anahtarının kilidini açar. Bir üretim doğrulayıcısında `--unsafe-force-node-key-generation` bayrağını bırakmayın; aksi halde eksik bir bağlama noktası `PeerId` değerini sessizce değiştirebilir.
+
+[Doğrulayıcı yönetimi](/tr/validators/validator/) kılavuzuna göre oturum anahtarını kaydedin. **Seat** sekmesinde **GRANDPA vote** satırını ve **state proofs** altındaki iki kanıtı kontrol edin.
 
 | Bayrak | Varsayılan | Amaç |
 | --- | --- | --- |

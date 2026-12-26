@@ -1,9 +1,9 @@
 ---
 title: Gestión de validadores
-description: Despliega un nodo validador, registra claves de sesión, bloquea tu participación en staking y emite votos de finalidad GRANDPA en Numen.
+description: Configura un validador de Numen, registra la clave GRANDPA, aumenta tu stake y consulta tus tareas y el reembolso.
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Antes de empezar
 
@@ -12,12 +12,12 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | Servidor | 2 núcleos de CPU, 4 GB de RAM, 10 GB de SSD, conexión pública estable, puerto TCP 30333 abierto y puerto UDP 123 abierto de entrada y salida para sincronización NTP |
 | Ubicación | Un centro de datos, nunca una conexión doméstica ni un nodo periférico pequeño. Elige un gran nodo de interconexión (Fráncfort, Ámsterdam, Londres, Ashburn, Nueva York, Los Ángeles, Tokio, Singapur, Hong Kong). Opta por un proveedor en la nube y un continente con menos validadores activos |
 | Cuenta | Una cuenta de Numen con una [identidad en cadena verificada](/es/wallet/on-chain-identity/) calificada como `Reasonable` o `KnownGood` |
-| Invitación | Las plazas de validador funcionan por invitación. Escribe a `@numen_motoz` en [Telegram](https://t.me/numen_motoz) o [Discord](https://discord.gg/ajPKdvrvJK) indicando la ubicación prevista del servidor y la dirección de tu cuenta validadora antes de comenzar |
+| Ubicación | Puedes comunicar la ubicación del servidor y la dirección de tu cuenta por [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Mantén separados los dos tipos de claves
 
-- **Clave de cuenta (fuera de línea).** Custodia los fondos, bloquea el staking y firma operaciones administrativas puntuales (identidad, claves de sesión, ingreso y salida). Consérvala en tu ordenador personal o billetera y **nunca** la subas al servidor validador.
-- **Claves de sesión (en el servidor).** Claves de trabajo locales `grandpa` e `im_online` generadas en el propio servidor para emitir votos de finalidad y latidos de actividad de forma ininterrumpida. No envíes monedas a estas claves. Trátalas como claves desechables que no requieren copia de seguridad. Usa un par distinto por máquina y nunca reutilices claves entre servidores para evitar una doble firma accidental.
+- **Clave de la cuenta.** Firma las transacciones en tu ordenador. Nunca guardes esta clave en el servidor validador.
+- **Clave de sesión.** El runtime 10400 usa una sola clave GRANDPA para votar y enviar pruebas de estado. Genera una distinta en cada servidor para evitar la doble firma. En redes anteriores, sigue las indicaciones de **Session keys** y copia la respuesta completa del nodo correspondiente.
 
 ## Configurar y sincronizar el nodo validador
 
@@ -211,12 +211,12 @@ Antes de registrar las claves en cadena, comprueba estas tres líneas en el regi
 
 Al solicitar el ingreso se comprueban las seis condiciones simultáneamente.
 
-1. Tu cuenta no figura ni en el conjunto de validadores activos ni en la cola de espera
-2. La suma de validadores activos y en cola es inferior a 1,000
-3. Las claves de sesión están registradas en cadena bajo tu cuenta
-4. Tu identidad en cadena cuenta con una calificación `Reasonable` o `KnownGood` e incluye una red social
-5. Ha finalizado cualquier periodo de enfriamiento de 1 día tras una expulsión previa
-6. Tu saldo libre cubre el staking requerido (las cuentas exentas no necesitan depositar staking)
+1. Tu cuenta no ocupa una plaza, no está en cola y ha terminado sus tareas.
+2. La suma de validadores elegidos y en cola es inferior al límite de la red.
+3. Tu cuenta tiene registrada una clave GRANDPA válida.
+4. Tu cuenta o la cuenta principal tiene una valoración `Reasonable` o `KnownGood` y un contacto de X, Telegram o Discord.
+5. Ha terminado el periodo de espera tras la salida o expulsión.
+6. El saldo transferible cubre el depósito en custodia, las comisiones y el saldo mínimo de la cuenta.
 
 ## Registrar claves de sesión y unirse al conjunto de validadores
 
@@ -273,28 +273,42 @@ Segundo, cambia a **Session keys**, genera las claves en tu servidor y regístra
 
 3. Pega la cadena hexadecimal `"keys"` de la respuesta del servidor en el campo **Keys**.
 4. Pega la cadena hexadecimal `"proof"` de la respuesta del servidor en el campo **Proof**.
-5. Comprueba que ambas claves públicas decodificadas (`grandpa` e `im_online`) coincidan bajo **Pasted**.
+5. Comprueba que `grandpa` en **Pasted** coincide con los 32 bytes de `keys` que devolvió el nodo.
 6. Introduce tu contraseña en **Account password** (las cuentas de extensión firman desde la propia extensión y no muestran este campo).
-7. Haz clic en **Sign and send** y espera a que la transacción se confirme en cadena.
+7. Pulsa **Sign and send**. Cuando se cierre la ventana, espera a ver **Session keys registered**. Vuelve a **Session keys** y comprueba **Registered now**.
 
 </Steps>
 
 ![Cambia a Session keys, genera las claves en el servidor, pega Keys y Proof, introduce la contraseña y haz clic en Sign and send](../../../../assets/screenshots/validator-modal.png)
 
-Tercero, vuelve a abrir **Seat**, verifica las seis condiciones y bloquea tu staking.
+Vuelve a abrir **Seat and session keys** y selecciona **Seat**.
 
 <Steps>
 
-1. Haz clic en el menú `⋮` de tu tarjeta de validador y selecciona de nuevo **Seat and session keys** (se abre por defecto en la pestaña **Seat**). Confirma que las seis filas de verificación (`membership`, `seats`, `session keys`, `identity`, `cooldown`, `balance`) aparezcan superadas sin errores en rojo.
-2. Introduce tu contraseña en **Account password** (las cuentas de extensión firman desde la propia extensión y no muestran este campo).
-3. Haz clic en **Join the set** y espera a que la transacción se confirme en cadena.
-4. Espera 2 sesiones y vuelve a abrir **Seat and session keys**. Confirma que el botón muestre **Leave the set** junto con un latido reciente, lo que indica que tu plaza ya está votando activamente.
+1. Introduce en **Stake amount** un importe igual o superior a **minimum stake**.
+2. Revisa las seis filas desde `membership` hasta `balance`. Corrige los errores antes de firmar.
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman desde la propia extensión y no muestran este campo).
+4. Pulsa **Join the set**. Cuando se cierre la ventana, espera a ver **Queued for the validator set**. Vuelve a **Seat** y comprueba el estado `queued` y el importe **in escrow**.
+5. Mantén el nodo conectado. El estado suele pasar a `serving` tras dos cambios de sesión. Comprueba **GRANDPA vote** y **state proofs**.
 
 </Steps>
 
-![Verifica las seis condiciones en Seat, introduce tu contraseña y haz clic en Join the set](../../../../assets/screenshots/validator-seat.png)
+![Depósito inicial y seis requisitos de admisión](../../../../assets/screenshots/validator-seat.png)
 
-![Vuelve a abrir Seat and session keys tras 2 sesiones para confirmar Leave the set y el latido recibido](../../../../assets/screenshots/validator-seat-active.png)
+![Voto, pruebas de estado, pesos y sesiones perdidas](../../../../assets/screenshots/validator-seat-active.png)
+
+**Aumentar el stake**
+
+<Steps>
+
+1. Si tu plaza está en cola, elegida o activa, selecciona **Add stake** en **Seat**.
+2. Introduce el total deseado en **Target stake** o el incremento en **Amount to add**. El otro campo se actualiza solo. `200000 + 5000 = 205000 NUMN`. Solo se deposita la diferencia. Revisa **minimum addition** y **available**. No se permiten retiradas parciales. Añade al menos el importe de una unidad de peso. El total debe alcanzar el mínimo exigido.
+3. Introduce tu contraseña en **Account password** (las cuentas de extensión firman desde la propia extensión y no muestran este campo).
+4. Pulsa **Add stake**. Cuando se cierre la ventana, espera a ver **Validator bond increased**. Vuelve a **Seat** y comprueba el nuevo total **in escrow**.
+
+</Steps>
+
+![Total deseado e importe adicional](../../../../assets/screenshots/validator-add-stake.png)
 
 </TabItem>
 
@@ -371,20 +385,21 @@ Primero, consulta la clave pública hexadecimal de tu cuenta y genera las claves
 
 </Steps>
 
-Segundo, ejecuta un script con [Polkadot-API](/es/developers/polkadot-api/) en **tu propio ordenador** (nunca en el servidor validador) para registrar las claves, bloquear el staking y esperar a que tu plaza empiece a votar.
+Configura [Polkadot-API](/es/developers/polkadot-api/) en **tu ordenador** con los metadatos del runtime 10400 de la red del validador.
 
 ```bash
 mkdir numen-validator
 cd numen-validator
 npm init -y
 npm pkg set type=module
-npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
 npx papi add numen -w wss://rpc.numen-network.org
 ```
 
-Guarda el siguiente código como `join.js`, rellena `MNEMONIC`, `KEYS` y `PROOF`, y ejecuta `node join.js`.
+Guarda el script como `validator.js`. Escribe la dirección del validador en `address` y copia `KEYS` y `PROOF` de la misma respuesta. Ejecuta `node validator.js join` para depositar el mínimo al entrar por primera vez. Introduce la frase de recuperación de tu cuenta sr25519 sin ruta de derivación solo cuando te la pida el terminal local.
 
 ```js
+import password from "@inquirer/password"
 import { createClient } from "polkadot-api"
 import { getWsProvider } from "polkadot-api/ws"
 import { getTxCreator } from "polkadot-api/tx-creator"
@@ -393,39 +408,81 @@ import { numen } from "@polkadot-api/descriptors"
 import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
 import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
 
-const MNEMONIC = "your twelve words"
+const address = "nu…"
 const KEYS = "0x…"
 const PROOF = "0x…"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-const address = ss58Address(keypair.publicKey, 14240)
-
+const [action, extra] = process.argv.slice(2)
 const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
 const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
 
-console.log("signing as", address)
-
-const registered = await api.tx.Session.set_keys({
-  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
-  proof: fromHex(PROOF),
-}).createAndSubmit(signer)
-if (!registered.ok) throw registered.dispatchError
-
-const locked = await api.tx.Validator.lock().createAndSubmit(signer)
-if (!locked.ok) throw locked.dispatchError
-
-console.log("stake locked, waiting for the handover, 2 sessions")
-
-while (!(await api.query.Session.Validators.getValue()).includes(address)) {
-  await new Promise((wake) => setTimeout(wake, 30_000))
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
 }
 
-console.log("voting as", address)
-client.destroy()
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
 ```
 
-<Aside type="caution">Elimina `join.js` inmediatamente después de que la terminal imprima `voting as`. Dejar una frase semilla en texto plano en el disco entrega el control total de la cuenta a cualquiera que lea ese archivo.</Aside>
+Consulta el estado finalizado con `node validator.js status`. Con un depósito activo, `node validator.js add 5000` añade 5000 NUMN. Sustituye `5000` por el incremento en NUMN enteros. El script lo convierte a unidades base.
 
 </TabItem>
 
@@ -433,13 +490,15 @@ client.destroy()
 
 ## Tiempos de relevo, penalizaciones y migración de servidor
 
-- **Cuándo empieza la votación.** Puedes ver el evento `validator.ValidatorLocked` en el [explorador](https://explorer.numen-network.org) justo después de bloquear el staking. Tu cuenta entra en el conjunto en el siguiente cambio de sesión y comienza a votar una sesión más tarde.
-- **Penalizaciones por desconexión y doble firma.** Numen nunca confisca el capital en staking. Si pierdes el latido de una sesión o firmas dos veces en una misma ronda de GRANDPA, tu plaza es expulsada del conjunto con un enfriamiento de 1 día. Tu staking permanece bloqueado en tu propia cuenta hasta que vence su plazo de 180 días.
-- **Migración de servidor y rotación de claves.** Configura y sincroniza un nodo validador en la máquina nueva, genera allí unas claves de sesión nuevas y regístralas en cadena. Mantén la máquina antigua encendida durante las 2 sesiones del relevo para lograr una transición sin cortes. El nodo nuevo debe estar sincronizado y en línea antes del relevo, ya que perder el latido de la primera sesión provoca la expulsión de la plaza.
+- Busca `ValidatorBonded` en el [explorador](https://explorer.numen-network.org). Normalmente empiezas a validar tras dos cambios de sesión. **voting weight** y **reward weight** se mantienen fijos durante la sesión.
+- Al final de la sesión comprueba que consten el voto cuando GRANDPA lo exija y dos pruebas sin impugnar. Es normal ver `1 of 2` a mitad de sesión. Si sube **missed sessions**, revisa la sincronización y los registros. Los fallos reiterados pueden costarte la plaza. La doble firma o una prueba fraudulenta demostrada pueden costarte todo el depósito.
+- Sincroniza el nuevo nodo, genera una clave nueva y regístrala. Mantén conectado el nodo anterior hasta que el nuevo vote con su propia clave.
 
 ## Salir del conjunto de validadores
 
-Al solicitar la salida se detienen las renovaciones diarias del bloqueo y tu plaza abandona el conjunto en el segundo cambio de sesión. Mantén tu nodo en línea hasta ese momento. El staking existente permanece bloqueado hasta alcanzar su bloque de vencimiento de 180 días y se libera automáticamente, sin desbloqueo anticipado ni periodo de enfriamiento.
+Al solicitar la salida empieza la espera para volver a entrar. El plazo de devolución empieza al terminar tus tareas. El primer cambio de sesión al vencer ese plazo marca la fecha más temprana del reembolso automático. La finalización de bloques y la cola de pagos pueden retrasarlo. Comprueba `BondRefunded` y tu saldo. Si el depósito es cero, no hay reembolso.
+
+Una vez que puedas volver a entrar, puedes reutilizar el depósito pendiente. Si cubre el mínimo, escribe `0` en **Amount to add**. Al reincorporarte se cancela la devolución.
 
 <Tabs syncKey="tool">
 
@@ -456,49 +515,30 @@ Primero, abre **Seat and session keys** desde la tarjeta de tu cuenta validadora
 
 ![Abre el menú de la tarjeta del validador y haz clic en Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
-Segundo, envía la solicitud de salida y espera 2 sesiones antes de apagar el nodo.
-
 <Steps>
 
-1. Permanece en la pestaña **Seat** y anota la altura de bloque `leaving takes effect` que muestra la tarjeta (las cuentas no exentas también muestran la altura de desbloqueo `unlocks`).
+1. En **Seat**, selecciona **Exit**. Revisa **estimated end**, **rejoin cooldown** y **earliest refund**.
 2. Introduce tu contraseña en **Account password** (las cuentas de extensión firman desde la propia extensión y no muestran este campo).
-3. Haz clic en **Leave the set** y espera a que la transacción se confirme en cadena.
-4. Mantén tu nodo en línea durante 2 sesiones completas hasta que la altura de la cadena supere el bloque `leaving takes effect` anotado en el paso `1`. Vuelve a abrir **Seat and session keys** y confirma que `membership` indique `not in the set` y que el botón vuelva a mostrar **Join the set** antes de apagar el nodo.
+3. Pulsa **Leave the set**. Cuando se cierre la ventana, espera a ver **Leaving the validator set**.
+4. Vuelve a **Seat**. Con `exit requested`, mantén el nodo conectado mientras queden tareas o veas `waiting for duties to end`. En **refund**, `eligible from block` indica el primer bloque posible. Con `awaiting automatic payout` el pago sigue pendiente.
 
 </Steps>
 
-![Comprueba la altura de leaving takes effect, introduce la contraseña y haz clic en Leave the set](../../../../assets/screenshots/validator-leave.png)
+![Fin de las tareas y primer reembolso posible](../../../../assets/screenshots/validator-leave.png)
 
-![Vuelve a abrir Seat and session keys tras superar leaving takes effect para confirmar que membership indica not in the set](../../../../assets/screenshots/validator-leave-done.png)
+**Tareas pendientes tras solicitar la salida**
+
+![Tareas pendientes tras solicitar la salida](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Reembolso al abandonar la cola**
+
+![Reembolso al abandonar la cola](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 
 <TabItem label="Node.js">
 
-Guarda este código como `exit.js` dentro de `numen-validator` y ejecuta `node exit.js`. Apaga el nodo una vez completadas las 2 sesiones de relevo y elimina `exit.js` de inmediato.
-
-```js
-import { createClient } from "polkadot-api"
-import { getWsProvider } from "polkadot-api/ws"
-import { getTxCreator } from "polkadot-api/tx-creator"
-import { numen } from "@polkadot-api/descriptors"
-import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
-import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
-
-const MNEMONIC = "your twelve words"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-
-const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
-const api = client.getTypedApi(numen)
-
-const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
-if (!done.ok) throw done.dispatchError
-
-console.log("leaving the set, seat stops voting within 2 sessions")
-client.destroy()
-```
+En `numen-validator`, ejecuta `node validator.js exit`. Repite `node validator.js status` hasta que `duties` sea `false`. Si hay fondos en custodia, `unlock_block` indica el primer bloque posible para la devolución.
 
 </TabItem>
 

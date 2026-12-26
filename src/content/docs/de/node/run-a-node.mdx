@@ -493,7 +493,7 @@ Alle Start-Flags und Unterbefehle von `numen` gliedern sich in die folgenden 11 
 | `-d, --base-path <PATH>` | Plattform-Datenverzeichnis | Eigenes Stammverzeichnis für Chain-Datenbank, Netzwerkschlüssel und Keystore |
 | `--tmp` | Aus (wird bei `--dev` ohne `--base-path` automatisch aktiviert) | Zufälliges temporäres Verzeichnis nutzen und Datenbank, Netzwerkschlüssel sowie Keystore beim Beenden löschen |
 | `--name <NAME>` | Zufälliger Name | Für Peers und Telemetrie sichtbarer Node-Name mit bis zu 64 Zeichen |
-| `--validator` | Aus | In der Rolle `AUTHORITY` für GRANDPA-Finalitätsabstimmungen starten, standardmäßige P2P-Listener auf reines TCP umstellen und Offchain-Worker aktivieren |
+| `--validator` | Aus | Als `AUTHORITY` an GRANDPA-Abstimmungen teilnehmen und Zustandsnachweise einreichen. Aktiviert Offchain-Worker und nutzt standardmäßig reines TCP für P2P. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Aus | Dev-Validator-Kurzschalter. Entspricht `--name <Rolle> --validator`, wobei die Sitzungsschlüssel des jeweiligen Testkontos vorab in den Keystore geladen werden |
 | `-h, --help` | Keiner | Kurzübersicht (`-h`) oder vollständige Hilfe (`--help`) ausgeben und beenden |
 | `-V, --version` | Keiner | Version der Binärdatei ausgeben und beenden |
@@ -526,7 +526,7 @@ Die Flags für die Unterbefehle von `numen key` sind unten aufgeführt. `key ins
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | SS58-Adresspräfix überschreiben (bei `inspect-node-key` veraltet und ohne Wirkung) |
 | `--public` | `inspect` | Aus | `[URI]` als öffentlichen Hex-Schlüssel (`0x…`) statt als geheime Phrase oder Seed behandeln |
 | `--expect-public <KEY>` | `inspect` | Aus | Prüfen, ob die reine Mnemonic (ohne Ableitungspfade) zu diesem öffentlichen Schlüssel oder dieser Adresse passt. Schließt sich mit `--public` aus |
-| `--key-type <TYPE>` | `insert` | Erforderlich | Vierstellige Keystore-Kennung wie `gran` für GRANDPA oder `imon` für Heartbeats |
+| `--key-type <TYPE>` | `insert` | Erforderlich | Vierstelliges Keystore-Kürzel. Verwende in Runtime 10400 für den GRANDPA-Sitzungsschlüssel `gran`. |
 | `--suri <SURI>` | `insert` | Eingabeaufforderung | Einzufügende geheime Phrase, Hex-Seed oder Dateipfad |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Keiner | Passphrase per CLI-Argument, Datei oder interaktiver Eingabe, fließt in die Schlüsselableitung ein (verändert den abgeleiteten Schlüssel und die Adresse) |
 | `--keystore-path <PATH>` | `insert` | Chain-Keystore | Eigenes Keystore-Verzeichnis für `insert` (standardmäßig `<Chain-Verzeichnis>/keystore`, wird von `generate` und `inspect` ignoriert) |
@@ -660,7 +660,9 @@ Das P2P-Netzwerk läuft standardmäßig über `litep2p` auf Port `30333`. Kombin
 
 ### Kombinationen für Netzwerkschlüssel und Keystore
 
-Beim Start kommen zwei getrennte lokale Schlüsselsätze zum Einsatz. `--node-key*` legt die P2P-`PeerId` fest (`--node-key` hat Vorrang vor `--node-key-file`, welches wiederum Vorrang vor `<Chain-Verzeichnis>/network/secret_ed25519` hat). `--keystore-path` und die drei Passwort-Flags entsperren die Sitzungsschlüssel `grandpa` und `im_online` eines Validators auf der Festplatte. Belassen Sie `--unsafe-force-node-key-generation` niemals dauerhaft auf einem produktiven Validator, da ein fehlendes Laufwerk sonst stillschweigend dessen `PeerId` austauscht.
+Beim Start kommen zwei getrennte lokale Schlüsselsätze zum Einsatz. `--node-key*` legt die P2P-`PeerId` fest (`--node-key` hat Vorrang vor `--node-key-file`, welches wiederum Vorrang vor `<Chain-Verzeichnis>/network/secret_ed25519` hat). `--keystore-path` und die drei Passwort-Flags entsperren den Sitzungsschlüssel `grandpa` eines Validators auf der Festplatte. Belassen Sie `--unsafe-force-node-key-generation` niemals dauerhaft auf einem produktiven Validator, da ein fehlendes Laufwerk sonst stillschweigend dessen `PeerId` austauscht.
+
+Registriere den Sitzungsschlüssel wie unter [Validator-Verwaltung](/de/validators/validator/) beschrieben. Prüfe unter **Seat** die Einträge **GRANDPA vote** und beide **state proofs**.
 
 | Flag | Standard | Zweck |
 | --- | --- | --- |

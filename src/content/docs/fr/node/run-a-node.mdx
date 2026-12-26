@@ -493,7 +493,7 @@ Passez le chemin d'un fichier JSON (`mainnet-raw.json` ou `testnet-raw.json`) à
 | `-d, --base-path <PATH>` | Dossier système | Dossier racine personnalisé pour la base de données de la chaîne, la clé réseau et le trousseau |
 | `--tmp` | Désactivé (activé par `--dev` sans `--base-path`) | Utiliser un dossier temporaire aléatoire et supprimer la base de données, la clé réseau et le trousseau à l'arrêt |
 | `--name <NAME>` | Nom aléatoire | Nom du nœud visible par les pairs et la télémétrie, jusqu'à 64 caractères |
-| `--validator` | Désactivé | Démarrer avec le rôle `AUTHORITY` pour participer au vote de finalité GRANDPA, basculer l'écoute P2P par défaut en TCP brut et activer les offchain workers |
+| `--validator` | Désactivé | Démarre en mode `AUTHORITY` pour voter avec GRANDPA et soumettre les preuves d’état. Active les tâches hors chaîne et utilise TCP direct par défaut pour le P2P. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Désactivé | Raccourcis de validateur de développement. Équivaut à `--name <Rôle> --validator` avec les clés de session du compte de test correspondant préchargées dans le trousseau |
 | `-h, --help` | Aucun | Afficher l'aide courte (`-h`) ou complète (`--help`) et quitter |
 | `-V, --version` | Aucun | Afficher la version du binaire et quitter |
@@ -526,7 +526,7 @@ Les options des sous-commandes de `numen key` sont listées ci-dessous. `key ins
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Remplacer le préfixe d'adresse SS58 (obsolète et sans effet sur `inspect-node-key`) |
 | `--public` | `inspect` | Désactivé | Traiter `[URI]` comme une clé publique hexadécimale `0x…` plutôt que comme une phrase secrète ou une graine |
 | `--expect-public <KEY>` | `inspect` | Désactivé | Vérifier que la phrase mnémonique brute (sans chemin de dérivation) correspond à cette clé publique ou adresse. Incompatible avec `--public` |
-| `--key-type <TYPE>` | `insert` | Requis | Identifiant de trousseau à quatre caractères tel que `gran` pour GRANDPA ou `imon` pour les battements de cœur en ligne |
+| `--key-type <TYPE>` | `insert` | Requis | Identifiant de quatre caractères du trousseau. Utilisez `gran` pour la clé de session GRANDPA du runtime 10400. |
 | `--suri <SURI>` | `insert` | Saisie interactive | Phrase secrète, graine hexadécimale ou chemin de fichier à insérer |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Aucun | Phrase secrète passée en argument CLI, lue depuis un fichier ou demandée en saisie interactive, intégrée à la dérivation de clé (modifie la clé et l'adresse obtenues) |
 | `--keystore-path <PATH>` | `insert` | Trousseau de la chaîne | Dossier de trousseau personnalisé pour `insert` (par défaut `<chain-dir>/keystore`, ignoré par `generate` et `inspect`) |
@@ -660,7 +660,9 @@ Le réseau P2P repose par défaut sur `litep2p` via le port `30333`. Combinez le
 
 ### Combinaisons de clé réseau du nœud et de trousseau
 
-Le démarrage utilise deux jeux de clés locales distincts. `--node-key*` définit le `PeerId` P2P (`--node-key` prévaut sur `--node-key-file`, qui prévaut sur `<chain-dir>/network/secret_ed25519`). `--keystore-path` et les trois options de mot de passe déverrouillent sur disque les clés de session `grandpa` et `im_online` d'un validateur. Ne laissez pas `--unsafe-force-node-key-generation` sur un validateur en production, sans quoi un point de montage manquant pourrait remplacer silencieusement son `PeerId`.
+Le démarrage utilise deux jeux de clés locales distincts. `--node-key*` définit le `PeerId` P2P (`--node-key` prévaut sur `--node-key-file`, qui prévaut sur `<chain-dir>/network/secret_ed25519`). `--keystore-path` et les trois options de mot de passe déverrouillent sur disque la clé de session `grandpa` d'un validateur. Ne laissez pas `--unsafe-force-node-key-generation` sur un validateur en production, sans quoi un point de montage manquant pourrait remplacer silencieusement son `PeerId`.
+
+Suivez le guide [Gestion des validateurs](/fr/validators/validator/) pour enregistrer la clé de session. Dans **Seat**, vérifiez **GRANDPA vote** et les deux preuves sous **state proofs**.
 
 | Option | Défaut | Rôle |
 | --- | --- | --- |

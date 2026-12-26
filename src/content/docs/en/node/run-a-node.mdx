@@ -493,7 +493,7 @@ Pass a JSON file path (`mainnet-raw.json` or `testnet-raw.json`) to `--chain` fo
 | `-d, --base-path <PATH>` | OS data dir | Custom root folder for the chain DB, network key and keystore |
 | `--tmp` | Off (auto-enabled by `--dev` without `--base-path`) | Use a random temp folder and wipe DB, network key and keystore on exit |
 | `--name <NAME>` | Random name | Node name shown to peers and telemetry, up to 64 chars |
-| `--validator` | Off | Start in `AUTHORITY` role for GRANDPA finality voting, switch default P2P listeners to raw TCP, and turn on offchain workers |
+| `--validator` | Off | Start as `AUTHORITY` to vote in GRANDPA and submit state proofs. Use raw TCP for P2P by default and enable offchain workers. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Off | Dev validator shortcuts. Equivalent to `--name <Role> --validator` with that test account's session keys preloaded into the keystore |
 | `-h, --help` | None | Print short help (`-h`) or full help (`--help`) and exit |
 | `-V, --version` | None | Print the binary version and exit |
@@ -526,7 +526,7 @@ Flags for `numen key` subcommands appear below. `key insert` also accepts `--cha
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Override the SS58 address prefix (deprecated no-op on `inspect-node-key`) |
 | `--public` | `inspect` | Off | Treat `[URI]` as a `0x…` hex public key rather than a secret phrase or seed |
 | `--expect-public <KEY>` | `inspect` | Off | Check that the bare mnemonic (without derivation paths) matches this public key or address. Conflicts with `--public` |
-| `--key-type <TYPE>` | `insert` | Required | Four-char keystore tag such as `gran` for GRANDPA or `imon` for heartbeats |
+| `--key-type <TYPE>` | `insert` | Required | Four-character keystore tag. Use `gran` for the GRANDPA session key on runtime 10400. |
 | `--suri <SURI>` | `insert` | Prompt | Secret phrase, hex seed or file path to insert |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | None | Passphrase from CLI arg, file or prompt, mixed into key derivation (changes the resulting key and address) |
 | `--keystore-path <PATH>` | `insert` | Chain keystore | Custom keystore folder for `insert` (defaults to `<chain-dir>/keystore`, ignored by `generate` and `inspect`) |
@@ -660,7 +660,9 @@ P2P networking runs on `litep2p` over port `30333` by default. Pair the flags be
 
 ### Node network key and keystore combinations
 
-Startup uses two separate local key sets. `--node-key*` sets the P2P `PeerId` (`--node-key` overrides `--node-key-file`, which overrides `<chain-dir>/network/secret_ed25519`). `--keystore-path` and the three password flags unlock a validator's `grandpa` and `im_online` session keys on disk. Don't leave `--unsafe-force-node-key-generation` on a production validator, or a missing mount could silently rotate its `PeerId`.
+Startup uses two separate local key sets. `--node-key*` sets the P2P `PeerId` (`--node-key` overrides `--node-key-file`, which overrides `<chain-dir>/network/secret_ed25519`). `--keystore-path` and the three password flags unlock a validator's `grandpa` session key on disk. Don't leave `--unsafe-force-node-key-generation` on a production validator, or a missing mount could silently rotate its `PeerId`.
+
+For a validator, follow [Validator management](/en/validators/validator/) to register the session key. Check **GRANDPA vote** and both **state proofs** on **Seat**.
 
 | Flag | Default | Purpose |
 | --- | --- | --- |

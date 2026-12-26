@@ -493,7 +493,7 @@ Pasa la ruta de un archivo JSON (`mainnet-raw.json` o `testnet-raw.json`) a `--c
 | `-d, --base-path <PATH>` | Directorio de datos del SO | Carpeta raíz personalizada para la base de datos de la cadena, la clave de red y el keystore |
 | `--tmp` | Desactivado (se activa con `--dev` sin `--base-path`) | Usa una carpeta temporal aleatoria y borra la base de datos, la clave de red y el keystore al salir |
 | `--name <NAME>` | Nombre aleatorio | Nombre del nodo visible para otros pares y la telemetría, hasta 64 caracteres |
-| `--validator` | Desactivado | Inicia en rol `AUTHORITY` para la votación de finalidad GRANDPA, cambia la escucha P2P por defecto a TCP puro y activa los offchain workers |
+| `--validator` | Desactivado | Activa el rol `AUTHORITY` para votar en GRANDPA y enviar pruebas de estado. Usa TCP directo por defecto para P2P y activa los procesos externos a la cadena. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Desactivado | Atajos de validador de desarrollo. Equivalen a `--name <Rol> --validator` con las claves de sesión de esa cuenta de prueba precargadas en el keystore |
 | `-h, --help` | Ninguno | Muestra la ayuda resumida (`-h`) o completa (`--help`) y termina |
 | `-V, --version` | Ninguno | Muestra la versión del binario y termina |
@@ -526,7 +526,7 @@ A continuación se muestran las opciones de los subcomandos de `numen key`. `key
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Sobrescribe el prefijo SS58 de la dirección (obsoleto y sin efecto en `inspect-node-key`) |
 | `--public` | `inspect` | Desactivado | Trata `[URI]` como una clave pública hexadecimal `0x…` en lugar de una frase secreta o semilla |
 | `--expect-public <KEY>` | `inspect` | Desactivado | Comprueba que la frase mnemotécnica base (sin rutas de derivación) coincida con esta clave pública o dirección. Es incompatible con `--public` |
-| `--key-type <TYPE>` | `insert` | Obligatorio | Etiqueta de cuatro caracteres del keystore, como `gran` para GRANDPA o `imon` para latidos de actividad |
+| `--key-type <TYPE>` | `insert` | Obligatorio | Etiqueta de cuatro caracteres del almacén de claves. Usa `gran` para la clave de sesión GRANDPA en el runtime 10400. |
 | `--suri <SURI>` | `insert` | Solicitud interactiva | Frase secreta, semilla hexadecimal o ruta de archivo a insertar |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Ninguno | Frase de paso indicada por argumento CLI, archivo o entrada interactiva que se incorpora a la derivación de la clave (cambia la clave y la dirección resultantes) |
 | `--keystore-path <PATH>` | `insert` | Keystore de la cadena | Carpeta personalizada del keystore para `insert` (por defecto `<chain-dir>/keystore`, ignorada por `generate` e `inspect`) |
@@ -660,7 +660,9 @@ La red P2P funciona sobre `litep2p` en el puerto `30333` por defecto. Combina la
 
 ### Combinaciones de clave de red del nodo y keystore
 
-El arranque utiliza dos conjuntos de claves locales independientes. `--node-key*` define el `PeerId` P2P (`--node-key` prevalece sobre `--node-key-file`, que a su vez prevalece sobre `<chain-dir>/network/secret_ed25519`). `--keystore-path` y las tres opciones de contraseña desbloquean las claves de sesión `grandpa` e `im_online` del validador en disco. No dejes `--unsafe-force-node-key-generation` en un validador en producción, ya que un volumen sin montar podría rotar silenciosamente su `PeerId`.
+El arranque utiliza dos conjuntos de claves locales independientes. `--node-key*` define el `PeerId` P2P (`--node-key` prevalece sobre `--node-key-file`, que a su vez prevalece sobre `<chain-dir>/network/secret_ed25519`). `--keystore-path` y las tres opciones de contraseña desbloquean la clave de sesión `grandpa` del validador en disco. No dejes `--unsafe-force-node-key-generation` en un validador en producción, ya que un volumen sin montar podría rotar silenciosamente su `PeerId`.
+
+Registra la clave de sesión siguiendo la guía [Gestión de validadores](/es/validators/validator/). En **Seat**, revisa **GRANDPA vote** y las dos pruebas de **state proofs**.
 
 | Opción | Valor por defecto | Propósito |
 | --- | --- | --- |

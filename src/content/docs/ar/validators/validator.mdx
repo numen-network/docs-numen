@@ -1,9 +1,9 @@
 ---
 title: إدارة المدقق
-description: نشر عقدة مدقق وتسجيل مفاتيح الجلسة وقفل الرهن والمشاركة في تصويت النهائية GRANDPA لشبكة Numen.
+description: شغّل عقدة مدقق على Numen وسجّل مفتاح GRANDPA وزد رهنك وتابع أداء المهام واسترداد الأموال.
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## قبل البدء
 
@@ -12,12 +12,12 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | الخادم | معالج بنواتين، وذاكرة عشوائية 4 GB، وقرص 10 GB SSD، واتصال عام مستقر، وفتح المنفذ TCP 30333، وفتح المنفذ UDP 123 للاتصالات الواردة والصادرة لمزامنة الوقت NTP |
 | الموقع | مركز بيانات مخصص، وليس اتصال إنترنت منزلي أو موقع طرفي صغير. اختر مركز ربط شبكي رئيسي (فرانكفورت أو أمستردام أو لندن أو آشبورن أو نيويورك أو لوس أنجلوس أو طوكيو أو سنغافورة أو هونغ كونغ). يفضل اختيار مزود سحابي وقارة تضم عدداً أقل من المدققين النشطين |
 | الحساب | حساب Numen يحمل [هوية موثقة على السلسلة](/ar/wallet/on-chain-identity/) بتقييم `Reasonable` أو `KnownGood` |
-| الدعوة | مقاعد المدققين متاحة بالدعوة فقط. تواصل مع `@numen_motoz` عبر [Telegram](https://t.me/numen_motoz) أو [Discord](https://discord.gg/ajPKdvrvJK) وأرسل موقع الخادم المقترح وعنوان حساب المدقق قبل البدء |
+| الموقع | يمكنك مشاركة موقع الخادم وعنوان الحساب عبر [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## افصل بين نوعي المفاتيح
 
-- **مفتاح الحساب (دون اتصال).** يحتفظ بالأموال ويقفل الرهن ويوقع المعاملات الإدارية النادرة (الهوية ومفاتيح الجلسة والانضمام والمغادرة). احتفظ به على حاسوبك الشخصي أو محفظتك، و**لا تضعه أبداً** على خادم المدقق.
-- **مفاتيح الجلسة (على الخادم).** مفاتيح عمل محلية لبروتوكولي `grandpa` و`im_online` تُولّد على الخادم لإرسال أصوات النهائية ونبضات الاتصال دون انقطاع. لا ترسل أي عملات إليها، وتعامل معها كمفاتيح مؤقتة لا تحتاج إلى نسخ احتياطي. استخدم زوجاً واحداً لكل خادم ولا تعد استخدام المفاتيح نفسها عبر عدة خوادم حتى لا تتعرض لخطر التوقيع المزدوج.
+- **مفتاح الحساب.** وقّع المعاملات على حاسوبك الشخصي. لا تخزّن هذا المفتاح على خادم المدقق.
+- **مفتاح الجلسة.** يستخدم إصدار التشغيل 10400 مفتاح GRANDPA واحدًا للتصويت وإرسال براهين الحالة. أنشئ مفتاحًا مستقلًا لكل خادم لتفادي التوقيع المزدوج. في الشبكات الأقدم اتبع تعليمات **Session keys** واستخدم الرد الكامل من العقدة المطابقة.
 
 ## إعداد عقدة المدقق ومزامنتها
 
@@ -211,12 +211,12 @@ winget install -e --id NSSM.NSSM
 
 تتحقق السلسلة عند الانضمام من استيفاء جميع الشروط الستة معاً.
 
-1. ألا يكون حسابك ضمن مجموعة المدققين النشطين ولا في قائمة الانتظار
-2. أن يكون مجموع المدققين النشطين والمنتظرين أقل من 1,000 مدقق
-3. أن تكون مفاتيح الجلسة مسجلة على السلسلة تحت حسابك
-4. أن تحمل هويتك على السلسلة تقييم `Reasonable` أو `KnownGood` مع حساب تواصل اجتماعي
-5. أن تكون فترة الانتظار البالغة يوماً واحداً بعد أي استبعاد سابق قد انتهت
-6. أن يغطي رصيدك الحر قيمة الرهن المطلوب (الحسابات المعفاة لا تحتاج إلى رهن)
+1. لا يشغل حسابك مقعدًا ولا ينتظر في الطابور وقد أتمّ مهامه السابقة.
+2. مجموع المدققين المنتخبين والمنتظرين أقل من الحد الأقصى للشبكة.
+3. يملك حسابك مفتاح GRANDPA مسجّلًا وساريًا.
+4. حصل حسابك أو الحساب الرئيسي على تقييم `Reasonable` أو `KnownGood` وله وسيلة تواصل عبر X أو Telegram أو Discord.
+5. انتهت فترة الانتظار بعد الانسحاب أو الاستبعاد.
+6. يكفي الرصيد القابل للتحويل لإيداع الرهن ودفع الرسوم والإبقاء على الحد الأدنى لرصيد الحساب.
 
 ## تسجيل مفاتيح الجلسة والانضمام إلى مجموعة المدققين
 
@@ -273,28 +273,42 @@ winget install -e --id NSSM.NSSM
 
 3. الصق السلسلة الست عشرية `"keys"` من رد الخادم في حقل **Keys**.
 4. الصق السلسلة الست عشرية `"proof"` من رد الخادم في حقل **Proof**.
-5. تأكد من تطابق المفتاحين العامين المفكوكين (`grandpa` و`im_online`) تحت قسم **Pasted**.
+5. طابق `grandpa` في **Pasted** مع قيمة `keys` التي أرجعتها العقدة وطولها 32 بايت.
 6. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
-7. انقر على **Sign and send** وانتظر حتى تُعتمد المعاملة على السلسلة.
+7. اضغط **Sign and send**. بعد إغلاق النافذة انتظر ظهور **Session keys registered**. افتح **Session keys** مجددًا وتحقق من **Registered now**.
 
 </Steps>
 
 ![انتقل إلى Session keys وولّد المفاتيح على الخادم والصق Keys وProof وأدخل كلمة المرور وانقر Sign and send](../../../../assets/screenshots/validator-modal.png)
 
-ثالثاً، أعد فتح تبويب **Seat** وتحقق من الشروط الستة واقفل رهنك.
+افتح **Seat and session keys** مجددًا واختر **Seat**.
 
 <Steps>
 
-1. انقر على قائمة `⋮` في بطاقة المدقق واختر **Seat and session keys** مجدداً (تفتح على تبويب **Seat** افتراضياً). تأكد من استيفاء جميع صفوف الشروط الستة (`membership` و`seats` و`session keys` و`identity` و`cooldown` و`balance`) دون أي أخطاء حمراء.
-2. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
-3. انقر على **Join the set** وانتظر حتى تُعتمد المعاملة على السلسلة.
-4. انتظر جلستين، ثم أعد فتح **Seat and session keys**. تأكد من تحول الزر إلى **Leave the set** مع ظهور نبضة اتصال حديثة، ما يدل على أن مقعدك يصوت بنشاط.
+1. أدخل في **Stake amount** مبلغًا لا يقل عن **minimum stake**.
+2. راجع الصفوف الستة من `membership` إلى `balance` وصحح الأخطاء قبل التوقيع.
+3. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
+4. اضغط **Join the set**. بعد إغلاق النافذة انتظر ظهور **Queued for the validator set**. افتح **Seat** مجددًا وتحقق من حالة `queued` والمبلغ في **in escrow**.
+5. أبقِ العقدة متصلة. تظهر حالة `serving` عادة بعد انتقالين بين الجلسات. راجع **GRANDPA vote** و**state proofs**.
 
 </Steps>
 
-![تحقق من الشروط الستة في تبويب Seat وأدخل كلمة المرور وانقر Join the set](../../../../assets/screenshots/validator-seat.png)
+![الرهن الأول وشروط القبول الستة](../../../../assets/screenshots/validator-seat.png)
 
-![أعد فتح Seat and session keys بعد جلستين للتأكد من ظهور Leave the set واستلام نبضة الاتصال](../../../../assets/screenshots/validator-seat-active.png)
+![التصويت وبراهين الحالة والأوزان والجلسات الفائتة](../../../../assets/screenshots/validator-seat-active.png)
+
+**زيادة الرهن**
+
+<Steps>
+
+1. اختر **Add stake** في **Seat** أثناء الانتظار أو بعد انتخابك أو خلال أداء المهام.
+2. أدخل الإجمالي الجديد في **Target stake** أو مبلغ الزيادة في **Amount to add**. يُحدَّث الحقل الآخر تلقائيًا. `200000 + 5000 = 205000 NUMN`. يودع الفرق فقط. راجع **minimum addition** و**available**. لا يمكن سحب جزء من الرهن. أضف ما يعادل وحدة وزن واحدة على الأقل واحرص على بلوغ إجمالي الرهن الحد الأدنى.
+3. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
+4. اضغط **Add stake**. بعد إغلاق النافذة انتظر ظهور **Validator bond increased**. افتح **Seat** مجددًا وراجع الإجمالي الجديد في **in escrow**.
+
+</Steps>
+
+![إجمالي الرهن المطلوب ومبلغ الزيادة](../../../../assets/screenshots/validator-add-stake.png)
 
 </TabItem>
 
@@ -371,20 +385,21 @@ winget install -e --id NSSM.NSSM
 
 </Steps>
 
-ثانياً، شغّل سكربت [Polkadot-API](/ar/developers/polkadot-api/) على **حاسوبك الشخصي** (وليس على خادم المدقق أبداً) لتسجيل المفاتيح وقفل الرهن والانتظار حتى يبدأ مقعدك في التصويت.
+أعدّ [Polkadot-API](/ar/developers/polkadot-api/) على **حاسوبك الشخصي** باستخدام البيانات الوصفية لإصدار التشغيل 10400 من شبكة المدقق نفسها.
 
 ```bash
 mkdir numen-validator
 cd numen-validator
 npm init -y
 npm pkg set type=module
-npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
 npx papi add numen -w wss://rpc.numen-network.org
 ```
 
-احفظ الشيفرة التالية في ملف باسم `join.js`، واملأ قيم `MNEMONIC` و`KEYS` و`PROOF`، ثم شغّل `node join.js`.
+احفظ البرنامج باسم `validator.js`. ضع عنوان المدقق في `address` وانسخ `KEYS` و`PROOF` من الرد نفسه. نفّذ `node validator.js join` لإيداع الحد الأدنى عند الانضمام لأول مرة. أدخل عبارة استرداد حساب sr25519 الذي لا يستخدم مسار اشتقاق فقط عندما تطلبها الطرفية المحلية.
 
 ```js
+import password from "@inquirer/password"
 import { createClient } from "polkadot-api"
 import { getWsProvider } from "polkadot-api/ws"
 import { getTxCreator } from "polkadot-api/tx-creator"
@@ -393,39 +408,81 @@ import { numen } from "@polkadot-api/descriptors"
 import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
 import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
 
-const MNEMONIC = "your twelve words"
+const address = "nu…"
 const KEYS = "0x…"
 const PROOF = "0x…"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-const address = ss58Address(keypair.publicKey, 14240)
-
+const [action, extra] = process.argv.slice(2)
 const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
 const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
 
-console.log("signing as", address)
-
-const registered = await api.tx.Session.set_keys({
-  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
-  proof: fromHex(PROOF),
-}).createAndSubmit(signer)
-if (!registered.ok) throw registered.dispatchError
-
-const locked = await api.tx.Validator.lock().createAndSubmit(signer)
-if (!locked.ok) throw locked.dispatchError
-
-console.log("stake locked, waiting for the handover, 2 sessions")
-
-while (!(await api.query.Session.Validators.getValue()).includes(address)) {
-  await new Promise((wake) => setTimeout(wake, 30_000))
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
 }
 
-console.log("voting as", address)
-client.destroy()
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
 ```
 
-<Aside type="caution">احذف الملف `join.js` فور طباعة `voting as` في الطرفية، فوجود العبارة الاستذكارية كنص صريح على القرص يمنح أي شخص يقرأ الملف سيطرة كاملة على حسابك.</Aside>
+راجع الحالة النهائية بالأمر `node validator.js status`. إذا كان الرهن نشطًا فإن `node validator.js add 5000` يضيف 5000 NUMN. استبدل `5000` بمبلغ الزيادة بعدد صحيح من عملات NUMN. يحوّله البرنامج إلى الوحدات الأساسية.
 
 </TabItem>
 
@@ -433,13 +490,15 @@ client.destroy()
 
 ## توقيت الانتقال والعقوبات ونقل الخادم
 
-- **متى يبدأ التصويت.** يمكنك رصد الحدث `validator.ValidatorLocked` على [المستكشف](https://explorer.numen-network.org) فور قفل الرهن. يدخل حسابك إلى المجموعة عند بداية الجلسة التالية ويبدأ التصويت في الجلسة التي تليها.
-- **عقوبات التوقف والتوقيع المزدوج.** لا تصادر شبكة Numen أصل الرهن أبداً. يؤدي غياب نبضة الاتصال خلال الجلسة أو التوقيع المزدوج في جولة GRANDPA إلى استبعاد المقعد من المجموعة مع فترة انتظار لمدة يوم واحد. ويبقى رهنك مقفلاً داخل حسابك حتى تنتهي فترة قفله البالغة 180 يوماً.
-- **نقل الخادم وتدوير المفاتيح.** أعد عقدة مدقق على الخادم الجديد وامنحها الوقت للمزامنة الكاملة، ثم ولّد مفاتيح جلسة جديدة هناك وسجّلها على السلسلة. أبقِ الخادم القديم متصلاً طوال فترة الانتقال الممتدة لجلستين لضمان تبديل سلس. يجب أن تكون عقدتك الجديدة متزامنة ومتصلة قبل اكتمال الانتقال، وإلا فإن تفويت نبضة الاتصال في الجلسة الأولى سيؤدي إلى استبعاد مقعدك.
+- ابحث عن `ValidatorBonded` في [مستكشف الكتل](https://explorer.numen-network.org). يبدأ أداء المهام عادة بعد انتقالين بين الجلسات. تظل قيمتا **voting weight** و**reward weight** ثابتتين خلال الجلسة.
+- في نهاية الجلسة تأكد من تسجيل الصوت عندما يتطلبه GRANDPA ومن تقديم برهانين لم يُعترض عليهما. قد تظهر `1 of 2` أثناء الجلسة. إذا ارتفع عدّاد **missed sessions** فتحقق من المزامنة والسجلات. قد يؤدي تكرار الغياب إلى الاستبعاد، وقد يؤدي التوقيع المزدوج أو ثبوت تزوير برهان إلى مصادرة الرهن بالكامل.
+- زامن العقدة الجديدة وأنشئ عليها مفتاحًا جديدًا وسجّله. أبقِ العقدة القديمة متصلة حتى تبدأ الجديدة التصويت بمفتاحها.
 
 ## مغادرة مجموعة المدققين
 
-تؤدي المغادرة إلى إيقاف التجديد اليومي لقفل الرهن وإسقاط مقعدك عند نهاية الجلسة الثانية. أبقِ عقدتك متصلة حتى ذلك الحين. أما الرهن القائم فيظل مقفلاً حتى كتلة انتهاء مدة الـ 180 يوماً ثم يتحرر تلقائياً، دون فك قفل مبكر ودون فترة انتظار إضافية.
+يبدأ انتظار إعادة الانضمام عند طلب الانسحاب. وتبدأ مهلة استرداد الرهن بعد انتهاء المهام. يمكن رد الأموال تلقائيًا بدءًا من أول انتقال بين الجلسات عند انقضاء المهلة. قد يتأخر الدفع بسبب تثبيت الكتل وطابور المدفوعات. تحقق من `BondRefunded` ومن رصيدك. إذا كان الرهن صفرًا فلا مبلغ لاسترداده.
+
+بعد فترة الانتظار يمكنك إعادة استخدام الرهن الذي لم يُردّ بعد. إذا بلغ الحد الأدنى فأدخل `0` في **Amount to add**. تلغي إعادة الانضمام عملية الاسترداد.
 
 <Tabs syncKey="tool">
 
@@ -456,49 +515,30 @@ client.destroy()
 
 ![افتح قائمة بطاقة المدقق وانقر على Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
-ثانياً، أرسل طلب المغادرة وانتظر جلستين قبل إيقاف تشغيل العقدة.
-
 <Steps>
 
-1. ابقَ في تبويب **Seat** ولاحظ رقم الكتلة في حقل `leaving takes effect` داخل البطاقة (تعرض الحسابات غير المعفاة أيضاً رقم كتلة فك القفل `unlocks`).
+1. اختر **Exit** في **Seat** وراجع **estimated end** و**rejoin cooldown** و**earliest refund**.
 2. أدخل كلمة المرور في حقل **Account password** (حسابات الإضافات توقع عبر الإضافة ولا يظهر لها هذا الحقل).
-3. انقر على **Leave the set** وانتظر حتى تُعتمد المعاملة على السلسلة.
-4. أبقِ عقدتك متصلة لمدة جلستين كاملتين حتى يتجاوز ارتفاع السلسلة كتلة `leaving takes effect` المسجلة في الخطوة `1`. أعد فتح **Seat and session keys** وتأكد من أن حالة `membership` أصبحت `not in the set` وأن الزر يعرض **Join the set** قبل إيقاف تشغيل العقدة.
+3. اضغط **Leave the set** وانتظر ظهور **Leaving the validator set** بعد إغلاق النافذة.
+4. افتح **Seat** مجددًا. عند ظهور `exit requested` أبقِ العقدة متصلة ما دامت هناك مهام أو تظهر `waiting for duties to end`. في **refund** تشير `eligible from block` إلى أول كتلة ممكنة للاسترداد، وتعني `awaiting automatic payout` أن الدفع لا يزال معلقًا.
 
 </Steps>
 
-![تحقق من كتلة سريان المغادرة وأدخل كلمة المرور وانقر Leave the set](../../../../assets/screenshots/validator-leave.png)
+![موعد انتهاء المهام وأقرب وقت لاسترداد الرهن](../../../../assets/screenshots/validator-leave.png)
 
-![أعد فتح Seat and session keys بعد تجاوز كتلة سريان المغادرة للتأكد من أن حالة العضوية أصبحت خارج المجموعة](../../../../assets/screenshots/validator-leave-done.png)
+**مهام مستمرة بعد طلب الانسحاب**
+
+![مهام مستمرة بعد طلب الانسحاب](../../../../assets/screenshots/validator-leave-pending.png)
+
+**استرداد الرهن بعد مغادرة طابور الانتظار**
+
+![استرداد الرهن بعد مغادرة طابور الانتظار](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 
 <TabItem label="Node.js">
 
-احفظ الشيفرة التالية في ملف باسم `exit.js` داخل المجلد `numen-validator` وشغّل `node exit.js`. أوقف تشغيل العقدة بعد اكتمال فترة الانتقال الممتدة لجلستين، واحذف الملف `exit.js` على الفور.
-
-```js
-import { createClient } from "polkadot-api"
-import { getWsProvider } from "polkadot-api/ws"
-import { getTxCreator } from "polkadot-api/tx-creator"
-import { numen } from "@polkadot-api/descriptors"
-import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
-import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
-
-const MNEMONIC = "your twelve words"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-
-const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
-const api = client.getTypedApi(numen)
-
-const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
-if (!done.ok) throw done.dispatchError
-
-console.log("leaving the set, seat stops voting within 2 sessions")
-client.destroy()
-```
+نفّذ `node validator.js exit` داخل `numen-validator`. كرر `node validator.js status` حتى تصبح قيمة `duties` هي `false`. إذا كان هناك رهن فتشير `unlock_block` إلى أول كتلة ممكنة لاسترداده.
 
 </TabItem>
 

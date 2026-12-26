@@ -493,7 +493,7 @@ Start-Service numen, numen-eth-rpc
 | `-d, --base-path <PATH>` | 平台默认目录 | 自定义链数据库、网络密钥与 keystore 的存放根目录 |
 | `--tmp` | 关闭（`--dev` 未传 `--base-path` 时自动开启） | 使用随机临时目录运行，进程退出后自动清空数据库、网络密钥与 keystore |
 | `--name <NAME>` | 随机生成 | 节点在 P2P 网络与遥测中显示的名称，最长 64 个字符 |
-| `--validator` | 关闭 | 以 `AUTHORITY` 验证者角色启动，参与 GRANDPA 终局投票，默认 P2P 监听切为纯 TCP 并按默认策略启用链下工作线程 |
+| `--validator` | 关闭 | 以 `AUTHORITY` 身份参与 GRANDPA 投票并提交状态证明，P2P 默认使用原生 TCP，同时开启链下工作机 |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | 关闭 | 本地开发测试快捷参数，等价于 `--name <角色名> --validator` 并将对应内置测试账户的会话密钥写入 keystore |
 | `-h, --help` | 无 | 打印简版帮助（`-h`）或完整帮助（`--help`）并退出 |
 | `-V, --version` | 无 | 打印节点版本号并退出 |
@@ -526,7 +526,7 @@ Start-Service numen, numen-eth-rpc
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | 覆盖输出的 SS58 地址前缀格式（在 `inspect-node-key` 中已弃用无效果） |
 | `--public` | `inspect` | 关闭 | 声明传入的 `[URI]` 是 `0x…` 十六进制公钥而非助记词或私钥 |
 | `--expect-public <KEY>` | `inspect` | 关闭 | 校验不含派生路径的基础助记词是否匹配给定公钥或地址，不匹配则报错退出（与 `--public` 互斥） |
-| `--key-type <TYPE>` | `insert` | 必填 | 写入 keystore 的四字符密钥类型标识，如 GRANDPA 填 `gran`、在线心跳填 `imon` |
+| `--key-type <TYPE>` | `insert` | 必填 | 四字符密钥类型标识。运行时 10400 的 GRANDPA 会话密钥使用 `gran` |
 | `--suri <SURI>` | `insert` | 交互输入 | 待写入的助记词、私钥种子或存有密钥的文件路径 |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | 无 | 通过命令行直传、读取文件或终端交互输入助记词派生口令（会改变派生出的密钥与地址） |
 | `--keystore-path <PATH>` | `insert` | 链目录 keystore | 指定 `insert` 写入的自定义 keystore 目录（默认 `<链目录>/keystore`，在 `generate` 与 `inspect` 中不生效） |
@@ -660,7 +660,9 @@ P2P 网络默认运行在 `litep2p` 后端的 `30333` 端口上。涉及专用�
 
 ### 节点网络身份与密钥库组合
 
-启动参数中涉及两套本地密钥。`--node-key*` 控制 P2P 层的节点网络身份（`PeerId`），按 `--node-key` 优先于 `--node-key-file` 优先于 `<链目录>/network/secret_ed25519` 的顺序读取；`--keystore-path` 与三项密码参数则控制验证者存放 `grandpa`、`im_online` 会话密钥的磁盘密钥库。生产验证者不要长期保留 `--unsafe-force-node-key-generation`，以免挂载路径异常时自动换掉 `PeerId`。
+启动参数中涉及两套本地密钥。`--node-key*` 控制 P2P 层的节点网络身份（`PeerId`），按 `--node-key` 优先于 `--node-key-file` 优先于 `<链目录>/network/secret_ed25519` 的顺序读取；`--keystore-path` 与三项密码参数则控制验证者存放 `grandpa` 会话密钥的磁盘密钥库。生产验证者不要长期保留 `--unsafe-force-node-key-generation`，以免挂载路径异常时自动换掉 `PeerId`。
+
+按[验证者管理](/zh-cn/validators/validator/)登记会话公钥，再到 **Seat** 核对 **GRANDPA vote** 和两份 **state proofs**。
 
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |

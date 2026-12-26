@@ -493,7 +493,7 @@ Kirimkan path file JSON (`mainnet-raw.json` atau `testnet-raw.json`) ke `--chain
 | `-d, --base-path <PATH>` | OS data dir | Folder root kustom untuk DB chain, network key, dan keystore |
 | `--tmp` | Off (auto-enabled by `--dev` without `--base-path`) | Gunakan folder temp acak dan hapus DB, network key, dan keystore saat keluar |
 | `--name <NAME>` | Random name | Nama node yang ditampilkan ke peer dan telemetry, hingga 64 karakter |
-| `--validator` | Off | Mulai dalam peran `AUTHORITY` untuk voting finalitas GRANDPA, alihkan listener P2P default ke TCP mentah, dan aktifkan offchain worker |
+| `--validator` | Off | Aktifkan peran `AUTHORITY` untuk memberikan suara GRANDPA dan mengirim bukti status. Gunakan TCP langsung secara default untuk P2P dan aktifkan offchain worker. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Off | Pintasan validator dev. Setara dengan `--name <Role> --validator` dengan session key akun test tersebut yang sudah dimuat sebelumnya ke keystore |
 | `-h, --help` | None | Cetak bantuan singkat (`-h`) atau bantuan lengkap (`--help`) dan keluar |
 | `-V, --version` | None | Cetak versi binary dan keluar |
@@ -526,7 +526,7 @@ Flag untuk subcommand `numen key` muncul di bawah. `key insert` juga menerima fl
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Timpa prefix alamat SS58 (no-op yang sudah usang di `inspect-node-key`) |
 | `--public` | `inspect` | Off | Perlakukan `[URI]` sebagai public key hex `0x…` bukan sebagai frasa secret atau seed |
 | `--expect-public <KEY>` | `inspect` | Off | Periksa bahwa mnemonic telanjang (tanpa path derivasi) cocok dengan public key atau alamat ini. Berkonflik dengan `--public` |
-| `--key-type <TYPE>` | `insert` | Required | Tag keystore empat karakter seperti `gran` untuk GRANDPA atau `imon` untuk heartbeat |
+| `--key-type <TYPE>` | `insert` | Required | Tag keystore empat karakter. Gunakan `gran` untuk kunci sesi GRANDPA pada runtime 10400. |
 | `--suri <SURI>` | `insert` | Prompt | Frasa secret, hex seed, atau path file yang akan dimasukkan |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | None | Passphrase dari argumen CLI, file, atau prompt, dicampur ke derivasi key (mengubah key dan alamat yang dihasilkan) |
 | `--keystore-path <PATH>` | `insert` | Chain keystore | Folder keystore kustom untuk `insert` (default ke `<chain-dir>/keystore`, diabaikan oleh `generate` dan `inspect`) |
@@ -660,7 +660,9 @@ Jaringan P2P berjalan di `litep2p` melalui port `30333` secara default. Pasangka
 
 ### Kombinasi key jaringan node dan keystore
 
-Startup menggunakan dua set key lokal yang terpisah. `--node-key*` mengatur `PeerId` P2P (`--node-key` menimpa `--node-key-file`, yang menimpa `<chain-dir>/network/secret_ed25519`). `--keystore-path` dan tiga flag password membuka session key `grandpa` dan `im_online` validator di disk. Jangan biarkan `--unsafe-force-node-key-generation` aktif di validator produksi, atau mount yang hilang bisa diam-diam merotasi `PeerId`-nya.
+Startup menggunakan dua set key lokal yang terpisah. `--node-key*` mengatur `PeerId` P2P (`--node-key` menimpa `--node-key-file`, yang menimpa `<chain-dir>/network/secret_ed25519`). `--keystore-path` dan tiga flag password membuka session key `grandpa` validator di disk. Jangan biarkan `--unsafe-force-node-key-generation` aktif di validator produksi, atau mount yang hilang bisa diam-diam merotasi `PeerId`-nya.
+
+Ikuti [Manajemen Validator](/id/validators/validator/) untuk mendaftarkan kunci sesi. Periksa **GRANDPA vote** dan kedua bukti di **state proofs** pada tab **Seat**.
 
 | Flag | Default | Tujuan |
 | --- | --- | --- |

@@ -493,7 +493,7 @@ Przekaż ścieżkę do pliku JSON (`mainnet-raw.json` lub `testnet-raw.json`) we
 | `-d, --base-path <PATH>` | Katalog danych systemu | Własny katalog główny dla bazy danych łańcucha, klucza sieciowego i magazynu kluczy |
 | `--tmp` | Wył. (włączane automatycznie przez `--dev` bez `--base-path`) | Używa losowego katalogu tymczasowego i usuwa bazę danych, klucz sieciowy oraz magazyn kluczy przy zamknięciu |
 | `--name <NAME>` | Losowa nazwa | Nazwa węzła widoczna dla węzłów partnerskich i telemetrii, maksymalnie 64 znaki |
-| `--validator` | Wył. | Uruchamia węzeł w roli `AUTHORITY` do głosowania nad finalnością GRANDPA, przełącza domyślne nasłuchiwanie P2P na czysty TCP i włącza offchain workers |
+| `--validator` | Wył. | Uruchamia węzeł w roli `AUTHORITY` do głosowania GRANDPA i przesyłania dowodów stanu. Domyślnie używa TCP dla P2P i włącza zadania poza łańcuchem. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Wył. | Skróty walidatorów deweloperskich. Odpowiadają opcjom `--name <Role> --validator` z kluczami sesyjnymi danego konta testowego załadowanymi do magazynu kluczy |
 | `-h, --help` | Brak | Wyświetla skróconą pomoc (`-h`) lub pełną pomoc (`--help`) i kończy działanie |
 | `-V, --version` | Brak | Wyświetla wersję pliku binarnego i kończy działanie |
@@ -526,7 +526,7 @@ Poniżej znajdują się flagi podkomend `numen key`. Podkomenda `key insert` prz
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Nadpisuje prefiks adresu SS58 (przestarzała opcja bez efektu w `inspect-node-key`) |
 | `--public` | `inspect` | Wył. | Traktuje `[URI]` jako szesnastkowy klucz publiczny `0x…` zamiast tajnej frazy lub ziarna |
 | `--expect-public <KEY>` | `inspect` | Wył. | Sprawdza, czy sama fraza mnemoniczna (bez ścieżek derywacji) odpowiada podanemu kluczowi publicznemu lub adresowi. Wyklucza się z `--public` |
-| `--key-type <TYPE>` | `insert` | Wymagana | Czteroznakowy znacznik magazynu kluczy, na przykład `gran` dla GRANDPA lub `imon` dla sygnałów aktywności |
+| `--key-type <TYPE>` | `insert` | Wymagana | Czteroznakowy identyfikator w magazynie kluczy. W runtime 10400 dla klucza sesji GRANDPA użyj `gran`. |
 | `--suri <SURI>` | `insert` | Pytanie w terminalu | Tajna fraza, ziarno szesnastkowe lub ścieżka pliku do zapisania |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Brak | Hasło przekazane jako argument CLI, z pliku lub wpisane interaktywnie, włączane do derywacji klucza (zmienia wynikowy klucz i adres) |
 | `--keystore-path <PATH>` | `insert` | Magazyn kluczy łańcucha | Własny katalog magazynu kluczy dla `insert` (domyślnie `<chain-dir>/keystore`, ignorowany przez `generate` oraz `inspect`) |
@@ -660,7 +660,9 @@ Sieć P2P działa domyślnie na stosie `litep2p` i porcie `30333`. Połącz poni
 
 ### Kombinacje klucza sieciowego węzła i magazynu kluczy
 
-Podczas uruchamiania używane są dwa niezależne lokalne zestawy kluczy. Flagi `--node-key*` ustawiają identyfikator P2P `PeerId` (`--node-key` ma pierwszeństwo przed `--node-key-file`, który z kolei nadpisuje `<chain-dir>/network/secret_ed25519`). Flaga `--keystore-path` wraz z trzema flagami haseł odblokowuje zapisane na dysku klucze sesyjne `grandpa` oraz `im_online` walidatora. Nie zostawiaj flagi `--unsafe-force-node-key-generation` na produkcyjnym walidatorze, ponieważ brak zamontowanego wolumenu mógłby po cichu wygenerować nowy `PeerId`.
+Podczas uruchamiania używane są dwa niezależne lokalne zestawy kluczy. Flagi `--node-key*` ustawiają identyfikator P2P `PeerId` (`--node-key` ma pierwszeństwo przed `--node-key-file`, który z kolei nadpisuje `<chain-dir>/network/secret_ed25519`). Flaga `--keystore-path` wraz z trzema flagami haseł odblokowuje zapisane na dysku klucz sesyjny `grandpa` walidatora. Nie zostawiaj flagi `--unsafe-force-node-key-generation` na produkcyjnym walidatorze, ponieważ brak zamontowanego wolumenu mógłby po cichu wygenerować nowy `PeerId`.
+
+Zarejestruj klucz sesji zgodnie z instrukcją [Zarządzanie walidatorem](/pl/validators/validator/). W **Seat** sprawdź **GRANDPA vote** i oba dowody w **state proofs**.
 
 | Flaga | Domyślnie | Przeznaczenie |
 | --- | --- | --- |

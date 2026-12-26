@@ -493,7 +493,7 @@ Start-Service numen, numen-eth-rpc
 | `-d, --base-path <PATH>` | OS 기본 데이터 디렉터리 | 체인 DB, 네트워크 키, 키스토어를 저장할 사용자 지정 루트 폴더 |
 | `--tmp` | 꺼짐 (`--base-path` 없이 `--dev` 사용 시 자동 활성화) | 무작위 임시 폴더를 사용하고 종료 시 DB, 네트워크 키, 키스토어를 모두 삭제 |
 | `--name <NAME>` | 무작위 이름 | 피어와 텔레메트리에 표시되는 노드 이름 (최대 64자) |
-| `--validator` | 꺼짐 | GRANDPA 파이널리티 투표에 참여하는 `AUTHORITY` 역할로 시작하고 기본 P2P 리스너를 순수 TCP로 전환하며 오프체인 워커를 활성화 |
+| `--validator` | 꺼짐 | `AUTHORITY` 역할로 GRANDPA 투표와 상태 증명 제출을 수행합니다. P2P에 기본적으로 원시 TCP를 사용하고 오프체인 워커를 활성화합니다. |
 | `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | 꺼짐 | 개발용 밸리데이터 단축 플래그. `--name <역할> --validator`와 동일하며 해당 테스트 계정의 세션 키를 키스토어에 미리 로드 |
 | `-h, --help` | 없음 | 요약 도움말 (`-h`) 또는 전체 도움말 (`--help`)을 출력하고 종료 |
 | `-V, --version` | 없음 | 바이너리 버전을 출력하고 종료 |
@@ -526,7 +526,7 @@ Start-Service numen, numen-eth-rpc
 | `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | 출력할 SS58 주소 프리픽스 재정의 (`inspect-node-key`에서는 사용 중단되어 아무 동작도 하지 않음) |
 | `--public` | `inspect` | 꺼짐 | `[URI]`를 니모닉이나 시드가 아닌 `0x…` 16진수 공개 키로 간주 |
 | `--expect-public <KEY>` | `inspect` | 꺼짐 | 파생 경로를 제외한 기본 니모닉이 지정한 공개 키 또는 주소와 일치하는지 검증. `--public`과 함께 사용할 수 없음 |
-| `--key-type <TYPE>` | `insert` | 필수 | 키스토어에 저장할 4자리 태그 (GRANDPA는 `gran`, 하트비트는 `imon` 등) |
+| `--key-type <TYPE>` | `insert` | 필수 | 키스토어의 네 글자 식별자입니다. 런타임 10400의 GRANDPA 세션 키는 `gran`을 사용합니다. |
 | `--suri <SURI>` | `insert` | 대화형 입력 | 키스토어에 넣을 니모닉, 16진수 시드 또는 파일 경로 |
 | `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | 없음 | CLI 인자, 파일 또는 대화형 프롬프트로 키 파생 패스프레이즈를 전달 (파생되는 키와 주소가 달라짐) |
 | `--keystore-path <PATH>` | `insert` | 체인 키스토어 | `insert`가 사용할 사용자 지정 키스토어 폴더 (기본값은 `<체인 디렉터리>/keystore`, `generate`와 `inspect`에서는 무시됨) |
@@ -660,7 +660,9 @@ P2P 네트워킹은 기본적으로 `30333` 포트에서 `litep2p` 백엔드로 
 
 ### 노드 네트워크 키 및 키스토어 조합
 
-노드 시작 시에는 서로 다른 두 종류의 로컬 키가 사용됩니다. `--node-key*`는 P2P `PeerId`를 결정하며 우선순위는 `--node-key`, `--node-key-file`, `<체인 디렉터리>/network/secret_ed25519` 순입니다. `--keystore-path`와 세 가지 패스워드 플래그는 디스크에 저장된 밸리데이터의 `grandpa` 및 `im_online` 세션 키를 잠금 해제합니다. 프로덕션 밸리데이터에서는 마운트 누락 시 `PeerId`가 조용히 바뀌는 일을 막기 위해 `--unsafe-force-node-key-generation`을 남겨 두지 마세요.
+노드 시작 시에는 서로 다른 두 종류의 로컬 키가 사용됩니다. `--node-key*`는 P2P `PeerId`를 결정하며 우선순위는 `--node-key`, `--node-key-file`, `<체인 디렉터리>/network/secret_ed25519` 순입니다. `--keystore-path`와 세 가지 패스워드 플래그는 디스크에 저장된 밸리데이터의 `grandpa` 세션 키를 잠금 해제합니다. 프로덕션 밸리데이터에서는 마운트 누락 시 `PeerId`가 조용히 바뀌는 일을 막기 위해 `--unsafe-force-node-key-generation`을 남겨 두지 마세요.
+
+[검증인 관리](/ko/validators/validator/) 안내에 따라 세션 키를 등록한 후 **Seat**에서 **GRANDPA vote**와 **state proofs** 두 건을 확인합니다.
 
 | 플래그 | 기본값 | 설명 |
 | --- | --- | --- |

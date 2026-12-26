@@ -1,9 +1,9 @@
 ---
 title: Управление валидатором
-description: Развёртывание ноды валидатора, регистрация сессионных ключей, блокировка стейка и участие в голосовании финализации GRANDPA в сети Numen.
+description: Настройте валидатор Numen, зарегистрируйте ключ GRANDPA, увеличьте стейк и проверьте выполнение обязанностей и возврат средств.
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Перед началом
 
@@ -12,12 +12,12 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | Сервер | 2 ядра CPU, 4 ГБ ОЗУ, 10 ГБ SSD, стабильный публичный канал, открытый порт TCP 30333, а также открытый входящий и исходящий порт UDP 123 для синхронизации времени по NTP |
 | Размещение | Дата-центр, но ни в коем случае не домашний интернет или мелкая периферийная площадка. Выбирайте крупный узел обмена трафиком (Франкфурт, Амстердам, Лондон, Ашберн, Нью-Йорк, Лос-Анджелес, Токио, Сингапур, Гонконг). Отдавайте предпочтение облачному провайдеру и континенту, где сейчас меньше активных валидаторов |
 | Аккаунт | Аккаунт Numen с [подтверждённой ончейн-идентичностью](/ru/wallet/on-chain-identity/) со статусом `Reasonable` или `KnownGood` |
-| Приглашение | Места валидаторов распределяются по приглашениям. Перед стартом напишите `@numen_motoz` в [Telegram](https://t.me/numen_motoz) или [Discord](https://discord.gg/ajPKdvrvJK), указав планируемую локацию сервера и адрес аккаунта валидатора |
+| Размещение | Местоположение сервера и адрес аккаунта можно сообщить через [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Разделяйте два типа ключей
 
-- **Ключ аккаунта (офлайн).** Хранит средства, блокирует стейк и подписывает редкие административные вызовы (идентичность, сессионные ключи, вход в набор, выход). Держите его на личном компьютере или в кошельке и **никогда** не размещайте на сервере валидатора.
-- **Сессионные ключи (на сервере).** Локальные рабочие ключи `grandpa` и `im_online`, которые генерируются прямо на сервере для непрерывного голосования за финализацию и отправки хартбитов. Не переводите на них монеты. Относитесь к ним как к одноразовым расходным ключам, которым не нужен бэкап. Используйте одну пару на одну машину и никогда не копируйте ключи между серверами, иначе рискуете получить двойную подпись.
+- **Ключ аккаунта.** Подписывайте транзакции на своём компьютере. Не храните этот ключ на сервере валидатора.
+- **Сессионный ключ.** В runtime 10400 для голосования и отправки доказательств состояния нужен один ключ GRANDPA. Создавайте отдельный ключ на каждом сервере, чтобы избежать двойной подписи. В старых сетях следуйте подсказкам **Session keys** и используйте полный ответ ноды соответствующей версии.
 
 ## Установка и синхронизация ноды валидатора
 
@@ -211,12 +211,12 @@ winget install -e --id NSSM.NSSM
 
 При входе в набор валидаторов сеть одновременно проверяет все шесть условий.
 
-1. Ваш аккаунт ещё не входит ни в активный набор валидаторов, ни в очередь ожидания
-2. Суммарное число активных валидаторов и кандидатов в очереди меньше 1 000
-3. Для вашего аккаунта в сети зарегистрированы сессионные ключи
-4. Ваша ончейн-идентичность имеет подтверждение `Reasonable` или `KnownGood` с привязанным аккаунтом соцсети
-5. Суточный кулдаун после предыдущего исключения (если оно было) уже истёк
-6. Свободного баланса достаточно для блокировки стейка (для освобождённых от стейка аккаунтов стейк не требуется)
+1. Аккаунт не избран, не стоит в очереди и выполнил прежние обязанности.
+2. Общее число избранных и ожидающих валидаторов меньше лимита сети.
+3. У аккаунта зарегистрирован действующий ключ GRANDPA.
+4. У аккаунта или его родительского аккаунта есть оценка `Reasonable` или `KnownGood` и контакт в X, Telegram или Discord.
+5. Срок ожидания после выхода или исключения истёк.
+6. Доступного для перевода баланса хватает на внесение залога, комиссии и минимальный остаток на счёте.
 
 ## Регистрация сессионных ключей и вход в набор валидаторов
 
@@ -273,28 +273,42 @@ winget install -e --id NSSM.NSSM
 
 3. Вставьте hex-строку `"keys"` из ответа сервера в поле **Keys**.
 4. Вставьте hex-строку `"proof"` из ответа сервера в поле **Proof**.
-5. Убедитесь, что оба декодированных публичных ключа (`grandpa` и `im_online`) отображаются в блоке **Pasted**.
+5. Сверьте `grandpa` в разделе **Pasted** с 32-байтовым значением `keys` из ответа ноды.
 6. Введите пароль в поле **Account password** (аккаунты из браузерных расширений подписывают транзакцию в расширении, поэтому поля пароля у них нет).
-7. Нажмите **Sign and send** и дождитесь включения транзакции в блок.
+7. Нажмите **Sign and send**. После закрытия окна дождитесь **Session keys registered**. Снова откройте **Session keys** и проверьте **Registered now**.
 
 </Steps>
 
 ![Переключитесь на вкладку Session keys, сгенерируйте ключи на сервере, вставьте Keys и Proof, введите пароль и нажмите Sign and send](../../../../assets/screenshots/validator-modal.png)
 
-После этого снова откройте вкладку **Seat**, проверьте все шесть пунктов и заблокируйте стейк.
+Снова откройте **Seat and session keys** и выберите **Seat**.
 
 <Steps>
 
-1. Нажмите меню `⋮` на карточке валидатора и снова выберите **Seat and session keys** (по умолчанию откроется вкладка **Seat**). Убедитесь, что все шесть строк проверки (`membership`, `seats`, `session keys`, `identity`, `cooldown`, `balance`) пройдены без красных ошибок.
-2. Введите пароль в поле **Account password** (аккаунты из расширений подписывают в расширении без этого поля).
-3. Нажмите **Join the set** и дождитесь подтверждения транзакции в блокчейне.
-4. Подождите 2 сессии, затем снова откройте **Seat and session keys**. Убедитесь, что на кнопке написано **Leave the set** и отображается свежий хартбит, подтверждающий активное участие вашего места в голосовании.
+1. В поле **Stake amount** укажите сумму не меньше **minimum stake**.
+2. Проверьте все шесть строк от `membership` до `balance`. Исправьте ошибки до подписания.
+3. Введите пароль в поле **Account password** (аккаунты из расширений подписывают в расширении без этого поля).
+4. Нажмите **Join the set**. После закрытия окна дождитесь **Queued for the validator set**. Снова откройте **Seat** и проверьте статус `queued` и сумму **in escrow**.
+5. Оставьте ноду включённой. Обычно после двух смен сессии появляется статус `serving`. Проверьте **GRANDPA vote** и **state proofs**.
 
 </Steps>
 
-![Проверьте все шесть условий на вкладке Seat, введите пароль и нажмите Join the set](../../../../assets/screenshots/validator-seat.png)
+![Начальный стейк и шесть условий вступления](../../../../assets/screenshots/validator-seat.png)
 
-![Откройте Seat and session keys через 2 сессии и убедитесь, что появилась кнопка Leave the set и получен хартбит](../../../../assets/screenshots/validator-seat-active.png)
+![Голос, доказательства состояния, веса и пропущенные сессии](../../../../assets/screenshots/validator-seat-active.png)
+
+**Увеличение стейка**
+
+<Steps>
+
+1. В очереди, после избрания или во время работы выберите **Add stake** на вкладке **Seat**.
+2. Введите новую общую сумму в **Target stake** или прибавку в **Amount to add**. Второе поле обновится автоматически. `200000 + 5000 = 205000 NUMN`. В залог переводится только разница. Проверьте **minimum addition** и **available**. Частичный вывод недоступен. Внесите не меньше суммы, соответствующей одной единице веса. Общая сумма должна достичь минимального стейка.
+3. Введите пароль в поле **Account password** (аккаунты из расширений подписывают в расширении без этого поля).
+4. Нажмите **Add stake**. После закрытия окна дождитесь **Validator bond increased**. Снова откройте **Seat** и проверьте новую сумму **in escrow**.
+
+</Steps>
+
+![Итоговый стейк и сумма пополнения](../../../../assets/screenshots/validator-add-stake.png)
 
 </TabItem>
 
@@ -371,20 +385,21 @@ winget install -e --id NSSM.NSSM
 
 </Steps>
 
-Затем запустите скрипт на базе [Polkadot-API](/ru/developers/polkadot-api/) на **своём личном компьютере** (ни в коем случае не на сервере валидатора), чтобы зарегистрировать ключи, заблокировать стейк и дождаться начала голосования.
+Настройте [Polkadot-API](/ru/developers/polkadot-api/) на **своём компьютере**. Используйте метаданные runtime 10400 из сети валидатора.
 
 ```bash
 mkdir numen-validator
 cd numen-validator
 npm init -y
 npm pkg set type=module
-npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
 npx papi add numen -w wss://rpc.numen-network.org
 ```
 
-Сохраните код ниже в файл `join.js`, подставьте свои значения `MNEMONIC`, `KEYS` и `PROOF` и запустите `node join.js`.
+Сохраните скрипт как `validator.js`. Укажите в `address` адрес валидатора, скопируйте `KEYS` и `PROOF` из одного ответа. При первом вступлении выполните `node validator.js join` для внесения минимального залога. Вводите фразу восстановления аккаунта sr25519 без пути деривации только по запросу локального терминала.
 
 ```js
+import password from "@inquirer/password"
 import { createClient } from "polkadot-api"
 import { getWsProvider } from "polkadot-api/ws"
 import { getTxCreator } from "polkadot-api/tx-creator"
@@ -393,39 +408,81 @@ import { numen } from "@polkadot-api/descriptors"
 import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
 import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
 
-const MNEMONIC = "your twelve words"
+const address = "nu…"
 const KEYS = "0x…"
 const PROOF = "0x…"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-const address = ss58Address(keypair.publicKey, 14240)
-
+const [action, extra] = process.argv.slice(2)
 const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
 const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
 
-console.log("signing as", address)
-
-const registered = await api.tx.Session.set_keys({
-  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
-  proof: fromHex(PROOF),
-}).createAndSubmit(signer)
-if (!registered.ok) throw registered.dispatchError
-
-const locked = await api.tx.Validator.lock().createAndSubmit(signer)
-if (!locked.ok) throw locked.dispatchError
-
-console.log("stake locked, waiting for the handover, 2 sessions")
-
-while (!(await api.query.Session.Validators.getValue()).includes(address)) {
-  await new Promise((wake) => setTimeout(wake, 30_000))
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
 }
 
-console.log("voting as", address)
-client.destroy()
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
 ```
 
-<Aside type="caution">Удаляйте файл `join.js` сразу после того, как в терминале появится строка `voting as`. Мнемоника в открытом виде на диске даёт полный контроль над аккаунтом любому, кто прочитает этот файл.</Aside>
+Проверяйте финализированное состояние командой `node validator.js status`. При активном залоге `node validator.js add 5000` добавляет 5 000 NUMN. Замените `5000` суммой пополнения в целых NUMN. Скрипт переведёт её в базовые единицы.
 
 </TabItem>
 
@@ -433,13 +490,15 @@ client.destroy()
 
 ## Сроки ротации, штрафы и перенос на другой сервер
 
-- **Когда начинается голосование.** Сразу после блокировки стейка в [эксплорере](https://explorer.numen-network.org) можно увидеть событие `validator.ValidatorLocked`. Ваш аккаунт попадает в набор на границе следующей сессии, а голосовать начинает ещё через одну сессию.
-- **Штрафы за даунтайм и двойную подпись.** Сеть Numen никогда не срезает тело стейка (слэшинга нет). При пропуске сессионного хартбита или двойной подписи в раунде GRANDPA валидатор исключается из набора с суточным кулдауном. Сам стейк остаётся заблокированным на вашем аккаунте до истечения 180-дневного срока.
-- **Переезд на другой сервер и ротация ключей.** Поднимите и полностью синхронизируйте ноду валидатора на новой машине, сгенерируйте на ней свежие сессионные ключи и зарегистрируйте их в сети. Не выключайте старый сервер в течение 2 сессий переходного периода, чтобы переключение прошло бесшовно. К моменту смены ключей новая нода уже должна быть синхронизирована и находиться онлайн, иначе пропуск хартбита в первой же сессии приведёт к исключению из набора.
+- Найдите `ValidatorBonded` в [обозревателе](https://explorer.numen-network.org). Обычно выполнение обязанностей начинается через две смены сессии. **voting weight** и **reward weight** фиксируются на всю сессию.
+- К концу сессии проверьте, что необходимый голос GRANDPA записан и оба доказательства не оспорены. В середине сессии допустимо значение `1 of 2`. Если растёт **missed sessions**, проверьте синхронизацию и журналы. Повторные пропуски могут привести к исключению, а двойная подпись или подтверждённая подделка доказательства грозит потерей всего залога.
+- Синхронизируйте новую ноду, создайте на ней новый ключ и зарегистрируйте его. Оставьте прежнюю ноду включённой, пока новая не начнёт голосовать своим ключом.
 
 ## Выход из набора валидаторов
 
-Запрос на выход останавливает ежедневное продление блокировки и освобождает ваше место на границе второй сессии. До этого момента держите ноду включённой. Текущий стейк остаётся заблокированным до блока истечения своего 180-дневного срока, после чего разблокируется автоматически без досрочного вывода и без кулдауна.
+С подачи заявки на выход начинается отсчёт срока до повторного вступления. Срок возврата залога отсчитывается с завершения обязанностей. Автоматический возврат возможен начиная с первой смены сессии по истечении этого срока. Финализация и очередь выплат могут задержать перевод. Проверьте `BondRefunded` и баланс. При нулевом залоге выплаты нет.
+
+После периода ожидания можно повторно использовать ещё не возвращённый залог. Если он покрывает минимум, укажите `0` в **Amount to add**. Повторное вступление отменяет возврат.
 
 <Tabs syncKey="tool">
 
@@ -456,49 +515,30 @@ client.destroy()
 
 ![Откройте меню карточки валидатора и нажмите Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
 
-Затем отправьте запрос на выход и подождите 2 сессии перед выключением ноды.
-
 <Steps>
 
-1. Оставаясь на вкладке **Seat**, обратите внимание на высоту блока `leaving takes effect` в карточке (для аккаунтов со стейком там же отображается высота блока разблокировки `unlocks`).
+1. На вкладке **Seat** выберите **Exit**. Проверьте **estimated end**, **rejoin cooldown** и **earliest refund**.
 2. Введите пароль в поле **Account password** (аккаунты из расширений подписывают в расширении без этого поля).
-3. Нажмите **Leave the set** и дождитесь включения транзакции в блок.
-4. Держите ноду онлайн в течение 2 полных сессий, пока высота сети не пройдёт блок `leaving takes effect` из шага `1`. Снова откройте **Seat and session keys** и перед выключением ноды убедитесь, что в строке `membership` указано `not in the set`, а на кнопке написано **Join the set**.
+3. Нажмите **Leave the set**. После закрытия окна дождитесь **Leaving the validator set**.
+4. Снова откройте **Seat**. При статусе `exit requested` не выключайте ноду, пока остаются обязанности или отображается `waiting for duties to end`. В строке **refund** пометка `eligible from block` указывает первый возможный блок возврата. `awaiting automatic payout` означает ожидание выплаты.
 
 </Steps>
 
-![Проверьте блок leaving takes effect, введите пароль и нажмите Leave the set](../../../../assets/screenshots/validator-leave.png)
+![Окончание работы и ближайший возможный срок возврата](../../../../assets/screenshots/validator-leave.png)
 
-![Откройте Seat and session keys после прохождения блока leaving takes effect и убедитесь, что статус membership сменился на not in the set](../../../../assets/screenshots/validator-leave-done.png)
+**Оставшиеся обязанности после заявки на выход**
+
+![Оставшиеся обязанности после заявки на выход](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Возврат при выходе из очереди**
+
+![Возврат при выходе из очереди](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 
 <TabItem label="Node.js">
 
-Сохраните скрипт ниже в файл `exit.js` внутри каталога `numen-validator` и запустите `node exit.js`. Выключите ноду после завершения переходного периода в 2 сессии и сразу удалите `exit.js`.
-
-```js
-import { createClient } from "polkadot-api"
-import { getWsProvider } from "polkadot-api/ws"
-import { getTxCreator } from "polkadot-api/tx-creator"
-import { numen } from "@polkadot-api/descriptors"
-import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
-import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
-
-const MNEMONIC = "your twelve words"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-
-const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
-const api = client.getTypedApi(numen)
-
-const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
-if (!done.ok) throw done.dispatchError
-
-console.log("leaving the set, seat stops voting within 2 sessions")
-client.destroy()
-```
+В каталоге `numen-validator` выполните `node validator.js exit`. Повторяйте `node validator.js status`, пока `duties` не примет значение `false`. При положительном залоге `unlock_block` указывает первый возможный блок возврата.
 
 </TabItem>
 

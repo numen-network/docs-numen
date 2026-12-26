@@ -1,9 +1,9 @@
 ---
 title: バリデーター運用・管理
-description: バリデーターノードのデプロイ、セッションキーの登録、ステークのロック、および Numen の GRANDPA ファイナリティ投票の運用手順。
+description: Numen のバリデーターを運用し、GRANDPA 鍵の登録、ステークの追加、セッション中の稼働確認、返金の確認を行います。
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## はじめる前に
 
@@ -12,12 +12,12 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | サーバー | 2 コア CPU、4 GB RAM、10 GB SSD、安定したグローバル回線、TCP 30333 の開放、および NTP 時刻同期用の双方向 UDP 123 の開放 |
 | ロケーション | データセンター限定（家庭用回線や小規模エッジ拠点は不可）。主要なピアリング拠点都市（フランクフルト、アムステルダム、ロンドン、アッシュバーン、ニューヨーク、ロサンゼルス、東京、シンガポール、香港）を選び、既存のアクティブなバリデーターが少ないクラウドプロバイダーや大陸に分散させること |
 | アカウント | レジストラーから `Reasonable` または `KnownGood` の判定を受けた[検証済みオンチェーンアイデンティティ](/ja/wallet/on-chain-identity/)を持つ Numen アカウント |
-| 招待 | バリデーター枠は招待制です。作業を始める前に [Telegram](https://t.me/numen_motoz) または [Discord](https://discord.gg/ajPKdvrvJK) で `@numen_motoz` へ連絡し、予定しているサーバーのロケーションとバリデーター用アカウントのアドレスを伝えてください |
+| 設置場所 | サーバーの設置場所とアカウントのアドレスは [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) で相談できます。 |
 
 ## 2 種類の鍵の厳格な分離
 
-- **アカウントキー（オフライン保管）。** 資金の保有、ステークのロック、およびごく稀な管理用トランザクション（アイデンティティ設定、セッションキー登録、セットへの参加、離脱）の署名に使用します。手元のパソコンやウォレット内だけに保管し、バリデーターサーバーには**絶対に**置かないでください。
-- **セッションキー（サーバー上に配置）。** 常時稼働するファイナリティ投票とハートビート送信のために、サーバーのローカルで生成される `grandpa` と `im_online` のワーカー鍵です。この鍵には一切コインを送金しないでください。バックアップ不要の使い捨て鍵として扱い、二重署名を防ぐため必ず 1 台のマシンにつき 1 組の鍵を生成し、複数サーバー間で絶対に使い回さないでください。
+- **アカウント鍵**は手元のパソコンで取引の署名に使います。バリデーターのサーバーには置かないでください。
+- **セッション鍵**はサーバーで生成します。ランタイム 10400 では、GRANDPA 鍵 1 本で投票と状態証明の提出を行います。二重署名を防ぐため、サーバーごとに別の鍵を生成してください。旧ネットワークでは **Session keys** の表示に従い、対応するノードの応答を省略せずに使います。
 
 ## バリデーターノードの構築と同期
 
@@ -211,12 +211,12 @@ winget install -e --id NSSM.NSSM
 
 バリデーターセットへの参加時には、以下の 6 つの条件が同時にチェックされます。
 
-1. アカウントが現在のアクティブなバリデーターセットにも参加待ちキューにも入っていないこと
-2. アクティブなバリデーターと参加待ちバリデーターの合計が 1,000 未満であること
-3. アカウントに紐づくセッションキーがオンチェーンに登録済みであること
-4. オンチェーンアイデンティティがソーシャルハンドル付きで `Reasonable` または `KnownGood` の判定を保持していること
-5. 過去に除外されたことがある場合、1 日のクールダウン期間が終了していること
-6. 利用可能残高がステーク額を満たしていること（免除対象アカウントはステーク不要）
+1. アカウントは選出済みでも順番待ちでもなく、前回の役目を終えている。
+2. 選出済みと順番待ちのバリデーターの合計がネットワークの上限未満である。
+3. アカウントに有効な GRANDPA 鍵が登録されている。
+4. 本人または親アカウントの評価が `Reasonable` か `KnownGood` で、X、Telegram、Discord のいずれかの連絡先が登録されている。
+5. 退出または除外後の再参加までの待機期間が終わっている。
+6. 送金可能残高からステークを預け入れても、手数料と口座の最低残高を確保できる。
 
 ## セッションキーの登録とバリデーターセットへの参加
 
@@ -273,28 +273,42 @@ winget install -e --id NSSM.NSSM
 
 3. サーバーの応答に含まれる `"keys"` の 16 進文字列を **Keys** に貼り付けます。
 4. サーバーの応答に含まれる `"proof"` の 16 進文字列を **Proof** に貼り付けます。
-5. **Pasted** の下にデコードされて表示される 2 つの公開鍵（`grandpa` と `im_online`）が正しいことを確認します。
+5. **Pasted** の `grandpa` が、ノードから返された 32 バイトの `keys` と一致することを確認します。
 6. **Account password** にパスワードを入力します（ブラウザ拡張機能アカウントの場合は拡張機能側で署名するためこの入力欄はありません）。
-7. **Sign and send** をクリックし、トランザクションがブロックに取り込まれるのを待ちます。
+7. **Sign and send** をクリックします。ダイアログが閉じて **Session keys registered** が表示されたら、**Session keys** を開き直し、**Registered now** を確認します。
 
 </Steps>
 
 ![Session keys に切り替え、サーバーで鍵を生成して Keys と Proof を貼り付け、パスワードを入力して Sign and send をクリック](../../../../assets/screenshots/validator-modal.png)
 
-最後に、もう一度 **Seat** タブを開き、6 つの条件すべてを満たしていることを確認してステークをロックします。
+**Seat and session keys** を開き直し、**Seat** を選びます。
 
 <Steps>
 
-1. バリデーターカードの `⋮` メニューから再び **Seat and session keys** を選択します（デフォルトで **Seat** タブが開きます）。6 つの条件行（`membership`、`seats`、`session keys`、`identity`、`cooldown`、`balance`）がすべて赤字エラーなく通過していることを確認します。
-2. **Account password** にパスワードを入力します（ブラウザ拡張機能アカウントの場合は拡張機能側で署名するためこの入力欄はありません）。
-3. **Join the set** をクリックし、トランザクションがブロックに取り込まれるのを待ちます。
-4. 2 セッション経過するのを待ってから再度 **Seat and session keys** を開き、ボタンが **Leave the set** に変わり最新のハートビートが表示されていることを確認します。これであなたの枠がアクティブに投票を行っています。
+1. **Stake amount** に **minimum stake** 以上の金額を入力します。
+2. `membership` から `balance` までの 6 項目を確認し、エラーを解消してから署名します。
+3. **Account password** にパスワードを入力します（ブラウザ拡張機能アカウントの場合は拡張機能側で署名するためこの入力欄はありません）。
+4. **Join the set** をクリックします。ダイアログが閉じて **Queued for the validator set** が表示されたら、**Seat** を開き直し、`queued` と **in escrow** の金額を確認します。
+5. ノードはオンラインにしておきます。通常はセッションが 2 回切り替わると `serving` になります。**GRANDPA vote** と **state proofs** を確認します。
 
 </Steps>
 
-![Seat タブで 6 つの条件をすべて確認し、パスワードを入力して Join the set をクリック](../../../../assets/screenshots/validator-seat.png)
+![初回のステーク額と参加条件 6 項目](../../../../assets/screenshots/validator-seat.png)
 
-![2 セッション後に Seat and session keys を再度開き Leave the set とハートビート受信を確認](../../../../assets/screenshots/validator-seat-active.png)
+![今回の投票、状態証明、重み、役目を果たせなかったセッション数](../../../../assets/screenshots/validator-seat-active.png)
+
+**ステークの追加**
+
+<Steps>
+
+1. 順番待ち、選出済み、稼働中のいずれかであれば、**Seat** の **Add stake** を選びます。
+2. **Target stake** に追加後の総額を入力するか、**Amount to add** に追加額を入力します。もう一方は自動で更新されます。`200000 + 5000 = 205000 NUMN`。預け入れるのは差額だけです。**minimum addition** と **available** を確認します。一部だけを引き出すことはできません。少なくとも重み 1 単位分を追加し、総額が最低ステーク額以上になるようにします。
+3. **Account password** にパスワードを入力します（ブラウザ拡張機能アカウントの場合は拡張機能側で署名するためこの入力欄はありません）。
+4. **Add stake** をクリックします。ダイアログが閉じて **Validator bond increased** が表示されたら、**Seat** を開き直し、**in escrow** の合計額を確認します。
+
+</Steps>
+
+![追加後の総額と今回の追加額](../../../../assets/screenshots/validator-add-stake.png)
 
 </TabItem>
 
@@ -371,20 +385,21 @@ winget install -e --id NSSM.NSSM
 
 </Steps>
 
-次に、**手元のパソコン**（バリデーターサーバー上では絶対に実行しないでください）で [Polkadot-API](/ja/developers/polkadot-api/) スクリプトを実行し、鍵の登録、ステークのロック、および投票開始までの待機を行います。
+**手元のパソコン**で [Polkadot-API](/ja/developers/polkadot-api/) を設定し、バリデーターと同じネットワークのランタイム 10400 のメタデータを使います。
 
 ```bash
 mkdir numen-validator
 cd numen-validator
 npm init -y
 npm pkg set type=module
-npm install polkadot-api @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
 npx papi add numen -w wss://rpc.numen-network.org
 ```
 
-以下のコードを `join.js` として保存し、`MNEMONIC`、`KEYS`、`PROOF` を記入したうえで `node join.js` を実行します。
+スクリプトを `validator.js` として保存します。`address` にバリデーターのアドレスを設定し、同じ応答から `KEYS` と `PROOF` をコピーします。初回は `node validator.js join` を実行して最低額を預けます。派生パスのない sr25519 アカウントの復元フレーズは手元の端末で求められたときにだけ入力します。
 
 ```js
+import password from "@inquirer/password"
 import { createClient } from "polkadot-api"
 import { getWsProvider } from "polkadot-api/ws"
 import { getTxCreator } from "polkadot-api/tx-creator"
@@ -393,39 +408,81 @@ import { numen } from "@polkadot-api/descriptors"
 import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
 import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
 
-const MNEMONIC = "your twelve words"
+const address = "nu…"
 const KEYS = "0x…"
 const PROOF = "0x…"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-const address = ss58Address(keypair.publicKey, 14240)
-
+const [action, extra] = process.argv.slice(2)
 const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
 const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
 
-console.log("signing as", address)
-
-const registered = await api.tx.Session.set_keys({
-  keys: { grandpa: `0x${KEYS.slice(2, 66)}`, im_online: `0x${KEYS.slice(66)}` },
-  proof: fromHex(PROOF),
-}).createAndSubmit(signer)
-if (!registered.ok) throw registered.dispatchError
-
-const locked = await api.tx.Validator.lock().createAndSubmit(signer)
-if (!locked.ok) throw locked.dispatchError
-
-console.log("stake locked, waiting for the handover, 2 sessions")
-
-while (!(await api.query.Session.Validators.getValue()).includes(address)) {
-  await new Promise((wake) => setTimeout(wake, 30_000))
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
 }
 
-console.log("voting as", address)
-client.destroy()
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
 ```
 
-<Aside type="caution">ターミナルに `voting as` と表示されたら、直ちに `join.js` を削除してください。ディスク上に平文のニーモニックが残っていると、そのファイルを読み取った誰もがアカウントの全権限を奪える状態になります。</Aside>
+`node validator.js status` で確定済みの状態を確認します。ステークが有効なときに `node validator.js add 5000` を実行すると 5,000 NUMN を追加します。`5000` を追加する NUMN の整数値に置き換えてください。スクリプトが最小単位に換算します。
 
 </TabItem>
 
@@ -433,13 +490,15 @@ client.destroy()
 
 ## 切り替えのタイミング、ペナルティ、およびサーバー移行
 
-- **投票が始まるタイミング。** ロック完了直後に[エクスプローラー](https://explorer.numen-network.org)で `validator.ValidatorLocked` イベントを確認できます。アカウントは次のセッション境界でセットに入り、さらに 1 セッション後から投票を開始します。
-- **ダウンタイムおよび二重署名のペナルティ。** Numen ではステーク元本がスラッシュ（没収）されることはありません。セッション内のハートビート欠落や GRANDPA ラウンドでの二重署名が発生すると、その枠はセットから除外され 1 日のクールダウン期間に入ります。ステークされた資金は 180 日間のロック期間が満了するまで自身のアカウント内でロックされたまま維持されます。
-- **サーバー移行とキーローテーション。** 新しいマシンでバリデーターノードを構築・同期し、そのマシン上で新しいセッションキーを生成してオンチェーンに登録します。引き継ぎにかかる 2 セッションの間は旧マシンもオンラインのまま維持することで、無停止でスムーズに切り替えられます。引き継ぎ完了前に新ノードが同期済みかつオンラインになっていない場合、最初のセッションのハートビートを逃してセットから除外されるため注意してください。
+- [ブロックエクスプローラー](https://explorer.numen-network.org)で `ValidatorBonded` を確認します。通常は順番待ちに入ってから 2 回のセッション切り替えで稼働します。**voting weight** と **reward weight** はセッション中は固定です。
+- セッション終了時に、GRANDPA が要求する投票と、異議のない 2 件の状態証明を確認します。途中で `1 of 2` と表示されることもあります。**missed sessions** が増えたら同期状況とログを確認します。未達が続くと除外されることがあります。二重署名や状態証明の不正が認められると、全額を没収されることがあります。
+- 新しいノードを同期し、そこで新しい鍵を生成して登録します。その鍵で投票が始まるまで古いノードを稼働させてください。
 
 ## バリデーターセットからの離脱
 
-離脱手続きを行うと日次のロック自動更新が停止し、2 回目のセッション境界でバリデーター枠から外れます。それまではノードをオンラインに保ってください。すでにロックされているステークは 180 日間の満了ブロックまでロックされたままとなり、満了時に自動で解除されます。早期ロック解除はなく、自発的な離脱によるクールダウンもありません。
+退出を申請すると再参加までの待機期間が始まります。返金の待機期間は役目を終えた時点から始まり、期間満了以降の最初のセッション切り替えで自動返金の対象になります。ブロックの確定や支払いの順番で入金が遅れることがあります。`BondRefunded` と残高を確認します。預け入れがゼロの場合、返金はありません。
+
+再参加が可能になったら、返金前のステークを再利用できます。最低額を満たしていれば **Amount to add** に `0` を入力します。再参加すると返金は取り消されます。
 
 <Tabs syncKey="tool">
 
@@ -456,49 +515,30 @@ client.destroy()
 
 ![バリデーターカードのメニューを開き Seat and session keys をクリック](../../../../assets/screenshots/validator-open-menu.png)
 
-次に、離脱リクエストを送信し、2 セッション経過してからノードを停止します。
-
 <Steps>
 
-1. **Seat** タブのまま、カード内に表示されている `leaving takes effect` のブロック高を控えます（免除対象外のアカウントではロック解除ブロック高である `unlocks` も併せて表示されます）。
+1. **Seat** の **Exit** を選び、**estimated end**、**rejoin cooldown**、**earliest refund** を確認します。
 2. **Account password** にパスワードを入力します（ブラウザ拡張機能アカウントの場合は拡張機能側で署名するためこの入力欄はありません）。
-3. **Leave the set** をクリックし、トランザクションがブロックに取り込まれるのを待ちます。
-4. チェーンのブロック高が手順 `1` で控えた `leaving takes effect` のブロックを過ぎるまで、2 セッション分のあいだノードをオンラインのまま稼働させます。その後 **Seat and session keys** を再度開き、`membership` が `not in the set` になりボタンが **Join the set** に戻っていることを確認してからノードをシャットダウンしてください。
+3. **Leave the set** をクリックします。ダイアログが閉じたら **Leaving the validator set** を待ちます。
+4. **Seat** を開き直します。`exit requested` でも役目が残っている間や `waiting for duties to end` の表示中はノードを止めないでください。**refund** の `eligible from block` は返金対象となる最初のブロック、`awaiting automatic payout` は自動支払い待ちを示します。
 
 </Steps>
 
-![leaving takes effect を確認し、パスワードを入力して Leave the set をクリック](../../../../assets/screenshots/validator-leave.png)
+![稼働終了の見込みと最短の返金時期](../../../../assets/screenshots/validator-leave.png)
 
-![leaving takes effect のブロック高を過ぎてから Seat and session keys を再度開き membership が not in the set になっていることを確認](../../../../assets/screenshots/validator-leave-done.png)
+**退出申請後も役目が残っている場合**
+
+![退出申請後も役目が残っている場合](../../../../assets/screenshots/validator-leave-pending.png)
+
+**順番待ち中に退出した場合の返金予定**
+
+![順番待ち中に退出した場合の返金予定](../../../../assets/screenshots/validator-leave-done.png)
 
 </TabItem>
 
 <TabItem label="Node.js">
 
-`numen-validator` ディレクトリ内に以下のコードを `exit.js` として保存し、`node exit.js` を実行します。2 セッションの引き継ぎが完了してからノードをシャットダウンし、`exit.js` は直ちに削除してください。
-
-```js
-import { createClient } from "polkadot-api"
-import { getWsProvider } from "polkadot-api/ws"
-import { getTxCreator } from "polkadot-api/tx-creator"
-import { numen } from "@polkadot-api/descriptors"
-import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
-import { entropyToMiniSecret, mnemonicToEntropy } from "@polkadot-labs/hdkd-helpers"
-
-const MNEMONIC = "your twelve words"
-
-const keypair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(MNEMONIC)))("")
-const signer = getTxCreator(keypair.publicKey, "Sr25519", keypair.sign)
-
-const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
-const api = client.getTypedApi(numen)
-
-const done = await api.tx.Validator.request_exit().createAndSubmit(signer)
-if (!done.ok) throw done.dispatchError
-
-console.log("leaving the set, seat stops voting within 2 sessions")
-client.destroy()
-```
+`numen-validator` で `node validator.js exit` を実行します。`duties` が `false` になるまで `node validator.js status` で確認します。預け入れがある場合、`unlock_block` が返金対象の最初のブロックです。
 
 </TabItem>
 
