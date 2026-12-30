@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | 服务器   | 2 核 CPU、4 GB 内存、10 GB SSD、稳定公网连接、开放 TCP 30333 与 NTP 校时所需的双向 UDP 123                                                                            |
 | 选址     | 数据中心机房，禁用家庭宽带与边缘小站。优先骨干枢纽城市（法兰克福、阿姆斯特丹、伦敦、阿什本、纽约、洛杉矶、东京、新加坡、香港），与现有活跃验证者错开云厂商与大洲    |
 | 账户     | 一个具备[合格链上身份](/zh-cn/wallet/on-chain-identity/)（注册商判定 `Reasonable` 或 `KnownGood`）的 Numen 账户                                                       |
-| 机房选址 | 可通过 [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) 沟通机房位置和验证账户地址。 |
 
 ## 严格隔离两类密钥
 
 - **账户密钥**留在自己的电脑或钱包中，用于签署交易。不要放到验证者服务器上。
-- **会话密钥**由验证者节点生成。运行时 10400 只用一把 GRANDPA 密钥投票和提交状态证明。每台服务器单独生成，多台节点共用可能导致双签。连接旧链时，按 **Session keys** 的提示使用对应节点返回的完整数据。
+- **会话密钥**由验证者节点生成。节点用同一把 GRANDPA 密钥投票和提交状态证明。每台服务器都要单独生成密钥，多台节点共用同一把密钥可能导致双签。
 
 ## 部署并同步验证者节点
 
@@ -385,7 +384,7 @@ winget install -e --id NSSM.NSSM
 
 </Steps>
 
-在**自己的电脑**上配置 [Polkadot-API](/zh-cn/developers/polkadot-api/)。使用验证者所在网络的 10400 元数据。
+在**自己的电脑**上配置 [Polkadot-API](/zh-cn/developers/polkadot-api/)。从验证者所在网络获取当前元数据。
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ try {
 
 </Tabs>
 
-## 生效时间、掉线惩罚与更换服务器
+## 生效时间与掉线惩罚
 
 - 在[区块浏览器](https://explorer.numen-network.org)查找 `ValidatorBonded`。排队后通常经过两次会话切换开始履职。**voting weight** 和 **reward weight** 在本轮会话内固定。
 - 本轮结束前检查是否已按要求记录 GRANDPA 投票，两份状态证明是否都已提交且未被质疑。会话中途显示 `1 of 2` 可能正常。若 **missed sessions** 增加，检查同步状态与日志。多次未履职可能被移除，双签或经证实的虚假证明可能导致质押全额罚没。
-- 迁移时先同步新节点，在新机生成并登记新公钥。保持旧节点在线，直到新公钥生效且新节点开始投票。
+
+## 迁移验证者服务器
+
+沿用原验证账户和质押。保持旧节点在线，不要点击 **Leave the set**，也不要把旧节点的密钥库复制到新服务器。
+
+在新服务器上按[部署并同步验证者节点](#部署并同步验证者节点)完成同步。用原验证账户按[登记会话密钥并加入验证者集合](#登记会话密钥并加入验证者集合)中 **Wallet** 的前两步操作。只在新服务器上生成密钥，签名前确认新旧公钥不同。**登记成功后就停在这一步，无需再次质押。**
+
+<Steps>
+
+1. 确认 **Registered now** 显示的是新节点的公钥。
+2. 记下红色提示中的交接区块高度。到达该高度前，旧节点仍在投票，两台节点都要保持在线。
+
+</Steps>
+
+![核对新公钥和旧节点投票的截止高度](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. 打开[区块浏览器的 Sessions 页](https://explorer.numen-network.org/validators?tab=sessions)。
+2. 查看第一行的会话编号。图中登记时是第 15,520 轮，交接高度为 931,320，对应第 15,522 轮。
+
+</Steps>
+
+![在 Sessions 页查看当前会话编号](../../../../assets/screenshots/validator-move-sessions.png)
+
+**到达交接高度后**，按[履职检查说明](#生效时间与掉线惩罚)核对新节点的投票。确认 **Seat** 中的 **GRANDPA vote** 显示 `recorded this session` 后，只在旧服务器上[停用后台服务](#停用后台服务)。如果仍显示 `none recorded yet`，保持旧节点在线，检查新节点的同步进度、日志和登记的公钥。
 
 ## 退出验证者集合
 
@@ -544,7 +568,9 @@ try {
 
 </Tabs>
 
-确认席位脱离集合后，在验证者服务器上停用后台服务。
+## 停用后台服务
+
+迁移服务器时，确认新节点已接手投票后，只在旧服务器上执行以下命令。退出验证者集合时，等席位不再承担验证职责后再执行。
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Sunucu | 2 CPU çekirdeği, 4 GB RAM, 10 GB SSD, kararlı genel internet bağlantısı, açık TCP 30333 ve NTP için gelen ve giden yönde açık UDP 123 |
 | Konum | Bir veri merkezi olmalı, ev genişbant bağlantısı veya küçük uç noktalar asla kullanılmamalıdır. Büyük bir omurga merkezi (Frankfurt, Amsterdam, Londra, Ashburn, New York, Los Angeles, Tokyo, Singapur, Hong Kong) seçin. Aktif doğrulayıcı sayısı daha az olan bir bulut sağlayıcısı ve kıta tercih edin |
 | Hesap | `Reasonable` veya `KnownGood` değerlendirmesi almış [doğrulanmış zincir üstü kimliğe](/tr/wallet/on-chain-identity/) sahip bir Numen hesabı |
-| Konum | Sunucunun konumunu ve hesap adresinizi [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) üzerinden paylaşabilirsiniz. |
 
 ## İki anahtar türünü birbirinden ayrı tutma
 
 - **Hesap anahtarı.** İşlemleri kendi bilgisayarınızda imzalayın. Bu anahtarı doğrulayıcı sunucusunda saklamayın.
-- **Oturum anahtarı.** Runtime 10400, oy vermek ve durum kanıtlarını göndermek için tek bir GRANDPA anahtarı kullanır. Çift imzayı önlemek için her sunucuda ayrı anahtar üretin. Eski ağlarda **Session keys** bölümünü izleyin ve ilgili düğümün yanıtını eksiksiz kullanın.
+- **Oturum anahtarı.** Düğüm oy vermek ve durum kanıtlarını göndermek için tek bir GRANDPA anahtarı kullanır. Çift imzayı önlemek için her sunucuda ayrı anahtar üretin.
 
 ## Doğrulayıcı düğümünü kurma ve senkronize etme
 
@@ -385,7 +384,7 @@ Aşağıdan **Wallet** veya **Node.js** seçeneğini belirleyin ve adımları s�
 
 </Steps>
 
-**Kendi bilgisayarınızda** doğrulayıcının bağlı olduğu ağın runtime 10400 meta verileriyle [Polkadot-API](/tr/developers/polkadot-api/) kurulumunu yapın.
+**Kendi bilgisayarınızda** doğrulayıcının bağlı olduğu ağın runtime meta verileriyle [Polkadot-API](/tr/developers/polkadot-api/) kurulumunu yapın.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Kesinleşmiş durumu `node validator.js status` ile kontrol edin. Aktif teminat�
 
 </Tabs>
 
-## Devir süresi, cezalar ve sunucu taşıma
+## Etkinleşme zamanı ve çevrimdışı kalma cezaları
 
 - [Blok gezgininde](https://explorer.numen-network.org) `ValidatorBonded` olayını bulun. Görev genellikle iki oturum değişiminden sonra başlar. **voting weight** ve **reward weight** oturum boyunca sabittir.
 - Oturum sonunda GRANDPA gerektirdiğinde oyun kaydedildiğini ve iki kanıta da itiraz edilmediğini doğrulayın. Oturum sırasında `1 of 2` görülebilir. **missed sessions** artarsa eşitlemeyi ve günlükleri kontrol edin. Görevleri tekrar tekrar kaçırırsanız çıkarılabilirsiniz. Çift imza veya sahte olduğu kanıtlanan bir bildirim teminatın tamamının kesilmesine yol açabilir.
-- Yeni düğümü eşitleyin, üzerinde yeni bir anahtar üretip kaydedin. Yeni düğüm kendi anahtarıyla oy verene kadar eski düğümü çevrimiçi tutun.
+
+## Doğrulayıcıyı başka bir sunucuya taşıma
+
+Mevcut hesabınızı ve stake tutarınızı koruyun. Eski düğümü çalışır durumda bırakın. **Leave the set** düğmesine basmayın ve anahtar deposunu kopyalamayın.
+
+Yeni sunucuda [Doğrulayıcı düğümünü kurma ve senkronize etme](#doğrulayıcı-düğümünü-kurma-ve-senkronize-etme) bölümünü izleyin. [Oturum anahtarlarını kaydetme ve doğrulayıcı kümesine katılma](#oturum-anahtarlarını-kaydetme-ve-doğrulayıcı-kümesine-katılma) bölümündeki **Wallet** sekmesinde yalnızca ilk iki adımı uygulayın. Anahtarları yalnızca yeni sunucuda oluşturun. İmzalamadan önce açık anahtarın değiştiğini doğrulayın. **Tekrar stake yatırmanız gerekmez.**
+
+<Steps>
+
+1. **Registered now** alanında yeni düğümün açık anahtarının göründüğünü doğrulayın.
+2. Kırmızı uyarıdaki blok numarasını not edin. Devir gerçekleşene kadar iki düğümü de çevrimiçi tutun.
+
+</Steps>
+
+![Registered now alanında yeni düğümün açık anahtarının göründüğünü doğrulayın.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. [Sessions](https://explorer.numen-network.org/validators?tab=sessions) sayfasında oturum numarasını not edin.
+2. İlk satırda 15.520 numaralı oturum görünüyor. Devir 15.522 numaralı oturumda, 931.320 numaralı blokta gerçekleşir.
+
+</Steps>
+
+![İlk satırda 15.520 numaralı oturum görünüyor. Devir 15.522 numaralı oturumda, 931.320 numaralı blokta gerçekleşir.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Bu bloğa ulaşıldığında [yeni düğümün oyunu kontrol edin](#etkinleşme-zamanı-ve-çevrimdışı-kalma-cezaları). **Seat** sekmesinde **GRANDPA vote** → `recorded this session` ifadesini arayın. `none recorded yet` görürseniz eski düğümü kapatmadan yeni düğümün eşitleme durumunu, günlüklerini ve kayıtlı anahtarını kontrol edin. Yeni düğüm oy verdiğinde yalnızca eski sunucuda [Arka plan hizmetini durdurma](#arka-plan-hizmetini-durdurma) adımlarını uygulayın.
 
 ## Doğrulayıcı kümesinden ayrılma
 
@@ -544,7 +568,9 @@ Bekleme süresinden sonra henüz iade edilmemiş teminatı tekrar kullanabilirsi
 
 </Tabs>
 
-Koltuğunuz kümeden ayrıldıktan sonra doğrulayıcı sunucunuzdaki arka plan servisini durdurup kaldırın.
+## Arka plan hizmetini durdurma
+
+Taşıma sırasında yeni düğüm oy verdikten sonra komutları yalnızca eski sunucuda çalıştırın. Kümeden ayrılıyorsanız görevlerinizin bitmesini bekleyin.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Servidor | 2 núcleos de CPU, 4 GB de RAM, 10 GB de SSD, conexión pública estable, puerto TCP 30333 abierto y puerto UDP 123 abierto de entrada y salida para sincronización NTP |
 | Ubicación | Un centro de datos, nunca una conexión doméstica ni un nodo periférico pequeño. Elige un gran nodo de interconexión (Fráncfort, Ámsterdam, Londres, Ashburn, Nueva York, Los Ángeles, Tokio, Singapur, Hong Kong). Opta por un proveedor en la nube y un continente con menos validadores activos |
 | Cuenta | Una cuenta de Numen con una [identidad en cadena verificada](/es/wallet/on-chain-identity/) calificada como `Reasonable` o `KnownGood` |
-| Ubicación | Puedes comunicar la ubicación del servidor y la dirección de tu cuenta por [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Mantén separados los dos tipos de claves
 
 - **Clave de la cuenta.** Firma las transacciones en tu ordenador. Nunca guardes esta clave en el servidor validador.
-- **Clave de sesión.** El runtime 10400 usa una sola clave GRANDPA para votar y enviar pruebas de estado. Genera una distinta en cada servidor para evitar la doble firma. En redes anteriores, sigue las indicaciones de **Session keys** y copia la respuesta completa del nodo correspondiente.
+- **Clave de sesión.** El runtime usa una sola clave GRANDPA para votar y enviar pruebas de estado. Genera una distinta en cada servidor para evitar la doble firma.
 
 ## Configurar y sincronizar el nodo validador
 
@@ -385,7 +384,7 @@ Primero, consulta la clave pública hexadecimal de tu cuenta y genera las claves
 
 </Steps>
 
-Configura [Polkadot-API](/es/developers/polkadot-api/) en **tu ordenador** con los metadatos del runtime 10400 de la red del validador.
+Configura [Polkadot-API](/es/developers/polkadot-api/) en **tu ordenador** con los metadatos del runtime de la red del validador.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Consulta el estado finalizado con `node validator.js status`. Con un depósito a
 
 </Tabs>
 
-## Tiempos de relevo, penalizaciones y migración de servidor
+## Plazos de activación y penalizaciones por desconexión
 
 - Busca `ValidatorBonded` en el [explorador](https://explorer.numen-network.org). Normalmente empiezas a validar tras dos cambios de sesión. **voting weight** y **reward weight** se mantienen fijos durante la sesión.
 - Al final de la sesión comprueba que consten el voto cuando GRANDPA lo exija y dos pruebas sin impugnar. Es normal ver `1 of 2` a mitad de sesión. Si sube **missed sessions**, revisa la sincronización y los registros. Los fallos reiterados pueden costarte la plaza. La doble firma o una prueba fraudulenta demostrada pueden costarte todo el depósito.
-- Sincroniza el nuevo nodo, genera una clave nueva y regístrala. Mantén conectado el nodo anterior hasta que el nuevo vote con su propia clave.
+
+## Migrar el validador a otro servidor
+
+Mantén la cuenta y los fondos en garantía. Deja el nodo anterior en línea. No pulses **Leave the set** ni copies su almacén de claves.
+
+Sigue las instrucciones de [Configurar y sincronizar el nodo validador](#configurar-y-sincronizar-el-nodo-validador) en el nuevo servidor. En [Registrar claves de sesión y unirse al conjunto de validadores](#registrar-claves-de-sesión-y-unirse-al-conjunto-de-validadores), sigue solo los dos primeros pasos de **Wallet**. Genera las claves solo en el servidor nuevo. Antes de firmar, comprueba que la clave pública haya cambiado. **No tienes que volver a depositar fondos.**
+
+<Steps>
+
+1. Comprueba que **Registered now** muestre la clave pública del nodo nuevo.
+2. Anota el número de bloque en rojo. Mantén ambos nodos en línea hasta el relevo.
+
+</Steps>
+
+![Comprueba que Registered now muestre la clave pública del nodo nuevo.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Anota la sesión actual en [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. La primera fila muestra la sesión 15 520. El relevo se produce en el bloque 931 320 de la sesión 15 522.
+
+</Steps>
+
+![La primera fila muestra la sesión 15 520. El relevo se produce en el bloque 931 320 de la sesión 15 522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Al llegar a ese bloque, [comprueba el voto del nodo nuevo](#plazos-de-activación-y-penalizaciones-por-desconexión). Abre **Seat** y busca **GRANDPA vote** → `recorded this session`. Si aparece `none recorded yet`, mantén el nodo anterior en línea y revisa la sincronización, los registros y la clave registrada del nuevo nodo. Cuando el nuevo nodo vote, sigue los pasos de [Detener el servicio en segundo plano](#detener-el-servicio-en-segundo-plano) solo en el servidor anterior.
 
 ## Salir del conjunto de validadores
 
@@ -544,7 +568,9 @@ En `numen-validator`, ejecuta `node validator.js exit`. Repite `node validator.j
 
 </Tabs>
 
-Una vez que tu plaza haya salido del conjunto, detén y elimina el servicio en segundo plano de tu servidor validador.
+## Detener el servicio en segundo plano
+
+Si migras, ejecuta estos comandos solo en el servidor anterior cuando el nuevo nodo ya vote. Si abandonas el conjunto, espera a que terminen tus obligaciones.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Server | 2 CPU-Kerne, 4 GB RAM, 10 GB SSD, stabile öffentliche Anbindung, offener TCP-Port 30333 sowie ein- und ausgehend offener UDP-Port 123 für die NTP-Zeitsynchronisation |
 | Standort | Ein Rechenzentrum, niemals ein privater Heimanschluss oder kleiner Edge-Standort. Wähle einen großen Peering-Knotenpunkt (Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokio, Singapur, Hongkong) und weiche nach Möglichkeit auf Cloud-Anbieter und Kontinente mit weniger aktiven Validatoren aus |
 | Konto | Ein Numen-Konto mit einer [verifizierten On-Chain-Identität](/de/wallet/on-chain-identity/), die mit `Reasonable` oder `KnownGood` bewertet wurde |
-| Standort | Du kannst Standort und Kontoadresse über [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) abstimmen. |
 
 ## Strikte Trennung der beiden Schlüsseltypen
 
 - **Kontoschlüssel.** Signiere Transaktionen auf deinem eigenen Rechner. Der Schlüssel gehört nicht auf den Validator-Server.
-- **Sitzungsschlüssel.** Runtime 10400 nutzt einen GRANDPA-Schlüssel für Stimmen und Zustandsnachweise. Erzeuge für jeden Server einen eigenen Schlüssel, um Doppelsignaturen zu vermeiden. Nutze bei älteren Netzen die vollständige Antwort des passenden Nodes gemäß **Session keys**.
+- **Sitzungsschlüssel.** Der Node nutzt einen GRANDPA-Schlüssel für Stimmen und Zustandsnachweise. Erzeuge für jeden Server einen eigenen Schlüssel, um Doppelsignaturen zu vermeiden.
 
 ## Validator-Node einrichten und synchronisieren
 
@@ -385,7 +384,7 @@ Ermittle zunächst den öffentlichen Hex-Schlüssel deines Kontos und erzeuge di
 
 </Steps>
 
-Richte [Polkadot-API](/de/developers/polkadot-api/) auf **deinem eigenen Rechner** mit den Metadaten der Runtime 10400 deines Netzwerks ein.
+Richte [Polkadot-API](/de/developers/polkadot-api/) auf **deinem eigenen Rechner** mit den Metadaten der Runtime deines Netzwerks ein.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Prüfe den finalisierten Stand mit `node validator.js status`. Bei aktivem Stake
 
 </Tabs>
 
-## Aktivierungszeitpunkt, Strafen und Serverumzug
+## Aktivierungszeitpunkt und Strafen bei Ausfällen
 
 - Suche im [Blockexplorer](https://explorer.numen-network.org) nach `ValidatorBonded`. Der Dienst beginnt meist nach zwei Sitzungswechseln. **voting weight** und **reward weight** bleiben während der Sitzung konstant.
 - Prüfe bis Sitzungsende, ob die erforderliche GRANDPA-Stimme und zwei unbeanstandete Nachweise vorliegen. Zwischenzeitlich ist `1 of 2` normal. Steigt **missed sessions**, prüfe Synchronisation und Protokolle. Wiederholte Ausfälle können den Sitz kosten, Doppelsignaturen oder nachweislich falsche Nachweise den gesamten Stake.
-- Synchronisiere den neuen Node und registriere dort einen frisch erzeugten Schlüssel. Lass den alten Node laufen, bis der neue mit dem neuen Schlüssel abstimmt.
+
+## Den Validator auf einen anderen Server umziehen
+
+Behalte Konto und Einsatz bei. Lass den alten Node laufen. Klicke nicht auf **Leave the set** und kopiere den Schlüsselspeicher nicht.
+
+Folge auf dem neuen Server der Anleitung [Validator-Node einrichten und synchronisieren](#validator-node-einrichten-und-synchronisieren). Führe unter [Sitzungsschlüssel registrieren und dem Validator-Set beitreten](#sitzungsschlüssel-registrieren-und-dem-validator-set-beitreten) im Tab **Wallet** nur die ersten beiden Schritte aus. Erzeuge die Schlüssel nur auf dem neuen Server. Prüfe vor dem Signieren, ob sich der öffentliche Schlüssel geändert hat. **Du musst keinen weiteren Einsatz hinterlegen.**
+
+<Steps>
+
+1. Prüfe, ob unter **Registered now** der öffentliche Schlüssel des neuen Nodes steht.
+2. Notiere die rot markierte Blockhöhe. Lass bis zur Übergabe beide Nodes laufen.
+
+</Steps>
+
+![Prüfe, ob unter Registered now der öffentliche Schlüssel des neuen Nodes steht.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Notiere die aktuelle Sitzung unter [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. Die erste Zeile zeigt Sitzung 15.520. Der Wechsel erfolgt bei Block 931.320 in Sitzung 15.522.
+
+</Steps>
+
+![Die erste Zeile zeigt Sitzung 15.520. Der Wechsel erfolgt bei Block 931.320 in Sitzung 15.522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+[Prüfe ab dieser Blockhöhe die Stimmabgabe](#aktivierungszeitpunkt-und-strafen-bei-ausfällen). Öffne **Seat** und prüfe, ob **GRANDPA vote** → `recorded this session` angezeigt wird. Bei `none recorded yet` lass den alten Node weiterlaufen und prüfe Synchronisierung, Protokolle und registrierten Schlüssel des neuen Nodes. Sobald der neue Node abstimmt, folge [Hintergrunddienst beenden](#hintergrunddienst-beenden) nur auf dem alten Server.
 
 ## Das Validator-Set verlassen
 
@@ -544,7 +568,9 @@ Führe in `numen-validator` `node validator.js exit` aus. Wiederhole `node valid
 
 </Tabs>
 
-Sobald dein Sitz aus dem Validator-Set ausgeschieden ist, kannst du den Hintergrunddienst auf deinem Validator-Server beenden und entfernen.
+## Hintergrunddienst beenden
+
+Führe die Befehle beim Umzug nur auf dem alten Server aus, sobald der neue Node abstimmt. Beim Austritt wartest du, bis deine Pflichten enden.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

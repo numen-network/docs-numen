@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Serveur | 2 cœurs CPU, 4 Go de RAM, 10 Go de SSD, connexion publique stable, port TCP 30333 ouvert et port UDP 123 ouvert en entrée et en sortie pour NTP |
 | Emplacement | Un centre de données, jamais une connexion domestique ni un petit site périphérique. Privilégiez un grand nœud d'interconnexion (Francfort, Amsterdam, Londres, Ashburn, New York, Los Angeles, Tokyo, Singapour, Hong Kong). Choisissez un hébergeur cloud et un continent comptant moins de validateurs actifs |
 | Compte | Un compte Numen doté d'une [identité sur la chaîne vérifiée](/fr/wallet/on-chain-identity/) ayant reçu le jugement `Reasonable` ou `KnownGood` |
-| Hébergement | Vous pouvez communiquer le lieu d’hébergement et l’adresse du compte via [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Séparer strictement vos deux types de clés
 
 - **Clé du compte.** Signez vos transactions sur votre ordinateur. Ne copiez jamais cette clé sur le serveur du validateur.
-- **Clé de session.** Le runtime 10400 utilise une seule clé GRANDPA pour les votes et les preuves d’état. Générez une clé par serveur pour éviter les doubles signatures. Sur les anciens réseaux, suivez les indications de **Session keys** et reprenez la réponse complète du nœud correspondant.
+- **Clé de session.** Le runtime utilise une seule clé GRANDPA pour les votes et les preuves d’état. Générez une clé par serveur pour éviter les doubles signatures.
 
 ## Installer et synchroniser le nœud validateur
 
@@ -385,7 +384,7 @@ Commencez par récupérer la clé publique hexadécimale de votre compte et gén
 
 </Steps>
 
-Configurez [Polkadot-API](/fr/developers/polkadot-api/) sur **votre ordinateur** avec les métadonnées du runtime 10400 du réseau du validateur.
+Configurez [Polkadot-API](/fr/developers/polkadot-api/) sur **votre ordinateur** avec les métadonnées du runtime du réseau du validateur.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Consultez l’état finalisé avec `node validator.js status`. Si votre dépôt 
 
 </Tabs>
 
-## Délai de prise d'effet, pénalités et migration de serveur
+## Délai d’activation et pénalités en cas de déconnexion
 
 - Recherchez `ValidatorBonded` dans l’[explorateur](https://explorer.numen-network.org). La validation commence généralement après deux changements de session. **voting weight** et **reward weight** restent fixes pendant la session.
 - En fin de session, vérifiez que le vote requis par GRANDPA et deux preuves non contestées ont été enregistrés. Il est normal de voir `1 of 2` en cours de session. Si **missed sessions** augmente, vérifiez la synchronisation et les journaux. Des absences répétées peuvent entraîner une exclusion. Une double signature ou une fraude avérée sur une preuve peut entraîner la perte de toute la mise.
-- Synchronisez le nouveau nœud, générez une nouvelle clé et enregistrez-la. Maintenez l’ancien nœud en ligne jusqu’à ce que le nouveau vote avec sa propre clé.
+
+## Migrer le validateur vers un autre serveur
+
+Conservez votre compte et votre mise. Laissez l’ancien nœud en ligne. Ne cliquez pas sur **Leave the set** et ne copiez pas son magasin de clés.
+
+Suivez les instructions de la section [Installer et synchroniser le nœud validateur](#installer-et-synchroniser-le-nœud-validateur) sur le nouveau serveur. Dans [Enregistrer les clés de session et rejoindre l'ensemble des validateurs](#enregistrer-les-clés-de-session-et-rejoindre-lensemble-des-validateurs), suivez uniquement les deux premières étapes de l’onglet **Wallet**. Générez les clés sur le nouveau serveur uniquement. Avant de signer, vérifiez que la clé publique a changé. **Aucun dépôt supplémentaire n’est nécessaire.**
+
+<Steps>
+
+1. Vérifiez que **Registered now** affiche la clé publique du nouveau nœud.
+2. Notez le numéro de bloc indiqué en rouge. Gardez les deux nœuds en ligne jusqu’au relais.
+
+</Steps>
+
+![Vérifiez que Registered now affiche la clé publique du nouveau nœud.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Notez le numéro de la session en cours dans [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. La première ligne indique la session 15 520. Le nouveau nœud prend le relais au bloc 931 320, à la session 15 522.
+
+</Steps>
+
+![La première ligne indique la session 15 520. Le nouveau nœud prend le relais au bloc 931 320, à la session 15 522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+À cette hauteur, [vérifiez le vote du nouveau nœud](#délai-dactivation-et-pénalités-en-cas-de-déconnexion). Ouvrez **Seat** et vérifiez que **GRANDPA vote** → `recorded this session` apparaît. Si vous voyez `none recorded yet`, laissez l’ancien nœud en ligne et vérifiez la synchronisation, les journaux et la clé enregistrée du nouveau nœud. Dès que le nouveau nœud vote, suivez les instructions de [Arrêter le service en arrière-plan](#arrêter-le-service-en-arrière-plan) uniquement sur l’ancien serveur.
 
 ## Quitter l'ensemble des validateurs
 
@@ -544,7 +568,9 @@ Dans `numen-validator`, lancez `node validator.js exit`. Répétez `node validat
 
 </Tabs>
 
-Une fois votre siège sorti de l'ensemble, arrêtez et supprimez le service d'arrière-plan sur votre serveur validateur.
+## Arrêter le service en arrière-plan
+
+En cas de migration, exécutez ces commandes uniquement sur l’ancien serveur une fois que le nouveau nœud vote. En cas de retrait, attendez la fin de vos obligations.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

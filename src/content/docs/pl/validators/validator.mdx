@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Serwer | 2 rdzenie CPU, 4 GB RAM, 10 GB SSD, stabilne publiczne łącze, otwarty port TCP 30333 oraz otwarty przychodzący i wychodzący ruch UDP 123 dla NTP |
 | Lokalizacja | Centrum danych, nigdy domowe łącze ani mała lokalizacja brzegowa. Wybierz główny punkt wymiany ruchu (Frankfurt, Amsterdam, Londyn, Ashburn, Nowy Jork, Los Angeles, Tokio, Singapur, Hongkong). Wybierz dostawcę chmury i kontynent z mniejszą liczbą aktywnych walidatorów |
 | Konto | Konto Numen ze [zweryfikowaną tożsamością on-chain](/pl/wallet/on-chain-identity/) z oceną `Reasonable` lub `KnownGood` |
-| Lokalizacja | Lokalizację serwera i adres konta możesz przekazać przez [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Rozdziel oba typy kluczy
 
 - **Klucz konta.** Podpisuj transakcje na własnym komputerze. Nie przechowuj tego klucza na serwerze walidatora.
-- **Klucz sesji.** Runtime 10400 używa jednego klucza GRANDPA do głosowania i przesyłania dowodów stanu. Wygeneruj osobny klucz na każdym serwerze, aby uniknąć podwójnego podpisu. W starszych sieciach postępuj zgodnie z instrukcją w **Session keys** i użyj pełnej odpowiedzi właściwego węzła.
+- **Klucz sesji.** Runtime używa jednego klucza GRANDPA do głosowania i przesyłania dowodów stanu. Wygeneruj osobny klucz na każdym serwerze, aby uniknąć podwójnego podpisu.
 
 ## Konfiguracja i synchronizacja węzła walidatora
 
@@ -385,7 +384,7 @@ Najpierw sprawdź klucz publiczny swojego konta w formacie szesnastkowym i wygen
 
 </Steps>
 
-Skonfiguruj [Polkadot-API](/pl/developers/polkadot-api/) na **własnym komputerze**. Użyj metadanych runtime 10400 z sieci walidatora.
+Skonfiguruj [Polkadot-API](/pl/developers/polkadot-api/) na **własnym komputerze**. Użyj metadanych runtime z sieci walidatora.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Polecenie `node validator.js status` pokazuje stan po finalizacji. Przy aktywnym
 
 </Tabs>
 
-## Czas przejęcia obowiązków, kary i migracja serwera
+## Termin aktywacji i kary za niedostępność
 
 - Znajdź `ValidatorBonded` w [eksploratorze](https://explorer.numen-network.org). Zadania zwykle zaczynają się po dwóch zmianach sesji. **voting weight** i **reward weight** nie zmieniają się w trakcie sesji.
 - Na koniec sesji sprawdź, czy zapisano wymagany głos GRANDPA i dwa niezakwestionowane dowody. W trakcie sesji wynik `1 of 2` jest normalny. Jeśli rośnie **missed sessions**, sprawdź synchronizację i logi. Powtarzające się zaniedbania grożą wykluczeniem. Podwójny podpis lub udowodnione fałszerstwo dowodu grozi utratą całej stawki.
-- Zsynchronizuj nowy węzeł, wygeneruj na nim nowy klucz i zarejestruj go. Pozostaw stary węzeł włączony, aż nowy zacznie głosować własnym kluczem.
+
+## Przenoszenie walidatora na inny serwer
+
+Zachowaj konto i stawkę. Pozostaw stary węzeł włączony. Nie klikaj **Leave the set** ani nie kopiuj magazynu kluczy.
+
+Na nowym serwerze wykonaj kroki z sekcji [Konfiguracja i synchronizacja węzła walidatora](#konfiguracja-i-synchronizacja-węzła-walidatora). W sekcji [Rejestracja kluczy sesyjnych i dołączenie do zestawu walidatorów](#rejestracja-kluczy-sesyjnych-i-dołączenie-do-zestawu-walidatorów) wykonaj tylko dwa pierwsze kroki z karty **Wallet**. Wygeneruj klucze tylko na nowym serwerze. Przed podpisaniem sprawdź, czy klucz publiczny się zmienił. **Nie musisz ponownie wpłacać stawki.**
+
+<Steps>
+
+1. Sprawdź, czy w polu **Registered now** widnieje klucz publiczny nowego węzła.
+2. Zapisz numer bloku zaznaczony na czerwono. Do chwili przełączenia oba węzły muszą działać.
+
+</Steps>
+
+![Sprawdź, czy w polu Registered now widnieje klucz publiczny nowego węzła.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Zapisz numer bieżącej sesji na stronie [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. Pierwszy wiersz pokazuje sesję 15 520. Przełączenie nastąpi w bloku 931 320 w sesji 15 522.
+
+</Steps>
+
+![Pierwszy wiersz pokazuje sesję 15 520. Przełączenie nastąpi w bloku 931 320 w sesji 15 522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Po osiągnięciu tego bloku [sprawdź głos nowego węzła](#termin-aktywacji-i-kary-za-niedostępność). Otwórz **Seat** i sprawdź, czy widzisz **GRANDPA vote** → `recorded this session`. Jeśli widzisz `none recorded yet`, pozostaw stary węzeł włączony i sprawdź synchronizację, logi i zarejestrowany klucz nowego węzła. Gdy nowy węzeł odda głos, wykonaj kroki z sekcji [Zatrzymywanie usługi w tle](#zatrzymywanie-usługi-w-tle) tylko na starym serwerze.
 
 ## Opuszczenie zestawu walidatorów
 
@@ -544,7 +568,9 @@ W katalogu `numen-validator` uruchom `node validator.js exit`. Powtarzaj `node v
 
 </Tabs>
 
-Gdy Twoje miejsce opuści już zestaw walidatorów, zatrzymaj i usuń usługę działającą w tle na serwerze walidatora.
+## Zatrzymywanie usługi w tle
+
+Po migracji wykonaj polecenia tylko na starym serwerze, gdy nowy węzeł już głosuje. Jeśli opuszczasz zbiór walidatorów, poczekaj na zakończenie obowiązków.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Server | 2 CPU cores, 4 GB RAM, 10 GB SSD, stable public link, open TCP 30333, and open inbound and outbound UDP 123 for NTP |
 | Location | A data center, never home broadband or a small edge site. Pick a major peering hub (Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore, Hong Kong). Choose a cloud provider and continent with fewer active validators |
 | Account | A Numen account with a [verified on-chain identity](/en/wallet/on-chain-identity/) judged `Reasonable` or `KnownGood` |
-| Coordination | Share your proposed server location and account address via [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`) if you’d like help choosing a site. |
 
 ## Keep your two key types separate
 
 - **Account key.** Use it on your own computer to sign transactions. Keep it off the validator server.
-- **Session key.** Runtime 10400 uses one GRANDPA key for votes and state proofs. Generate a fresh key on each server. Running the same key on two nodes risks double signing. On older networks, follow the fields in **Session keys** and use the full response from a matching node.
+- **Session key.** The node uses one GRANDPA key for votes and state proofs. Generate a fresh key on each server. Running the same key on two nodes risks double signing.
 
 ## Set up and sync the validator node
 
@@ -385,7 +384,7 @@ First, look up your account's hex public key and generate session keys on your v
 
 </Steps>
 
-On **your own computer**, set up [Polkadot-API](/en/developers/polkadot-api/). Use runtime 10400 metadata from the same network as your validator.
+On **your own computer**, set up [Polkadot-API](/en/developers/polkadot-api/). Use runtime metadata from the same network as your validator.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Run `node validator.js status` to check the finalized state. For an active bond,
 
 </Tabs>
 
-## Handover timing, penalties and server migration
+## Activation timing and downtime penalties
 
 - Look for `ValidatorBonded` on the [explorer](https://explorer.numen-network.org). A queued seat normally starts serving after two session boundaries. **voting weight** and **reward weight** are fixed for the session.
 - Check for a recorded vote when GRANDPA requires one and two unchallenged state proofs by session end. A count of `1 of 2` can be normal mid-session. If **missed sessions** rises, check sync and logs. Repeated misses can cost you your seat. Double signing or a proven fraudulent proof can cost you the entire bond.
-- Sync the new node, generate a fresh key there and register it. Keep the old node online until the new key takes over and the new node is voting.
+
+## Move your validator to another server
+
+Keep your account and stake. Leave the old node running. Don’t click **Leave the set** or copy its keystore.
+
+Follow [Set up and sync the validator node](#set-up-and-sync-the-validator-node) on the new server. Follow only the first two steps under **Wallet** in [Register session keys and join the validator set](#register-session-keys-and-join-the-validator-set). Generate keys on the new server only. Before signing, make sure the public key has changed. **You don’t need to stake again.**
+
+<Steps>
+
+1. Check that **Registered now** shows the new node’s public key.
+2. Note the block number in red. Keep both nodes online until the handover.
+
+</Steps>
+
+![Check that Registered now shows the new node’s public key.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Note the current session on [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. The first row shows session 15,520. The new key takes effect at block 931,320 in session 15,522.
+
+</Steps>
+
+![The first row shows session 15,520. The new key takes effect at block 931,320 in session 15,522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+At that height, [check the new node’s vote](#activation-timing-and-downtime-penalties). Open **Seat** and look for **GRANDPA vote** → `recorded this session`. If you see `none recorded yet`, keep the old node running and check the new node’s sync status, logs and registered key. Once the new node votes, follow [Stop the background service](#stop-the-background-service) on the old server only.
 
 ## Leave the validator set
 
@@ -544,7 +568,9 @@ In `numen-validator` run `node validator.js exit`. Repeat `node validator.js sta
 
 </Tabs>
 
-Once your seat leaves the set, stop and remove the background service on your validator server.
+## Stop the background service
+
+After a move, run these commands only on the old server once the new node votes. If you’re leaving the set, wait until your duties end.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">

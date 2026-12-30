@@ -12,12 +12,11 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 | Server | 2 core CPU, RAM 4 GB, SSD 10 GB, link publik stabil, buka TCP 30333, dan buka UDP 123 masuk dan keluar untuk NTP |
 | Location | Pusat data, jangan pernah broadband rumahan atau situs edge kecil. Pilih hub peering besar (Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore, Hong Kong). Pilih penyedia cloud dan benua dengan validator aktif yang lebih sedikit |
 | Account | Akun Numen dengan [identitas on-chain terverifikasi](/id/wallet/on-chain-identity/) yang dinilai `Reasonable` atau `KnownGood` |
-| Lokasi | Anda dapat menyampaikan lokasi server dan alamat akun melalui [Telegram](https://t.me/numen_motoz) / [Discord](https://discord.gg/ajPKdvrvJK) (`@numen_motoz`). |
 
 ## Jaga dua tipe key Anda tetap terpisah
 
 - **Kunci akun.** Tanda tangani transaksi di komputer Anda. Jangan simpan kunci ini di server validator.
-- **Kunci sesi.** Runtime 10400 memakai satu kunci GRANDPA untuk memberikan suara dan mengirim bukti status. Buat kunci berbeda di setiap server agar tidak terjadi penandatanganan ganda. Pada jaringan lama, ikuti petunjuk **Session keys** dan gunakan respons lengkap dari node yang sesuai.
+- **Kunci sesi.** Runtime memakai satu kunci GRANDPA untuk memberikan suara dan mengirim bukti status. Buat kunci berbeda di setiap server agar tidak terjadi penandatanganan ganda.
 
 ## Siapkan dan sinkronkan node validator
 
@@ -385,7 +384,7 @@ Pertama, cari public key hex akun Anda dan hasilkan session key di server valida
 
 </Steps>
 
-Siapkan [Polkadot-API](/id/developers/polkadot-api/) di **komputer Anda sendiri** dengan metadata runtime 10400 dari jaringan validator.
+Siapkan [Polkadot-API](/id/developers/polkadot-api/) di **komputer Anda sendiri** dengan metadata runtime dari jaringan validator.
 
 ```bash
 mkdir numen-validator
@@ -488,11 +487,36 @@ Periksa status yang sudah final dengan `node validator.js status`. Jika stake ak
 
 </Tabs>
 
-## Waktu handover, penalti, dan migrasi server
+## Waktu aktivasi dan penalti saat offline
 
 - Cari `ValidatorBonded` di [penjelajah blok](https://explorer.numen-network.org). Tugas biasanya dimulai setelah dua pergantian sesi. **voting weight** dan **reward weight** tetap selama sesi berlangsung.
 - Di akhir sesi, pastikan suara tercatat bila diwajibkan oleh GRANDPA dan kedua bukti tidak digugat. Tampilan `1 of 2` di tengah sesi masih wajar. Jika **missed sessions** bertambah, periksa sinkronisasi dan log. Kegagalan berulang bisa membuat Anda kehilangan kursi. Penandatanganan ganda atau bukti yang terbukti palsu bisa mengakibatkan seluruh stake disita.
-- Sinkronkan node baru, buat kunci baru di sana, lalu daftarkan. Biarkan node lama tetap aktif sampai node baru memberikan suara dengan kunci baru.
+
+## Memindahkan validator ke server lain
+
+Gunakan akun dan stake yang sama. Biarkan node lama tetap aktif. Jangan klik **Leave the set** atau menyalin penyimpanan kunci lama.
+
+Ikuti panduan [Siapkan dan sinkronkan node validator](#siapkan-dan-sinkronkan-node-validator) di server baru. Di bagian [Daftarkan session key dan bergabung ke set validator](#daftarkan-session-key-dan-bergabung-ke-set-validator), ikuti dua langkah pertama saja pada tab **Wallet**. Buat kunci hanya di server baru. Sebelum menandatangani, pastikan kunci publik sudah berubah. **Anda tidak perlu melakukan staking lagi.**
+
+<Steps>
+
+1. Pastikan **Registered now** menampilkan kunci publik node baru.
+2. Catat nomor blok pada peringatan berwarna merah. Biarkan kedua node tetap online sampai peralihan.
+
+</Steps>
+
+![Pastikan Registered now menampilkan kunci publik node baru.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Catat nomor sesi saat ini di [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. Baris pertama menunjukkan sesi 15.520. Peralihan terjadi pada blok 931.320 di sesi 15.522.
+
+</Steps>
+
+![Baris pertama menunjukkan sesi 15.520. Peralihan terjadi pada blok 931.320 di sesi 15.522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Saat blok tersebut tercapai, [periksa suara node baru](#waktu-aktivasi-dan-penalti-saat-offline). Buka **Seat** dan pastikan **GRANDPA vote** → `recorded this session` muncul. Jika muncul `none recorded yet`, biarkan node lama aktif dan periksa sinkronisasi, log, serta kunci terdaftar node baru. Setelah node baru memberikan suara, ikuti [Menghentikan layanan latar belakang](#menghentikan-layanan-latar-belakang) hanya di server lama.
 
 ## Keluar dari set validator
 
@@ -544,7 +568,9 @@ Di `numen-validator` jalankan `node validator.js exit`. Ulangi `node validator.j
 
 </Tabs>
 
-Setelah kursi Anda keluar dari set, hentikan dan hapus layanan latar belakang di server validator Anda.
+## Menghentikan layanan latar belakang
+
+Saat migrasi, jalankan perintah ini hanya di server lama setelah node baru memberikan suara. Jika keluar dari himpunan validator, tunggu hingga tugas Anda berakhir.
 
 <Tabs syncKey="os">
 <TabItem label="Linux">
