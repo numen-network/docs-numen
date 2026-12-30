@@ -16,7 +16,7 @@ Ein Numen-Node synchronisiert die Chain, stellt lokales RPC bereit und leitet Bl
 | Minimum | 1 Kern | 1 GB | 5 GB |
 | Empfohlen | 4 Kerne | 4 GB | 20 GB |
 
-Öffnen Sie TCP 30333 in der Firewall, damit Peers Ihren Node erreichen können. Erlauben Sie eingehenden und ausgehenden Datenverkehr auf UDP 123, damit NTP die Systemuhr präzise hält. Die Runtime lehnt Blöcke ab, deren Zeitstempel mehr als 2 Sekunden von Ihrer Systemuhr abweicht, und eine verstellte Uhr isoliert den Node auf einem eigenen Fork.
+Öffnen Sie TCP 30333 in der Firewall, damit Peers Ihren Node erreichen können. Erlauben Sie eingehenden und ausgehenden Datenverkehr auf UDP 123, damit NTP die Systemuhr präzise hält. Geht die Systemuhr mehr als 2 Sekunden nach, kann Ihr Node Blöcke anderer Nodes ablehnen. Geht sie mehr als 2 Sekunden vor, können andere Nodes die von Ihnen erzeugten Blöcke ablehnen. In beiden Fällen kann Ihr Node auf einem eigenen Fork isoliert bleiben.
 
 ## Download
 

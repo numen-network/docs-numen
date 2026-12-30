@@ -1,0 +1,71 @@
+---
+title: "Tài khoản đại diện"
+description: "Cấp và sử dụng quyền đại diện trên chuỗi trong ví web."
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Với quyền đại diện trên chuỗi, bạn có thể giữ ví chính ngoại tuyến và cho phép khóa ví nóng dùng hằng ngày ký một số thao tác nhất định. Mỗi tài khoản chính có tối đa 32 tài khoản đại diện.
+
+## Cấp quyền đại diện từ tài khoản chính
+
+Trước tiên, mở **Add proxy** trong trình đơn trên thẻ tài khoản chính.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút trình đơn `⋮` ở góc trên bên phải thẻ tài khoản chính.
+2. Nhấn **Add proxy** trong mục **Delegate**.
+
+</Steps>
+
+![Mở trình đơn của thẻ tài khoản chính rồi nhấn Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Tiếp theo, chọn tài khoản ví nóng làm đại diện và xác định phạm vi được phép.
+
+<Steps>
+
+1. Trong **Proxy account**, chọn hoặc dán địa chỉ Numen của tài khoản ví nóng được ủy quyền.
+2. Trong **Allowed to do**, chọn những thao tác tài khoản đại diện được phép thực hiện.
+3. Nhập mật khẩu tài khoản chính vào **Account password**.
+4. Nhấn **Sign and send**. Tài khoản chính khóa khoản đặt cọc có thể hoàn lại là 5,37 NUMN cho tài khoản đại diện đầu tiên và 0,37 NUMN cho mỗi tài khoản tiếp theo. Để thu hồi quyền và nhận lại tiền cọc, mở trình đơn `⋮` trên thẻ tài khoản chính rồi chọn **Remove proxy**.
+
+</Steps>
+
+![Chọn Proxy account và Allowed to do, nhập mật khẩu tài khoản chính rồi nhấn Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Thêm và sử dụng thẻ tài khoản được đại diện trong ví bên nhận ủy quyền
+
+Khi quyền đại diện đã được ghi nhận trên chuỗi, hãy thêm thẻ của tài khoản chính vào ví chứa khóa nóng của bên nhận ủy quyền.
+
+Trước tiên, nhấn **Proxied** trên thanh công cụ.
+
+<Steps>
+
+1. Trong ví chứa khóa nóng của bên nhận ủy quyền, mở **Accounts** rồi nhấn **Proxied** trên thanh công cụ phía trên.
+
+</Steps>
+
+![Nhấn Proxied trên thanh công cụ](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Tiếp theo, ghép địa chỉ tài khoản chính với khóa nóng trong ví này.
+
+<Steps>
+
+1. Đặt tên cho thẻ trong **Name**.
+2. Dán địa chỉ `nu…` của tài khoản chính vào **Acting for**.
+3. Trong **Acting through**, chọn khóa nóng của bên nhận ủy quyền đang có trong ví này.
+4. Nhấn **Add**. Các thao tác bắt đầu từ thẻ này được ký bằng khóa nóng và thực thi trên chuỗi dưới danh nghĩa tài khoản chính. Chuỗi từ chối lời gọi vượt quá phạm vi được cấp.
+
+</Steps>
+
+![Điền Name, Acting for và Acting through rồi nhấn Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Phạm vi ủy quyền
+
+| Phạm vi | Lời gọi được phép |
+| --- | --- |
+| **Any, the whole account** | Mọi lời gọi, kể cả chuyển tiền và gọi hợp đồng thông minh |
+| **Everything but moving funds** | Danh tính trên chuỗi, quản lý vị trí trình xác thực trừ việc khóa tiền đặt cọc, quản trị và mở khóa phần đã đến hạn. Không cho phép chuyển tiền, gọi hợp đồng hoặc cấp lịch phân bổ mới |
+| **Governance only** | Bỏ phiếu, ủy quyền biểu quyết, trưng cầu ý kiến, chi ngân quỹ và treo thưởng |

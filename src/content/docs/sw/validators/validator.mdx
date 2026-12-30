@@ -1,0 +1,599 @@
+---
+title: "Kusimamia mthibitishaji"
+description: "Endesha nodi ya uthibitishaji ya Numen, sajili ufunguo wa GRANDPA, rekebisha dhamana yako na ufuatilie majukumu ya kila kipindi na urejeshaji wa fedha."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Kabla ya kuanza
+
+| Kifaa au huduma | Mahitaji |
+| --- | --- |
+| Seva | CPU yenye viini 2, RAM ya GB 4, nafasi ya GB 10 kwenye SSD na muunganisho thabiti wa intaneti ya umma. Fungua mlango wa TCP 30333 na uruhusu mawasiliano ya NTP kuingia na kutoka kupitia UDP 123. |
+| Mahali | Tumia kituo cha data katika mji wenye kitovu kikubwa cha kuunganisha mitandao, kama Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore au Hong Kong. Usitumie intaneti ya nyumbani au kituo kidogo pembezoni mwa mtandao. Chagua mtoa huduma za wingu na bara lenye idadi ndogo ya wathibitishaji wanaofanya kazi. |
+| Akaunti | Akaunti ya Numen yenye [utambulisho uliothibitishwa kwenye mnyororo](/sw/wallet/on-chain-identity/) na tathmini ya `Reasonable` au `KnownGood` |
+
+## Tenganisha funguo hizi mbili
+
+- **Ufunguo wa akaunti** hutumika kutia saini miamala kwenye kompyuta yako. Usiweke ufunguo huu kwenye seva ya mthibitishaji.
+- **Ufunguo wa kipindi** ni ufunguo wa GRANDPA ambao nodi hutumia kupiga kura na kutuma uthibitisho wa hali ya mnyororo. Unda ufunguo mpya kwenye kila seva. Ukitumia ufunguo mmoja kwenye nodi mbili, unaweza kusaini kura mbili zinazokinzana.
+
+## Kusanidi na kusawazisha nodi ya mthibitishaji
+
+Pakua kifurushi cha toleo la mfumo wako kwa kufuata [mwongozo wa kuendesha nodi](/sw/node/run-a-node/). Katika ngome ya mtandao, fungua TCP 30333 ili kupokea miunganisho kutoka intaneti. Weka JSON-RPC ipokee maombi kwenye `127.0.0.1` pekee ili mtu wa nje asiweze kuamuru nodi itengeneze funguo.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Kwenye seva, weka `numen` na `mainnet-raw.json` katika saraka `/numen`. Sanidi na uanzishe huduma ya `systemd` kwa kufuata hatua zilizo hapa chini. Badilisha `<path>` na njia kamili ya saraka ya data, kwa mfano `/numen/data`.
+
+<Steps>
+
+1. **Unaposanidi nodi kwa mara ya kwanza, unda ufunguo wa kudumu wa mtandao wa nodi.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Unda faili `/etc/systemd/system/numen.service` na uwashe chaguo `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Anzisha huduma na ufuatilie kumbukumbu zake.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Fungua kifurushi na uondoe alama ya karantini kwenye programu `numen`. Weka programu hiyo na `mainnet-raw.json` katika `/usr/local/numen`. Sanidi na upakie huduma ya chinichini kupitia `launchd` kama inavyoonyeshwa hapa chini. Badilisha `<path>` na njia kamili ya saraka ya data, kwa mfano `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Unaposanidi nodi kwa mara ya kwanza, unda ufunguo wa kudumu wa mtandao wa nodi.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Unda faili `/Library/LaunchDaemons/org.numen.node.plist` na uwashe chaguo `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Weka ruhusa za faili, pakia huduma na ufuatilie kumbukumbu zake.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Fungua PowerShell kama msimamizi, weka `numen.exe` na `mainnet-raw.json` katika `C:\numen` na usakinishe [NSSM](https://nssm.cc/) kwa kutumia `winget`. Fungua dirisha jipya la PowerShell kama msimamizi ili `nssm` ipatikane kupitia `PATH`. Sajili na uanzishe huduma kwa kufuata hatua zilizo hapa chini. Badilisha `<path>` na njia kamili ya saraka ya data, kwa mfano `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Unaposanidi nodi kwa mara ya kwanza, unda ufunguo wa kudumu wa mtandao wa nodi.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Sajili huduma `numen` ukiwasha chaguo `--validator`.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Anzisha huduma na ufuatilie kumbukumbu zake.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Kabla ya kusajili funguo kwenye mnyororo, kagua mistari hii mitatu kwenye kumbukumbu za nodi.
+
+<Steps>
+
+1. Hakikisha `Role` inaonyesha `AUTHORITY`. Hii inathibitisha kuwa `--validator` imewashwa.
+2. Hakikisha mstari wa `Running JSON-RPC server` una anwani za ndani `127.0.0.1:9944` na `[::1]:9944` pekee.
+3. Subiri nodi ifikie kitalu cha hivi karibuni cha mtandao na hali ibadilike kutoka `Syncing` hadi `Idle`.
+
+</Steps>
+
+![Kagua jukumu la AUTHORITY, anwani za ndani za RPC na kimo cha kitalu nodi inapofikia hali ya Idle](../../../../assets/screenshots/validator-node-logs.png)
+
+## Masharti sita ya kujiunga
+
+Unapotuma ombi la kujiunga, mtandao hukagua masharti yote sita kwa wakati mmoja.
+
+1. Akaunti haina nafasi katika kundi la wathibitishaji, ombi linalosubiri au majukumu ambayo hayajakamilika.
+2. Jumla ya wathibitishaji waliochaguliwa na walio kwenye foleni iko chini ya kikomo cha mtandao.
+3. Akaunti imesajili ufunguo wa GRANDPA ambao mtandao bado unakubali.
+4. Akaunti yako au akaunti yake kuu imetathminiwa kuwa `Reasonable` au `KnownGood` na ina maelezo ya mawasiliano ya X, Telegram au Discord.
+5. Muda wa kusubiri baada ya kuondoka au kuondolewa kwenye kundi umekwisha.
+6. Salio unaloweza kuhamisha linatosha kuweka dhamana kwenye akaunti ya uhifadhi. Bakiza fedha za ada na salio la chini linalohitajika kwenye akaunti.
+
+## Kusajili funguo za kipindi na kujiunga na kundi la wathibitishaji
+
+Chagua **Wallet** au **Node.js** hapa chini na ufuate hatua kwa mpangilio.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Kwanza, kwenye ukurasa wa **Accounts**, fungua **Seat and session keys** kutoka kwenye kadi ya akaunti ya mthibitishaji.
+
+<Steps>
+
+1. Kwenye pochi, nenda kwenye **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya mthibitishaji.
+2. Chini ya **Validator**, bofya **Seat and session keys**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti ya mthibitishaji na uchague Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Kisha fungua **Session keys**, unda funguo kwenye seva na uzisajili kwenye mnyororo.
+
+<Steps>
+
+1. Bofya kichupo cha **Session keys** katika kona ya juu kulia ya dirisha.
+2. Unda funguo za kipindi kwenye seva ya mthibitishaji kulingana na mfumo endeshi wa seva. Mfano wa jibu upo hapa chini.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Nakili amri ya `curl` iliyo tayari chini ya **Run on the validator node**. Unganisha kompyuta yako na seva ya mthibitishaji kupitia SSH na utekeleze amri hiyo kwenye seva.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Nakili amri ya `curl` iliyo tayari chini ya **Run on the validator node** na uitekeleze kwenye Terminal katika seva ya mthibitishaji.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Nakili ufunguo wa umma `0x…` ulio chini ya **Run on the validator node** na ubandike kwenye amri ifuatayo. Tekeleza amri hiyo katika PowerShell kwenye seva ya mthibitishaji.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Unda funguo za kipindi kwenye seva ya mthibitishaji na unakili keys na proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Bandika thamani ya `"keys"` iliyo katika mfumo wa heksadesimali kutoka kwenye jibu la seva katika kisanduku cha **Keys**.
+4. Bandika thamani ya `"proof"` iliyo katika mfumo wa heksadesimali kutoka kwenye jibu la seva katika kisanduku cha **Proof**.
+5. Hakikisha `grandpa` iliyo chini ya **Pasted** inalingana na thamani ya baiti 32 ya `keys` iliyotumwa na nodi.
+6. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+7. Bofya **Sign and send**. Dirisha likifungwa, subiri ujumbe **Session keys registered**. Fungua **Session keys** tena na ukague **Registered now**.
+
+</Steps>
+
+![Fungua Session keys, unda funguo kwenye seva, jaza Keys na Proof, weka nenosiri na ubofye Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Rudi kwenye **Seat and session keys** na uchague **Seat**.
+
+<Steps>
+
+1. Katika **Stake amount**, weka kiasi kisichopungua kiwango kilichoonyeshwa kwenye **minimum stake**.
+2. Kagua mistari yote sita kuanzia `membership` hadi `balance`. Rekebisha makosa yote kabla ya kutia saini.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Join the set**. Dirisha likifungwa, subiri ujumbe **Queued for the validator set**. Fungua **Seat** tena, hakikisha hali ni `queued` na ukague kiasi kilichohifadhiwa kwenye **in escrow**.
+5. Acha nodi iendelee kufanya kazi mtandaoni. Kwa kawaida utaona `serving` baada ya vipindi kubadilika mara mbili. Wakati wa kipindi, kagua **GRANDPA vote** na **state proofs**.
+
+</Steps>
+
+![Kiasi cha dhamana ya kwanza na masharti sita ya kujiunga](../../../../assets/screenshots/validator-seat.png)
+
+![Kura, uthibitisho wa hali na uzito wa kipindi hiki pamoja na idadi ya vipindi vilivyokosekana](../../../../assets/screenshots/validator-seat-active.png)
+
+**Kuongeza dhamana**
+
+<Steps>
+
+1. Ikiwa uko kwenye foleni, umechaguliwa au tayari unatekeleza majukumu, chagua **Add stake** kwenye kichupo cha **Seat**.
+2. Weka jumla mpya kwenye **Target stake** au kiasi cha kuongeza kwenye **Amount to add**. Kisanduku kingine kitajazwa kiotomatiki. Kwa mfano, `200000 + 5000 = 205000 NUMN`. Kiasi cha nyongeza pekee ndicho kinachohamishwa kwenda kwenye akaunti ya uhifadhi. Kagua **minimum addition** na **available**. Huwezi kutoa sehemu ya dhamana yako. Ongeza angalau kiasi kinacholingana na kitengo kimoja cha uzito. Jumla mpya lazima ifikie kiwango cha chini cha dhamana.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Add stake**. Dirisha likifungwa, subiri ujumbe **Validator bond increased**. Fungua **Seat** tena na uhakikishe jumla mpya kwenye **in escrow**.
+
+</Steps>
+
+![Jumla ya dhamana unayotaka kufikia na kiasi cha kuongeza](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Kwanza, tafuta ufunguo wa umma wa akaunti katika mfumo wa heksadesimali na uunde funguo za kipindi kwenye seva ya mthibitishaji.
+
+<Steps>
+
+1. Tekeleza `key inspect` kwenye kompyuta yako na unakili thamani `0x…` kutoka kwenye mstari wa `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Tekeleza numen key inspect na unakili thamani ya Public key katika mfumo wa heksadesimali](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Weka ufunguo huo wa umma `0x…` katika `params` ya `author_rotateKeysWithOwner`. Kwenye seva ya mthibitishaji, tuma ombi hilo kwa `http://localhost:9944`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Unda funguo za kipindi kwenye seva ya mthibitishaji na unakili keys na proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Kutoka kwenye jibu la JSON, nakili thamani za heksadesimali za `"keys"` na `"proof"` ili uzitumie kwenye hati ifuatayo.
+
+</Steps>
+
+Sanidi [Polkadot-API](/sw/developers/polkadot-api/) **kwenye kompyuta yako mwenyewe**. Tumia metadata ya mazingira ya utekelezaji ya mtandao uleule ambao mthibitishaji anatumia.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Hifadhi hati kama `validator.js`. Weka anwani ya mthibitishaji kwenye `address` na unakili `KEYS` na `PROOF` kutoka kwenye jibu moja. Tekeleza `node validator.js join` ili uweke dhamana ya kwanza kwa kiwango cha chini kinachotakiwa na mtandao. Tumia akaunti ya sr25519 isiyo na njia ya kutengeneza funguo tanzu. Weka maneno ya kurejesha akaunti tu unapoombwa kwenye kompyuta yako mwenyewe.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+Tekeleza `node validator.js status` ili uone hali ambayo mtandao umethibitisha kuwa ya mwisho. Ikiwa dhamana yako inatumika, `node validator.js add 5000` huongeza NUMN 5,000. Badilisha `5000` na idadi kamili ya NUMN unazotaka kuongeza. Hati hiyo hubadili kiasi kuwa vipimo vya msingi.
+
+</TabItem>
+
+</Tabs>
+
+## Muda wa kuanza majukumu na adhabu za kukatika kwa muunganisho
+
+- Tafuta tukio `ValidatorBonded` kwenye [kivinjari cha vitalu](https://explorer.numen-network.org). Kwa kawaida mthibitishaji aliye kwenye foleni huanza majukumu baada ya vipindi kubadilika mara mbili. Uzito wa kura (**voting weight**) na uzito wa kukokotoa zawadi (**reward weight**) hubaki vilevile katika kipindi chote.
+- Kabla ya kipindi kuisha, hakikisha kura imerekodiwa ikiwa GRANDPA inaihitaji. Hakikisha pia kwamba nodi imetuma uthibitisho wote wawili wa hali na hakuna uliopingwa. Ni kawaida kuona `1 of 2` kipindi kikiwa bado kinaendelea. Ikiwa **missed sessions** inaongezeka, kagua usawazishaji na kumbukumbu za nodi. Ukikosa kutimiza majukumu mara kwa mara unaweza kupoteza nafasi yako. Ukisaini kura mbili zinazokinzana au ikibainika umetuma uthibitisho wa kughushi, unaweza kupoteza dhamana yote.
+
+## Kuhamisha mthibitishaji hadi seva nyingine
+
+Endelea kutumia akaunti na dhamana yako. Acha nodi ya zamani ikiendelea kufanya kazi. Usibofye **Leave the set** wala kunakili hifadhi ya funguo.
+
+Fuata [Maelekezo ya kusanidi na kusawazisha nodi ya mthibitishaji](#kusanidi-na-kusawazisha-nodi-ya-mthibitishaji) kwenye seva mpya. Katika [Usajili wa funguo za kipindi](#kusajili-funguo-za-kipindi-na-kujiunga-na-kundi-la-wathibitishaji), fuata hatua mbili za kwanza tu za kichupo cha **Wallet**. Unda funguo kwenye seva mpya pekee. Kabla ya kutia saini, hakikisha ufunguo wa umma umebadilika. **Huhitaji kuweka dhamana tena.**
+
+<Steps>
+
+1. Hakikisha **Registered now** inaonyesha ufunguo wa umma wa nodi mpya.
+2. Andika nambari ya bloku iliyo kwenye ujumbe mwekundu. Weka nodi zote mbili mtandaoni hadi majukumu yahamie kwenye nodi mpya.
+
+</Steps>
+
+![Hakikisha Registered now inaonyesha ufunguo wa umma wa nodi mpya.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Andika nambari ya kipindi cha sasa kwenye [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. Mstari wa kwanza unaonyesha kipindi cha 15,520. Nodi mpya inaanza kazi kwenye bloku ya 931,320 katika kipindi cha 15,522.
+
+</Steps>
+
+![Mstari wa kwanza unaonyesha kipindi cha 15,520. Nodi mpya inaanza kazi kwenye bloku ya 931,320 katika kipindi cha 15,522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Ukifika kwenye bloku hiyo, [hakiki kura ya nodi mpya](#muda-wa-kuanza-majukumu-na-adhabu-za-kukatika-kwa-muunganisho). Fungua **Seat** na utafute **GRANDPA vote** → `recorded this session`. Ukiona `none recorded yet`, usizime nodi ya zamani. Kagua usawazishaji, kumbukumbu na ufunguo uliosajiliwa wa nodi mpya. Baada ya nodi mpya kupiga kura, fuata [Kusimamisha huduma ya chinichini](#kusimamisha-huduma-ya-chinichini) kwenye seva ya zamani pekee.
+
+## Kuondoka kwenye kundi la wathibitishaji
+
+Unapoomba kuondoka, muda wa kusubiri kabla ya kujiunga tena huanza. Muda wa kusubiri ili dhamana ifunguliwe huanza majukumu yako yanapokwisha. Unaweza kurejeshewa fedha kuanzia mwanzo wa kipindi cha kwanza kinachoanza wakati muda huo unaisha au baada yake. Uthibitisho wa mwisho wa vitalu na foleni ya malipo vinaweza kuchelewesha malipo. Kagua tukio `BondRefunded` na salio lako. Ikiwa dhamana ni sifuri hakuna fedha za kurejesha.
+
+Muda wa kusubiri kujiunga tena ukiisha, unaweza kutumia dhamana ambayo bado hujarejeshewa. Ikiwa tayari inafikia kiwango cha chini, weka `0` kwenye **Amount to add**. Ukijiunga tena, urejeshaji wa fedha unafutwa.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Kwanza, kwenye ukurasa wa **Accounts**, fungua **Seat and session keys** kutoka kwenye kadi ya akaunti ya mthibitishaji.
+
+<Steps>
+
+1. Kwenye pochi, nenda kwenye **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya mthibitishaji.
+2. Chini ya **Validator**, bofya **Seat and session keys**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti ya mthibitishaji na uchague Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. Katika **Seat**, chagua **Exit**. Kagua makadirio ya muda wa kumaliza majukumu (**estimated end**), muda wa kusubiri kujiunga tena (**rejoin cooldown**) na wakati wa kwanza unaoweza kurejeshewa fedha (**earliest refund**).
+2. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+3. Bofya **Leave the set**. Dirisha likifungwa, subiri ujumbe **Leaving the validator set**.
+4. Fungua **Seat** tena. Acha nodi mtandaoni ikiwa `exit requested` bado inaonyesha majukumu au unaona `waiting for duties to end`. Katika **refund**, thamani ya `eligible from block` inaonyesha kimo cha kwanza cha kitalu ambacho malipo yanaweza kufanyika. `awaiting automatic payout` inamaanisha malipo bado yanasubiri.
+
+</Steps>
+
+![Wakati wa kuondoka na nafasi ya kwanza ya kurejeshewa dhamana](../../../../assets/screenshots/validator-leave.png)
+
+**Majukumu yanayoendelea baada ya kuomba kuondoka**
+
+![Majukumu yanayoendelea baada ya kuomba kuondoka](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Masharti ya kurejeshewa dhamana baada ya kutoka kwenye foleni**
+
+![Masharti ya kurejeshewa dhamana baada ya kutoka kwenye foleni](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Katika saraka `numen-validator`, tekeleza `node validator.js exit`. Rudia `node validator.js status` mpaka thamani ya `duties` iwe `false`. Ikiwa dhamana ni zaidi ya sifuri, `unlock_block` inaonyesha kimo cha kwanza cha kitalu ambacho unaweza kurejeshewa fedha.
+
+</TabItem>
+
+</Tabs>
+
+## Kusimamisha huduma ya chinichini
+
+Ukihamisha nodi, tekeleza amri hizi kwenye seva ya zamani pekee baada ya nodi mpya kupiga kura. Ukiondoka kwenye kundi la wathibitishaji, subiri hadi majukumu yako yaishe.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

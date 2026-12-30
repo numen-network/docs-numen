@@ -1,0 +1,71 @@
+---
+title: "Zastupování účtu"
+description: "Udělte oprávnění k zastupování na řetězci a využijte je ve webové peněžence."
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Pomocí zastupování na řetězci můžete z peněženky uložené offline svěřit vybraná oprávnění k podepisování klíči, který běžně používáte online. Hlavní účet může mít až 32 zástupců.
+
+## Udělení oprávnění z hlavního účtu
+
+Nejprve v nabídce karty hlavního účtu otevřete **Add proxy**.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na nabídku `⋮` vpravo nahoře na kartě hlavního účtu.
+2. V části **Delegate** klikněte na **Add proxy**.
+
+</Steps>
+
+![Otevřete nabídku hlavního účtu a klikněte na Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Potom vyberte účet zástupce, jehož klíč používáte online, a určete rozsah oprávnění.
+
+<Steps>
+
+1. V poli **Proxy account** vyberte nebo vložte adresu Numen účtu zástupce.
+2. V poli **Allowed to do** zvolte, jaké operace smí zástupce provádět.
+3. Do pole **Account password** zadejte heslo hlavního účtu.
+4. Klikněte na **Sign and send**. Na hlavním účtu se zablokuje vratná kauce 5,37 NUMN za prvního zástupce a 0,37 NUMN za každého dalšího. Chcete-li později oprávnění odebrat a získat kauci zpět, otevřete na kartě hlavního účtu nabídku `⋮` a zvolte **Remove proxy**.
+
+</Steps>
+
+![Vyberte Proxy account a Allowed to do, zadejte heslo hlavního účtu a klikněte na Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Přidání a používání karty zastupovaného účtu v peněžence zástupce
+
+Jakmile se oprávnění zapíše do řetězce, přidejte kartu zastupovaného účtu do peněženky, ve které máte klíč zástupce.
+
+Nejprve klikněte na **Proxied** na panelu nástrojů.
+
+<Steps>
+
+1. V peněžence s klíčem zástupce otevřete **Accounts** a na horním panelu nástrojů klikněte na **Proxied**.
+
+</Steps>
+
+![Klikněte na Proxied na panelu nástrojů](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Potom propojte adresu hlavního účtu s místním klíčem zástupce.
+
+<Steps>
+
+1. Do pole **Name** zadejte název karty.
+2. Vložte adresu `nu…` hlavního účtu do pole **Acting for**.
+3. V poli **Acting through** zvolte klíč zástupce uložený v této peněžence.
+4. Klikněte na **Add**. Akce zahájené z této karty budete podepisovat klíčem zástupce. Na řetězci se provedou jménem hlavního účtu. Síť odmítne volání mimo udělený rozsah.
+
+</Steps>
+
+![Vyplňte Name, Acting for a Acting through a klikněte na Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Rozsah oprávnění zástupce
+
+| Rozsah | Povolená volání |
+| --- | --- |
+| **Any, the whole account** | Všechna volání včetně převodů a volání chytrých kontraktů |
+| **Everything but moving funds** | Identita na řetězci, správa místa validátora kromě uzamčení vkladu, správa sítě a odemykání již uvolnitelných částek. Převody, volání kontraktů a nové rozvrhy postupného uvolňování jsou zakázané |
+| **Governance only** | Hlasování, delegování hlasů, referenda, výdaje z pokladny a vypsané odměny |

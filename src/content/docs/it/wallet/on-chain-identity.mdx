@@ -1,0 +1,216 @@
+---
+title: "Identità on-chain"
+description: "Verifica la tua identità in automatico o tramite un incaricato, cancellala per recuperare il deposito o gestisci gli account secondari che la condividono."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+L’identità on-chain associa al tuo account Numen un nome pubblico e un profilo social verificato. Per avviare un referendum o entrare nel gruppo dei validatori servono un giudizio `Reasonable` o `KnownGood` da parte di un verificatore e almeno un profilo verificato su Telegram, Discord o X.
+
+## Verificare l’identità con il bot
+
+Per prima cosa, in **Accounts** apri la finestra dell’identità dal menu della scheda del tuo account.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e fai clic sul menu `⋮` in alto a destra nella scheda dell’account Numen.
+2. Sotto **Identity**, fai clic su **Set an on chain identity**. Se l’identità esiste già, la voce si chiama **Edit the on chain identity**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account e seleziona Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Ora inserisci un nome pubblico, accedi al tuo profilo social e invia i dati alla rete.
+
+<Steps>
+
+1. Lascia selezionato **Automatic** in alto a destra e inserisci un nome pubblico in **Display name**, per esempio `Example`. I campi **Avatar** (link a un’immagine con prefisso `https://`) e **Bio** sono facoltativi.
+2. Se l’account è salvato nel browser, **prima di avviare la verifica** inserisci la password in **Account password** in fondo alla finestra. Quando fai clic sul pulsante di verifica, il wallet la usa subito per firmare la richiesta di accesso. Per gli account delle estensioni il campo non compare.
+3. Fai clic su **Verify with Telegram** o **Verify with Discord** e accedi nella finestra che si apre. Al termine la finestra si chiude da sola. Sulla riga del servizio compaiono il nome utente verificato e un conto alla rovescia di 60 minuti.
+4. Controlla le tre voci di costo, **Sign fee**, **Judgement** e il deposito rimborsabile **Reserve**. Fai clic su **Sign and send** prima che scada il tempo.
+
+</Steps>
+
+![Compila Display name, inserisci Account password prima di verificare Telegram e fai clic su Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Nel giro di pochi blocchi il servizio automatico registra il giudizio `Reasonable` sulla blockchain. Accanto al nome dell’account compare un pallino verde.
+
+<Aside type="caution">Se in seguito modifichi un campo dell’identità, il giudizio già registrato viene cancellato e devi ripetere la verifica. Se cambi solo nome, avatar o biografia e lasci invariato il nome utente Telegram o Discord già verificato, per quel profilo non paghi di nuovo la commissione di accesso di 10 NUMN.</Aside>
+
+## Richiedere la verifica manuale
+
+Il bot verifica solo Telegram e Discord e non accetta altri recapiti. Scegli la verifica manuale per verificare un profilo **X** o per pubblicare sulla blockchain anche il tuo sito, l’email o i profili GitHub e Matrix.
+
+Per prima cosa, in **Accounts** apri la finestra dell’identità dal menu della scheda del tuo account.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e fai clic sul menu `⋮` in alto a destra nella scheda dell’account Numen.
+2. Sotto **Identity**, fai clic su **Set an on chain identity**. Se l’identità esiste già, la voce si chiama **Edit the on chain identity**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account e seleziona Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Passa a **Manual**, completa il profilo, lascia selezionata la richiesta di verifica e invia i dati alla rete.
+
+<Steps>
+
+1. Fai clic sulla scheda **Manual** in alto a destra nella finestra.
+2. Inserisci il nome pubblico in **Display name**. È obbligatorio e può occupare al massimo 32 byte. Compila gli altri campi che desideri. Per avviare referendum o diventare validatore, indica almeno un profilo tra **X**, **Telegram** e **Discord**.
+3. Nella sezione **Checking** scegli un verificatore manuale dal menu **Registrar**. Lascia selezionato **Ask this registrar to check it in the same signature** per registrare l’identità e pagare la verifica con una sola transazione. Se nessuno sulla rete accetta richieste manuali, il modulo te lo segnala. In quel caso puoi usare il bot descritto sopra.
+4. Inserisci la password in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+5. Controlla in basso a sinistra la commissione stimata e il deposito rimborsabile per l’identità. Fai clic su **Sign and send**.
+
+</Steps>
+
+![Seleziona Manual, compila Display name e i profili social, lascia selezionata la verifica e fai clic su Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Quando la transazione entra in un blocco, la finestra si chiude e accanto al nome dell’account compare un’icona di attesa. Segui le istruzioni del verificatore per dimostrare fuori dalla blockchain che i profili sono tuoi. L’icona diventa un pallino verde quando il verificatore registra `Reasonable` o `KnownGood`. Per annullare la richiesta prima del giudizio e recuperare la commissione accantonata, apri il menu `⋮` della scheda, fai clic su **Withdraw the request** e poi su **Withdraw it**.
+
+## Registrare un’identità senza verifica
+
+Se vuoi solo mostrare il tuo nome o la biografia nel wallet e nell’explorer, puoi salvare l’identità senza chiedere una verifica. Non paghi la commissione di verifica e resta vincolato solo il deposito rimborsabile per l’identità.
+
+Per prima cosa, in **Accounts** apri la finestra dell’identità dal menu della scheda del tuo account.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e fai clic sul menu `⋮` in alto a destra nella scheda dell’account Numen.
+2. Sotto **Identity**, fai clic su **Set an on chain identity**. Se l’identità esiste già, la voce si chiama **Edit the on chain identity**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account e seleziona Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Passa a **Manual**, compila il profilo pubblico, deseleziona la richiesta di verifica e invia i dati alla rete.
+
+<Steps>
+
+1. Fai clic sulla scheda **Manual** in alto a destra nella finestra.
+2. Inserisci un nome pubblico in **Display name**. Il campo è obbligatorio e accetta fino a 32 byte. Se vuoi, aggiungi un avatar, una biografia o i tuoi recapiti.
+3. Nella sezione **Checking** togli la spunta a **Ask this registrar to check it in the same signature**. La nota cambia in `No request goes on chain`. Verrà registrata solo l’identità. Se la rete non ha ancora verificatori manuali, la casella non compare.
+4. Inserisci la password in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+5. Controlla in basso a sinistra la commissione stimata e il deposito rimborsabile per l’identità. Fai clic su **Sign and send**.
+
+</Steps>
+
+![Passa a Manual, compila Display name, togli la spunta alla richiesta di verifica e fai clic su Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Quando la transazione entra in un blocco, la finestra si chiude. Il nome compare nella scheda e nell’explorer con l’icona grigia di identità non verificata. Non puoi ancora avviare referendum o diventare validatore. Per richiedere una verifica manuale senza modificare i dati, apri il menu `⋮` della scheda e fai clic su **Ask a registrar**. Per usare il bot, fai clic su **Edit the on chain identity**, torna su **Automatic** e accedi al profilo social.
+
+## Cancellare l’identità e recuperare il deposito
+
+Se non ti serve più l’identità on-chain, puoi cancellarla per riavere nel saldo trasferibile il deposito indicato alla voce **Reserve**.
+
+Per prima cosa, in **Accounts** apri la finestra di cancellazione dal menu della scheda dell’account.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e fai clic sul menu `⋮` in alto a destra nella scheda dell’account Numen.
+2. Sotto **Identity** fai clic su **Clear on chain identity**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account e fai clic su Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Firma la conferma per cancellare i dati e sbloccare il deposito.
+
+<Steps>
+
+1. Inserisci la password in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+2. Fai clic sul pulsante rosso **Clear it** in basso a destra. Quando la transazione entra in un blocco, la finestra si chiude e l’intero deposito per l’identità torna nel saldo trasferibile.
+
+</Steps>
+
+![Inserisci Account password e fai clic su Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Condividere l’identità con account secondari
+
+Puoi associare altri indirizzi al nome di un account principale verificato. Ogni account secondario eredita la verifica del principale. Per limitare lo spam, la rete vincola un deposito sul conto principale per ogni collegamento. L’account secondario può rifiutare il collegamento di propria iniziativa e ricevere quel deposito.
+
+Per prima cosa, in **Accounts** apri **Sub accounts** dal menu della scheda dell’account principale verificato.
+
+<Steps>
+
+1. In **Accounts** apri il menu `⋮` in alto a destra nella scheda dell’account principale verificato.
+2. Sotto **Identity** fai clic su **Sub accounts**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account principale e fai clic su Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Aggiungi gli account secondari all’elenco, poi invia le modifiche alla rete.
+
+<Steps>
+
+1. In **Add an account** seleziona o incolla l’indirizzo Numen `nu…` o EVM `0x` dell’account secondario.
+2. In **Called** inserisci un suffisso di massimo 32 byte per l’account secondario, per esempio `Payouts`.
+3. Fai clic su **Add** per inserire l’account nell’elenco in alto. Devi fare clic su **Add** prima di firmare. Puoi ripetere il passaggio per aggiungere più account con una sola transazione.
+4. Inserisci la password dell’account principale in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+5. Controlla in basso a sinistra la commissione stimata e il deposito totale per gli account secondari. Fai clic su **Sign and send**.
+
+</Steps>
+
+![Inserisci indirizzo e suffisso, fai clic su Add per aggiungere l’account all’elenco e poi su Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Quando la transazione entra in un blocco, la finestra si chiude. Sulla scheda dell’account secondario compaiono `MainName/Suffix` e il pallino verde della verifica ereditata dal principale.
+
+## Scollegare un account secondario
+
+Il deposito va a chi interrompe il collegamento. Se rimuovi l’account secondario dal principale, quest’ultimo recupera l’intero deposito. Se rifiuti il collegamento dall’account secondario, il principale perde il deposito a favore del secondario.
+
+### Rimuovere un account secondario dal principale e recuperare il deposito
+
+Segui questi passaggi dall’account principale per scollegare un account secondario e riavere il deposito.
+
+Per prima cosa, in **Accounts** apri **Sub accounts** dal menu della scheda dell’account principale.
+
+<Steps>
+
+1. In **Accounts** apri il menu `⋮` in alto a destra nella scheda dell’account principale.
+2. Sotto **Identity** fai clic su **Sub accounts**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account principale e fai clic su Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Elimina l’account secondario dall’elenco e invia la modifica alla rete.
+
+<Steps>
+
+1. Trova l’account secondario nell’elenco in alto e fai clic sull’icona del cestino alla sua destra per rimuoverlo.
+2. Inserisci la password dell’account principale in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+3. Fai clic su **Sign and send**. Quando la transazione entra in un blocco, la finestra si chiude. L’account secondario perde il nome del principale e l’intero deposito torna nel saldo trasferibile del principale.
+
+</Steps>
+
+![Fai clic sul cestino nella riga dell’account secondario, inserisci la password e fai clic su Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Rifiutare l’identità principale dall’account secondario
+
+Se qualcuno ha associato il tuo account al suo senza il tuo consenso, o vuoi scollegarlo senza la firma dell’account principale, procedi dall’account secondario.
+
+Per prima cosa, in **Accounts** apri la finestra di rifiuto dal menu della scheda dell’account secondario.
+
+<Steps>
+
+1. In **Accounts** apri il menu `⋮` in alto a destra nella scheda dell’account secondario.
+2. Sotto **Identity** fai clic su **Reject the parent identity**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account secondario e fai clic su Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Firma la conferma per rifiutare il collegamento e ricevere il deposito dell’account principale.
+
+<Steps>
+
+1. Inserisci la password dell’account secondario in **Account password** in fondo alla finestra. Il campo non compare per gli account delle estensioni.
+2. Fai clic sul pulsante rosso **Reject it** in basso a destra. Quando la transazione entra in un blocco, la finestra si chiude e sulla scheda dell’account secondario scompare il riferimento al principale. Come penale, il deposito del principale passa direttamente al secondario.
+
+</Steps>
+
+![Inserisci la password dell’account secondario e fai clic su Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

@@ -1,0 +1,253 @@
+---
+title: "மூல நிரலிலிருந்து தொகுத்தல்"
+description: "Linux, macOS அல்லது Windows இல் Rust கொண்டு numen இயக்கக் கோப்பைத் தொகுக்கவும்."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+தொகுக்க 20 முதல் 60 நிமிடங்கள் ஆகும். 6 GB RAM மற்றும் வட்டில் 12 GB இடம் தேவை.
+
+## தொகுப்பதற்குத் தேவையான கருவிகளை நிறுவுதல்
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Apple சிப் உள்ள Mac இல் `protoc` கருவிக்கு Rosetta 2 தேவை. `softwareupdate --install-rosetta` கட்டளையால் அதை நிறுவவும். தொகுக்கும் பணி நேரடியாக Apple சிப்பிலேயே நடைபெறும்.
+
+</TabItem>
+<TabItem label="Windows">
+
+[Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) நிறுவும்போது Desktop development with C++ என்ற பணித்தொகுப்பைத் தேர்ந்தெடுக்கவும். PowerShell இல் `winget` மூலம் Git, LLVM, `protoc` மற்றும் Strawberry Perl ஆகியவற்றை நிறுவவும்.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+`git` மற்றும் `protoc` ஆகியவை `PATH` வழியாகக் கிடைக்கப் புதிய PowerShell சாளரத்தைத் திறக்கவும். நிரல் களஞ்சியத்தை நகலெடுக்கும் முன் Git இல் CRLF வரிமுடிவு மாற்றத்தையும் NTFS பாதைச் சரிபார்ப்பையும் அணைக்கவும்.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+WSL2 இலும் Ubuntu அல்லது Debian க்கான படிகளைப் பின்பற்றலாம்.
+
+</TabItem>
+</Tabs>
+
+## Rust நிறுவுதல்
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+`rustup` மற்றும் `cargo` ஆகியவை `PATH` வழியாகக் கிடைக்கப் புதிய PowerShell சாளரத்தைத் திறக்கவும். பிறகு கருவித்தொகுப்பையும் `wasm32v1-none` இலக்கையும் சேர்க்கவும்.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+`rustup show` வெளியீட்டில் நிறுவிய இலக்குகளின் பட்டியலில் `wasm32v1-none` இருக்க வேண்டும். nightly கருவித்தொகுப்பு தேவையில்லை.
+
+## முனையைத் தொகுத்தல்
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+இயக்கக் கோப்பு `target/release/numen` பாதையில் கிடைக்கும். [பதிவிறக்கிய பதிப்பைப்](/ta/node/run-a-node/#முனையைத்-தொடங்குதல்) போலவே இயக்கவும்.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+இயக்கக் கோப்பு `target/release/numen` பாதையில் கிடைக்கும். [பதிவிறக்கிய பதிப்பைப்](/ta/node/run-a-node/#முனையைத்-தொடங்குதல்) போலவே இயக்கவும்.
+
+</TabItem>
+<TabItem label="Windows">
+
+தொகுப்பதற்கான சூழல் மாறிகளை அமைத்து நிரல் களஞ்சியத்தை நகலெடுக்கவும். `polkadot-sdk` களஞ்சியத்தில் `aux` என்ற கோப்பகம் உள்ளது. Windows இந்தப் பெயரைத் தனக்கென ஒதுக்கியுள்ளதால் தொகுக்கும் முன் முதல் முறையாகக் கோப்புகளைப் பெறும்போது அந்தச் சோதனைப் பாதையைத் தவிர்க்கவும்.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+இயக்கக் கோப்பு `target\release\numen.exe` பாதையில் கிடைக்கும். [பதிவிறக்கிய பதிப்பைப்](/ta/node/run-a-node/#முனையைத்-தொடங்குதல்) போலவே இயக்கவும்.
+
+</TabItem>
+</Tabs>
+
+## வெளியிடப்பட்ட இயக்கக் கோப்பை மீண்டும் உருவாக்குதல்
+
+வெளியிடப்பட்ட இயக்கக் கோப்புகள் `production` சுயவிவரத்தில் fat LTO, ஒரே குறியீடு உருவாக்க அலகு மற்றும் `metadata-hash` வசதியுடன் தொகுக்கப்படுகின்றன. வன்பொருள் வாலெட் சரிபார்க்கும் வகையில் இந்த வசதி ரன்டைம் மெட்டாடேட்டாவின் ஹாஷை WASM இல் பதிக்கிறது. இடைநினைவகம் காலியாக இருந்தால் ஒரு மணி நேரத்தைவிடக் கணிசமாக அதிக நேரம் ஆகும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+இயக்கக் கோப்பு `target/production/numen` பாதையில் கிடைக்கும்.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+இயக்கக் கோப்பு `target/production/numen` பாதையில் கிடைக்கும்.
+
+</TabItem>
+<TabItem label="Windows">
+
+மேலே சூழல் மாறிகளை அமைத்து சார்புத் தொகுப்புகளைப் பதிவிறக்கிய அதே PowerShell சாளரத்தில் இந்தக் கட்டளையை இயக்கவும்.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+இயக்கக் கோப்பு `target\production\numen.exe` பாதையில் கிடைக்கும்.
+
+</TabItem>
+</Tabs>
+
+## eth-rpc தொகுத்தல்
+
+உங்கள் முனை Ethereum JSON-RPC சேவையை வழங்கும் என்றால் `eth-rpc` தொகுப்பதற்கு `Cargo.lock` கோப்பில் குறிப்பிடப்பட்ட அதே Polkadot SDK கமிட்டைப் பயன்படுத்தவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+இயக்கக் கோப்பு `target/eth-rpc/bin/eth-rpc` பாதையில் கிடைக்கும். [முனையை இயக்கும் வழிகாட்டியில்](/ta/node/run-a-node/#ethereum-json-rpc-சேவையை-இயக்குதல்) உள்ளபடி இதை `numen` உடன் சேர்த்து இயக்கவும்.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+இயக்கக் கோப்பு `target/eth-rpc/bin/eth-rpc` பாதையில் கிடைக்கும். [முனையை இயக்கும் வழிகாட்டியில்](/ta/node/run-a-node/#ethereum-json-rpc-சேவையை-இயக்குதல்) உள்ளபடி இதை `numen` உடன் சேர்த்து இயக்கவும்.
+
+</TabItem>
+<TabItem label="Windows">
+
+அதே PowerShell சாளரத்திலிருந்து Git Bash வழியாக ஸ்கிரிப்டை இயக்கவும்.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+இயக்கக் கோப்பு `target\eth-rpc\bin\eth-rpc.exe` பாதையில் கிடைக்கும். [முனையை இயக்கும் வழிகாட்டியில்](/ta/node/run-a-node/#ethereum-json-rpc-சேவையை-இயக்குதல்) உள்ளபடி இதை `numen` உடன் சேர்த்து இயக்கவும்.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,65 @@
+---
+title: "Podepisování a ověřování zpráv"
+description: "Podepište zprávu svým účtem nebo ověřte podpis, který vám někdo poslal."
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Podepisování i ověřování zpráv probíhá mimo řetězec. Nevzniká žádná transakce a neplatíte poplatky. Můžete použít účty Numen `nu…` i peněženky EVM `0x` v prohlížeči (`EIP-191`). Účet z rozšíření nemusíte předem přidávat na stránku **Accounts**.
+
+## Podepsání zprávy vlastním účtem
+
+Nejprve na stránce **Accounts** otevřete dialog pro podepisování a ověřování.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na horním panelu nástrojů na **Sign/Verify**. Také můžete zvolit **Sign a message** v nabídce `⋮` na kartě účtu.
+
+</Steps>
+
+![Klikněte na Sign/Verify na panelu nástrojů](../../../../assets/screenshots/wallet-sign-open.png)
+
+Potom zadejte zprávu, podepište ji a zkopírujte podpis pro příjemce.
+
+<Steps>
+
+1. Zůstaňte na kartě **Sign** a v poli **Signed by** vyberte účet, kterým chcete zprávu podepsat. Pokud jste účet z rozšíření zatím neimportovali, zvolte rozšíření v poli **Signed by** nebo v části **Browser extensions** v rozevíracím seznamu. Klikněte na **Connect** a povolte přístup ve vyskakovacím okně rozšíření. Rozšíření bude dostupné v této kartě prohlížeče, aniž by se do **Accounts** přidala karta účtu.
+2. Do pole **Message** zadejte přesné znění zprávy.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření toto pole chybí, podepisujete přímo v rozšíření.
+4. Kliknutím na **Sign it** vytvořte podpis.
+5. Vpravo nahoře v části **Signature** klikněte na **Copy the signature**. Zkopírovaný podpis v šestnáctkovém tvaru `0x…` pošlete spolu s adresou svého účtu a přesným zněním zprávy.
+
+</Steps>
+
+![Vyberte účet v Signed by, vyplňte Message a Account password a klikněte na Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Kliknutím na Copy the signature zkopírujte podpis v šestnáctkovém tvaru](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Ověření podpisu přijaté zprávy
+
+Nejprve na stránce **Accounts** otevřete dialog pro podepisování a ověřování.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na horním panelu nástrojů na **Sign/Verify**.
+
+</Steps>
+
+![Klikněte na Sign/Verify na panelu nástrojů](../../../../assets/screenshots/wallet-sign-open.png)
+
+Potom přejděte na **Verify** a vložte adresu, zprávu a podpis.
+
+<Steps>
+
+1. Vpravo nahoře v dialogu klikněte na kartu **Verify**.
+2. V poli **Signed by** vyberte nebo vložte adresu `nu…` nebo `0x` osoby, která měla zprávu podepsat.
+3. Do pole **Message** vložte zprávu v přesném znění. Záleží na každém znaku. Stačí mezera nebo zalomení řádku navíc a ověření selže.
+4. Vložte šestnáctkový podpis `0x…` do pole **Signature**.
+5. Spusťte ověření kliknutím na **Check it**.
+6. Výsledek najdete dole. Zelená zpráva `That address signed that message` potvrzuje platný podpis. Červená znamená, že podpis nesouhlasí.
+
+</Steps>
+
+![Přejděte na Verify, zadejte adresu, zprávu a podpis a zkontrolujte výsledek](../../../../assets/screenshots/wallet-verify-message.png)

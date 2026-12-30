@@ -1,0 +1,71 @@
+---
+title: "Utoaji wa NUMN kwa awamu sawa"
+description: "Panga utoaji wa NUMN kwa awamu sawa kwenye pochi ya wavuti. Fungua kiasi kilichofikia muda wake kwa ajili yako au kwa niaba ya akaunti isiyo na fedha za ada."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Mpango huu hufunga NUMN na kuongeza kiasi kinachoweza kufunguliwa kwa kiwango sawa kila kitalu. Huwezi kutumia sarafu mapema. Hata kiasi kilichofikia muda wake hubaki kimefungwa kwenye mnyororo hadi mtu atume muamala wa kukifungua.
+
+## Kupanga utoaji wa fedha kwa awamu sawa
+
+Tuma sarafu kwa mtu mwingine kwa ratiba inayomruhusu kuzifungua hatua kwa hatua. Ili kufunga salio lako kwa muda uliopanga, tumia anwani yako mwenyewe kama mpokeaji.
+
+<Aside type="caution">Baada ya ratiba kuandikwa kwenye mnyororo, huwezi kuifuta wala kurudisha sarafu ulizotuma. Hakiki kila sehemu kwa makini kabla ya kutuma.</Aside>
+
+Kwanza, fungua **Vesting** kwenye kadi ya akaunti inayotuma fedha.
+
+<Steps>
+
+1. Katika **Accounts**, tafuta kadi ya akaunti itakayotuma fedha kisha ubofye kitufe cha menyu `⋮` juu kulia mwa kadi.
+2. Bofya **Vesting** kwenye menyu.
+
+</Steps>
+
+![Fungua menyu ya kadi ya mtumaji kisha uchague Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Kisha fungua **Grant**, weka mpokeaji na idadi ya siku za kutoa fedha.
+
+<Steps>
+
+1. Bofya kichupo cha **Grant** juu kulia mwa dirisha.
+2. Katika **To**, chagua au ubandike anwani ya Numen `nu…` au ya EVM `0x` ya mpokeaji. Ukichagua anwani yako, utafunga salio lako mwenyewe.
+3. Weka jumla ya kiasi katika **Amount**. Kiwango cha chini ni NUMN 1. Kila mpokeaji anaweza kuwa na ratiba zisizozidi 28 zinazoendelea kwa wakati mmoja.
+4. Katika **Unlocks over**, weka idadi ya siku zitakazopita hadi kiasi chote kiweze kufunguliwa.
+5. Katika **Starts at block**, weka namba ya kitalu cha kuanzia. Kinaweza kuwa kitalu kilichopita au kijacho. Acha sehemu hiyo wazi ili kuanza pindi muamala unapoingizwa kwenye mnyororo.
+6. Kwenye kadi ya muhtasari, hakiki kiasi kitakachopatikana kila siku na namba ya kitalu cha mwisho.
+7. Weka nenosiri lako katika **Account password** kisha ubofye **Sign and send**.
+
+</Steps>
+
+![Fungua Grant, jaza mpokeaji, kiasi na idadi ya siku kisha utume](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Kufungua kiasi kilichofikia muda wake
+
+Unaweza kujifungulia fedha au kuzifungua kwa niaba ya mtu mwingine. Kufungua fedha kunahitaji muamala wa kwenye mnyororo wenye ada. Ikiwa akaunti ya mpokeaji haina NUMN zinazoweza kuhamishwa, itumie NUMN chache za gesi au tumia kadi yenye salio la kutosha kufungua fedha kwa niaba yake.
+
+Kwanza, fungua **Vesting** kwenye kadi ya akaunti itakayolipa ada. Tumia kadi yako ikiwa unajifungulia fedha.
+
+<Steps>
+
+1. Fungua **Accounts** kwenye pochi na ubofye kitufe cha menyu `⋮` juu kulia mwa kadi itakayolipa ada. Ikiwa unajifungulia fedha, tumia kadi yako.
+2. Bofya **Vesting** kwenye menyu.
+
+</Steps>
+
+![Fungua menyu ya kadi ya mlipaji wa ada au ya mpokeaji kisha uchague Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Kisha hakiki kiasi kinachoweza kufunguliwa na utume muamala.
+
+<Steps>
+
+1. Acha swichi ya juu kulia kwenye **Unlock**. Bofya **For** kisha uchague au ubandike anwani ya `nu…` ya akaunti unayotaka kuifungulia fedha. Mwanzoni akaunti ya kadi ya sasa ndiyo iliyochaguliwa.
+2. Hakikisha kiasi kilichofikia muda wake katika **Unlockable** ni kikubwa kuliko sifuri.
+3. Kwa akaunti iliyohifadhiwa kwenye kivinjari, weka nenosiri lako katika **Account password**. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+4. Bofya **Sign and send**. Muamala ukiingizwa kwenye kitalu, kiasi cha **Unlockable** huongezwa mara moja kwenye salio linaloweza kuhamishwa la akaunti ya mpokeaji.
+
+</Steps>
+
+![Chagua akaunti ya mpokeaji katika For, kagua Unlockable kisha usaini](../../../../assets/screenshots/wallet-vesting-other.png)

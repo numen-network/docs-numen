@@ -1,0 +1,273 @@
+---
+title: "Převody"
+description: "Přijímejte a odesílejte prostředky v síti Numen přímo z webové peněženky."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Tady najdete postupy pro převody v rámci sítě Numen. Pro převody mezi sítěmi použijte [most](/cs/wallet/bridge/). Před odesláním pečlivě ověřte síť příjemce. Při odeslání do nesprávné sítě můžete o mince nenávratně přijít.</Aside>
+
+## Příjem NUMN
+
+### Příjem NUMN na adresu `nu…`
+
+Adresu `nu…` použijte pro příjem z jiné webové peněženky Numen, z těžby, z faucetu nebo z burzy, která podporuje nativní síť Numen.
+
+Nejprve na kartě účtu příjemce klikněte na **Receive**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts**, najděte kartu účtu, na který chcete prostředky přijmout, a dole klikněte na **Receive**.
+
+</Steps>
+
+![Dole na kartě příjemce klikněte na Receive](../../../../assets/screenshots/wallet-receive-open.png)
+
+Potom zkopírujte adresu v části **Numen address**.
+
+<Steps>
+
+1. Pod položkou **Numen address** klikněte na **Copy** a předejte odesílateli adresu `nu…`. Může také načíst QR kód.
+2. Kliknutím na **Done** zavřete okno. Jakmile se převod dostane do bloku, uvidíte příchozí částku přímo v zůstatku na kartě.
+
+</Steps>
+
+![Pod položkou Numen address klikněte na Copy a potom na Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Příjem NUMN z peněženky EVM na adresu `0x`
+
+Pokud odesílatel používá v síti Numen MetaMask nebo jinou peněženku EVM, která přijímá jen adresy `0x`, poskytněte mu svou adresu `0x` určenou výhradně pro Numen. Na kartě připojeného rozšíření EVM stačí kliknout na **Receive** a přímo zkopírovat **EVM address**.
+
+Nejprve na kartě příjemce otevřete zobrazení adresy `0x` určené jen pro Numen.
+
+<Steps>
+
+1. Na stránce **Accounts** najděte kartu příjemce a pod adresou `nu…` klikněte na **View Numen-only 0x address**. Můžete také kliknout na **Receive** a vybrat **Receive from MetaMask or an EVM app**.
+
+</Steps>
+
+![Na kartě účtu Numen klikněte na View Numen-only 0x address](../../../../assets/screenshots/wallet-receive-evm-open.png)
+
+Pak potvrďte, že odesílatel posílá prostředky ze sítě Numen.
+
+<Steps>
+
+1. V okně **Check sender's network** klikněte na **Numen network**. Tato odvozená adresa `0x` funguje pouze v síti Numen. Nelze na ni přijímat prostředky z Etherea, Base, jiných sítí ani z burz.
+
+</Steps>
+
+![V okně Check sender's network vyberte Numen network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Nakonec zkopírujte adresu `0x` určenou jen pro Numen.
+
+<Steps>
+
+1. Pod položkou **0x address** klikněte na **Copy** a předejte odesílateli adresu `0x`. Pokud se zobrazí **Not activated**, účet na řetězci ještě neexistuje. Aktivujete ho zasláním libovolné částky v NUMN na jeho adresu `nu…`. Pokud už někdo před aktivací poslal NUMN na odvozenou adresu `0x`, na kartě se červeně zobrazí **You have NUMN to claim**. Postupujte podle návodu níže pro [vyzvednutí NUMN odeslaných před aktivací na odvozenou adresu 0x](/cs/wallet/transfer/#vyzvednutí-numn-odeslaných-před-aktivací-na-odvozenou-adresu-0x).
+2. Kliknutím na **Done** zavřete okno.
+
+</Steps>
+
+![Pod položkou 0x address klikněte na Copy a potom na Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Vyzvednutí NUMN odeslaných před aktivací na odvozenou adresu `0x`
+
+Pokud někdo poslal nativní NUMN na odvozenou adresu `0x` nového účtu dřív, než účet `nu…` vznikl na řetězci, na kartě uvidíte červené upozornění **You have NUMN to claim**.
+
+<Aside type="note">Pokud na účtu `nu…` nemáte žádné převoditelné NUMN, pošlete nejprve malou částku v NUMN přímo na jeho adresu `nu…` na pokrytí poplatku za vyzvednutí.</Aside>
+
+Nejprve na kartě účtu klikněte vedle červeného upozornění na **Claim**.
+
+<Steps>
+
+1. Na stránce **Accounts** najděte kartu Numen s červeným upozorněním a vpravo klikněte na **Claim**.
+
+</Steps>
+
+![Na kartě účtu Numen klikněte na Claim vedle červeného upozornění](../../../../assets/screenshots/evm-claim-open.png)
+
+Potom zkontrolujte částku a potvrďte vyzvednutí podpisem.
+
+<Steps>
+
+1. V přehledu zkontrolujte odvozenou adresu **EVM address**, účet, na kterém prostředky leží (**held at**), a částku (**amount**).
+2. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+3. Klikněte na **Sign and claim**. Jakmile se transakce dostane do bloku, prostředky se přičtou k převoditelnému zůstatku a současně se aktivuje propojení s adresou `0x`.
+
+</Steps>
+
+![Zkontrolujte přehled, vyplňte Account password a klikněte na Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Odesílání NUMN
+
+### Odeslání NUMN na jednu adresu
+
+Nejprve na stránce **Accounts** klikněte na kartě odesílatele na **Send**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a vlevo dole na kartě odesílatele klikněte na **Send**.
+
+</Steps>
+
+![Vlevo dole na kartě odesílatele klikněte na Send](../../../../assets/screenshots/wallet-send-open.png)
+
+Potom zadejte adresu příjemce, částku a heslo a převod odešlete.
+
+<Steps>
+
+1. V poli **Address** vyberte nebo vložte adresu příjemce `nu…` nebo adresu EVM `0x` v síti Numen. Po zadání adresy `0x` se pod ní zobrazí odpovídající `Numen account nu…`. Porovnejte ho s účtem ve výzvě k podpisu nebo v průzkumníku.
+2. Do pole **Amount** zadejte částku převodu. Volba **MAX** automaticky ponechá prostředky na poplatek. Zaškrtnutím **Send the full balance, closing this account** odešlete celý zůstatek a účet uzavřete.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Sign and send**. Po zavření okna sledujte oznámení v rohu. Ukáže zařazení do bloku a po konečném potvrzení protokolem GRANDPA zprávu **Transfer confirmed**. V postranním panelu **Activity** bude převod označen jako **FINAL**.
+
+</Steps>
+
+![Vyplňte Address, Amount a Account password a klikněte na Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Hromadné odeslání NUMN na více adres
+
+Jedním podpisem odešlete platby několika příjemcům. Dávka se provede jako celek. Buď projdou všechny platby, nebo žádná.
+
+Nejprve na stránce **Accounts** klikněte na kartě odesílatele na **Send**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a vlevo dole na kartě odesílatele klikněte na **Send**.
+
+</Steps>
+
+![Vlevo dole na kartě odesílatele klikněte na Send](../../../../assets/screenshots/wallet-send-open.png)
+
+Potom přejděte na **Batch**, vyplňte řádek pro každého příjemce a dávku odešlete.
+
+<Steps>
+
+1. Vpravo nahoře v okně klikněte na kartu **Batch**.
+2. Na každém řádku vyplňte **Address** a **Amount**. Pro každého dalšího příjemce klikněte na **Add**. Vpravo dole pod seznamem zkontrolujte součet.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Přejděte na Batch, vyplňte řádky příjemců a dávku odešlete](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Odeslání NUMN z účtu v rozšíření EVM
+
+Z karty připojené peněženky MetaMask nebo jiného rozšíření EVM můžete poslat NUMN přímo na libovolný účet `nu…`, i když ještě není aktivní. Pokud převádíte prostředky z peněženky EVM na jinou adresu `0x`, použijte přímo rozšíření peněženky EVM.
+
+Nejprve na stránce **Accounts** klikněte na kartě připojené peněženky EVM na **Send**.
+
+<Steps>
+
+1. Na stránce **Accounts** najděte kartu peněženky EVM označenou `EXTENSION` a vlevo dole klikněte na **Send**.
+
+</Steps>
+
+![Vlevo dole na kartě připojené peněženky EVM klikněte na Send](../../../../assets/screenshots/evm-move-open.png)
+
+Potom vyberte cílový účet `nu…` a potvrďte převod v rozšíření peněženky.
+
+<Steps>
+
+1. V poli **Token** ponechte **NUMN** (v testovací síti `tNUMN`).
+2. V poli **Into** vyberte ze svých karet cílový účet `nu…`. Pokud na přehledu ještě není, klikněte nejprve na panelu nástrojů na **Account** a přidejte adresu přes **Watch only**.
+3. Do pole **Amount** zadejte částku převodu. Volba **MAX** automaticky ponechá prostředky na gas.
+4. Klikněte na **Ask MetaMask** a potvrďte podpis v okně peněženky. Název tlačítka se řídí připojenou peněženkou.
+
+</Steps>
+
+![Ponechte v poli Token hodnotu NUMN, vyberte příjemce v Into, vyplňte Amount a klikněte na Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Příjem tokenů ERC-20
+
+Při příjmu tokenů ERC-20 z jiné webové peněženky Numen sdílejte svou adresu `nu…` podle návodu [Příjem NUMN na adresu nu…](/cs/wallet/transfer/#příjem-numn-na-adresu-nu). Pokud odesílatel používá MetaMask nebo jinou peněženku EVM, která přijímá jen adresy `0x`, sdílejte podle postupu níže svou adresu `0x` určenou jen pro Numen. Na kartě připojeného rozšíření EVM klikněte na **Receive** a přímo zkopírujte **EVM address**.
+
+Nejprve otevřete zobrazení adresy `0x` určené jen pro Numen a potvrďte síť.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na kartě příjemce na **View Numen-only 0x address**.
+2. V okně **Check sender's network** klikněte na **Numen network**.
+
+</Steps>
+
+![V okně Check sender's network vyberte Numen network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Potom zkopírujte adresu `0x` určenou jen pro Numen.
+
+<Steps>
+
+1. Pod položkou **0x address** klikněte na **Copy** a předejte odesílateli adresu `0x`. I když se u nového účtu Numen zobrazuje **Not activated**, kontrakt příchozí tokeny řádně připíše. Až je budete chtít odeslat, pošlete nejprve trochu NUMN na adresu `nu…` tohoto účtu.
+2. Kliknutím na **Done** zavřete okno.
+
+</Steps>
+
+![Pod položkou 0x address klikněte na Copy a potom na Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Odesílání tokenů ERC-20
+
+Poplatky za odeslání tokenů se platí v NUMN. Ponechte proto na účtu odesílatele dostatek NUMN.
+
+### Odeslání tokenů ERC-20 z účtu Numen
+
+Nejprve na stránce **Accounts** klikněte na kartě účtu Numen na **Tokens**.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte vpravo dole na kartě účtu Numen na **Tokens**.
+
+</Steps>
+
+![Vpravo dole na kartě účtu Numen klikněte na Tokens](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Potom klikněte na ikonu odeslání na řádku tokenu.
+
+<Steps>
+
+1. V části **Token balances** najděte token a vpravo klikněte na ikonu papírového letadla.
+
+</Steps>
+
+![V okně Token balances klikněte na ikonu odeslání na řádku tokenu](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Pokud token v seznamu ještě nevidíte, zapněte jeho zobrazení podle [tohoto návodu](/cs/wallet/tokens/#přidání-a-zobrazení-tokenů-erc-20).</Aside>
+
+Nakonec zadejte adresu příjemce, částku a heslo a převod odešlete.
+
+<Steps>
+
+1. V poli **To** vyberte nebo vložte adresu příjemce Numen `nu…` nebo adresu EVM `0x` v síti Numen. Nativní účty z vašeho přehledu se zobrazují pod adresami `nu…`. Při odesílání se automaticky použijí jejich odvozené adresy `0x`.
+2. Do pole **Amount** zadejte počet tokenů. Volba **MAX** vyplní celý zůstatek tohoto tokenu.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Vyplňte To, Amount a Account password a klikněte na Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Odeslání tokenů ERC-20 z účtu v rozšíření EVM
+
+Nejprve na stránce **Accounts** klikněte na kartě připojené peněženky EVM na **Send**.
+
+<Steps>
+
+1. Na stránce **Accounts** najděte kartu peněženky EVM označenou `EXTENSION` a vlevo dole klikněte na **Send**. Také můžete vpravo dole kliknout na **Tokens** a poté na ikonu odeslání u tokenu.
+
+</Steps>
+
+![Vlevo dole na kartě připojené peněženky EVM klikněte na Send](../../../../assets/screenshots/evm-move-open.png)
+
+Potom vyberte token, zadejte adresu příjemce a potvrďte převod v rozšíření peněženky.
+
+<Steps>
+
+1. Klikněte na **Token** a vyberte token ERC-20 k odeslání.
+2. V poli **To** vyberte nebo vložte adresu příjemce Numen `nu…` nebo adresu EVM `0x` v síti Numen.
+3. Do pole **Amount** zadejte počet tokenů. Volba **MAX** vyplní celý zůstatek tohoto tokenu.
+4. Klikněte na **Ask MetaMask** a potvrďte podpis v okně peněženky. Název tlačítka se řídí připojenou peněženkou.
+
+</Steps>
+
+![Vyberte token ERC-20, vyplňte To a Amount a klikněte na Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

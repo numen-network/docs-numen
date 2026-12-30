@@ -1,0 +1,216 @@
+---
+title: "Identidade na blockchain"
+description: "Verifique sua identidade de forma automática ou manual, apague os dados para recuperar o depósito ou gerencie as subcontas que compartilham sua identidade."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A identidade na blockchain associa um nome público e um perfil verificado de rede social à sua conta Numen. Para abrir um referendo ou entrar no conjunto de validadores, você precisa de uma avaliação `Reasonable` ou `KnownGood` de um registrador e de um perfil verificado no Telegram, Discord ou X.
+
+## Verificar a identidade com o bot
+
+Primeiro, em **Accounts**, abra a janela de identidade pelo menu do cartão da conta.
+
+<Steps>
+
+1. Na carteira, acesse **Accounts** e clique no menu `⋮` no canto superior direito do cartão da sua conta Numen.
+2. Em **Identity**, clique em **Set an on chain identity**. Se a conta já tiver uma identidade, a opção será **Edit the on chain identity**.
+
+</Steps>
+
+![Abra o menu do cartão da conta e selecione Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Em seguida, informe seu nome de exibição, entre na rede social e envie os dados para a blockchain.
+
+<Steps>
+
+1. Mantenha **Automatic** selecionado no canto superior direito e informe um nome público em **Display name**, por exemplo, `Example`. Os campos **Avatar** (link de imagem que começa com `https://`) e **Bio** são opcionais.
+2. Se sua conta estiver salva no navegador, **antes de iniciar a verificação**, preencha **Account password** na parte inferior da janela. Assim que você clicar em um botão de verificação, a carteira usará a senha para assinar a solicitação de login. O campo não aparece para contas de extensão.
+3. Clique em **Verify with Telegram** ou **Verify with Discord** e faça login na janela que abrir. Ela fecha sozinha. A linha do serviço passa a mostrar o nome de usuário verificado e uma contagem regressiva de 60 minutos.
+4. Confira os valores de **Sign fee**, **Judgement** e **Reserve**, que é o depósito reembolsável. Clique em **Sign and send** antes de a contagem terminar.
+
+</Steps>
+
+![Preencha Display name e Account password antes de verificar o Telegram e clique em Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Em poucos blocos, o registrador automático grava a avaliação `Reasonable` na blockchain e aparece um ponto verde ao lado do nome da conta.
+
+<Aside type="caution">Se você alterar qualquer campo da identidade, a avaliação atual será apagada e será preciso verificar a identidade de novo. Se mudar apenas o nome, o avatar ou a biografia e mantiver o nome de usuário já verificado no Telegram ou Discord, não pagará de novo a taxa de login de 10 NUMN por esse perfil.</Aside>
+
+## Solicitar verificação manual
+
+O bot só verifica Telegram e Discord e não aceita outros dados de contato. Use a verificação manual para verificar um perfil no **X** ou para publicar também seu site, e-mail, GitHub ou Matrix ao enviar a solicitação ao registrador.
+
+Primeiro, em **Accounts**, abra a janela de identidade pelo menu do cartão da conta.
+
+<Steps>
+
+1. Na carteira, acesse **Accounts** e clique no menu `⋮` no canto superior direito do cartão da sua conta Numen.
+2. Em **Identity**, clique em **Set an on chain identity**. Se a conta já tiver uma identidade, a opção será **Edit the on chain identity**.
+
+</Steps>
+
+![Abra o menu do cartão da conta e selecione Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Mude para **Manual**, preencha o perfil, mantenha marcada a opção de solicitar verificação e envie os dados.
+
+<Steps>
+
+1. Clique na aba **Manual** no canto superior direito da janela.
+2. Informe o nome público em **Display name**. O campo é obrigatório e aceita até 32 bytes. Preencha os demais campos que quiser. Para abrir referendos ou se tornar validador, informe pelo menos um perfil em **X**, **Telegram** ou **Discord**.
+3. Na seção **Checking**, escolha um registrador manual em **Registrar**. Mantenha **Ask this registrar to check it in the same signature** marcado para registrar a identidade e pagar a verificação em uma única transação. Se nenhum registrador aceitar pedidos manuais na rede, o formulário avisará. Nesse caso, você pode usar o bot descrito acima.
+4. Digite a senha em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+5. Confira a taxa estimada e o depósito reembolsável da identidade no canto inferior esquerdo e clique em **Sign and send**.
+
+</Steps>
+
+![Selecione Manual, preencha Display name e os perfis, mantenha a verificação marcada e clique em Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Quando a transação entrar em um bloco, a janela fechará e um ícone de pendência aparecerá ao lado do nome da conta. Siga as instruções do registrador para comprovar fora da blockchain que os perfis são seus. O ícone vira um ponto verde quando o registrador grava `Reasonable` ou `KnownGood`. Para cancelar o pedido e recuperar a taxa reservada antes da avaliação, abra o menu `⋮` do cartão, clique em **Withdraw the request** e depois em **Withdraw it**.
+
+## Registrar a identidade sem verificação
+
+Se você quer apenas exibir um nome ou uma biografia na carteira e no explorador, salve a identidade sem pedir verificação. Você não paga a taxa de verificação e só o depósito reembolsável da identidade fica bloqueado.
+
+Primeiro, em **Accounts**, abra a janela de identidade pelo menu do cartão da conta.
+
+<Steps>
+
+1. Na carteira, acesse **Accounts** e clique no menu `⋮` no canto superior direito do cartão da sua conta Numen.
+2. Em **Identity**, clique em **Set an on chain identity**. Se a conta já tiver uma identidade, a opção será **Edit the on chain identity**.
+
+</Steps>
+
+![Abra o menu do cartão da conta e selecione Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Mude para **Manual**, preencha o perfil público, desmarque a opção de solicitar verificação e envie os dados.
+
+<Steps>
+
+1. Clique na aba **Manual** no canto superior direito da janela.
+2. Informe um nome público em **Display name**. O campo é obrigatório e aceita até 32 bytes. Se quiser, inclua avatar, biografia ou dados de contato.
+3. Em **Checking**, desmarque **Ask this registrar to check it in the same signature**. A mensagem muda para `No request goes on chain`. Só a identidade será registrada na blockchain. Se a rede ainda não tiver um registrador manual, essa caixa não aparecerá.
+4. Digite a senha em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+5. Confira a taxa estimada e o depósito reembolsável da identidade no canto inferior esquerdo e clique em **Sign and send**.
+
+</Steps>
+
+![Selecione Manual, preencha Display name, desmarque a verificação e clique em Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Assim que a transação entrar em um bloco, a janela fechará. O nome aparecerá no cartão e no explorador com um ícone cinza de identidade não verificada. Essa identidade não permite abrir referendos nem entrar no conjunto de validadores. Para pedir a verificação manual depois sem editar os dados, abra o menu `⋮` do cartão e clique em **Ask a registrar**. Para usar o bot, clique em **Edit the on chain identity**, volte para **Automatic** e faça login.
+
+## Apagar a identidade e recuperar o depósito
+
+Quando não quiser mais manter a identidade na blockchain, apague o registro para devolver o depósito indicado em **Reserve** ao saldo disponível para transferência.
+
+Primeiro, em **Accounts**, abra a janela de remoção da identidade pelo menu do cartão da conta.
+
+<Steps>
+
+1. Na carteira, acesse **Accounts** e clique no menu `⋮` no canto superior direito do cartão da sua conta Numen.
+2. Em **Identity**, clique em **Clear on chain identity**.
+
+</Steps>
+
+![Abra o menu do cartão da conta e clique em Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Assine a confirmação para apagar o registro e liberar o depósito.
+
+<Steps>
+
+1. Digite a senha em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+2. Clique no botão vermelho **Clear it** no canto inferior direito. Assim que a transação entrar em um bloco, a janela fechará e o depósito inteiro da identidade voltará ao saldo disponível para transferência.
+
+</Steps>
+
+![Preencha Account password e clique em Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Compartilhar a identidade com subcontas
+
+Uma conta principal verificada pode associar outros endereços ao seu nome. Cada subconta herda a verificação da conta principal. Para evitar spam, a rede bloqueia um depósito na conta principal para cada subconta. A subconta pode rejeitar o vínculo por conta própria e ficar com o depósito.
+
+Primeiro, em **Accounts**, abra **Sub accounts** pelo menu do cartão da conta principal verificada.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão da conta principal verificada.
+2. Em **Identity**, clique em **Sub accounts**.
+
+</Steps>
+
+![Abra o menu do cartão da conta principal e clique em Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Adicione cada subconta à lista e envie as alterações para a blockchain.
+
+<Steps>
+
+1. Em **Add an account**, selecione ou cole o endereço Numen `nu…` ou EVM `0x` da subconta.
+2. Em **Called**, informe um sufixo de até 32 bytes para a subconta, por exemplo, `Payouts`.
+3. Clique em **Add** para incluir a subconta na lista acima. Você precisa clicar em **Add** antes de assinar. Repita esse passo para incluir várias subcontas na mesma transação.
+4. Digite a senha da conta principal em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+5. Confira a taxa estimada e o total dos depósitos das subcontas no canto inferior esquerdo e clique em **Sign and send**.
+
+</Steps>
+
+![Informe o endereço e o sufixo, clique em Add para incluir a subconta na lista e depois em Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Quando a transação entrar em um bloco, a janela fechará. O cartão da subconta mostrará `MainName/Suffix` e o indicador verde de verificação herdado da conta principal.
+
+## Desvincular uma subconta
+
+Se a conta principal remover a subconta, a principal recupera todo o depósito. Se a própria subconta rejeitar o vínculo, a conta principal perde o depósito e a subconta recebe o valor.
+
+### Remover uma subconta pela conta principal e recuperar o depósito
+
+Siga estes passos na conta principal para desfazer o vínculo e receber de volta o depósito da subconta.
+
+Primeiro, em **Accounts**, abra **Sub accounts** pelo menu do cartão da conta principal.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão da conta principal.
+2. Em **Identity**, clique em **Sub accounts**.
+
+</Steps>
+
+![Abra o menu do cartão da conta principal e clique em Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Remova a subconta da lista e envie a alteração para a blockchain.
+
+<Steps>
+
+1. Localize a subconta na lista no alto da janela e clique na lixeira à direita da linha para removê-la.
+2. Digite a senha da conta principal em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+3. Clique em **Sign and send**. Quando a transação entrar em um bloco, a janela fechará. A subconta deixará de exibir o nome da conta principal, e todo o depósito voltará ao saldo disponível para transferência da conta principal.
+
+</Steps>
+
+![Clique na lixeira da linha da subconta, digite a senha e clique em Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Rejeitar a identidade da conta principal pela subconta
+
+Use a subconta para desfazer o vínculo sem a assinatura da conta principal, inclusive se alguém tiver vinculado sua conta sem autorização.
+
+Primeiro, em **Accounts**, abra a janela de rejeição pelo menu do cartão da subconta.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão da subconta.
+2. Em **Identity**, clique em **Reject the parent identity**.
+
+</Steps>
+
+![Abra o menu do cartão da subconta e clique em Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Assine a confirmação para rejeitar o vínculo e receber o depósito da conta principal.
+
+<Steps>
+
+1. Digite a senha da subconta em **Account password** na parte inferior da janela. Esse campo não aparece para contas de extensão.
+2. Clique no botão vermelho **Reject it** no canto inferior direito. Quando a transação entrar em um bloco, a janela fechará e a referência à conta principal sumirá do cartão da subconta. Como penalidade, o depósito bloqueado na conta principal irá diretamente para a subconta.
+
+</Steps>
+
+![Digite a senha da subconta e clique em Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

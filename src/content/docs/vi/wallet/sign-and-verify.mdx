@@ -1,0 +1,65 @@
+---
+title: "Ký và xác minh"
+description: "Dùng tài khoản của bạn để ký thông điệp và xác minh chữ ký do người khác gửi."
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Việc ký và xác minh thông điệp diễn ra ngoài chuỗi, không tạo giao dịch và không mất phí. Bạn có thể dùng tài khoản Numen `nu…` hoặc ví EVM `0x` trên trình duyệt (`EIP-191`) mà không cần nhập ví từ tiện ích vào **Accounts** trước.
+
+## Ký thông điệp bằng tài khoản của bạn
+
+Trước tiên, mở hộp thoại ký và xác minh trong **Accounts**.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn **Sign/Verify** trên thanh công cụ phía trên hoặc chọn **Sign a message** trong trình đơn `⋮` của thẻ tài khoản.
+
+</Steps>
+
+![Nhấn Sign/Verify trên thanh công cụ](../../../../assets/screenshots/wallet-sign-open.png)
+
+Tiếp theo, nhập thông điệp, ký và sao chép chữ ký để gửi cho người nhận.
+
+<Steps>
+
+1. Giữ nguyên thẻ **Sign** và chọn tài khoản ký trong **Signed by**. Nếu chưa nhập ví từ tiện ích trình duyệt, hãy chọn tiện ích đó trong **Signed by** hoặc ở mục **Browser extensions** của danh sách thả xuống. Nhấn **Connect** rồi cho phép truy cập trong cửa sổ tiện ích. Bạn có thể dùng tiện ích trong thẻ trình duyệt này mà không thêm thẻ tài khoản vào **Accounts**.
+2. Nhập chính xác nội dung cần ký vào **Message**.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Sign it** để tạo chữ ký.
+5. Nhấn **Copy the signature** ở góc trên bên phải **Signature** để sao chép chữ ký dạng thập lục phân `0x…`. Gửi chữ ký kèm địa chỉ tài khoản và nguyên văn thông điệp đã ký.
+
+</Steps>
+
+![Chọn tài khoản trong Signed by, điền Message và Account password rồi nhấn Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Nhấn Copy the signature để sao chép chữ ký dạng thập lục phân](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Xác minh chữ ký của thông điệp nhận được
+
+Trước tiên, mở hộp thoại ký và xác minh trong **Accounts**.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn **Sign/Verify** trên thanh công cụ phía trên.
+
+</Steps>
+
+![Nhấn Sign/Verify trên thanh công cụ](../../../../assets/screenshots/wallet-sign-open.png)
+
+Tiếp theo, chuyển sang **Verify** rồi dán địa chỉ, thông điệp và chữ ký.
+
+<Steps>
+
+1. Nhấn thẻ **Verify** ở góc trên bên phải hộp thoại.
+2. Trong **Signed by**, chọn hoặc dán địa chỉ `nu…` hoặc `0x` của người tự nhận đã ký thông điệp.
+3. Dán nguyên văn thông điệp vào **Message**. Từng ký tự đều phải khớp. Chỉ cần thừa một dấu cách hoặc một ký tự xuống dòng là xác minh sẽ thất bại.
+4. Dán chữ ký dạng thập lục phân `0x…` vào **Signature**.
+5. Nhấn **Check it** để xác minh.
+6. Đọc kết quả ở cuối hộp thoại. Dòng chữ màu xanh lục `That address signed that message` xác nhận chữ ký hợp lệ. Nếu kết quả màu đỏ thì chữ ký không khớp.
+
+</Steps>
+
+![Chuyển sang Verify, điền địa chỉ, thông điệp và chữ ký rồi kiểm tra kết quả](../../../../assets/screenshots/wallet-verify-message.png)

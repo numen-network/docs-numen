@@ -1,0 +1,96 @@
+---
+title: "Účet s více podpisy"
+description: "Ve webové peněžence vytvořte účet s více podpisy, zahajte volání a zkopírujte jeho data. Jako spolupodepisující můžete volání ověřit a provést."
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Účet s více podpisy ovládá několik klíčů společně. Každé volání se provede až po schválení alespoň M z celkem N podepisujících.
+
+## Vytvoření karty účtu s více podpisy
+
+Nejprve na stránce **Accounts** klikněte na panelu nástrojů na **Multisig**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a na horním panelu nástrojů klikněte na **Multisig**.
+
+</Steps>
+
+![Na panelu nástrojů klikněte na Multisig](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Potom zadejte adresy podepisujících a požadovaný počet schválení.
+
+<Steps>
+
+1. Do pole **Name** zadejte název karty, například `Example Multisig`.
+2. V části **Signatories** vyberte nebo vložte adresu Numen každého podepisujícího na samostatný řádek. Další řádky přidáte tlačítkem **Add signatory**. Zadejte 2 až 100 různých adres.
+3. Do pole **Threshold** zadejte minimální počet schválení.
+4. Dole zkontrolujte odvozenou adresu `nu…` účtu s více podpisy a kliknutím na **Add** přidejte kartu na přehled účtů.
+
+</Steps>
+
+![Vyplňte Name, Signatories a Threshold a klikněte na Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Přidáním karty se na řetězec neodesílá žádná transakce. Aby všichni viděli stejný účet, musí ve vlastní peněžence zadat přesně stejné podepisující a stejný počet požadovaných schválení. Před prvním voláním pošlete na společnou adresu NUMN.
+
+## Zahájení volání a zkopírování dat pro ostatní
+
+Tímto postupem se řiďte, pokud jako první zahajujete operaci z karty účtu s více podpisy.
+
+Na kartě zahajte operaci stejně jako u běžného účtu, například **Send**, **Vote** nebo **Tokens**. Máte-li v peněžence klíče více podepisujících, v poli **Sign with** zvolte klíč pro první podpis. Na účtu iniciátora se zablokuje vratná kauce 5 NUMN plus 0,32 NUMN za každé požadované schválení.
+
+Potom na kartě společného účtu otevřete dialog pro schvalování a zkopírujte data volání.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na nabídku `⋮` vpravo nahoře na kartě účtu s více podpisy.
+2. V části **Account** klikněte na **Multisig approvals**.
+
+    ![Otevřete nabídku karty účtu s více podpisy a vyberte Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Na kartě čekajícího volání klikněte na **Copy the call data** a pošlete ostatním podepisujícím šestnáctkový řetězec `0x…`. Chcete-li naopak volání zrušit a získat kauci zpět, klikněte vlevo na **Call it off**.
+
+    ![V okně Multisig approvals klikněte na Copy the call data](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Ověření a provedení volání dalším podepisujícím
+
+Tuto část použijte, když volání zahájil někdo jiný a poslal vám ke schválení data volání `0x…`.
+
+Nejprve ve své peněžence otevřete na kartě účtu s více podpisy **Multisig approvals**.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na nabídku `⋮` vpravo nahoře na kartě účtu s více podpisy.
+2. V části **Account** klikněte na **Multisig approvals**.
+
+</Steps>
+
+![Otevřete nabídku karty účtu s více podpisy a vyberte Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Potom vložte řetězec `0x…` a dekódujte parametry volání.
+
+<Steps>
+
+1. Vložte řetězec `0x…` od iniciátora do pole **Call data**.
+2. Klikněte na **Read it**. Peněženka ověří, že vložená data odpovídají hashi volání na řetězci. Zobrazí úplný typ volání i parametry příjemce, abyste vše mohli před podpisem zkontrolovat.
+
+</Steps>
+
+![Vložte šestnáctková data volání a kliknutím na Read it je dekódujte a ověřte](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Nakonec vyberte svůj podepisující účet, zadejte heslo a potvrďte volání podpisem.
+
+<Steps>
+
+1. Dole v poli **Signing as** zkontrolujte, že je vybraný váš podepisující účet.
+2. U místního účtu v prohlížeči zadejte níže heslo do pole **Account password**.
+3. Kliknutím na **Sign and run it** na kartě výše přidáte poslední požadovaný podpis a volání se ihned provede. Pokud je třeba získat ještě další podpisy, tlačítko nese název **Add my signature**. Po provedení operace ze společného zůstatku se kauce iniciátorovi automaticky vrátí.
+
+</Steps>
+
+![Dole vyberte účet v Signing as a vyplňte Account password, potom výše klikněte na Sign and run it](../../../../assets/screenshots/wallet-multisig-run.png)

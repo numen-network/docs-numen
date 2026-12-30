@@ -1,0 +1,57 @@
+---
+title: "Hoạt động"
+description: "Xem giao dịch gần đây, chỉnh sửa và gửi lại các lời gọi không thành công."
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Mọi giao dịch gửi từ thẻ trình duyệt hiện tại đều xuất hiện trong thanh bên **Activity** ở góc trên bên phải. Khi bạn đóng thẻ, danh sách sẽ bị xóa. Toàn bộ lịch sử vẫn được lưu trên [trình khám phá khối](https://explorer.numen-network.org).
+
+## Xem lịch sử giao dịch
+
+Trước tiên, nhấn **Activity** ở góc trên bên phải trang.
+
+<Steps>
+
+1. Nhấn **Activity** ngoài cùng bên phải trên thanh điều hướng phía trên.
+
+</Steps>
+
+![Nhấn Activity ở góc trên bên phải ví](../../../../assets/screenshots/wallet-activity-open.png)
+
+Tiếp theo, kiểm tra giao dịch chuyển tiền đã xác nhận trong **History**.
+
+<Steps>
+
+1. Trong **History**, tìm thẻ **Transfer** rồi kiểm tra nhãn trạng thái, người nhận, số tiền và mã băm giao dịch. Bạn có thể sao chép mã băm hoặc nhấn vào đó để mở trình khám phá khối.
+
+</Steps>
+
+![Giao dịch chuyển tiền đã được xác nhận cuối cùng trong History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Chỉnh sửa và gửi lại giao dịch thất bại
+
+Nếu giao dịch thất bại do sai mật khẩu hoặc không đủ số dư, mục **Activity** ở góc trên bên phải sẽ có nhãn đỏ hiển thị số lỗi.
+
+Trước tiên, nhấn **Activity** ở góc trên bên phải trang.
+
+<Steps>
+
+1. Nhấn **Activity** có nhãn đỏ ở góc trên bên phải.
+
+</Steps>
+
+![Nhấn Activity có nhãn đỏ ở góc trên bên phải](../../../../assets/screenshots/wallet-activity-open.png)
+
+Sau đó, xem nguyên nhân lỗi và mở lại biểu mẫu với các thông tin đã nhập.
+
+<Steps>
+
+1. Đọc thông báo lỗi màu đỏ trong **Needs attention**.
+2. Nhấn **Edit and retry** để mở lại biểu mẫu. Người nhận và số tiền vẫn được giữ nguyên. Khắc phục lỗi rồi gửi lại. Nếu chỉ muốn xóa thông báo, nhấn **Dismiss**.
+
+</Steps>
+
+![Đọc thông báo đỏ trong Needs attention và nhấn Edit and retry](../../../../assets/screenshots/wallet-activity.png)

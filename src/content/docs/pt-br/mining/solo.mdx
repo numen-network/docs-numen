@@ -1,0 +1,50 @@
+---
+title: "Mineração solo"
+description: "Minere NUMN por conta própria com seu equipamento e confira nos logs a sincronização e as recompensas por bloco."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Prepare um endereço para receber as recompensas
+
+[Crie uma conta Numen na carteira web](/pt-br/wallet/create-an-account/) e clique em **Copy** no cartão para copiar o endereço `nu…`. Outra opção é [gerar uma conta offline pela linha de comando do nó](/pt-br/node/run-a-node/#criar-uma-carteira-e-gerenciar-chaves-pelo-terminal). Guarde a frase de recuperação de 12 palavras offline em um dispositivo pessoal. Passe apenas o endereço público `nu…` para `--miner`.
+
+## Inicie o nó
+
+O nó distribui as tarefas de mineração, produz blocos e credita as recompensas. Se você usa um pool de mineração, o próprio pool executa o nó e você pode pular esta parte.
+
+[Baixe e extraia o arquivo de uma versão publicada](/pt-br/node/run-a-node/#download) ou [compile o nó a partir do código-fonte](/pt-br/node/build-from-source/). Depois, inicie `numen` com `--miner`. Para minerar, basta o endereço público `nu…` que vai receber as recompensas. Nunca guarde a chave secreta nem a frase de recuperação em uma máquina de mineração.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">As recompensas por bloco vão para o endereço definido por `--miner` no nó. O programa de mineração não consegue redirecionar os pagamentos. Nunca conecte seu equipamento a um nó que não seja de confiança, pois você pode acabar minerando para outra pessoa.</Aside>
+
+| Opção | Função |
+| --- | --- |
+| `--miner <SS58>` | Define o endereço de recebimento e ativa o [RPC de mineração](/pt-br/developers/mining-rpc/) local |
+| `--node-miner` | Executa a varredura contínua integrada em todos os núcleos da CPU |
+| `--node-miner <threads>` | Limita a mineração integrada na CPU ao número de threads indicado |
+
+Use `--node-miner` apenas em testes. A taxa de hash é baixa demais para minerar em produção.
+
+## Inicie o minerador
+
+Consulte o manual do minerador para ver as opções de inicialização ou [veja quais mineradores são compatíveis com a Numen](/pt-br/start/resources/#alguns-programas-de-mineração).
+
+## Confira os logs
+
+Após a inicialização, verifique estes três pontos no terminal.
+
+<Steps>
+
+1. Na inicialização, confira se `Miner` mostra seu endereço `nu…` de recebimento.
+2. Aguarde o fim da sincronização dos blocos. Quando o nó alcançar o bloco mais recente da cadeia, as linhas `Syncing` darão lugar a `Idle`. Os blocos minerados antes disso ficam órfãos e não geram recompensas.
+3. Sempre que a máquina encontra um bloco válido, o log mostra `Successfully mined block` seguido de `Imported #<height>`. A recompensa vai direto para o endereço de recebimento.
+
+</Steps>
+
+![Endereço de recebimento, estado Idle após a sincronização e linhas do log referentes ao bloco minerado](../../../../assets/screenshots/mining-node-logs.png)

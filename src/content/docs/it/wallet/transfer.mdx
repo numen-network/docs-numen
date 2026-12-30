@@ -1,0 +1,273 @@
+---
+title: "Trasferimenti"
+description: "Ricevi e invia fondi sulla rete Numen con il wallet web."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Questa pagina riguarda i trasferimenti all’interno della rete Numen. Per passare da una rete all’altra, consulta la guida al [bridge](/it/wallet/bridge/). Prima di inviare, controlla con attenzione la rete del destinatario. Se sbagli rete, rischi di perdere le monete per sempre.</Aside>
+
+## Ricevere NUMN
+
+### Ricevere NUMN a un indirizzo `nu…`
+
+Usa il tuo indirizzo `nu…` per ricevere NUMN da un altro wallet web Numen, da un miner, dal faucet o da un exchange che supporta la rete nativa Numen.
+
+Per prima cosa, fai clic su **Receive** nella scheda dell’account su cui vuoi ricevere i fondi.
+
+<Steps>
+
+1. Apri **Accounts** nel wallet, individua la scheda dell’account destinatario e fai clic su **Receive** in basso.
+
+</Steps>
+
+![Fai clic su Receive in fondo alla scheda dell’account destinatario](../../../../assets/screenshots/wallet-receive-open.png)
+
+Poi copia l’indirizzo indicato in **Numen address**.
+
+<Steps>
+
+1. Fai clic su **Copy** sotto **Numen address** e comunica l’indirizzo `nu…` al mittente. In alternativa, chiedigli di scansionare il codice QR.
+2. Fai clic su **Done** per chiudere la finestra. Non appena il trasferimento entra in un blocco, il saldo sulla scheda si aggiorna.
+
+</Steps>
+
+![Fai clic su Copy sotto Numen address e poi su Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Ricevere NUMN da un wallet EVM a un indirizzo `0x`
+
+Usa l’indirizzo `0x` del tuo account riservato a Numen se il mittente paga sulla rete Numen da MetaMask o da un altro wallet EVM che accetta solo indirizzi `0x`. Se usi la scheda di un’estensione EVM collegata, fai invece clic su **Receive** e copia direttamente **EVM address**.
+
+Per prima cosa, apri la procedura per visualizzare l’indirizzo `0x` riservato a Numen dalla scheda dell’account destinatario.
+
+<Steps>
+
+1. In **Accounts** individua la scheda dell’account destinatario e fai clic su **View Numen-only 0x address** sotto l’indirizzo `nu…`. Puoi anche fare clic su **Receive** e scegliere **Receive from MetaMask or an EVM app**.
+
+</Steps>
+
+![Fai clic su View Numen-only 0x address nella scheda dell’account Numen](../../../../assets/screenshots/wallet-receive-evm-open.png)
+
+Poi verifica che il mittente stia usando la rete Numen.
+
+<Steps>
+
+1. In **Check sender's network** fai clic su **Numen network**. Questo indirizzo `0x` derivato funziona solo su Numen. Non puoi usarlo per ricevere fondi da Ethereum, Base, altre reti o exchange.
+
+</Steps>
+
+![Scegli Numen network in Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Infine copia l’indirizzo `0x` riservato a Numen.
+
+<Steps>
+
+1. Fai clic su **Copy** sotto **0x address** e comunica l’indirizzo `0x` al mittente. Se compare **Not activated**, l’account non esiste ancora sulla blockchain. Per attivarlo automaticamente, invia prima un importo qualsiasi in NUMN al suo indirizzo `nu…`. Se qualcuno ha già inviato NUMN all’indirizzo `0x` prima dell’attivazione, sulla scheda compare l’avviso rosso **You have NUMN to claim**. Per recuperarli, segui le [istruzioni qui sotto per i NUMN inviati all’indirizzo 0x derivato prima dell’attivazione](/it/wallet/transfer/#recuperare-numn-inviati-allindirizzo-0x-derivato-prima-dellattivazione).
+2. Fai clic su **Done** per chiudere la finestra.
+
+</Steps>
+
+![Fai clic su Copy sotto 0x address e poi su Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Recuperare NUMN inviati all’indirizzo `0x` derivato prima dell’attivazione
+
+Se qualcuno ha inviato NUMN nativi all’indirizzo `0x` derivato di un nuovo account prima che l’account `nu…` esistesse sulla blockchain, sulla scheda compare in rosso **You have NUMN to claim**.
+
+<Aside type="note">Se l’account `nu…` non ha NUMN trasferibili, invia prima una piccola somma in NUMN direttamente al suo indirizzo `nu…` per coprire la commissione di recupero.</Aside>
+
+Per prima cosa, fai clic su **Claim** accanto all’avviso rosso nella scheda dell’account.
+
+<Steps>
+
+1. In **Accounts** individua la scheda Numen con l’avviso rosso e fai clic su **Claim** a destra.
+
+</Steps>
+
+![Fai clic su Claim accanto all’avviso rosso nella scheda dell’account Numen](../../../../assets/screenshots/evm-claim-open.png)
+
+Poi controlla l’importo e firma per recuperare i fondi.
+
+<Steps>
+
+1. Nel riepilogo verifica l’indirizzo derivato **EVM address**, l’account che detiene i fondi (**held at**) e l’importo (**amount**).
+2. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+3. Fai clic su **Sign and claim**. Quando la transazione entra in un blocco, i fondi passano al saldo trasferibile e si attiva contemporaneamente l’associazione con l’indirizzo `0x`.
+
+</Steps>
+
+![Controlla il riepilogo, compila Account password e fai clic su Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Inviare NUMN
+
+### Inviare NUMN a un solo indirizzo
+
+Per prima cosa, in **Accounts** fai clic su **Send** nella scheda dell’account mittente.
+
+<Steps>
+
+1. Apri **Accounts** nel wallet e fai clic su **Send** in basso a sinistra nella scheda del mittente.
+
+</Steps>
+
+![Fai clic su Send in basso a sinistra nella scheda del mittente](../../../../assets/screenshots/wallet-send-open.png)
+
+Poi compila i campi del destinatario, dell’importo e della password e invia il trasferimento.
+
+<Steps>
+
+1. In **Address** seleziona o incolla l’indirizzo `nu…` del destinatario o il suo indirizzo EVM `0x` su Numen. Quando inserisci un indirizzo `0x`, sotto compare il corrispondente `Numen account nu…`. Confrontalo con quello mostrato nella richiesta di firma o nell’explorer.
+2. Inserisci l’importo in **Amount**. Con **MAX** il wallet accantona automaticamente la commissione. Se spunti **Send the full balance, closing this account**, trasferisci l’intero saldo e chiudi l’account.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Sign and send**. Quando la finestra si chiude, una notifica nell’angolo dello schermo segnala l’inclusione in un blocco. Quando GRANDPA finalizza il blocco, compare **Transfer confirmed** e il trasferimento risulta **FINAL** nel pannello laterale **Activity**.
+
+</Steps>
+
+![Compila Address, Amount e Account password e fai clic su Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Inviare NUMN a più indirizzi in un’unica operazione
+
+Con un’unica firma puoi pagare più destinatari. I pagamenti vengono eseguiti tutti insieme. Se uno fallisce, nessuno ha effetto.
+
+Per prima cosa, in **Accounts** fai clic su **Send** nella scheda dell’account mittente.
+
+<Steps>
+
+1. Apri **Accounts** nel wallet e fai clic su **Send** in basso a sinistra nella scheda del mittente.
+
+</Steps>
+
+![Fai clic su Send in basso a sinistra nella scheda del mittente](../../../../assets/screenshots/wallet-send-open.png)
+
+Poi passa a **Batch**, compila una riga per destinatario e invia.
+
+<Steps>
+
+1. Fai clic sulla scheda **Batch** in alto a destra nella finestra.
+2. Compila **Address** e **Amount** su ogni riga. Fai clic su **Add** per aggiungere altri destinatari e verifica il totale in basso a destra nell’elenco.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Sign and send**.
+
+</Steps>
+
+![Passa a Batch, compila le righe dei destinatari e invia](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Inviare NUMN dall’account di un’estensione EVM
+
+Dalla scheda di MetaMask o di un’altra estensione EVM collegata puoi inviare NUMN direttamente a qualsiasi account `nu…`, anche se non è ancora attivo. Per inviare da un wallet EVM a un altro indirizzo `0x`, usa direttamente l’estensione del wallet.
+
+Per prima cosa, in **Accounts** fai clic su **Send** nella scheda del wallet EVM collegato.
+
+<Steps>
+
+1. In **Accounts** individua la scheda del wallet EVM contrassegnata da `EXTENSION` e fai clic su **Send** in basso a sinistra.
+
+</Steps>
+
+![Fai clic su Send in basso a sinistra nella scheda del wallet EVM collegato](../../../../assets/screenshots/evm-move-open.png)
+
+Poi scegli l’account `nu…` destinatario e conferma nell’estensione del wallet.
+
+<Steps>
+
+1. Lascia **Token** impostato su **NUMN** (`tNUMN` sulla testnet).
+2. In **Into** scegli tra le schede l’account `nu…` destinatario. Se l’indirizzo non compare ancora, fai prima clic su **Account** nella barra degli strumenti e aggiungilo in **Watch only**.
+3. Inserisci l’importo in **Amount**. Con **MAX** il wallet accantona automaticamente il gas.
+4. Fai clic su **Ask MetaMask** e conferma la firma nella finestra del wallet. Il nome sul pulsante dipende dal wallet collegato.
+
+</Steps>
+
+![Lascia Token su NUMN, scegli il destinatario in Into, compila Amount e fai clic su Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Ricevere token ERC-20
+
+Quando ricevi token ERC-20 da un altro wallet web Numen, comunica il tuo indirizzo `nu…` come descritto in [Ricevere NUMN a un indirizzo nu…](/it/wallet/transfer/#ricevere-numn-a-un-indirizzo-nu). Se il mittente usa MetaMask o un altro wallet EVM che accetta solo indirizzi `0x`, segui i passaggi qui sotto per comunicargli il tuo indirizzo `0x` riservato a Numen. Sulla scheda di un’estensione EVM collegata, fai clic su **Receive** e copia direttamente **EVM address**.
+
+Per prima cosa, apri la procedura per visualizzare l’indirizzo `0x` riservato a Numen e conferma la rete.
+
+<Steps>
+
+1. In **Accounts** fai clic su **View Numen-only 0x address** nella scheda dell’account destinatario.
+2. In **Check sender's network** fai clic su **Numen network**.
+
+</Steps>
+
+![Scegli Numen network in Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Poi copia l’indirizzo `0x` riservato a Numen.
+
+<Steps>
+
+1. Fai clic su **Copy** sotto **0x address** e comunica l’indirizzo `0x` al mittente. Anche se per un nuovo account Numen compare **Not activated**, il contratto registra regolarmente i token in entrata. Quando vorrai trasferirli, invia prima una piccola somma in NUMN all’indirizzo `nu…` dell’account.
+2. Fai clic su **Done** per chiudere la finestra.
+
+</Steps>
+
+![Fai clic su Copy sotto 0x address e poi su Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Inviare token ERC-20
+
+Le commissioni per l’invio di token si pagano in NUMN. Tieni abbastanza NUMN sull’account mittente.
+
+### Inviare token ERC-20 da un account Numen
+
+Per prima cosa, in **Accounts** fai clic su **Tokens** nella scheda del tuo account Numen.
+
+<Steps>
+
+1. In **Accounts** fai clic su **Tokens** in basso a destra nella scheda dell’account Numen.
+
+</Steps>
+
+![Fai clic su Tokens in basso a destra nella scheda dell’account Numen](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Poi fai clic sull’icona di invio nella riga del token.
+
+<Steps>
+
+1. Trova il token in **Token balances** e fai clic sull’icona a forma di aeroplanino di carta sulla destra.
+
+</Steps>
+
+![In Token balances fai clic sull’icona di invio nella riga del token](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Se il token non compare ancora nell’elenco, segui [questa guida](/it/wallet/tokens/#aggiungere-e-visualizzare-token-erc-20) per visualizzarlo.</Aside>
+
+Infine inserisci l’indirizzo del destinatario, l’importo e la password, poi invia.
+
+<Steps>
+
+1. In **To** seleziona o incolla l’indirizzo Numen `nu…` del destinatario o il suo indirizzo EVM `0x` su Numen. Gli account nativi del tuo elenco compaiono con l’indirizzo `nu…`. Al momento dell’invio il wallet usa il corrispondente indirizzo `0x` derivato.
+2. In **Amount** inserisci la quantità di token da inviare. Con **MAX** inserisci l’intero saldo del token.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Sign and send**.
+
+</Steps>
+
+![Compila To, Amount e Account password e fai clic su Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Inviare token ERC-20 dall’account di un’estensione EVM
+
+Per prima cosa, in **Accounts** fai clic su **Send** nella scheda del wallet EVM collegato.
+
+<Steps>
+
+1. In **Accounts** individua la scheda del wallet EVM contrassegnata da `EXTENSION` e fai clic su **Send** in basso a sinistra. Puoi anche fare clic su **Tokens** in basso a destra e poi sull’icona di invio nella riga del token.
+
+</Steps>
+
+![Fai clic su Send in basso a sinistra nella scheda del wallet EVM collegato](../../../../assets/screenshots/evm-move-open.png)
+
+Poi scegli il token, inserisci l’indirizzo del destinatario e conferma nell’estensione del wallet.
+
+<Steps>
+
+1. Fai clic su **Token** e scegli il token ERC-20 da inviare.
+2. In **To** seleziona o incolla l’indirizzo Numen `nu…` del destinatario o il suo indirizzo EVM `0x` su Numen.
+3. In **Amount** inserisci la quantità di token da inviare. Con **MAX** inserisci l’intero saldo del token.
+4. Fai clic su **Ask MetaMask** e conferma la firma nella finestra del wallet. Il nome sul pulsante dipende dal wallet collegato.
+
+</Steps>
+
+![Scegli il token ERC-20, compila To e Amount e fai clic su Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

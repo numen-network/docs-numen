@@ -1,0 +1,599 @@
+---
+title: "சரிபார்ப்பாளரை நிர்வகித்தல்"
+description: "Numen சரிபார்ப்பு முனையை இயக்கி GRANDPA விசையைப் பதிவு செய்யவும். பிணைத்தொகையை மாற்றவும், ஒவ்வொரு அமர்வின் பணிகளையும் பணம் திரும்பக் கிடைக்கும் நிலையையும் கண்காணிக்கவும்."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## தொடங்கும் முன்
+
+| தேவையானவை | விவரம் |
+| --- | --- |
+| சேவையகம் | 2 CPU கோர்கள், 4 GB RAM, SSD இல் 10 GB இடம், நிலையான பொது இணைய இணைப்பு. TCP போர்ட் 30333 ஐத் திறக்கவும். NTP மூலம் நேரத்தை ஒத்திசைக்க UDP போர்ட் 123 இல் இரு திசைகளிலும் தரவுப் பரிமாற்றத்தை அனுமதிக்கவும். |
+| இடம் | பிராங்க்ஃபர்ட், ஆம்ஸ்டர்டாம், லண்டன், ஆஷ்பர்ன், நியூயார்க், லாஸ் ஏஞ்சல்ஸ், டோக்கியோ, சிங்கப்பூர் அல்லது ஹாங்காங் போன்ற பல பெரிய பிணையங்கள் இணையும் நகரத்தில் ஒரு தரவு மையத்தைத் தேர்ந்தெடுக்கவும். வீட்டு இணைய இணைப்பையோ பிணையத்தின் விளிம்பில் உள்ள சிறிய மையத்தையோ பயன்படுத்த வேண்டாம். செயல்படும் சரிபார்ப்பாளர்கள் குறைவாக உள்ள மேகக் கணினிச் சேவை வழங்குநருக்கும் கண்டத்துக்கும் முன்னுரிமை கொடுக்கவும். |
+| கணக்கு | [சங்கிலியில் அடையாளம் சரிபார்க்கப்பட்டு](/ta/wallet/on-chain-identity/) `Reasonable` அல்லது `KnownGood` என்ற மதிப்பீட்டைப் பெற்ற Numen கணக்கு |
+
+## கணக்கு விசையையும் அமர்வு விசையையும் தனித்தனியாக வைக்கவும்
+
+- **கணக்கு விசை** உங்கள் சொந்தக் கணினியில் பரிவர்த்தனைகளில் கையொப்பமிட உதவும். இதைச் சரிபார்ப்பாளரின் சேவையகத்தில் வைக்க வேண்டாம்.
+- **அமர்வு விசை** என்பது முனை வாக்களிக்கவும் நிலைச் சான்றுகளைச் சமர்ப்பிக்கவும் பயன்படுத்தும் GRANDPA விசை. ஒவ்வொரு சேவையகத்திலும் புதிய விசையை உருவாக்கவும். இரு முனைகளில் ஒரே விசையைப் பயன்படுத்தினால் முரண்படும் இரு வாக்குகளில் கையொப்பமிடும் அபாயம் உள்ளது.
+
+## சரிபார்ப்பு முனையை அமைத்து ஒத்திசைத்தல்
+
+[முனையை இயக்கும் வழிகாட்டியில்](/ta/node/run-a-node/) உங்கள் இயங்குதளத்துக்கான வெளியீட்டுத் தொகுப்பைப் பதிவிறக்கவும். ஃபயர்வாலில் TCP போர்ட் 30333 ஐ இணையத்துக்குத் திறக்கவும். வெளியிலிருந்து யாரும் விசைகளை உருவாக்கும் செயல்பாடுகளை அழைக்க முடியாதபடி JSON-RPC கோரிக்கைகளை `127.0.0.1` முகவரியில் மட்டும் ஏற்கவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+சேவையகத்தில் `numen` மற்றும் `mainnet-raw.json` ஆகியவற்றை `/numen` கோப்புறையில் வைக்கவும். கீழே உள்ளபடி `systemd` சேவையை அமைத்துத் தொடங்கவும். `<path>` என்பதற்குப் பதிலாகத் தரவுக் கோப்புறையின் முழுப் பாதையை இடவும். எடுத்துக்காட்டாக, `/numen/data`.
+
+<Steps>
+
+1. **முதல் முறை அமைக்கும்போது முனைக்கான நிரந்தரப் பிணைய விசையை உருவாக்கவும்.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/etc/systemd/system/numen.service` கோப்பை உருவாக்கி அதில் `--validator` விருப்பத்தை இயக்கவும்.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **சேவையைத் தொடங்கி அதன் பதிவுகளைக் கண்காணிக்கவும்.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+தொகுப்பிலிருந்து `numen` நிரலைப் பிரித்தெடுத்து அதன் தனிமைப்படுத்தல் குறியை நீக்கவும். அந்த நிரலையும் `mainnet-raw.json` கோப்பையும் `/usr/local/numen` கோப்புறையில் வைக்கவும். கீழே உள்ளபடி `launchd` மூலம் பின்னணிச் சேவையை அமைத்து ஏற்றவும். `<path>` என்பதற்குப் பதிலாகத் தரவுக் கோப்புறையின் முழுப் பாதையை இடவும். எடுத்துக்காட்டாக, `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **முதல் முறை அமைக்கும்போது முனைக்கான நிரந்தரப் பிணைய விசையை உருவாக்கவும்.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/Library/LaunchDaemons/org.numen.node.plist` கோப்பை உருவாக்கி அதில் `--validator` விருப்பத்தை இயக்கவும்.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **கோப்பின் அணுகல் அனுமதிகளை அமைத்து, சேவையை ஏற்றிப் பதிவுகளைக் கண்காணிக்கவும்.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+PowerShell ஐ நிர்வாகியாகத் திறக்கவும். `numen.exe` மற்றும் `mainnet-raw.json` ஆகியவற்றை `C:\numen` கோப்புறையில் வைத்து `winget` மூலம் [NSSM](https://nssm.cc/) நிறுவவும். `nssm` கட்டளையை `PATH` வழியாகக் கண்டறியப் புதிய PowerShell சாளரத்தை நிர்வாகியாகத் திறக்கவும். கீழே உள்ளபடி சேவையைப் பதிவு செய்து தொடங்கவும். `<path>` என்பதற்குப் பதிலாகத் தரவுக் கோப்புறையின் முழுப் பாதையை இடவும். எடுத்துக்காட்டாக, `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **முதல் முறை அமைக்கும்போது முனைக்கான நிரந்தரப் பிணைய விசையை உருவாக்கவும்.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **`numen` சேவையைப் பதிவு செய்யும்போது `--validator` விருப்பத்தை இயக்கவும்.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **சேவையைத் தொடங்கி அதன் பதிவுகளைக் கண்காணிக்கவும்.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+சங்கிலியில் விசைகளைப் பதிவு செய்யும் முன் முனையின் பதிவுகளில் இந்த மூன்று வரிகளைப் பார்க்கவும்.
+
+<Steps>
+
+1. `Role` என்பதில் `AUTHORITY` தோன்றுவதை உறுதிசெய்யவும். இது `--validator` இயங்குவதைக் குறிக்கிறது.
+2. `Running JSON-RPC server` வரியில் `127.0.0.1:9944` மற்றும் `[::1]:9944` ஆகிய இரு உள்ளூர் முகவரிகள் மட்டுமே இருக்க வேண்டும்.
+3. முனை பிணையத்தின் சமீபத்திய தொகுதியை எட்டும் வரை காத்திருக்கவும். அந்த உயரத்தில் நிலை `Syncing` என்பதிலிருந்து `Idle` என மாறும்.
+
+</Steps>
+
+![பதிவுகளில் AUTHORITY பங்கு, உள்ளூர் RPC முகவரிகள், Idle நிலையில் உள்ள தொகுதி உயரம் ஆகியவற்றைச் சரிபார்க்கவும்](../../../../assets/screenshots/validator-node-logs.png)
+
+## சேருவதற்கான ஆறு நிபந்தனைகள்
+
+நீங்கள் விண்ணப்பிக்கும்போது பிணையம் ஆறு நிபந்தனைகளையும் ஒரே நேரத்தில் சரிபார்க்கும்.
+
+1. கணக்குக்கு ஏற்கெனவே இடம் ஒதுக்கப்படவில்லை. எந்த விண்ணப்பமும் நிலுவையில் இல்லை. முந்தைய பணிகள் அனைத்தும் முடிந்துவிட்டன.
+2. தேர்ந்தெடுக்கப்பட்டவர்களையும் வரிசையில் காத்திருப்பவர்களையும் சேர்த்த மொத்தச் சரிபார்ப்பாளர் எண்ணிக்கை பிணைய வரம்புக்குக் குறைவாக உள்ளது.
+3. கணக்கில் பதிவு செய்த GRANDPA விசையைச் சங்கிலி இன்னும் ஏற்றுக்கொள்கிறது.
+4. இந்தக் கணக்கின் அல்லது இதன் முதன்மைக் கணக்கின் அடையாளம் `Reasonable` அல்லது `KnownGood` என்ற மதிப்பீட்டைப் பெற்றுள்ளது. X, Telegram அல்லது Discord தொடர்பு விவரமும் பதிவாகியுள்ளது.
+5. கடந்த முறை விலகிய பிறகு அல்லது நீக்கப்பட்ட பிறகு காத்திருக்க வேண்டிய காலம் முடிந்துவிட்டது.
+6. மாற்றக்கூடிய இருப்பு பிணைத்தொகையைப் பாதுகாப்புக் கணக்கில் செலுத்தப் போதுமானது. கட்டணங்களுக்கும் கணக்கின் குறைந்தபட்ச இருப்புக்கும் போதிய தொகையை மீதம் வைக்கவும்.
+
+## அமர்வு விசைகளைப் பதிவு செய்து சரிபார்ப்பாளர் குழுவில் சேருதல்
+
+கீழே **Wallet** அல்லது **Node.js** என்பதைத் தேர்ந்தெடுத்து வரிசையாகப் படிகளைச் செய்யவும்.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+முதலில் **Accounts** பக்கத்தில் சரிபார்ப்பாளரின் கணக்கு அட்டையிலிருந்து **Seat and session keys** என்பதைத் திறக்கவும்.
+
+<Steps>
+
+1. வாலெட்டில் **Accounts** பக்கத்தைத் திறக்கவும். சரிபார்ப்பாளரின் கணக்கு அட்டையில் மேல் வலது மூலையிலுள்ள `⋮` மெனுவைக் கிளிக் செய்யவும்.
+2. **Validator** பிரிவில் **Seat and session keys** என்பதைக் கிளிக் செய்யவும்.
+
+</Steps>
+
+![சரிபார்ப்பாளரின் கணக்கு அட்டையில் மெனுவைத் திறந்து Seat and session keys என்பதைத் தேர்ந்தெடுக்கவும்](../../../../assets/screenshots/validator-open-menu.png)
+
+அடுத்து **Session keys** தாவலைத் திறந்து, சேவையகத்தில் விசைகளை உருவாக்கிச் சங்கிலியில் பதிவு செய்யவும்.
+
+<Steps>
+
+1. சாளரத்தின் மேல் வலது மூலையிலுள்ள **Session keys** தாவலைக் கிளிக் செய்யவும்.
+2. சரிபார்ப்பாளரின் சேவையகத்தில் அதன் இயங்குதளத்துக்கான வழிமுறைகளின்படி அமர்வு விசைகளை உருவாக்கவும். மாதிரி வெளியீடு கீழே உள்ளது.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   **Run on the validator node** பிரிவில் ஏற்கெனவே நிரப்பியுள்ள `curl` கட்டளையை நகலெடுக்கவும். SSH மூலம் சரிபார்ப்பாளரின் சேவையகத்துடன் இணைந்து அங்கே கட்டளையை இயக்கவும்.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   **Run on the validator node** பிரிவில் ஏற்கெனவே நிரப்பியுள்ள `curl` கட்டளையை நகலெடுத்துச் சரிபார்ப்பாளரின் சேவையகத்தில் Terminal வழியாக இயக்கவும்.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   **Run on the validator node** பிரிவிலுள்ள `0x…` பொது விசையை நகலெடுத்துக் கீழே உள்ள கட்டளையில் இடவும். சரிபார்ப்பாளரின் சேவையகத்தில் PowerShell வழியாகக் கட்டளையை இயக்கவும்.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![சரிபார்ப்பாளரின் சேவையகத்தில் அமர்வு விசைகளை உருவாக்கி keys மற்றும் proof ஆகியவற்றை நகலெடுக்கவும்](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. சேவையகத்தின் பதிலில் உள்ள `"keys"` என்பதன் பதினறுமச் சரத்தை **Keys** புலத்தில் ஒட்டவும்.
+4. சேவையகத்தின் பதிலில் உள்ள `"proof"` என்பதன் பதினறுமச் சரத்தை **Proof** புலத்தில் ஒட்டவும்.
+5. **Pasted** பிரிவில் உள்ள `grandpa` மதிப்பும் முனை அனுப்பிய `keys` என்பதன் 32 பைட் மதிப்பும் ஒன்றாக உள்ளதா என்று பார்க்கவும்.
+6. **Account password** புலத்தில் கடவுச்சொல்லை உள்ளிடவும். நீட்சிக் கணக்குகளுக்கு இந்தப் புலம் இருக்காது. நீட்சியிலேயே கையொப்பமிட வேண்டும்.
+7. **Sign and send** என்பதைக் கிளிக் செய்யவும். சாளரம் மூடியதும் **Session keys registered** செய்தி வரும் வரை காத்திருக்கவும். மீண்டும் **Session keys** தாவலைத் திறந்து **Registered now** பதிவைச் சரிபார்க்கவும்.
+
+</Steps>
+
+![Session keys தாவலைத் திறந்து சேவையகத்தில் விசைகளை உருவாக்கவும். Keys, Proof ஆகியவற்றை ஒட்டி, கடவுச்சொல்லை உள்ளிட்டு Sign and send என்பதைக் கிளிக் செய்யவும்](../../../../assets/screenshots/validator-modal.png)
+
+**Seat and session keys** பகுதிக்குத் திரும்பி **Seat** என்பதைத் தேர்ந்தெடுக்கவும்.
+
+<Steps>
+
+1. **Stake amount** புலத்தில் **minimum stake** என்பதில் காட்டியுள்ள தொகையையோ அதைவிட அதிகமாகவோ உள்ளிடவும்.
+2. `membership` முதல் `balance` வரை ஆறு வரிகளையும் சரிபார்க்கவும். கையொப்பமிடும் முன் பிழைகள் அனைத்தையும் சரிசெய்யவும்.
+3. **Account password** புலத்தில் கடவுச்சொல்லை உள்ளிடவும். நீட்சிக் கணக்குகளுக்கு இந்தப் புலம் இருக்காது. நீட்சியிலேயே கையொப்பமிட வேண்டும்.
+4. **Join the set** என்பதைக் கிளிக் செய்யவும். சாளரம் மூடியதும் **Queued for the validator set** செய்திக்காகக் காத்திருக்கவும். மீண்டும் **Seat** தாவலைத் திறந்து நிலை `queued` என உள்ளதா என்றும் **in escrow** என்பதில் சரியான தொகை உள்ளதா என்றும் பார்க்கவும்.
+5. முனையை இணையத்தில் வைத்திருக்கவும். வழக்கமாக இருமுறை அமர்வு மாறியதும் நிலை `serving` என மாறும். அமர்வின்போது **GRANDPA vote** மற்றும் **state proofs** ஆகியவற்றைச் சரிபார்க்கவும்.
+
+</Steps>
+
+![ஆரம்பப் பிணைத்தொகையும் சேருவதற்கான ஆறு சரிபார்ப்புகளும்](../../../../assets/screenshots/validator-seat.png)
+
+![நடப்பு அமர்வின் வாக்கு, நிலைச் சான்றுகள், எடைகள் மற்றும் தவறவிட்ட அமர்வுகளின் எண்ணிக்கை](../../../../assets/screenshots/validator-seat-active.png)
+
+**பிணைத்தொகையை அதிகரித்தல்**
+
+<Steps>
+
+1. நீங்கள் வரிசையில் காத்திருந்தாலோ தேர்ந்தெடுக்கப்பட்டிருந்தாலோ பணியில் இருந்தாலோ **Seat** தாவலில் **Add stake** என்பதைத் தேர்ந்தெடுக்கவும்.
+2. **Target stake** புலத்தில் அதிகரித்த பிறகான மொத்தத் தொகையை அல்லது **Amount to add** புலத்தில் கூடுதலாகச் செலுத்தும் தொகையை உள்ளிடவும். மற்ற புலம் தானாக நிரம்பும். எடுத்துக்காட்டாக, `200000 + 5000 = 205000 NUMN`. கூடுதல் தொகை மட்டுமே பாதுகாப்புக் கணக்குக்குச் செல்லும். **minimum addition** மற்றும் **available** மதிப்புகளைச் சரிபார்க்கவும். பிணைத்தொகையில் ஒரு பகுதியை மட்டும் எடுக்க முடியாது. குறைந்தது ஓர் எடை அலகுக்கு இணையான தொகையைச் சேர்க்க வேண்டும். புதிய மொத்தமும் குறைந்தபட்சப் பிணைத்தொகையை எட்ட வேண்டும்.
+3. **Account password** புலத்தில் கடவுச்சொல்லை உள்ளிடவும். நீட்சிக் கணக்குகளுக்கு இந்தப் புலம் இருக்காது. நீட்சியிலேயே கையொப்பமிட வேண்டும்.
+4. **Add stake** என்பதைக் கிளிக் செய்யவும். சாளரம் மூடியதும் **Validator bond increased** செய்திக்காகக் காத்திருக்கவும். மீண்டும் **Seat** தாவலைத் திறந்து **in escrow** என்பதில் புதிய மொத்தத்தைச் சரிபார்க்கவும்.
+
+</Steps>
+
+![வேண்டிய மொத்தப் பிணைத்தொகையும் கூடுதலாகச் செலுத்த வேண்டிய தொகையும்](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+முதலில் கணக்கின் பொது விசையைப் பதினறும வடிவில் கண்டறிந்து சரிபார்ப்பாளரின் சேவையகத்தில் அமர்வு விசைகளை உருவாக்கவும்.
+
+<Steps>
+
+1. உங்கள் கணினியில் `key inspect` கட்டளையை இயக்கி `Public key (hex)` வரியிலுள்ள `0x…` மதிப்பை நகலெடுக்கவும்.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![numen key inspect கட்டளையை இயக்கி Public key இன் பதினறும மதிப்பை நகலெடுக்கவும்](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. இந்த `0x…` பொது விசையை `author_rotateKeysWithOwner` அழைப்பின் `params` பகுதியில் இடவும். சரிபார்ப்பாளரின் சேவையகத்திலிருந்து `http://localhost:9944` முகவரிக்குக் கோரிக்கையை அனுப்பவும்.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![சரிபார்ப்பாளரின் சேவையகத்தில் அமர்வு விசைகளை உருவாக்கி keys மற்றும் proof ஆகியவற்றை நகலெடுக்கவும்](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. கீழே உள்ள நிரலுக்காக ஒரே JSON பதிலிலிருந்து `"keys"` மற்றும் `"proof"` ஆகிய பதினறுமச் சரங்களை நகலெடுக்கவும்.
+
+</Steps>
+
+**உங்கள் சொந்தக் கணினியில்** [Polkadot-API](/ta/developers/polkadot-api/) அமைக்கவும். சரிபார்ப்பாளர் இயங்கும் பிணையத்தின் இயக்கநேர மெட்டாடேட்டாவைப் பயன்படுத்தவும்.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+நிரலை `validator.js` எனச் சேமிக்கவும். `address` என்பதில் சரிபார்ப்பாளரின் முகவரியை இடவும். ஒரே பதிலிலிருந்து `KEYS` மற்றும் `PROOF` மதிப்புகளை நகலெடுக்கவும். பிணையம் நிர்ணயித்த குறைந்தபட்சத் தொகையை முதன்முறையாகச் செலுத்த `node validator.js join` கட்டளையை இயக்கவும். வழித்தோன்றல் பாதை இல்லாத sr25519 கணக்கைப் பயன்படுத்தவும். உங்கள் கணினியில் நிரல் கேட்கும்போது மட்டும் மீட்புச் சொற்றொடரை உள்ளிடவும்.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+பிணையம் இறுதிசெய்த நிலையைப் பார்க்க `node validator.js status` கட்டளையை இயக்கவும். பிணைத்தொகை செயலிலிருந்தால் `node validator.js add 5000` கட்டளை 5,000 NUMN சேர்க்கும். `5000` என்பதற்குப் பதிலாகச் சேர்க்க வேண்டிய NUMN எண்ணிக்கையை முழு எண்ணாக இடவும். நிரல் அதை அடிப்படை அலகுகளாக மாற்றும்.
+
+</TabItem>
+
+</Tabs>
+
+## செயல்படத் தொடங்கும் நேரமும் இணைப்பு துண்டிப்புக்கான தண்டனைகளும்
+
+- [தொகுதி உலாவியில்](https://explorer.numen-network.org) `ValidatorBonded` நிகழ்வைத் தேடவும். வரிசையில் காத்திருக்கும் சரிபார்ப்பாளர் வழக்கமாக இருமுறை அமர்வு மாறிய பின் பணியைத் தொடங்குவார். வாக்கின் எடையும் (**voting weight**) வெகுமதிக்கான எடையும் (**reward weight**) அமர்வு முழுவதும் மாறாது.
+- அமர்வு முடிவதற்குள் GRANDPA வாக்குக் கேட்டிருந்தால் அது பதிவாகியுள்ளதா எனப் பார்க்கவும். இரு நிலைச் சான்றுகளும் சமர்ப்பிக்கப்பட்டு எந்தச் சான்றுக்கும் ஆட்சேபம் எழவில்லை என்பதை உறுதிசெய்யவும். அமர்வின் நடுவில் `1 of 2` எனக் காட்டுவது இயல்பு. **missed sessions** அதிகரித்தால் ஒத்திசைவையும் பதிவுகளையும் பார்க்கவும். தொடர்ந்து பணிகளைத் தவறவிட்டால் குழுவில் இடத்தை இழக்க நேரிடலாம். முரண்படும் வாக்குகளில் கையொப்பமிட்டாலோ சான்று போலியானது என நிரூபிக்கப்பட்டாலோ பிணைத்தொகை முழுவதையும் இழக்கலாம்.
+
+## சரிபார்ப்பாளரை வேறு சேவையகத்திற்கு மாற்றுதல்
+
+தற்போதைய கணக்கையும் பிணைத்தொகையையும் வைத்துக்கொள்ளுங்கள். பழைய முனை தொடர்ந்து இயங்கட்டும். **Leave the set** என்பதை அழுத்தவோ பழைய சாவிக் களஞ்சியத்தை நகலெடுக்கவோ வேண்டாம்.
+
+புதிய சேவையகத்தில் [சரிபார்ப்பு முனையை அமைத்து ஒத்திசைத்தல்](#சரிபார்ப்பு-முனையை-அமைத்து-ஒத்திசைத்தல்) வழிமுறைகளைப் பின்பற்றவும். [அமர்வு விசைகளைப் பதிவு செய்து சரிபார்ப்பாளர் குழுவில் சேருதல்](#அமர்வு-விசைகளைப்-பதிவு-செய்து-சரிபார்ப்பாளர்-குழுவில்-சேருதல்) பகுதியில் **Wallet** தாவலின் முதல் இரண்டு படிகளை மட்டும் பின்பற்றவும். புதிய சேவையகத்தில் மட்டும் விசைகளை உருவாக்கவும். கையொப்பமிடும் முன் புதிய பொது விசை பழையதிலிருந்து வேறுபடுவதை உறுதிசெய்யவும். **மீண்டும் பிணைத்தொகை செலுத்த வேண்டியதில்லை.**
+
+<Steps>
+
+1. **Registered now** பகுதியில் புதிய முனையின் பொது விசை தெரிகிறதா எனச் சரிபார்க்கவும்.
+2. சிவப்பு அறிவிப்பில் உள்ள தொகுதி எண்ணைக் குறித்துக்கொள்ளவும். பொறுப்பு மாறும் வரை இரு முனைகளையும் இணையத்தில் வைத்திருக்கவும்.
+
+</Steps>
+
+![Registered now பகுதியில் புதிய முனையின் பொது விசை தெரிகிறதா எனச் சரிபார்க்கவும்.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. [Sessions](https://explorer.numen-network.org/validators?tab=sessions) பக்கத்தில் தற்போதைய அமர்வு எண்ணைக் குறித்துக்கொள்ளவும்.
+2. முதல் வரியில் அமர்வு 15,520 தெரிகிறது. அமர்வு 15,522 இல் தொகுதி 931,320 முதல் புதிய முனை பொறுப்பேற்கும்.
+
+</Steps>
+
+![முதல் வரியில் அமர்வு 15,520 தெரிகிறது. அமர்வு 15,522 இல் தொகுதி 931,320 முதல் புதிய முனை பொறுப்பேற்கும்.](../../../../assets/screenshots/validator-move-sessions.png)
+
+அந்தத் தொகுதியை அடைந்ததும் [புதிய முனையின் வாக்கைச் சரிபார்க்கவும்](#செயல்படத்-தொடங்கும்-நேரமும்-இணைப்பு-துண்டிப்புக்கான-தண்டனைகளும்). **Seat** பகுதியில் **GRANDPA vote** → `recorded this session` தெரிகிறதா எனப் பார்க்கவும். `none recorded yet` தெரிந்தால் பழைய முனையை நிறுத்தாமல் புதிய முனையின் ஒத்திசைவு, பதிவுகள் மற்றும் பதிவு செய்த சாவியைச் சரிபார்க்கவும். புதிய முனை வாக்களித்த பிறகு பழைய சேவையகத்தில் மட்டும் [பின்னணி சேவையை நிறுத்துதல்](#பின்னணி-சேவையை-நிறுத்துதல்) வழிமுறைகளைப் பின்பற்றவும்.
+
+## சரிபார்ப்பாளர் குழுவிலிருந்து விலகுதல்
+
+விலகக் கோரியவுடன் மீண்டும் சேருவதற்கான காத்திருப்புக் காலம் தொடங்கும். பிணைத்தொகை விடுவிக்கப்படுவதற்கான காலம் பணிகள் முடிந்ததும் தொடங்கும். அந்தக் காலம் முடியும் தருணத்திலோ அதற்குப் பிறகோ முதன்முறையாக அமர்வு மாறும்போது பணம் திரும்பக் கிடைக்கலாம். தொகுதிகள் இறுதிசெய்யப்பட எடுக்கும் நேரமும் பணம் செலுத்தும் வரிசையும் தாமதத்தை ஏற்படுத்தலாம். `BondRefunded` நிகழ்வையும் கணக்கு இருப்பையும் பார்க்கவும். பிணைத்தொகை பூஜ்ஜியம் என்றால் திரும்பப் பெற எதுவுமில்லை.
+
+மீண்டும் சேருவதற்கான காத்திருப்புக் காலம் முடிந்ததும் இன்னும் திரும்பக் கிடைக்காத பிணைத்தொகையை மீண்டும் பயன்படுத்தலாம். அது குறைந்தபட்ச அளவை எட்டியிருந்தால் **Amount to add** புலத்தில் `0` என உள்ளிடவும். மீண்டும் சேர்ந்தால் பணம் திரும்பக் கிடைக்கும் நடைமுறை ரத்தாகும்.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+முதலில் **Accounts** பக்கத்தில் சரிபார்ப்பாளரின் கணக்கு அட்டையிலிருந்து **Seat and session keys** என்பதைத் திறக்கவும்.
+
+<Steps>
+
+1. வாலெட்டில் **Accounts** பக்கத்தைத் திறக்கவும். சரிபார்ப்பாளரின் கணக்கு அட்டையில் மேல் வலது மூலையிலுள்ள `⋮` மெனுவைக் கிளிக் செய்யவும்.
+2. **Validator** பிரிவில் **Seat and session keys** என்பதைக் கிளிக் செய்யவும்.
+
+</Steps>
+
+![சரிபார்ப்பாளரின் கணக்கு அட்டையில் மெனுவைத் திறந்து Seat and session keys என்பதைத் தேர்ந்தெடுக்கவும்](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. **Seat** தாவலில் **Exit** என்பதைத் தேர்ந்தெடுக்கவும். பணிகள் முடியும் என எதிர்பார்க்கும் நேரம் (**estimated end**), மீண்டும் சேருவதற்கான காத்திருப்புக் காலம் (**rejoin cooldown**), பணம் திரும்பக் கிடைக்கக்கூடிய முதல் நேரம் (**earliest refund**) ஆகியவற்றைப் பார்க்கவும்.
+2. **Account password** புலத்தில் கடவுச்சொல்லை உள்ளிடவும். நீட்சிக் கணக்குகளுக்கு இந்தப் புலம் இருக்காது. நீட்சியிலேயே கையொப்பமிட வேண்டும்.
+3. **Leave the set** என்பதைக் கிளிக் செய்யவும். சாளரம் மூடியதும் **Leaving the validator set** செய்திக்காகக் காத்திருக்கவும்.
+4. மீண்டும் **Seat** தாவலைத் திறக்கவும். `exit requested` நிலையில் இன்னும் பணிகள் இருந்தாலோ `waiting for duties to end` எனக் காட்டினாலோ முனையை இணையத்தில் வைத்திருக்கவும். **refund** பகுதியில் `eligible from block` என்பது பணம் திரும்பக் கிடைக்கக்கூடிய முதல் தொகுதி உயரத்தைக் குறிக்கும். `awaiting automatic payout` என்றால் பணம் இன்னும் செலுத்தப்படவில்லை.
+
+</Steps>
+
+![விலகும் நேரமும் பணம் திரும்பக் கிடைக்கக்கூடிய முதல் நேரமும்](../../../../assets/screenshots/validator-leave.png)
+
+**விலகக் கோரிய பிறகும் தொடரும் பணிகள்**
+
+![விலகக் கோரிய பிறகும் தொடரும் பணிகள்](../../../../assets/screenshots/validator-leave-pending.png)
+
+**காத்திருப்பு வரிசையிலிருந்து விலகிய பிறகு பணத்தைத் திரும்பப் பெறும் தகுதி**
+
+![காத்திருப்பு வரிசையிலிருந்து விலகிய பிறகு பணத்தைத் திரும்பப் பெறும் தகுதி](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+`numen-validator` கோப்புறையில் `node validator.js exit` கட்டளையை இயக்கவும். `duties` என்பதன் மதிப்பு `false` ஆகும் வரை `node validator.js status` கட்டளையை மீண்டும் இயக்கிச் சரிபார்க்கவும். பிணைத்தொகை பூஜ்ஜியத்தை விட அதிகமாக இருந்தால் `unlock_block` என்பது பணம் திரும்பக் கிடைக்கக்கூடிய முதல் தொகுதி உயரத்தைக் காட்டும்.
+
+</TabItem>
+
+</Tabs>
+
+## பின்னணி சேவையை நிறுத்துதல்
+
+மாற்றும்போது புதிய முனை வாக்களித்த பிறகு பழைய சேவையகத்தில் மட்டும் கட்டளைகளை இயக்கவும். சரிபார்ப்பாளர் குழுவிலிருந்து விலகும்போது பணிகள் முடியும் வரை காத்திருக்கவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

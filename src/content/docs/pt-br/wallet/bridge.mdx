@@ -1,0 +1,99 @@
+---
+title: "Ponte"
+description: "Transfira NUMN entre Numen e Base pela Hyperlane usando uma carteira EVM no navegador como intermediária."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+<Aside type="note">A ponte ainda não permite transferir tokens ERC-20. Esta página só transfere NUMN nativo.</Aside>
+
+A aba **Bridge** no alto da carteira usa a Hyperlane para transferir NUMN nos dois sentidos entre Numen e Base ou entre Numen Testnet e Base Sepolia. Na ida, a ponte bloqueia o NUMN nativo na Numen e emite NUMN no padrão ERC-20 com 18 casas decimais na Base. Na volta, queima os tokens na Base e desbloqueia o NUMN nativo na Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
+
+## Por que usar uma carteira EVM como intermediária
+
+Uma conta `nu…` nativa da Numen não pode usar a ponte sozinha. Você precisa de uma extensão de carteira EVM, como MetaMask, Rabby ou SubWallet, para intermediar a transferência entre a conta `nu…` e a Base. A carteira EVM usa o mesmo endereço `0x` na Numen e na Base.
+
+<Aside type="caution">O endereço `0x` exclusivo da Numen exibido em **View Numen-only 0x address** no cartão de uma conta `nu…` não tem chave privada EVM. Com ele, você não consegue assinar transferências da ponte na MetaMask nem movimentar ativos na Base. Nunca use esse endereço para enviar pela ponte ou receber na Base.</Aside>
+
+Antes de começar, confira o trajeto dos fundos e os tokens usados para pagar as taxas.
+
+| Sentido | Trajeto dos fundos | Taxa da ponte e gás |
+| --- | --- | --- |
+| Numen para Base | Conta `nu…` na Numen → carteira EVM `0x` na Numen → endereço `0x` na Base | Reserve NUMN extra no endereço `0x` da carteira EVM na Numen para a taxa da ponte e o gás na Numen |
+| Base para Numen | Endereço `0x` na Base → conta `nu…` na Numen ou carteira EVM `0x` na Numen | Reserve um pouco de ETH no endereço `0x` da carteira EVM na Base para o gás na Base e a taxa da ponte |
+
+Desbloqueie a extensão da carteira EVM antes de começar. Se quiser ver o saldo dela na Numen em **Accounts** ou depois enviar NUMN dela para uma conta `nu…`, primeiro [conecte a carteira EVM à carteira web](/pt-br/wallet/create-an-account/#importar-uma-conta-da-extensão-de-carteira-do-navegador).
+
+## Da Numen para a Base
+
+### 1. Envie NUMN da conta `nu…` para a carteira EVM
+
+Pule esta seção se os NUMN que você quer transferir já estiverem na carteira EVM na rede Numen.
+
+<Steps>
+
+1. Abra a carteira EVM do navegador, como a MetaMask, e copie o endereço `0x`. O mesmo endereço `0x` já funciona na Numen. Por enquanto, não é preciso mudar a rede da carteira.
+2. Em **Accounts**, siga as instruções para [enviar NUMN a um único endereço](/pt-br/wallet/transfer/#enviar-numn-para-um-único-endereço). Envie NUMN da conta `nu…` para o endereço `0x` que copiou. Inclua NUMN extra para a taxa da ponte e o gás na Numen.
+3. Aguarde a confirmação da transferência. Os NUMN já estão na carteira EVM na rede Numen e você pode usar a ponte.
+
+</Steps>
+
+### 2. Use a ponte para enviar da carteira EVM para a Base
+
+<Steps>
+
+1. Clique em **Bridge** na barra superior. Mantenha **From** em **Numen** e **To** em **Base**. Se ainda não conectou a carteira EVM, clique em **Connect** ao lado de **Sender** ou no botão **Connect MetaMask** na parte inferior. O nome do botão varia de acordo com a carteira. Autorize a conexão na janela da extensão. Se tiver várias carteiras EVM instaladas, primeiro escolha qual usar em **Signer**. Após a conexão, o saldo da carteira na Numen aparece no alto da página.
+2. Confira **Recipient on Base**. Esse campo recebe automaticamente o endereço `0x` da carteira EVM conectada e muda quando você troca o **Sender**. Mantenha o endereço para receber na mesma carteira na Base ou informe outro endereço `0x` na Base cujas chaves você controla. Clique em **Self** à direita para voltar ao endereço do remetente atual.
+3. Informe o valor em **Amount** e confira **You receive**, **Bridge fee** e **Total debited** abaixo. A opção **MAX** reserva a taxa da ponte e, se a carteira EVM já estiver na Numen, o valor estimado do gás. Se ainda estiver em outra rede, deixe um pouco de NUMN para o gás por conta própria.
+4. Clique em **Bridge to Base**. Se a carteira EVM ainda não estiver na Numen, primeiro aprove a inclusão da rede Numen ou a mudança para ela. Depois confirme a assinatura da transação da ponte.
+
+</Steps>
+
+![Clique em Bridge no topo, preencha Recipient on Base e Amount e clique em Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Nunca informe em **Recipient on Base** um endereço de depósito de corretora nem um endereço `0x` derivado de uma conta `nu…` da Numen. As chaves nativas da Numen não assinam transações na Base. A carteira bloqueia os endereços derivados para evitar que os fundos fiquem presos.</Aside>
+
+Depois da assinatura, a transferência aparece em **Session transfers** à direita. O link **Tx** abre a transação na Numen e o link **Base** abre a página do saldo na Base. Em cerca de um minuto, o GRANDPA finaliza o bloco da Numen. O retransmissor da Hyperlane então emite automaticamente NUMN no padrão ERC-20 com 18 casas decimais na Base.
+
+Para ver o novo saldo na carteira EVM, clique em **Add Base** no cartão **Route** à direita para adicionar a rede Base. Depois clique em **Import Base NUMN** para exibir o token.
+
+## Da Base de volta para a Numen
+
+Na carteira EVM do navegador, mantenha no mesmo endereço `0x` da Base o NUMN no padrão ERC-20 e um pouco de ETH para o gás na Base e a taxa da ponte.
+
+### 1. Transfira da Base para uma conta na Numen
+
+<Steps>
+
+1. Na barra superior, clique em **Bridge** e depois no botão de inverter o sentido (`⇄`) entre **From** e **To**. Confira se **From** mostra **Base** e **To** mostra **Numen**. Se a carteira EVM ainda não estiver conectada, conecte-a antes de continuar.
+2. Confira **Recipient on Numen**. A carteira EVM conectada é selecionada automaticamente e a seleção muda quando você troca o **Sender**. Mantenha a seleção para receber na carteira EVM na Numen ou abra a lista para escolher uma conta `nu…` nativa da sua carteira. Você também pode colar um endereço `nu…` ou `0x`. A carteira converte o endereço nativo `nu…` no endereço `0x` correspondente na Numen, sem que você precise consultá-lo. Nunca informe um endereço de depósito de corretora.
+3. Informe em **Amount** o valor a enviar de volta. Quando a carteira estiver na Base, **MAX** preenche o saldo total de NUMN na Base.
+4. Se a carteira EVM ainda não estiver na Base, clique em **Use Base** na parte inferior e aprove a troca de rede. A página carrega o saldo na Base e a taxa da ponte. O botão muda para **Bridge to Numen**. Confira a cotação, clique em **Bridge to Numen** e confirme a assinatura na janela da carteira.
+
+</Steps>
+
+![Inverta o sentido para ir da Base à Numen, escolha Recipient on Numen, preencha Amount e troque de rede para enviar](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Depois da assinatura, a transferência aparece em **Session transfers** à direita. Assim que a transação na Base for finalizada, o retransmissor da Hyperlane libera automaticamente o NUMN nativo para a conta de destino. Clique no link **Numen** da transferência ou abra **Accounts** para conferir o saldo.
+
+<Aside type="note">Se você escolher ou colar uma conta `nu…` ainda não ativada, verá um aviso vermelho abaixo de **Recipient on Numen** antes de assinar. Os NUMN chegam mesmo assim e o aviso **You have NUMN to claim** aparece em vermelho no cartão da conta. Assim que houver NUMN para pagar o gás na conta, siga as instruções para [resgatar NUMN enviados a um endereço 0x derivado antes da ativação](/pt-br/wallet/transfer/#resgatar-numn-enviados-ao-endereço-0x-derivado-antes-da-ativação).</Aside>
+
+### 2. Envie os NUMN da carteira EVM para a conta `nu…` se quiser
+
+Se manteve a carteira EVM conectada como destino, os NUMN liberados estão nela na rede Numen. Você pode deixá-los lá ou transferi-los para uma conta `nu…` em dois passos.
+
+<Steps>
+
+1. Se a carteira EVM ainda não aparecer em **Accounts**, primeiro [conecte-a como conta de uma extensão do navegador](/pt-br/wallet/create-an-account/#importar-uma-conta-da-extensão-de-carteira-do-navegador).
+2. Siga as instruções para [enviar NUMN de uma conta de extensão EVM](/pt-br/wallet/transfer/#enviar-numn-de-uma-conta-de-extensão-evm) e transfira os NUMN do cartão da carteira EVM para a conta `nu…`.
+
+</Steps>

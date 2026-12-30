@@ -1,0 +1,179 @@
+---
+title: "Creazione, importazione e backup degli account"
+description: "Come creare un account locale nel wallet web di Numen, collegare un’estensione, importare un account da una frase di recupero o da un file JSON, esportare un backup e derivare account secondari."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Creare o importare un account
+
+### Creare un account locale
+
+Apri la finestra per aggiungere un account dalla pagina **Accounts**.
+
+<Steps>
+
+1. In **Accounts**, clicca su **Account** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Pulsante Account nella barra degli strumenti in alto](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Scegli **New account** e imposta un nome e una password.
+
+<Steps>
+
+1. In **Source** seleziona **New account**.
+2. In **Name** inserisci un nome per l’account.
+3. Inserisci una password di cifratura in **Password** e ripetila in **Repeat password**.
+4. Clicca su **Create** per passare alla schermata di backup della frase di recupero.
+
+</Steps>
+
+![Seleziona New account, compila Name e Password e clicca su Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Conserva una copia offline della frase di recupero e salva l’account.
+
+<Steps>
+
+1. Trascrivi le 12 parole inglesi di **Mnemonic seed** su carta o su un supporto offline. Procedi da sinistra a destra, dalla prima riga all’ultima.
+2. Spunta **I have written the seed down somewhere safe**.
+3. Clicca su **Done**. La scheda dell’account cifrato apparirà in **Accounts**.
+
+</Steps>
+
+![Salva la frase offline, spunta la casella e clicca su Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Se perdi sia la password sia la frase di recupero, perderai definitivamente i fondi.</Aside>
+
+### Importare un account dall’estensione del wallet nel browser
+
+Il wallet web importa account dalle estensioni `substrate` ed `EIP-6963`. Per firmare messaggi, votare sulle proposte di governance o usare il bridge puoi collegare l’estensione direttamente nella finestra dell’operazione, senza aggiungere una scheda in **Accounts**.
+
+Apri la finestra per aggiungere un account dalla pagina **Accounts**.
+
+<Steps>
+
+1. In **Accounts**, clicca su **Account** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Pulsante Account nella barra degli strumenti in alto](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Scegli l’estensione del wallet e autorizza l’accesso.
+
+<Steps>
+
+1. In **Source** lascia selezionato **Browser extension**.
+2. Se hai installato più estensioni per wallet, scegli quella da usare in **Extension**.
+3. Clicca su **Connect** e autorizza l’accesso nella finestra dell’estensione.
+
+</Steps>
+
+![Lascia Browser extension, scegli l’estensione e clicca su Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Aggiungere Numen a MetaMask o a un altro wallet EVM
+
+Dopo aver collegato l’estensione del wallet EVM, puoi aggiungere la rete Numen in due clic oppure inserire i parametri di rete nelle impostazioni del wallet.
+
+<Steps>
+
+1. In **Accounts**, apri il menu `⋮` in alto a destra nella scheda del wallet EVM collegato.
+2. Clicca su **Add Numen to MetaMask** e conferma l’aggiunta della rete nella finestra che si apre. Il nome sul pulsante cambia in base al wallet collegato.
+
+</Steps>
+
+![Apri il menu della scheda del wallet EVM e clicca su Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Per aggiungere la rete manualmente, inserisci questi valori nelle impostazioni del wallet EVM.
+
+| Campo | Rete principale | Rete di test |
+| --- | --- | --- |
+| Nome della rete | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Simbolo della valuta | `NUMN` | `tNUMN` |
+| Esploratore di blocchi | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Importare un account con la frase di recupero
+
+<Aside type="caution">Questa procedura vale solo per gli account Numen (`nu…`). La frase di recupero di MetaMask o di altri wallet EVM non apre qui il tuo account `0x`. [Importa l’account dall’estensione del wallet nel browser](/it/wallet/create-an-account/#importare-un-account-dallestensione-del-wallet-nel-browser).</Aside>
+
+Apri la finestra per aggiungere un account dalla pagina **Accounts**.
+
+<Steps>
+
+1. In **Accounts**, clicca su **Account** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Pulsante Account nella barra degli strumenti in alto](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Incolla la frase di recupero e imposta una password per la cifratura locale.
+
+<Steps>
+
+1. In **Source** scegli **From seed**.
+2. Incolla la frase di recupero o il seed segreto in **Seed**. Se necessario, aggiungi il percorso `//path`.
+3. In **Name** inserisci un nome per l’account.
+4. Scegli una password per la cifratura locale e inseriscila in **Password** e **Repeat password**.
+5. Clicca su **Add** per aggiungere la scheda in **Accounts**.
+
+</Steps>
+
+![Seleziona From seed, incolla la frase, imposta una password e clicca su Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Backup e ripristino degli account
+
+### Esportare un backup cifrato di un account locale
+
+Qui non puoi creare backup degli account delle estensioni. Fallo direttamente nell’estensione.
+
+<Steps>
+
+1. In **Accounts**, apri il menu `⋮` in alto a destra nella scheda di un account salvato nel browser (`LOCAL`).
+2. Clicca su **Create a backup file** e inserisci la password dell’account per scaricare il file `.json`. Conservalo separatamente dalla frase di recupero.
+
+</Steps>
+
+![Apri il menu dell’account locale e clicca su Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Ripristinare un account da un file di backup
+
+<Steps>
+
+1. In **Accounts**, clicca su **From JSON** nella barra degli strumenti. Scegli un backup `.json` esportato da questo wallet o da polkadot-js e inserisci la password del file per ripristinare l’account.
+
+</Steps>
+
+![Clicca su From JSON per ripristinare l’account da un backup](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Derivare un account secondario da un account principale locale
+
+Apri la finestra di derivazione dal menu della scheda dell’account principale.
+
+<Steps>
+
+1. In **Accounts**, apri il menu `⋮` in alto a destra nella scheda dell’account principale locale.
+2. Clicca su **Derive an account**.
+
+</Steps>
+
+![Apri il menu dell’account principale e clicca su Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Inserisci il percorso di derivazione e le password.
+
+<Steps>
+
+1. In **Derivation path** inserisci un percorso, ad esempio `//0`.
+2. In **Name** inserisci il nome dell’account secondario.
+3. Inserisci la password dell’account principale in **Password for** e quella dell’account secondario sia in **New account password** sia in **Repeat**.
+4. Clicca su **Derive**.
+
+</Steps>
+
+![Compila Derivation path, Name e le password, poi clicca su Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Conserva una copia del percorso di derivazione. Ti servirà per ripristinare l’account secondario.</Aside>

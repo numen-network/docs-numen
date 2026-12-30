@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+Kuhamisha NUMN kati ya Numen na Base kupitia daraja ni tofauti na kutuma pesa kwa kawaida.
+
+00:00:06.025 --> 00:00:10.692
+Akaunti ya nu ya Numen haiwezi kusaini yenyewe miamala ya EVM ya daraja.
+
+00:00:11.000 --> 00:00:14.530
+Anwani yake ya 0x hutumika kwenye Numen pekee na haina ufunguo kwenye Base.
+
+00:00:14.750 --> 00:00:19.642
+Kwa hiyo, tumia pochi ya EVM kwenye kivinjari kama MetaMask kupitisha fedha.
+
+00:00:19.850 --> 00:00:25.155
+Kwanza tuma NUMN kutoka akaunti yako ya nu hadi MetaMask, kisha kupitia daraja hadi Base.
+
+00:00:25.375 --> 00:00:29.055
+Ukiwa kwenye Base unaweza kufanya biashara ya NUMN kwenye Uniswap.
+
+00:00:29.275 --> 00:00:32.368
+Ukirudi, tuma moja kwa moja kwenye akaunti yako ya nu.
+
+00:00:32.600 --> 00:00:38.230
+Weka akiba ya NUMN kwenye Numen kwa ada za kutuma na ETH kidogo kwenye Base kwa ada ya gas.
+
+00:00:39.367 --> 00:00:43.859
+Hatua ya kwanza ni kuhamisha NUMN kutoka akaunti yako ya nu hadi MetaMask.
+
+00:00:44.079 --> 00:00:48.097
+Fungua MetaMask kwenye upau wa vidhibiti na unakili anwani yako ya 0x.
+
+00:00:48.329 --> 00:00:53.935
+Anwani hiyo hiyo ya 0x tayari inafanya kazi kwenye Numen. Huhitaji kubadili mtandao kwa sasa.
+
+00:00:54.155 --> 00:00:57.809
+Katika Numen Wallet, fungua Accounts na ubofye Send kwenye akaunti ya nu.
+
+00:00:58.029 --> 00:01:05.385
+Bandika anwani ya 0x ya MetaMask. Ongeza NUMN za kulipia ada ya daraja na gas ya Numen kwenye kiasi unachotuma.
+
+00:01:05.605 --> 00:01:10.785
+Weka nenosiri, bofya Sign and send kisha subiri mtandao uthibitishe muamala.
+
+00:01:11.833 --> 00:01:14.888
+Sasa tuma kutoka MetaMask hadi Base kupitia daraja.
+
+00:01:15.121 --> 00:01:20.313
+Bofya Bridge juu ya ukurasa. Acha From ikiwa Numen na To ikiwa Base, kisha bofya Connect MetaMask.
+
+00:01:20.533 --> 00:01:25.038
+Ruhusu muunganisho katika MetaMask. Salio lako la Numen litaonekana juu.
+
+00:01:25.271 --> 00:01:30.938
+Sehemu ya Recipient on Base hujazwa kiotomatiki na anwani yako ya 0x ya MetaMask.
+
+00:01:31.158 --> 00:01:36.601
+Usiweke kamwe anwani ya amana ya soko la kubadilisha sarafu wala anwani ya 0x inayotokana na akaunti ya nu.
+
+00:01:36.808 --> 00:01:42.825
+Weka kiasi, hakiki kiasi utakachopokea na ada ya daraja hapo chini, kisha bofya Bridge to Base.
+
+00:01:43.058 --> 00:01:49.001
+Kubali kuongeza Numen, toa ruhusa ukiombwa na uthibitishe muamala katika MetaMask.
+
+00:01:50.000 --> 00:01:55.905
+Utaona muamala wako upande wa kulia chini ya Session transfers pamoja na viungo vya kuufuatilia kwenye mnyororo.
+
+00:01:56.125 --> 00:02:02.005
+Ili kuona tokeni zako katika MetaMask, bofya Add Base kwenye kadi ya Route na ukubali kuongeza mtandao.
+
+00:02:02.312 --> 00:02:05.892
+Kisha bofya Import Base NUMN na uthibitishe kwa kubofya Add token.
+
+00:02:06.125 --> 00:02:14.680
+Baada ya takriban dakika moja, GRANDPA huthibitisha muamala kabisa kwenye Numen. Hyperlane kisha hutengeneza NUMN za ERC-20 kiotomatiki kwenye Base.
+
+00:02:14.888 --> 00:02:21.605
+Ili kuhakiki kama fedha zimefika, fungua kichupo cha Tokens katika MetaMask na uchague Base kwenye kichujio cha mitandao.
+
+00:02:21.812 --> 00:02:26.842
+Salio la NUMN ulizohamisha litaonekana kando ya salio lako la ETH kwenye Base.
+
+00:02:27.062 --> 00:02:31.655
+Unaweza kuchagua Numen wakati wowote kwenye kichujio hicho ili kuona salio lako la NUMN asilia.
+
+00:02:32.655 --> 00:02:35.947
+NUMN zikifika Base, unaweza kuzifanyia biashara kwenye Uniswap.
+
+00:02:36.205 --> 00:02:42.109
+Kwanza nakili anwani rasmi ya mkataba wa NUMN wa Base kutoka kwenye kadi ya Route katika Numen Wallet.
+
+00:02:42.217 --> 00:02:43.897
+Hivyo utaepuka tokeni bandia.
+
+00:02:44.129 --> 00:02:49.785
+Fungua app.uniswap.org, unganisha MetaMask na uhakikishe umechagua Base.
+
+00:02:49.992 --> 00:02:54.252
+Fungua menyu ya tokeni na ubandike anwani ya mkataba wa NUMN wa Base.
+
+00:02:54.292 --> 00:02:58.247
+Chagua NUMN na uiunganishe na USDC au ETH kama jozi ya biashara.
+
+00:02:58.479 --> 00:03:02.922
+Bofya mshale wa katikati ili kubadili kati ya kuuza na kununua NUMN.
+
+00:03:03.129 --> 00:03:06.335
+Weka kiasi, kagua bei iliyotolewa na ubofye Review.
+
+00:03:06.617 --> 00:03:12.172
+Kwa ubadilishaji wa kwanza, idhinisha matumizi ya tokeni mara moja katika MetaMask kabla ya kutia saini.
+
+00:03:12.392 --> 00:03:14.585
+Zote mbili hutoza gas kwa ETH kwenye Base.
+
+00:03:14.805 --> 00:03:19.847
+Thibitisha katika MetaMask. USDC zitaingia moja kwa moja kwenye pochi yako ya Base.
+
+00:03:20.933 --> 00:03:24.605
+Ili kurudisha NUMN kwenye Numen, rudi kwenye kichupo cha Bridge.
+
+00:03:24.645 --> 00:03:28.651
+Bofya kitufe cha kubadili mwelekeo ili From iwe Base na To iwe Numen.
+
+00:03:28.845 --> 00:03:32.851
+Bofya Recipient on Numen kisha uchague akaunti yako ya nu moja kwa moja kwenye orodha.
+
+00:03:33.095 --> 00:03:37.088
+Ukitaka fedha zibaki katika MetaMask, acha akaunti ya MetaMask ikiwa imechaguliwa.
+
+00:03:37.333 --> 00:03:41.388
+Pochi hubadili muundo wa anwani ya nu kiotomatiki.
+
+00:03:41.608 --> 00:03:45.651
+Weka kiasi. Ikiwa MetaMask bado haijatumia mtandao wa Base, bofya Use Base.
+
+00:03:45.733 --> 00:03:49.263
+Kisha bofya Bridge to Numen na uthibitishe katika MetaMask.
+
+00:03:49.495 --> 00:03:54.763
+Base ikithibitisha kabisa, NUMN asilia hufunguliwa na kuingia moja kwa moja kwenye akaunti yako ya nu.
+
+00:03:55.033 --> 00:03:57.775
+Hakiki salio jipya kwenye ukurasa wa Accounts.
+
+00:03:58.733 --> 00:04:00.325
+Umemaliza kwenda na kurudi.
+
+00:04:00.545 --> 00:04:04.188
+Tuma NUMN kutoka akaunti ya nu kupitia MetaMask hadi Base.
+
+00:04:04.283 --> 00:04:07.013
+Chagua Base katika MetaMask na uhakiki salio lako.
+
+00:04:07.058 --> 00:04:10.375
+Fanya biashara kwenye Uniswap ukitumia mkataba rasmi kutoka kwenye kadi ya Route.
+
+00:04:10.545 --> 00:04:12.638
+Rudisha kwa daraja hadi akaunti ya nu.

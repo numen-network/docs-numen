@@ -1,0 +1,599 @@
+---
+title: "Quản lý trình xác thực"
+description: "Vận hành nút xác thực Numen, đăng ký khóa GRANDPA, quản lý tiền đặt cọc, kiểm tra nhiệm vụ từng phiên và theo dõi việc hoàn tiền."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Chuẩn bị
+
+| Hạng mục | Yêu cầu |
+| --- | --- |
+| Máy chủ | CPU 2 nhân, RAM 4 GB, SSD 10 GB, kết nối Internet công cộng ổn định. Mở cổng TCP 30333 và cho phép cả hai chiều qua cổng UDP 123 để đồng bộ giờ bằng NTP. |
+| Vị trí | Đặt máy chủ tại trung tâm dữ liệu lớn có nhiều mạng kết nối trực tiếp với nhau, chẳng hạn ở Frankfurt, Amsterdam, London, Ashburn, New York, Los Angeles, Tokyo, Singapore hoặc Hồng Kông. Không dùng mạng gia đình hay trạm biên nhỏ. Ưu tiên nhà cung cấp đám mây và châu lục có ít trình xác thực đang hoạt động. |
+| Tài khoản | Tài khoản Numen có [danh tính đã được xác minh trên chuỗi](/vi/wallet/on-chain-identity/) với kết quả `Reasonable` hoặc `KnownGood` |
+
+## Tách riêng hai loại khóa
+
+- **Khóa tài khoản** dùng để ký giao dịch trên máy tính cá nhân. Không lưu khóa này trên máy chủ xác thực.
+- **Khóa phiên** là khóa GRANDPA mà nút dùng để bỏ phiếu và gửi bằng chứng trạng thái. Tạo khóa mới trên từng máy chủ. Dùng chung một khóa cho hai nút có thể dẫn đến ký hai phiếu trái ngược nhau.
+
+## Thiết lập và đồng bộ nút xác thực
+
+Tải gói phát hành cho hệ điều hành của bạn theo [hướng dẫn chạy nút](/vi/node/run-a-node/). Mở cổng TCP 30333 trên tường lửa để nhận kết nối từ Internet. Chỉ cho JSON-RPC lắng nghe tại `127.0.0.1` để người ngoài không thể gọi các hàm tạo khóa.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Chép `numen` và `mainnet-raw.json` vào `/numen` trên máy chủ. Thiết lập và khởi động dịch vụ `systemd` như bên dưới. Thay `<path>` bằng đường dẫn tuyệt đối đến thư mục dữ liệu, chẳng hạn `/numen/data`.
+
+<Steps>
+
+1. **Khi thiết lập lần đầu, tạo khóa mạng để nút dùng lại sau mỗi lần khởi động.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Tạo tệp `/etc/systemd/system/numen.service` và bật tùy chọn `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Khởi động dịch vụ và theo dõi nhật ký.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Giải nén, gỡ cờ cách ly của tệp thực thi `numen` rồi chép tệp này cùng `mainnet-raw.json` vào `/usr/local/numen`. Thiết lập và nạp dịch vụ chạy nền bằng `launchd` theo hướng dẫn bên dưới. Thay `<path>` bằng đường dẫn tuyệt đối đến thư mục dữ liệu, chẳng hạn `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Khi thiết lập lần đầu, tạo khóa mạng để nút dùng lại sau mỗi lần khởi động.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Tạo tệp `/Library/LaunchDaemons/org.numen.node.plist` và bật tùy chọn `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Đặt quyền truy cập tệp, nạp dịch vụ và theo dõi nhật ký.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Mở PowerShell với quyền quản trị, chép `numen.exe` và `mainnet-raw.json` vào `C:\numen` rồi cài [NSSM](https://nssm.cc/) bằng `winget`. Mở cửa sổ PowerShell mới với quyền quản trị để gọi được `nssm` qua `PATH`. Đăng ký và khởi động dịch vụ như bên dưới. Thay `<path>` bằng đường dẫn tuyệt đối đến thư mục dữ liệu, chẳng hạn `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Khi thiết lập lần đầu, tạo khóa mạng để nút dùng lại sau mỗi lần khởi động.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Đăng ký dịch vụ `numen` với tùy chọn `--validator`.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Khởi động dịch vụ và theo dõi nhật ký.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Trước khi đăng ký khóa trên chuỗi, kiểm tra ba dòng sau trong nhật ký của nút.
+
+<Steps>
+
+1. Kiểm tra xem `Role` có giá trị `AUTHORITY` không. Giá trị này cho biết `--validator` đã được bật.
+2. Kiểm tra xem dòng `Running JSON-RPC server` có ghi đúng hai địa chỉ cục bộ `127.0.0.1:9944` và `[::1]:9944` không.
+3. Đợi nút đồng bộ xong. Khi bắt kịp khối mới nhất của mạng, trạng thái `Syncing` sẽ chuyển thành `Idle`.
+
+</Steps>
+
+![Kiểm tra vai trò AUTHORITY, RPC trên máy cục bộ và độ cao khối khi nút chuyển sang Idle](../../../../assets/screenshots/validator-node-logs.png)
+
+## Sáu điều kiện để tham gia
+
+Khi bạn đăng ký, mạng kiểm tra cả sáu điều kiện cùng lúc.
+
+1. Tài khoản chưa có suất xác thực, không có yêu cầu đang chờ và đã hoàn tất mọi nhiệm vụ trước đó.
+2. Tổng số trình xác thực đã được chọn và đang chờ thấp hơn giới hạn của mạng.
+3. Tài khoản đã đăng ký khóa GRANDPA còn hiệu lực trên chuỗi.
+4. Danh tính của tài khoản này hoặc tài khoản mẹ đã được đánh giá là `Reasonable` hoặc `KnownGood` và có thông tin liên hệ trên X, Telegram hoặc Discord.
+5. Đã hết thời gian chờ sau lần rời nhóm hoặc bị loại gần nhất.
+6. Số dư có thể chuyển đủ để ký quỹ mà vẫn còn tiền trả phí và duy trì số dư tối thiểu của tài khoản.
+
+## Đăng ký khóa phiên và tham gia nhóm trình xác thực
+
+Chọn **Wallet** hoặc **Node.js** bên dưới rồi thực hiện lần lượt các bước.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Trước tiên, trên trang **Accounts**, mở **Seat and session keys** từ thẻ tài khoản xác thực.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** rồi nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản xác thực.
+2. Trong mục **Validator**, nhấn **Seat and session keys**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản xác thực rồi chọn Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Tiếp theo, chuyển sang **Session keys**, tạo khóa trên máy chủ rồi đăng ký khóa trên chuỗi.
+
+<Steps>
+
+1. Nhấn thẻ **Session keys** ở góc trên bên phải hộp thoại.
+2. Tạo khóa phiên trên máy chủ xác thực theo hướng dẫn cho hệ điều hành đang dùng. Xem kết quả mẫu bên dưới.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Sao chép lệnh `curl` có sẵn trong mục **Run on the validator node**. Kết nối đến máy chủ xác thực qua SSH rồi chạy lệnh tại đó.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Sao chép lệnh `curl` có sẵn trong mục **Run on the validator node** rồi chạy trong Terminal trên máy chủ xác thực.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Sao chép khóa công khai `0x…` trong mục **Run on the validator node**, dán vào lệnh dưới đây rồi chạy lệnh trong PowerShell trên máy chủ xác thực.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Tạo khóa phiên trên máy chủ xác thực rồi sao chép keys và proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Dán chuỗi thập lục phân `"keys"` mà máy chủ trả về vào ô **Keys**.
+4. Dán chuỗi thập lục phân `"proof"` mà máy chủ trả về vào ô **Proof**.
+5. Kiểm tra xem `grandpa` trong mục **Pasted** có khớp với giá trị `keys` dài 32 byte mà nút trả về không.
+6. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+7. Nhấn **Sign and send**. Khi hộp thoại đóng, chờ thông báo **Session keys registered**. Mở lại **Session keys** và kiểm tra mục **Registered now**.
+
+</Steps>
+
+![Mở Session keys, tạo khóa trên máy chủ, dán Keys và Proof, nhập mật khẩu rồi nhấn Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Quay lại **Seat and session keys** và chọn **Seat**.
+
+<Steps>
+
+1. Trong ô **Stake amount**, nhập số tiền ít nhất bằng **minimum stake**.
+2. Kiểm tra cả sáu dòng từ `membership` đến `balance`. Xử lý hết lỗi trước khi ký.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Join the set**. Khi hộp thoại đóng, chờ thông báo **Queued for the validator set**. Mở lại **Seat**, kiểm tra trạng thái `queued` và số tiền ký quỹ ở mục **in escrow**.
+5. Giữ nút trực tuyến. Thông thường, sau hai lần chuyển phiên, trạng thái sẽ thành `serving`. Theo dõi **GRANDPA vote** và **state proofs** trong phiên.
+
+</Steps>
+
+![Số tiền đặt cọc và sáu điều kiện để có suất xác thực](../../../../assets/screenshots/validator-seat.png)
+
+![Phiếu bầu, bằng chứng trạng thái, trọng số trong phiên này và số phiên bỏ lỡ](../../../../assets/screenshots/validator-seat-active.png)
+
+**Tăng tiền đặt cọc**
+
+<Steps>
+
+1. Nếu đang chờ, đã được chọn hoặc đang làm nhiệm vụ, vào **Seat** và chọn **Add stake**.
+2. Nhập tổng tiền sau khi tăng vào **Target stake** hoặc số tiền muốn thêm vào **Amount to add**. Ô còn lại tự cập nhật. Ví dụ, `200000 + 5000 = 205000 NUMN`. Chỉ phần tăng thêm được chuyển vào tài khoản ký quỹ. Kiểm tra **minimum addition** và **available**. Bạn không thể rút một phần tiền đặt cọc. Mức tăng phải tương ứng với ít nhất một đơn vị trọng số và tổng mới phải đạt mức đặt cọc tối thiểu.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Add stake**. Khi hộp thoại đóng, chờ thông báo **Validator bond increased**. Mở lại **Seat** và kiểm tra tổng mới trong mục **in escrow**.
+
+</Steps>
+
+![Tổng tiền đặt cọc mong muốn và số tiền cần thêm](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Trước tiên, tìm khóa công khai của tài khoản ở dạng thập lục phân rồi tạo khóa phiên trên máy chủ xác thực.
+
+<Steps>
+
+1. Chạy `key inspect` trên máy tính cá nhân và sao chép giá trị `0x…` ở dòng `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Chạy numen key inspect và sao chép giá trị Public key dạng thập lục phân](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Trên máy chủ xác thực, đặt khóa công khai `0x…` vào trường `params` của `author_rotateKeysWithOwner` rồi gửi yêu cầu đến `http://localhost:9944`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Tạo khóa phiên trên máy chủ xác thực rồi sao chép keys và proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Sao chép hai chuỗi thập lục phân `"keys"` và `"proof"` trong cùng phản hồi JSON để dùng cho đoạn mã bên dưới.
+
+</Steps>
+
+Thiết lập [Polkadot-API](/vi/developers/polkadot-api/) trên **máy tính cá nhân**. Dùng siêu dữ liệu runtime của mạng mà nút xác thực đang kết nối.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Lưu mã vào tệp `validator.js`. Gán địa chỉ trình xác thực cho `address` rồi chép `KEYS` và `PROOF` từ cùng một phản hồi. Chạy `node validator.js join` để đặt cọc lần đầu theo mức tối thiểu của mạng. Dùng tài khoản sr25519 không có đường dẫn dẫn xuất. Chỉ nhập cụm từ khôi phục khi chương trình trên máy cá nhân yêu cầu.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+Chạy `node validator.js status` để xem trạng thái đã được mạng chốt. Nếu khoản đặt cọc đang có hiệu lực, chạy `node validator.js add 5000` để thêm 5.000 NUMN. Thay `5000` bằng số NUMN nguyên muốn thêm. Chương trình tự quy đổi sang đơn vị nhỏ nhất.
+
+</TabItem>
+
+</Tabs>
+
+## Thời điểm kích hoạt và mức phạt khi mất kết nối
+
+- Tìm sự kiện `ValidatorBonded` trên [trình khám phá khối](https://explorer.numen-network.org). Suất đang chờ thường bắt đầu làm nhiệm vụ sau hai lần chuyển phiên. Trọng số biểu quyết (**voting weight**) và trọng số nhận thưởng (**reward weight**) không đổi trong suốt phiên.
+- Trước khi phiên kết thúc, kiểm tra xem phiếu bầu đã được ghi nhận chưa nếu GRANDPA yêu cầu bỏ phiếu. Cần có đủ hai bằng chứng trạng thái và cả hai đều không bị chất vấn. Giữa phiên, chỉ số `1 of 2` có thể là bình thường. Nếu **missed sessions** tăng, kiểm tra tiến độ đồng bộ và nhật ký. Bỏ lỡ nhiều phiên có thể khiến bạn mất suất. Ký hai phiếu mâu thuẫn hoặc gửi bằng chứng bị xác định là gian lận có thể khiến bạn mất toàn bộ tiền đặt cọc.
+
+## Chuyển trình xác thực sang máy chủ khác
+
+Giữ nguyên tài khoản và số tiền đặt cọc. Để nút cũ tiếp tục chạy. Không nhấn **Leave the set** hay sao chép kho khóa.
+
+Làm theo [Hướng dẫn thiết lập và đồng bộ nút xác thực](#thiết-lập-và-đồng-bộ-nút-xác-thực) trên máy chủ mới. Trong mục [Đăng ký khóa phiên](#đăng-ký-khóa-phiên-và-tham-gia-nhóm-trình-xác-thực), chỉ làm hai bước đầu ở thẻ **Wallet**. Chỉ tạo khóa trên máy chủ mới. Trước khi ký, hãy kiểm tra xem khóa công khai đã thay đổi chưa. **Bạn không cần đặt cọc lại.**
+
+<Steps>
+
+1. Kiểm tra xem **Registered now** có hiển thị khóa công khai của nút mới không.
+2. Ghi lại số khối trong thông báo màu đỏ. Giữ cả hai nút trực tuyến cho đến khi chuyển giao.
+
+</Steps>
+
+![Kiểm tra xem Registered now có hiển thị khóa công khai của nút mới không.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Ghi lại số phiên hiện tại trên [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. Hàng đầu tiên hiển thị phiên 15.520. Nút mới tiếp quản tại khối 931.320 trong phiên 15.522.
+
+</Steps>
+
+![Hàng đầu tiên hiển thị phiên 15.520. Nút mới tiếp quản tại khối 931.320 trong phiên 15.522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Khi đến khối này, [kiểm tra phiếu bầu của nút mới](#thời-điểm-kích-hoạt-và-mức-phạt-khi-mất-kết-nối). Mở **Seat** và tìm **GRANDPA vote** → `recorded this session`. Nếu thấy `none recorded yet`, hãy để nút cũ tiếp tục chạy và kiểm tra tiến độ đồng bộ, nhật ký và khóa đã đăng ký của nút mới. Khi nút mới đã bỏ phiếu, chỉ thực hiện [Dừng dịch vụ chạy nền](#dừng-dịch-vụ-chạy-nền) trên máy chủ cũ.
+
+## Rời nhóm trình xác thực
+
+Khi bạn yêu cầu rời nhóm, thời gian chờ để tham gia lại bắt đầu tính. Thời gian chờ rút tiền chỉ bắt đầu khi hết nhiệm vụ. Sớm nhất, tiền được hoàn vào lần chuyển phiên đầu tiên trùng hoặc sau thời điểm hết hạn chờ rút tiền. Việc chốt khối và hàng đợi chi trả có thể làm tiền về muộn hơn. Kiểm tra sự kiện `BondRefunded` và số dư. Nếu tiền đặt cọc bằng 0 thì không có khoản hoàn trả.
+
+Khi hết thời gian chờ tham gia lại, bạn có thể dùng lại khoản tiền đang chờ hoàn. Nếu số tiền này đã đủ mức tối thiểu, nhập `0` vào **Amount to add**. Khi bạn tham gia lại, yêu cầu hoàn tiền bị hủy.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Trước tiên, trên trang **Accounts**, mở **Seat and session keys** từ thẻ tài khoản xác thực.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** rồi nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản xác thực.
+2. Trong mục **Validator**, nhấn **Seat and session keys**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản xác thực rồi chọn Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. Trong **Seat**, chọn **Exit**. Kiểm tra thời điểm dự kiến hết nhiệm vụ (**estimated end**), thời gian chờ tham gia lại (**rejoin cooldown**) và thời điểm sớm nhất có thể nhận tiền (**earliest refund**).
+2. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+3. Nhấn **Leave the set**. Khi hộp thoại đóng, chờ thông báo **Leaving the validator set**.
+4. Mở lại **Seat**. Nếu trạng thái `exit requested` vẫn kèm nhiệm vụ hoặc bạn thấy `waiting for duties to end`, hãy giữ nút trực tuyến. Trong mục **refund**, `eligible from block` cho biết độ cao khối sớm nhất có thể nhận tiền. `awaiting automatic payout` nghĩa là khoản tiền vẫn đang chờ chi trả.
+
+</Steps>
+
+![Thời điểm hết nhiệm vụ và thời điểm sớm nhất có thể nhận lại tiền](../../../../assets/screenshots/validator-leave.png)
+
+**Vẫn còn nhiệm vụ sau khi yêu cầu rời nhóm**
+
+![Vẫn còn nhiệm vụ sau khi yêu cầu rời nhóm](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Điều kiện hoàn tiền khi rút khỏi hàng đợi**
+
+![Điều kiện hoàn tiền khi rút khỏi hàng đợi](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Trong thư mục `numen-validator`, chạy `node validator.js exit`. Chạy lại `node validator.js status` cho đến khi `duties` có giá trị `false`. Nếu vẫn còn tiền đặt cọc, `unlock_block` cho biết độ cao khối sớm nhất có thể nhận lại tiền.
+
+</TabItem>
+
+</Tabs>
+
+## Dừng dịch vụ chạy nền
+
+Khi di chuyển, chỉ chạy các lệnh này trên máy chủ cũ sau khi nút mới đã bỏ phiếu. Nếu rời tập hợp trình xác thực, hãy chờ đến khi hoàn thành nhiệm vụ.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

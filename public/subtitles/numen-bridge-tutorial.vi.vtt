@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+Chuyển NUMN qua cầu nối giữa Numen và Base khác với chuyển tiền thông thường.
+
+00:00:06.025 --> 00:00:10.692
+Tài khoản nu gốc của Numen không thể tự ký giao dịch EVM qua cầu nối.
+
+00:00:11.000 --> 00:00:14.530
+Địa chỉ 0x này chỉ dùng trên Numen và không có khóa trên Base.
+
+00:00:14.750 --> 00:00:19.642
+Vì vậy, bạn cần một ví EVM trên trình duyệt như MetaMask để chuyển tiếp.
+
+00:00:19.850 --> 00:00:25.155
+Ở chiều đi, bạn chuyển NUMN từ tài khoản nu sang MetaMask rồi qua cầu nối sang Base.
+
+00:00:25.375 --> 00:00:29.055
+Trên Base, bạn có thể giao dịch NUMN trên Uniswap.
+
+00:00:29.275 --> 00:00:32.368
+Ở chiều về, bạn có thể chuyển thẳng về tài khoản nu.
+
+00:00:32.600 --> 00:00:38.230
+Hãy dành thêm NUMN trên Numen để trả phí chiều đi và một ít ETH trên Base để trả phí gas.
+
+00:00:39.367 --> 00:00:43.859
+Bước đầu tiên là chuyển NUMN từ tài khoản nu sang MetaMask.
+
+00:00:44.079 --> 00:00:48.097
+Mở MetaMask trên thanh công cụ và sao chép địa chỉ 0x của bạn.
+
+00:00:48.329 --> 00:00:53.935
+Địa chỉ 0x này dùng được ngay trên Numen nên bạn chưa cần đổi mạng.
+
+00:00:54.155 --> 00:00:57.809
+Trên trang Accounts của Numen Wallet, nhấn Send trên thẻ tài khoản nu.
+
+00:00:58.029 --> 00:01:05.385
+Dán địa chỉ 0x của MetaMask. Khi nhập số tiền, hãy cộng thêm NUMN cho phí cầu nối và phí gas trên Numen.
+
+00:01:05.605 --> 00:01:10.785
+Nhập mật khẩu, nhấn Sign and send và chờ mạng xác nhận.
+
+00:01:11.833 --> 00:01:14.888
+Bước hai là chuyển từ MetaMask qua cầu nối sang Base.
+
+00:01:15.121 --> 00:01:20.313
+Nhấn Bridge ở đầu trang. Giữ From là Numen và To là Base rồi nhấn Connect MetaMask.
+
+00:01:20.533 --> 00:01:25.038
+Chấp thuận kết nối trong MetaMask. Số dư trên Numen sẽ hiện ở đầu trang.
+
+00:01:25.271 --> 00:01:30.938
+Ô Recipient on Base đã được điền sẵn địa chỉ 0x của MetaMask.
+
+00:01:31.158 --> 00:01:36.601
+Tuyệt đối không nhập địa chỉ nạp tiền của sàn hoặc địa chỉ 0x được suy ra từ tài khoản nu.
+
+00:01:36.808 --> 00:01:42.825
+Nhập số tiền, kiểm tra số tiền sẽ nhận và phí cầu nối bên dưới rồi nhấn Bridge to Base.
+
+00:01:43.058 --> 00:01:49.001
+Đồng ý thêm mạng Numen, cấp quyền nếu được hỏi rồi xác nhận giao dịch trong MetaMask.
+
+00:01:50.000 --> 00:01:55.905
+Giao dịch sẽ hiện trong Session transfers bên phải, kèm liên kết để theo dõi trên chuỗi.
+
+00:01:56.125 --> 00:02:02.005
+Để thấy token trong MetaMask, nhấn Add Base trên thẻ Route rồi đồng ý thêm mạng.
+
+00:02:02.312 --> 00:02:05.892
+Tiếp theo, nhấn Import Base NUMN và xác nhận bằng Add token.
+
+00:02:06.125 --> 00:02:14.680
+Sau khoảng một phút, GRANDPA xác nhận giao dịch trên Numen là cuối cùng. Hyperlane tự động tạo NUMN chuẩn ERC-20 trên Base.
+
+00:02:14.888 --> 00:02:21.605
+Để kiểm tra tiền đã đến chưa, mở thẻ Tokens trong MetaMask và chọn Base ở bộ lọc mạng.
+
+00:02:21.812 --> 00:02:26.842
+Số dư NUMN vừa chuyển sẽ hiện cạnh số dư ETH trên Base.
+
+00:02:27.062 --> 00:02:31.655
+Bạn có thể chọn Numen ở cùng bộ lọc để xem số dư NUMN gốc bất cứ lúc nào.
+
+00:02:32.655 --> 00:02:35.947
+Khi NUMN đã đến Base, bạn có thể giao dịch trên Uniswap.
+
+00:02:36.205 --> 00:02:42.109
+Trước hết, hãy sao chép địa chỉ hợp đồng NUMN chính thức trên Base từ thẻ Route của Numen Wallet.
+
+00:02:42.217 --> 00:02:43.897
+Như vậy bạn sẽ tránh được token giả.
+
+00:02:44.129 --> 00:02:49.785
+Mở app.uniswap.org, kết nối MetaMask và kiểm tra xem bạn đã chọn Base chưa.
+
+00:02:49.992 --> 00:02:54.252
+Mở danh sách token và dán địa chỉ hợp đồng NUMN trên Base.
+
+00:02:54.292 --> 00:02:58.247
+Chọn NUMN rồi ghép cặp với USDC hoặc ETH.
+
+00:02:58.479 --> 00:03:02.922
+Nhấn mũi tên ở giữa để chuyển từ bán sang mua NUMN hoặc ngược lại.
+
+00:03:03.129 --> 00:03:06.335
+Nhập số tiền, xem báo giá rồi nhấn Review.
+
+00:03:06.617 --> 00:03:12.172
+Lần đổi đầu tiên, MetaMask sẽ yêu cầu bạn cấp quyền sử dụng token một lần trước khi ký giao dịch đổi.
+
+00:03:12.392 --> 00:03:14.585
+Cả hai đều tốn phí gas bằng ETH trên Base.
+
+00:03:14.805 --> 00:03:19.847
+Xác nhận trong MetaMask. USDC sẽ vào thẳng ví của bạn trên Base.
+
+00:03:20.933 --> 00:03:24.605
+Để chuyển NUMN trở lại Numen, hãy quay lại thẻ Bridge.
+
+00:03:24.645 --> 00:03:28.651
+Nhấn nút đảo chiều để From là Base và To là Numen.
+
+00:03:28.845 --> 00:03:32.851
+Nhấn Recipient on Numen rồi chọn tài khoản nu gốc của bạn trong danh sách.
+
+00:03:33.095 --> 00:03:37.088
+Nếu muốn giữ tiền trong MetaMask, hãy giữ nguyên lựa chọn tài khoản MetaMask.
+
+00:03:37.333 --> 00:03:41.388
+Ví tự động chuyển đổi địa chỉ nu ở chế độ nền.
+
+00:03:41.608 --> 00:03:45.651
+Nhập số tiền. Nếu MetaMask chưa ở mạng Base, hãy nhấn Use Base.
+
+00:03:45.733 --> 00:03:49.263
+Nhấn Bridge to Numen rồi xác nhận trong MetaMask.
+
+00:03:49.495 --> 00:03:54.763
+Khi Base hoàn tất xác nhận, NUMN gốc được mở khóa và chuyển thẳng vào tài khoản nu.
+
+00:03:55.033 --> 00:03:57.775
+Bạn có thể kiểm tra số dư mới trên trang Accounts.
+
+00:03:58.733 --> 00:04:00.325
+Vậy là xong cả hai chiều.
+
+00:04:00.545 --> 00:04:04.188
+Chuyển NUMN từ tài khoản nu qua MetaMask sang Base.
+
+00:04:04.283 --> 00:04:07.013
+Trong MetaMask, lọc theo Base để kiểm tra số dư.
+
+00:04:07.058 --> 00:04:10.375
+Giao dịch trên Uniswap bằng hợp đồng chính thức trên thẻ Route.
+
+00:04:10.545 --> 00:04:12.638
+Chuyển qua cầu nối về thẳng tài khoản nu.

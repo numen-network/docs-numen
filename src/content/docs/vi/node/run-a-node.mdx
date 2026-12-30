@@ -1,0 +1,733 @@
+---
+title: "Chạy nút"
+description: "Đồng bộ chuỗi Numen bằng bản biên dịch sẵn, kết nối eth-rpc và thiết lập cả hai chương trình làm dịch vụ chạy nền."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Nút Numen đồng bộ chuỗi, xử lý yêu cầu RPC trên máy và chuyển tiếp khối cho các nút khác. Bạn không cần có tài khoản, đăng ký hay đặt cọc.
+
+## Yêu cầu
+
+| Cấu hình | CPU | RAM | Ổ đĩa |
+| --- | --- | --- | --- |
+| Tối thiểu | 1 lõi | 1 GB | 5 GB |
+| Khuyến nghị | 4 lõi | 4 GB | 20 GB |
+
+Mở cổng TCP 30333 trên tường lửa để các nút khác kết nối đến. Cho phép lưu lượng UDP hai chiều qua cổng 123 để NTP đồng bộ đồng hồ hệ thống. Nếu đồng hồ hệ thống chậm hơn giờ chuẩn quá 2 giây, nút của bạn có thể từ chối khối của các nút khác. Nếu đồng hồ nhanh hơn giờ chuẩn quá 2 giây, các nút khác có thể từ chối khối bạn tạo. Trong cả hai trường hợp, nút của bạn có thể bị cô lập trên một nhánh riêng.
+
+## Tải xuống
+
+Vào [trang phát hành](https://github.com/numen-network/numen/releases) để tải gói cho Linux `x86_64`, macOS `arm64` hoặc Windows `x86_64`. Trên nền tảng khác, hãy [biên dịch từ mã nguồn](/vi/node/build-from-source/). Mỗi gói có tệp thực thi của nút, `eth-rpc` và `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Giải nén rồi xóa thuộc tính cách ly do trình duyệt gắn vào tệp để Gatekeeper cho phép chạy các tệp thực thi chưa ký.
+
+</TabItem>
+<TabItem label="Windows">
+
+Cài [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) trước, sau đó giải nén.
+
+</TabItem>
+</Tabs>
+
+## Khởi chạy
+
+Mặc định, máy chủ RPC lắng nghe tại `ws://127.0.0.1:9944`. Dùng `--base-path <dir>` để chọn thư mục dữ liệu khác.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Bắt đầu đồng bộ mạng chính với cấu hình mặc định. Nút lưu dữ liệu chuỗi trong `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Thêm `--state-pruning archive` để lưu toàn bộ lịch sử trạng thái cho [trình khám phá khối](https://github.com/numen-network/explorer) hoặc để truy vấn EVM tại các khối cũ.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Để đồng bộ mạng thử nghiệm, tải [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) vào cùng thư mục và truyền đường dẫn tệp cho `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Bắt đầu đồng bộ mạng chính với cấu hình mặc định. Nút lưu dữ liệu chuỗi trong `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Thêm `--state-pruning archive` để lưu toàn bộ lịch sử trạng thái cho [trình khám phá khối](https://github.com/numen-network/explorer) hoặc để truy vấn EVM tại các khối cũ.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Để đồng bộ mạng thử nghiệm, tải [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) vào cùng thư mục và truyền đường dẫn tệp cho `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Bắt đầu đồng bộ mạng chính với cấu hình mặc định. Nút lưu dữ liệu chuỗi trong `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Thêm `--state-pruning archive` để lưu toàn bộ lịch sử trạng thái cho [trình khám phá khối](https://github.com/numen-network/explorer) hoặc để truy vấn EVM tại các khối cũ.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Để đồng bộ mạng thử nghiệm, tải [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) vào cùng thư mục và truyền đường dẫn tệp cho `--chain`.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Cung cấp JSON-RPC của Ethereum
+
+Dùng `eth-rpc` cùng gói phát hành với nút để cung cấp các phương thức `eth_*`, `net_*` và `web3_*`. Trong cửa sổ dòng lệnh đầu tiên, chạy nút với `--state-pruning archive` và `--eth-rpc`. Mở cửa sổ thứ hai rồi chạy `eth-rpc` và trỏ đến cổng WebSocket của nút.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Đặt địa chỉ kết nối của các công cụ Ethereum thành `http://127.0.0.1:9944` để truy vấn toàn bộ lịch sử khối. Dùng `http://127.0.0.1:8545` để kết nối thẳng đến `eth-rpc`. Luôn nâng cấp nút và `eth-rpc` cùng lúc bằng các tệp của cùng một bản phát hành.
+
+## Chạy dưới dạng dịch vụ nền
+
+Đăng ký nút và `eth-rpc` làm dịch vụ để cả hai khởi động cùng hệ thống và tự chạy lại nếu gặp sự cố.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Đặt `numen`, `eth-rpc` và `mainnet-raw.json` vào `/numen` rồi lưu cấu hình sau vào `/etc/systemd/system/numen.service`. Nếu không cần RPC của Ethereum, bỏ `--state-pruning archive` và `--eth-rpc`.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Nếu cung cấp RPC của Ethereum, lưu thêm tệp `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Bật các dịch vụ và kiểm tra nhật ký.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Sao chép `numen`, `eth-rpc` và `mainnet-raw.json` vào `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Lưu tệp `/Library/LaunchDaemons/org.numen.node.plist`. Nếu không cần RPC của Ethereum, bỏ các dòng có `--state-pruning`, `archive`, `--eth-rpc` và `http://127.0.0.1:8545`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Nếu cung cấp RPC của Ethereum, lưu thêm tệp `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Đặt quyền cho các tệp plist, nạp các dịch vụ và theo dõi nhật ký.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Mở PowerShell với quyền quản trị, sao chép `numen.exe`, `eth-rpc.exe` và `mainnet-raw.json` vào `C:\numen` rồi cài [NSSM](https://nssm.cc/) bằng `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Mở cửa sổ PowerShell mới với quyền quản trị để hệ thống tìm thấy `nssm` trong `PATH`. Đăng ký dịch vụ `numen`. Nếu không cần RPC của Ethereum, bỏ các dòng có `--state-pruning archive` và `--eth-rpc`.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Nếu cung cấp RPC của Ethereum, đăng ký thêm dịch vụ `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Khởi động các dịch vụ và theo dõi nhật ký của nút. Để xem nhật ký của `eth-rpc`, đổi đường dẫn thành `C:\numen\eth-rpc.log`.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Kiểm tra bốn điểm sau trong nhật ký.
+
+<Steps>
+
+1. Xác nhận `numen` đã mở máy chủ JSON-RPC tại `127.0.0.1:9944`.
+2. Khi nút nhập các khối, xem các dòng `Syncing` để kiểm tra xem `best` có đang tiến gần đến `target` không.
+3. Chờ đến khi `Idle` xuất hiện ở độ cao khối mới nhất của mạng. Lúc này nút đã đồng bộ xong.
+4. Nếu chạy `eth-rpc`, hãy kiểm tra nhật ký của `eth-rpc` để xác nhận máy chủ JSON-RPC đã mở tại `127.0.0.1:8545`.
+
+</Steps>
+
+![Nhật ký hiển thị cổng 9944 của nút, tiến độ Syncing, trạng thái Idle khi đồng bộ xong và cổng 8545 của eth-rpc](../../../../assets/screenshots/node-sync-logs.png)
+
+## Nâng cấp tệp thực thi
+
+Dừng các dịch vụ, thay tệp thực thi bằng tệp trong gói phát hành mới rồi khởi động lại dịch vụ. Nút sẽ dùng lại dữ liệu chuỗi hiện có.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Mở RPC công khai an toàn
+
+Tuyệt đối không mở trực tiếp cổng RPC mặc định trên localhost ra Internet. Nếu chưa giới hạn phương thức, cổng này cũng nhận lệnh quản trị. Khi phục vụ máy khách bên ngoài, dùng `--rpc-external --rpc-methods safe --rpc-cors all`. Thêm `--rpc-rate-limit <calls-per-min>` và `--rpc-max-connections <n>` để giới hạn số lần gọi và số kết nối. Đặt Caddy hoặc Nginx trước nút để xử lý kết nối TLS (`wss://`).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Tùy chọn dòng lệnh
+
+Các tùy chọn khởi động và lệnh con của `numen` được chia thành 11 nhóm dưới đây. Với những tùy chọn phải dùng cùng nhau hoặc loại trừ nhau, mỗi phần sẽ giới thiệu các tổ hợp thường dùng trước.
+
+### Đặc tả chuỗi, vai trò và đường dẫn dữ liệu
+
+Để kết nối mạng đang hoạt động, truyền đường dẫn tệp JSON (`mainnet-raw.json` hoặc `testnet-raw.json`) cho `--chain`. Nếu dùng tên tích hợp sẵn `mainnet` hoặc `testnet`, chương trình sẽ tạo khối khởi nguyên mới. Nút sẽ nằm trên một chuỗi riêng trống, không kết nối được với nút nào khác.
+
+`--dev` khởi chạy mạng cục bộ chỉ có một nút. Tùy chọn này bật `--chain dev`, `--alice` (tương đương `--name Alice --validator` với các khóa phiên của Alice trong kho khóa), `--rpc-cors all`, `--tmp` (trừ khi đã đặt `--base-path`), `--no-mdns`, `--discover-local` và `--allow-private-ip`.
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--chain <SPEC>` | Bắt buộc, trừ khi dùng `--dev` | Đường dẫn tệp đặc tả chuỗi JSON hoặc cấu hình phát triển có sẵn (`dev`, `local`, `integration`). Khi kết nối mạng công khai, luôn dùng `mainnet-raw.json` hoặc `testnet-raw.json`. Không dùng tên tích hợp `mainnet` hay `testnet` |
+| `--dev` | Tắt | Chạy chuỗi phát triển cục bộ với một nút |
+| `-d, --base-path <PATH>` | Thư mục dữ liệu của hệ điều hành | Chọn thư mục gốc cho cơ sở dữ liệu chuỗi, khóa mạng và kho khóa |
+| `--tmp` | Tắt (tự bật khi dùng `--dev` mà không đặt `--base-path`) | Dùng thư mục tạm có tên ngẫu nhiên. Khi thoát, xóa cơ sở dữ liệu, khóa mạng và kho khóa |
+| `--name <NAME>` | Tên ngẫu nhiên | Tên nút hiển thị cho các nút khác và trong dữ liệu giám sát, tối đa 64 ký tự |
+| `--validator` | Tắt | Chạy với vai trò `AUTHORITY` để bỏ phiếu GRANDPA và gửi bằng chứng trạng thái. Mặc định dùng TCP trực tiếp cho P2P và bật các tác vụ ngoài chuỗi |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Tắt | Cấu hình nhanh trình xác thực khi phát triển. Tương đương `--name <Role> --validator` với các khóa phiên của tài khoản thử nghiệm đã nạp vào kho |
+| `-h, --help` | Không có | Hiển thị trợ giúp ngắn gọn (`-h`) hoặc đầy đủ (`--help`) rồi thoát |
+| `-V, --version` | Không có | Hiển thị phiên bản chương trình rồi thoát |
+
+### Tạo ví và quản lý khóa bằng dòng lệnh
+
+Dùng `numen key` để tạo tài khoản ngoại tuyến, kiểm tra địa chỉ, lưu khóa phiên vào kho và quản lý khóa định danh P2P mà không cần chạy nút. Tiền tố SS58 mặc định là `14240` nên `generate` trả về địa chỉ `nu…` dùng được ngay. Trên máy chủ không có giao diện đồ họa, bạn có thể tạo địa chỉ nhận thưởng cho `--miner` theo cách này. Khi cần chuyển tiền, hãy nhập 12 từ vào ví web theo hướng dẫn [Tạo tài khoản](/vi/wallet/create-an-account/).
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` và `key inspect` hiển thị thông tin bí mật trên màn hình và không ghi gì vào ổ đĩa, kể cả khi có `--keystore-path`. Sao lưu cụm từ khôi phục ngoại tuyến trước khi đóng cửa sổ. Ở cả hai lệnh, `--password` thêm mật khẩu vào quá trình dẫn xuất BIP39 (`seed///password`), làm thay đổi địa chỉ `nu…`. Nếu đã đặt mật khẩu, hãy nối `///password` ngay sau 12 từ khi nhập tài khoản bằng **From seed** trong ví web. Bỏ qua mật khẩu sẽ mở một địa chỉ khác có số dư bằng không.</Aside>
+
+| Lệnh con | Công dụng |
+| --- | --- |
+| `key generate` | Tạo ngẫu nhiên một tài khoản ví ngoại tuyến và hiển thị cụm từ khôi phục, seed dạng thập lục phân, khóa công khai và địa chỉ `nu…` |
+| `key inspect [URI]` | Suy ra khóa công khai và địa chỉ `nu…` từ cụm từ khôi phục (có thể thêm `//hard`, `/soft` hoặc `///password`), seed thập lục phân, địa chỉ `nu…`, khóa công khai hoặc đường dẫn tệp. Nếu bỏ `[URI]`, chương trình sẽ yêu cầu nhập |
+| `key insert` | Ghi khóa bí mật vào kho khóa trên đĩa của nút theo loại khóa phiên. Đây là lệnh con duy nhất của `key` có ghi vào kho khóa |
+| `key generate-node-key` | Tạo khóa mạng P2P `ed25519` để xác định `PeerId` của nút. Khóa này không phải tài khoản ví và không giữ tiền |
+| `key inspect-node-key` | Đọc khóa mạng P2P và hiển thị `PeerId` tương ứng |
+
+Dưới đây là các tùy chọn cho lệnh con của `numen key`. Để tìm thư mục chuỗi, `key insert` còn nhận `--chain`, `--dev` và `--base-path`. Bạn cũng có thể dùng các tùy chọn ghi nhật ký.
+
+| Tùy chọn | Lệnh con | Mặc định | Công dụng |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Số từ trong cụm từ khôi phục (12, 15, 18, 21 hoặc 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Thuật toán ký, bắt buộc với `insert`. Chọn `sr25519`, `ed25519` hoặc `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Định dạng đầu ra (`text` hoặc `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Thay tiền tố địa chỉ SS58. Với `inspect-node-key`, tùy chọn này đã lỗi thời và không có tác dụng |
+| `--public` | `inspect` | Tắt | Đọc `[URI]` như khóa công khai thập lục phân `0x…` thay vì cụm từ khôi phục hoặc seed |
+| `--expect-public <KEY>` | `inspect` | Tắt | Kiểm tra xem riêng cụm từ khôi phục, không kèm đường dẫn dẫn xuất, có khớp với khóa công khai hoặc địa chỉ đã cho không. Không dùng cùng `--public` |
+| `--key-type <TYPE>` | `insert` | Bắt buộc | Mã gồm bốn ký tự trong kho khóa. Với runtime 10400, dùng `gran` cho khóa phiên GRANDPA |
+| `--suri <SURI>` | `insert` | Nhập khi được hỏi | Cụm từ khôi phục, seed thập lục phân hoặc đường dẫn tệp cần nhập |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Không có | Nhận mật khẩu từ đối số, tệp hoặc lời nhắc. Mật khẩu tham gia quá trình dẫn xuất nên làm thay đổi cả khóa và địa chỉ |
+| `--keystore-path <PATH>` | `insert` | Kho khóa của chuỗi | Thư mục kho khóa cho `insert`, mặc định là `<chain-dir>/keystore`. Các lệnh `generate` và `inspect` bỏ qua tùy chọn này |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Đầu vào và đầu ra chuẩn | Đường dẫn tệp khóa P2P. Khi không chỉ định tệp hay thư mục gốc, lệnh tạo khóa ghi khóa bí mật ra stdout và `PeerId` ra stderr. Lệnh kiểm tra đọc từ stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Tắt | Đọc hoặc ghi khóa P2P dưới dạng 32 byte thô. Mặc định dùng văn bản thập lục phân |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Tắt | Kết hợp với `--chain <SPEC>` để lưu khóa nút vào thư mục con `network` của thư mục dữ liệu. Không ghi đè khóa hiện có |
+
+### Kết hợp tùy chọn khai thác
+
+`--miner` và `--node-miner` điều khiển việc tạo mẫu khối, RPC cho phần mềm khai thác bên ngoài và các luồng quét CPU trong tiến trình nút. Nếu dùng `--node-miner` mà thiếu `--miner`, nút báo lỗi và không khởi động.
+
+| Chế độ | Tổ hợp | Hoạt động của nút |
+| --- | --- | --- |
+| Đồng bộ thông thường | Không dùng tùy chọn nào | Chỉ đồng bộ và chuyển tiếp khối. Không tạo mẫu khối hay mở RPC `mining_*` |
+| Phần mềm khai thác bên ngoài hoặc nhóm đào | `--miner <SS58>` | Trả thưởng về địa chỉ `nu…` và mở `mining_getTask`, `mining_subscribeTask` và `mining_submitSeal` cho `numen-miner`. Số luồng quét cục bộ là `0` |
+| Khai thác tích hợp trên toàn bộ CPU | `--miner <SS58> --node-miner` | Quét trên mọi lõi logic của CPU (tương đương `--node-miner 0`) và vẫn mở `mining_*` |
+| Khai thác tích hợp có giới hạn CPU | `--miner <SS58> --node-miner <N>` | Chạy `<N>` luồng quét cục bộ và vẫn mở `mining_*` |
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--miner <SS58>` | Tắt | Đặt địa chỉ SS58 `nu…` nhận thưởng khối và mở JSON-RPC cho phần mềm khai thác bên ngoài |
+| `--node-miner [<THREADS>]` | Tắt | Cần `--miner`. Chạy PoScan trong tiến trình nút trên tất cả các lõi (không truyền giá trị hoặc dùng `0`) hoặc trên `<THREADS>` lõi |
+
+### Chuyển tiếp RPC của Ethereum
+
+`--eth-rpc` cung cấp `eth_*`, `net_*`, `web3_*` và `eth_subscribe` ngay trên cổng JSON-RPC của nút (mặc định là `9944`). Dùng kèm chế độ lưu trữ đầy đủ để truy vấn cả các khối đầu tiên qua cổng này.
+
+| Chế độ | Tổ hợp | Phạm vi truy vấn |
+| --- | --- | --- |
+| Khối gần đây và khối dùng runtime mới | `--eth-rpc http://127.0.0.1:8545` | Chuyển mọi lệnh gọi Ethereum đến `eth-rpc`. Không truy vấn được các khối trước khi chuyển sang `pallet-revive` |
+| Từ khối khởi nguyên đến khối mới nhất | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Nút lập chỉ mục và trả lời truy vấn về các khối Frontier trước khi chuyển đổi. Truy vấn khối mới hơn và yêu cầu đăng ký theo dõi được chuyển đến `eth-rpc`. Tăng `--runtime-cache-size` để tránh phải nạp lại runtime liên tục khi truy vấn nhiều giai đoạn |
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Tắt | URL máy chủ `eth-rpc` nhận yêu cầu (`http://`, `https://`, `ws://` hoặc `wss://`) |
+
+### Cắt tỉa dữ liệu, cơ sở dữ liệu và đồng bộ
+
+Chế độ lưu trạng thái được cố định trong cơ sở dữ liệu ở lần chạy đầu tiên. Khởi động lại không chuyển được giữa chế độ cắt tỉa và lưu trữ đầy đủ. Bạn chỉ có thể thay đổi số khối cần giữ. Tăng số này không khôi phục được dữ liệu đã xóa. Trước khi đổi chế độ, dùng `purge-chain` để xóa cơ sở dữ liệu chuỗi.
+
+| Cấu hình | Tổ hợp | Đồng bộ và sử dụng ổ đĩa |
+| --- | --- | --- |
+| Nút đầy đủ có cắt tỉa mặc định | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Thực thi lại từng khối. Giữ trạng thái của 256 khối đã hoàn tất gần nhất và phần thân các khối trên chuỗi chính. Tốn ít dung lượng nhất |
+| Nút đầy đủ đồng bộ nhanh | `--state-pruning 256`<br />`--sync fast` | Bỏ qua việc thực thi các khối cũ và tải trạng thái gần đây kèm bằng chứng Merkle để nhanh chóng bắt kịp mạng |
+| Nút lưu trữ đầy đủ | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Giữ mọi trạng thái và thân khối từ khối khởi nguyên để phục vụ trình khám phá khối, truy vấn EVM trong quá khứ và xuất lưới 3D. Không cho phép đồng bộ `fast` hay `fast-unsafe` |
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Giữ trạng thái của mọi khối (`archive`), các khối đã hoàn tất trên chuỗi chính (`archive-canonical`) hoặc `<N>` khối đã hoàn tất gần nhất |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Chế độ lưu thân khối và bằng chứng hoàn tất (`archive`, `archive-canonical` hoặc `<N>`) |
+| `--sync <MODE>` | `full` | `full` thực thi các khối, `fast` tải trạng thái kèm bằng chứng trên nút có cắt tỉa, còn `fast-unsafe` bỏ qua bằng chứng. Numen không cấu hình dịch vụ warp nên dùng `warp` sẽ gây lỗi khi khởi động |
+| `--database <DB>` | `rocksdb` | Hệ quản trị cơ sở dữ liệu (`rocksdb`, `paritydb` hoặc `auto`). Lựa chọn cuối giữ cơ sở dữ liệu hiện có và dùng ParityDB cho cơ sở dữ liệu mới. `paritydb-experimental` là tên cũ của `paritydb` |
+| `--db-cache <MiB>` | `1024` | Giới hạn bộ nhớ đệm RocksDB theo MiB |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Kích thước bộ nhớ đệm cây trạng thái theo byte. Dùng `0` để tắt |
+| `--warm-up-trie-cache [<MODE>]` | Tắt | Nạp trước dữ liệu vào bộ nhớ đệm của cây sau khi khởi động. Không truyền giá trị sẽ dùng `non-blocking`. Có thể chọn `non-blocking` hoặc `blocking`. Tránh dùng `blocking` trong môi trường vận hành thực tế |
+
+### JSON-RPC, truy cập công khai và giới hạn tần suất
+
+Mặc định, nút chỉ lắng nghe trên cổng `9944` của localhost và cho phép gọi các phương thức quản trị. Dùng những tổ hợp dưới đây để mở RPC công khai, dùng proxy ngược hoặc tách cổng quản trị khỏi cổng công khai.
+
+| Cấu hình | Tổ hợp | Tác dụng |
+| --- | --- | --- |
+| RPC công khai an toàn | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Lắng nghe trên mọi giao diện mạng, chặn các phương thức quản trị và quản lý khóa không an toàn, chấp nhận yêu cầu từ trình duyệt của mọi nguồn |
+| Giới hạn theo IP sau proxy | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Dùng địa chỉ IP trong tiêu đề do Caddy hoặc Nginx chuyển tiếp để giới hạn số lần gọi mỗi phút. Miễn giới hạn cho các mạng con nội bộ của trình lập chỉ mục |
+| Tách cổng | Lặp lại `--experimental-rpc-endpoint <KV>` | Cùng một tiến trình mở RPC cục bộ không hạn chế trên một cổng và cung cấp các phương thức an toàn có giới hạn tần suất trên cổng khác |
+
+Ví dụ sau mở cổng quản trị cục bộ và cổng công khai có giới hạn tần suất trong cùng một tiến trình. Với mỗi cổng, phân tách các mục bằng dấu phẩy. Bắt buộc có `listen-addr=<ip:port>`. Các khóa tùy chọn gồm `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Trước khi bật `--rpc-rate-limit-trust-proxy-headers`, đặt quy tắc tường lửa để chỉ proxy ngược cục bộ truy cập được cổng RPC của nút. Nếu không, máy khách kết nối trực tiếp có thể giả mạo `X-Forwarded-For` hoặc `X-Real-IP` để vượt giới hạn tần suất và bỏ qua việc kiểm tra danh sách IP được phép.</Aside>
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Cổng TCP cho JSON-RPC qua HTTP và WebSocket |
+| `--rpc-external` | Tắt | Lắng nghe trên mọi giao diện mạng và ghi cảnh báo bảo mật vào nhật ký |
+| `--unsafe-rpc-external` | Tắt | Tương tự `--rpc-external` nhưng không ghi cảnh báo |
+| `--rpc-methods <SET>` | `auto` | Chế độ `auto` cho phép mọi phương thức trên localhost và chỉ nhóm `safe` từ bên ngoài. Có thể chọn hẳn `safe` hoặc `unsafe` |
+| `--rpc-cors <ORIGINS>` | Localhost | Danh sách giá trị `Origin` được phép. Mặc định là localhost và `https://polkadot.js.org`, hoặc `all` khi dùng `--dev`. Đặt `all` để bỏ qua kiểm tra |
+| `--rpc-max-connections <N>` | `100` | Số kết nối RPC đồng thời tối đa |
+| `--rpc-max-request-size <MB>` | `15` | Kích thước tối đa của yêu cầu HTTP và WS theo MB |
+| `--rpc-max-response-size <MB>` | `15` | Kích thước tối đa của phản hồi HTTP và WS theo MB (áp dụng cả cho `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Số đăng ký theo dõi đang hoạt động tối đa trên mỗi kết nối |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Số thông báo tối đa được xếp hàng trên mỗi kết nối trước khi tạm dừng đọc |
+| `--rpc-disable-batch-requests` | Tắt | Từ chối yêu cầu JSON-RPC theo lô dưới dạng mảng |
+| `--rpc-max-batch-request-len <N>` | Không giới hạn | Số lần gọi tối đa trong một lô JSON-RPC |
+| `--rpc-rate-limit <N>` | Tắt | Số lần gọi tối đa mỗi phút trên mỗi kết nối |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Danh sách trống | Dải địa chỉ CIDR được miễn giới hạn tần suất |
+| `--rpc-rate-limit-trust-proxy-headers` | Tắt | Tin cậy các tiêu đề chuyển tiếp của proxy khi xác định IP máy khách và kiểm tra danh sách IP được phép |
+| `--experimental-rpc-endpoint <KV>...` | Tắt | Thay các tùy chọn dành cho một cổng. Lặp lại với các khóa ở trên để thiết lập nhiều điểm truy cập |
+
+### Mạng P2P và kết nối giữa các nút
+
+Mặc định, mạng P2P dùng `litep2p` trên cổng `30333`. Kết hợp các tùy chọn sau để kết nối qua nút bảo vệ, vượt NAT hoặc cung cấp dữ liệu qua Bitswap.
+
+| Cấu hình | Tổ hợp | Tác dụng |
+| --- | --- | --- |
+| Nút bảo vệ hoặc kết nối riêng | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Tắt tìm kiếm nút qua DHT và chỉ đồng bộ khối với các nút dành riêng. Trình xác thực vẫn có thể kết nối với trình xác thực khác |
+| Công bố địa chỉ công khai sau NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Lắng nghe tại địa chỉ cục bộ và thông báo cho các nút khác địa chỉ Multiaddr bên ngoài để kết nối |
+| Cung cấp giao dịch qua IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Cung cấp giao dịch đã lập chỉ mục qua Bitswap. Cần cấu hình mặc định `--network-backend litep2p`. Dùng `libp2p` sẽ gây lỗi khi khởi động |
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Cổng TCP nhận kết nối P2P |
+| `--listen-addr <ADDR>...` | TCP trực tiếp cho trình xác thực, WS và WebRTC cho các nút khác | Địa chỉ Multiaddr để lắng nghe. Có thể lặp lại tùy chọn. Nút đối chiếu hậu tố `/p2p/<PeerId>` hoặc `/certhash/<Hash>` với khóa cục bộ |
+| `--public-addr <ADDR>...` | Danh sách trống | Địa chỉ Multiaddr bên ngoài thông báo cho các nút khác. Có thể khai báo nhiều lần |
+| `--bootnodes <ADDR>...` | Danh sách trong đặc tả chuỗi | Địa chỉ Multiaddr bổ sung để kết nối ban đầu với mạng |
+| `--reserved-nodes <ADDR>...` | Danh sách trống | Các nút ưu tiên cần duy trì kết nối lâu dài |
+| `--reserved-only` | Tắt | Chỉ đồng bộ với các nút trong `--reserved-nodes` và tắt tự động tìm nút |
+| `--out-peers <N>` | `8` | Số kết nối đi cần duy trì |
+| `--in-peers <N>` | `32` | Số kết nối đến tối đa từ các nút đầy đủ |
+| `--in-peers-light <N>` | `500` | Số kết nối đến tối đa từ các máy khách nhẹ |
+| `--no-private-ip` | Bật trên mạng chính và mạng thử nghiệm | Chặn kết nối đến IP riêng theo RFC1918. Không ảnh hưởng đến `--bootnodes` hay `--reserved-nodes` |
+| `--allow-private-ip` | Bật với chuỗi `local` và `--dev` | Cho phép kết nối đến địa chỉ IPv4 và IPv6 riêng |
+| `--no-mdns` | Tắt (tự bật với `--dev`) | Tắt tính năng tìm nút trên mạng LAN bằng mDNS |
+| `--discover-local` | Tắt trên mạng công khai, bật với `local` và `--dev` | Tìm các nút có địa chỉ riêng trên mạng LAN qua DHT |
+| `--force-enable-webrtc` | Tắt | Vẫn lắng nghe WebRTC qua UDP khi dùng `--validator`. Yêu cầu `litep2p` và không được đặt `--listen-addr` riêng |
+| `--network-backend <BACKEND>` | `litep2p` | Thư viện P2P. `litep2p` dùng ít CPU hơn, hỗ trợ WebRTC và IPFS. Có thể chọn thư viện cũ `libp2p` |
+| `--max-parallel-downloads <N>` | `5` | Số nút tối đa được hỏi song song về cùng các khối đã công bố |
+| `--max-blocks-per-request <N>` | `64` | Số khối tối đa mỗi yêu cầu đồng bộ. Giảm giá trị nếu kết nối chậm khiến yêu cầu hết thời gian chờ |
+| `--kademlia-disjoint-query-paths` | Tắt | Dùng các đường tìm kiếm S/Kademlia tách biệt để hạn chế tác động của việc thao túng định tuyến |
+| `--kademlia-replication-factor <N>` | `20` | Số nút gần nhất phải lưu bản sao của một bản ghi DHT |
+| `--ipfs-server` | Tắt | Tham gia IPFS và cung cấp giao dịch đã lập chỉ mục qua Bitswap (chỉ với `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Danh sách trống | Địa chỉ Multiaddr để kết nối ban đầu với IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Thời gian tối đa theo ms cho mỗi lần máy khách nhẹ gọi runtime. Đặt `0` để bỏ giới hạn. Khi hết thời gian, nút trả về bằng chứng rỗng |
+| `--light-request-call-workers <N>` | Một nửa số lõi CPU, tối đa `4` | Số tác vụ xử lý song song các lệnh gọi của máy khách nhẹ. Mỗi tác vụ dùng khoảng 128 MiB RAM |
+
+### Khóa mạng của nút và kho khóa
+
+Khi khởi động, nút dùng hai nhóm khóa cục bộ riêng biệt. Các tùy chọn `--node-key*` xác định `PeerId` trong mạng P2P. `--node-key` được ưu tiên hơn `--node-key-file`, còn tệp này được ưu tiên hơn `<chain-dir>/network/secret_ed25519`. Dùng `--keystore-path` và một trong ba tùy chọn mật khẩu để mở khóa phiên `grandpa` của trình xác thực trên đĩa. Đừng để `--unsafe-force-node-key-generation` bật trên trình xác thực đang vận hành. Nếu ổ đĩa không được gắn, `PeerId` có thể thay đổi mà không có cảnh báo.
+
+Nếu chạy trình xác thực, hãy đăng ký khóa phiên theo hướng dẫn [Quản lý trình xác thực](/vi/validators/validator/). Trong **Seat**, kiểm tra **GRANDPA vote** và cả hai bằng chứng ở mục **state proofs**.
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Thuật toán của khóa định danh P2P (`ed25519`) |
+| `--node-key <HEX>` | Tắt | Truyền trực tiếp khóa bí mật Ed25519 của nút dưới dạng 64 ký tự thập lục phân trên dòng lệnh. Khóa hiện trong danh sách tiến trình nên chỉ dùng khi phát triển hoặc thử nghiệm. Ưu tiên hơn `--node-key-file` |
+| `--node-key-file <FILE>` | Thư mục mạng của chuỗi | Đọc khóa bí mật P2P từ tệp 32 byte thô hoặc văn bản thập lục phân (mặc định `<chain-dir>/network/secret_ed25519`). Nếu thiếu tệp, nút không giữ vai trò xác thực sẽ tự tạo khóa |
+| `--unsafe-force-node-key-generation` | Tắt | Khi trình xác thực thiếu tệp `--node-key-file`, tạo khóa mới thay vì dừng khởi động. Bỏ tùy chọn này trước lần khởi động tiếp theo |
+| `--keystore-path <PATH>` | Kho khóa của chuỗi | Thư mục khóa phiên của trình xác thực (mặc định `<chain-dir>/keystore`) |
+| `--password <PWD>` | Không có | Truyền mật khẩu dẫn xuất của kho khóa trực tiếp trên dòng lệnh |
+| `--password-filename <PATH>` | Không có | Đọc mật khẩu dẫn xuất của kho khóa từ tệp |
+| `--password-interactive` | Tắt | Yêu cầu nhập mật khẩu kho khóa khi khởi động |
+
+### Hàng đợi giao dịch, trình thực thi WASM và tác vụ ngoài chuỗi
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Số giao dịch tối đa trong hàng đợi |
+| `--pool-kbytes <KB>` | `20480` | Tổng bộ nhớ tối đa cho các giao dịch trong hàng đợi theo KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Thời gian chặn giao dịch không hợp lệ theo giây |
+| `--pool-type <TYPE>` | `fork-aware` | Kiểu hàng đợi (`fork-aware` hoặc kiểu cũ `single-state`) |
+| `--pool-best-blocks-only` | Tắt | Chỉ cập nhật hàng đợi `fork-aware` theo các khối tốt nhất và bỏ qua các nhánh phụ. Chỉ dùng khi cần khắc phục sự cố. Xử lý chậm hơn khi có phân nhánh và không có tác dụng với `single-state` |
+| `--wasm-execution <METHOD>` | `compiled` | Cách thực thi WASM. `compiled` dùng Wasmtime. Tùy chọn `interpreted-i-know-what-i-do` chậm và đã lỗi thời |
+| `--wasmtime-instantiation-strategy <STRAT>` | Tái sử dụng phiên bản, sao chép khi ghi | Chiến lược Wasmtime mặc định `pooling-copy-on-write` nhanh nhất và dùng cơ chế sao chép khi ghi trên Linux. Các lựa chọn khác là `recreate-instance-copy-on-write`, `pooling` và `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Số thực thể WASM dự trữ cho mỗi runtime trong bộ nhớ đệm, tối đa `32` |
+| `--runtime-cache-size <N>` | `2` | Số phiên bản runtime khác nhau giữ trong bộ nhớ. Đặt `4` cho nút RPC lưu trữ lịch sử qua nhiều lần nâng cấp |
+| `--wasm-runtime-overrides <PATH>` | Tắt | Thư mục chứa các mô-đun WASM cục bộ thay thế runtime trên chuỗi có cùng `spec_version`. Chỉ dùng để gỡ lỗi cục bộ. Tuyệt đối không dùng trên nút tham gia đồng thuận của mạng công khai |
+| `--offchain-worker <MODE>` | `when-authority` | Khi nào chạy tác vụ ngoài chuỗi. `when-authority` bật chúng khi dùng `--validator`. Có thể chọn `always` hoặc `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | Cho phép runtime ghi vào bộ nhớ cục bộ ngoài chuỗi khi nhập khối (`true` hoặc `false`) |
+
+### Nhật ký, truy vết, Prometheus và dữ liệu giám sát
+
+| Tùy chọn | Mặc định | Công dụng |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Bộ lọc nhật ký chung hoặc theo thành phần, chẳng hạn `-l error,pow=debug`. Các mức gồm `error`, `warn`, `info`, `debug` và `trace` |
+| `--detailed-log-output` | Tắt | Thêm nguồn, mức nhật ký và tên luồng vào từng dòng. Tự bật khi chọn mức chi tiết hơn `info` |
+| `--disable-log-color` | Tắt | Loại bỏ mã màu ANSI khỏi nhật ký |
+| `--enable-log-reloading` | Tắt | Cho phép cập nhật bộ lọc trong khi chạy qua RPC `system_addLogFilter` và `system_resetLogFilter`. Làm giảm đáng kể thông lượng |
+| `--tracing-targets <TARGETS>` | Tắt | Bộ lọc phân tích hiệu năng theo cú pháp `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Nơi nhận dữ liệu phân tích hiệu năng (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Cổng TCP xuất số liệu Prometheus |
+| `--prometheus-external` | Tắt | Mở dịch vụ xuất số liệu Prometheus trên mọi giao diện mạng (mặc định chỉ trên localhost) |
+| `--no-prometheus` | Tắt | Tắt điểm truy cập số liệu Prometheus mặc định |
+| `--no-telemetry` | Tắt | Ngừng gửi dữ liệu giám sát đến các địa chỉ trong đặc tả chuỗi |
+| `--telemetry-url <SPEC>` | Danh sách trong đặc tả chuỗi | Địa chỉ nhận dữ liệu giám sát và mức chi tiết từ `0` đến `9`, ví dụ `'wss://example.com/submit 0'`. Có thể khai báo nhiều lần |
+
+### Tùy chọn kế thừa không có tác dụng và lệnh bảo trì
+
+8 tùy chọn sau thuộc giao diện dòng lệnh dùng chung của Polkadot SDK và không có tác dụng trong Numen.
+
+| Tùy chọn | Hoạt động trong Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK đã bỏ chế độ chạy runtime bằng mã máy gốc. Mọi khối đều được thực thi bằng WASM. Cả 6 tùy chọn chỉ hiển thị cảnh báo đã lỗi thời |
+| `--no-grandpa` | Numen bỏ qua tùy chọn này. Nút luôn chạy tác vụ bỏ phiếu hoặc quan sát GRANDPA |
+| `--force-authoring` | Dành cho cơ chế đồng thuận chia theo khe thời gian. Numen chỉ tạm dừng khai thác PoW khi cần đồng bộ lượng lớn dữ liệu và vẫn tạo được khối ngoại tuyến khi không dùng tùy chọn này |
+
+Ngoài `key`, `numen` còn có 9 lệnh con để bảo trì cơ sở dữ liệu, nhập và xuất khối, kiểm tra phần cứng. Trừ `export-chain-spec`, tất cả đều nhận `--chain`, `--dev`, `--base-path`, `--database` và `--db-cache` để chọn và cấu hình cơ sở dữ liệu, cùng các tùy chọn ghi nhật ký. Bảng sau liệt kê đối số theo vị trí và tùy chọn riêng của từng lệnh.
+
+| Lệnh con | Đối số và tùy chọn riêng | Công dụng |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Xóa cơ sở dữ liệu khối của chuỗi nhưng giữ kho khóa và khóa mạng. Thêm `-y` để bỏ qua xác nhận. Hữu ích trước khi đổi `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (mặc định `256`) | Hoàn tác các khối chưa hoàn tất, bắt đầu từ khối mới nhất trong cơ sở dữ liệu |
+| `chain-info` | Không có tùy chọn bổ sung | Hiển thị thống kê siêu dữ liệu các cột trong cơ sở dữ liệu chuỗi |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Thực thi lại và kiểm tra một khối trong cơ sở dữ liệu cục bộ theo mã băm hoặc độ cao |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (mặc định stdout)<br />`--from <BLOCK>` (mặc định `1`)<br />`--to <BLOCK>` (mặc định khối tốt nhất)<br />`--binary` | Xuất một dải khối dưới dạng JSON hoặc nhị phân (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (mặc định stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Nhập và kiểm tra các khối từ JSON hoặc dữ liệu nhị phân (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (mặc định khối tốt nhất) | Xuất trạng thái tại một khối thành đặc tả chuỗi dạng JSON |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Xuất đặc tả chuỗi dạng JSON. `--raw` xuất các khóa lưu trữ thô của trạng thái khởi nguyên. Nếu không có `--output`, kết quả được ghi ra stdout |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Bộ công cụ đo hiệu năng. Dùng bản phát hành có sẵn để chạy `numen benchmark machine --chain mainnet-raw.json` và so sánh CPU, RAM, ổ đĩa với máy tham chiếu (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Để dùng `pallet` và `storage`, hãy biên dịch từ mã nguồn với `--features runtime-benchmarks` |

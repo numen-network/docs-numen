@@ -1,0 +1,599 @@
+---
+title: "व्हॅलिडेटरचे व्यवस्थापन"
+description: "Numen व्हॅलिडेटर चालवा, GRANDPA कळ नोंदवा, स्टेकची रक्कम बदला आणि प्रत्येक सत्रातील कामे व परतावा तपासा."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## सुरुवात करण्यापूर्वी
+
+| घटक | आवश्यक बाबी |
+| --- | --- |
+| सर्व्हर | 2 CPU कोर, 4 GB RAM, SSD वर 10 GB जागा आणि स्थिर सार्वजनिक इंटरनेट जोडणी. TCP पोर्ट 30333 उघडा. NTP द्वारे वेळ जुळवण्यासाठी UDP पोर्ट 123 वर दोन्ही दिशांनी वाहतुकीला परवानगी द्या. |
+| ठिकाण | फ्रँकफर्ट, ॲमस्टरडॅम, लंडन, ॲशबर्न, न्यूयॉर्क, लॉस एंजेलिस, टोकियो, सिंगापूर किंवा हाँगकाँग यांसारख्या अनेक मोठी नेटवर्क एकत्र येणाऱ्या शहरातील डेटा सेंटर निवडा. घरचे ब्रॉडबँड किंवा नेटवर्कच्या कडेचे लहान केंद्र वापरू नका. सक्रिय व्हॅलिडेटर कमी असलेल्या क्लाउड सेवा पुरवठादाराला आणि खंडाला प्राधान्य द्या. |
+| खाते | [चेनवरील ओळख पडताळलेले](/mr/wallet/on-chain-identity/) आणि `Reasonable` किंवा `KnownGood` असा शेरा मिळालेले Numen खाते |
+
+## खात्याची कळ आणि सत्राची कळ वेगवेगळ्या ठेवा
+
+- **खात्याची कळ** तुमच्या संगणकावर व्यवहारांवर स्वाक्षरी करण्यासाठी वापरा. ती व्हॅलिडेटरच्या सर्व्हरवर ठेवू नका.
+- **सत्राची कळ** ही नोडची GRANDPA कळ असते. मतदान आणि चेनच्या स्थितीचे पुरावे पाठवणे या दोन्हींसाठी नोड हीच कळ वापरतो. प्रत्येक सर्व्हरवर नवीन कळ तयार करा. दोन नोडवर एकच कळ वापरल्यास परस्परविरोधी मतांवर स्वाक्षरी होण्याचा धोका असतो.
+
+## व्हॅलिडेटर नोड सेट अप करून सिंक करा
+
+[नोड चालवण्याच्या सूचनांनुसार](/mr/node/run-a-node/) तुमच्या प्रणालीसाठीचे रिलीज पॅकेज डाउनलोड करा. फायरवॉलमध्ये TCP पोर्ट 30333 इंटरनेटसाठी उघडा. बाहेरून कुणालाही कळा तयार करण्याची विनंती पाठवता येऊ नये म्हणून JSON-RPC फक्त `127.0.0.1` वर विनंत्या स्वीकारेल असे ठेवा.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+सर्व्हरवर `numen` आणि `mainnet-raw.json` या फाइल `/numen` मध्ये ठेवा. खाली दिल्याप्रमाणे `systemd` सेवा सेट अप करून सुरू करा. `<path>` च्या जागी डेटा फोल्डरचा संपूर्ण पथ लिहा, उदा. `/numen/data`.
+
+<Steps>
+
+1. **पहिल्यांदा सेट अप करताना नोडसाठी कायमची नेटवर्क कळ तयार करा.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/etc/systemd/system/numen.service` फाइल तयार करा आणि त्यात `--validator` पर्याय सुरू करा.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **सेवा सुरू करून तिचे लॉग पाहा.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+पॅकेजमधून `numen` ही प्रोग्राम फाइल काढा आणि तिच्यावरील क्वारंटाइनचे चिन्ह हटवा. ती आणि `mainnet-raw.json` या दोन्ही फाइल `/usr/local/numen` मध्ये ठेवा. खाली दिल्याप्रमाणे `launchd` वापरून पार्श्वभूमीतील सेवा सेट अप करून लोड करा. `<path>` च्या जागी डेटा फोल्डरचा संपूर्ण पथ लिहा, उदा. `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **पहिल्यांदा सेट अप करताना नोडसाठी कायमची नेटवर्क कळ तयार करा.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/Library/LaunchDaemons/org.numen.node.plist` फाइल तयार करा आणि त्यात `--validator` पर्याय सुरू करा.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **फाइलचे प्रवेशाधिकार ठरवा, सेवा लोड करा आणि लॉग पाहा.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+प्रशासक म्हणून PowerShell उघडा. `numen.exe` आणि `mainnet-raw.json` या फाइल `C:\numen` मध्ये ठेवा आणि `winget` वापरून [NSSM](https://nssm.cc/) इन्स्टॉल करा. `nssm` कमांड `PATH` मधून मिळावी यासाठी प्रशासक म्हणून PowerShell ची नवीन विंडो उघडा. खाली दिल्याप्रमाणे सेवेची नोंदणी करून ती सुरू करा. `<path>` च्या जागी डेटा फोल्डरचा संपूर्ण पथ लिहा, उदा. `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **पहिल्यांदा सेट अप करताना नोडसाठी कायमची नेटवर्क कळ तयार करा.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **`numen` सेवेची नोंदणी करताना `--validator` पर्याय सुरू ठेवा.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **सेवा सुरू करून तिचे लॉग पाहा.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+चेनवर कळांची नोंदणी करण्यापूर्वी नोडच्या लॉगमधील या तीन ओळी तपासा.
+
+<Steps>
+
+1. `Role` मध्ये `AUTHORITY` दिसते का ते पाहा. यावरून `--validator` पर्याय सुरू असल्याची खात्री होते.
+2. `Running JSON-RPC server` या ओळीत फक्त `127.0.0.1:9944` आणि `[::1]:9944` हे दोन स्थानिक पत्ते असावेत.
+3. नोड नेटवर्कवरील सर्वात अलीकडच्या ब्लॉकपर्यंत पोहोचेपर्यंत थांबा. त्या उंचीवर स्थिती `Syncing` वरून `Idle` होईल.
+
+</Steps>
+
+![लॉगमध्ये AUTHORITY ही भूमिका, RPC चे स्थानिक पत्ते आणि Idle स्थितीतील ब्लॉकची उंची तपासा](../../../../assets/screenshots/validator-node-logs.png)
+
+## सहभागी होण्यासाठी सहा अटी
+
+तुम्ही अर्ज करता तेव्हा नेटवर्क सहाही अटी एकाच वेळी तपासते.
+
+1. खात्याला आधीच जागा मिळालेली नाही, कोणताही अर्ज प्रलंबित नाही आणि आधीची सर्व कामे पूर्ण झाली आहेत.
+2. निवडलेल्या आणि रांगेतील व्हॅलिडेटरची एकूण संख्या नेटवर्कच्या मर्यादेपेक्षा कमी आहे.
+3. खात्यावर नोंदवलेली GRANDPA कळ चेनवर अजूनही वैध आहे.
+4. तुमच्या खात्याच्या किंवा त्याच्या मुख्य खात्याच्या ओळखीला `Reasonable` किंवा `KnownGood` असा शेरा मिळाला आहे आणि X, Telegram किंवा Discord वरील संपर्क नोंदवला आहे.
+5. संचातून बाहेर पडल्यानंतर किंवा काढून टाकल्यानंतरचा प्रतीक्षा कालावधी संपला आहे.
+6. हस्तांतरासाठी उपलब्ध शिल्लक स्टेकची रक्कम एस्क्रो खात्यात जमा करण्यासाठी पुरेशी आहे. शुल्क आणि खात्याच्या किमान शिलकीसाठी पुरेशी रक्कम बाजूला ठेवा.
+
+## सत्राच्या कळा नोंदवून व्हॅलिडेटरच्या संचात सामील व्हा
+
+खाली **Wallet** किंवा **Node.js** निवडा आणि दिलेल्या क्रमाने सर्व टप्पे पूर्ण करा.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+प्रथम **Accounts** पानावर व्हॅलिडेटर खात्याच्या कार्डमधून **Seat and session keys** उघडा.
+
+<Steps>
+
+1. वॉलेटमध्ये **Accounts** उघडा. व्हॅलिडेटर खात्याच्या कार्डच्या वरच्या उजव्या कोपऱ्यातील `⋮` मेनूवर क्लिक करा.
+2. **Validator** अंतर्गत **Seat and session keys** वर क्लिक करा.
+
+</Steps>
+
+![व्हॅलिडेटर खात्याच्या कार्डचा मेनू उघडून Seat and session keys निवडा](../../../../assets/screenshots/validator-open-menu.png)
+
+त्यानंतर **Session keys** उघडा, सर्व्हरवर कळा तयार करा आणि चेनवर त्यांची नोंदणी करा.
+
+<Steps>
+
+1. विंडोच्या वरच्या उजव्या कोपऱ्यातील **Session keys** टॅबवर क्लिक करा.
+2. व्हॅलिडेटर सर्व्हरवर त्याच्या ऑपरेटिंग सिस्टमनुसार सत्राच्या कळा तयार करा. खाली प्रतिसादाचा नमुना दिला आहे.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   **Run on the validator node** खाली तयार असलेली `curl` कमांड कॉपी करा. SSH द्वारे व्हॅलिडेटर सर्व्हरला जोडून तिथे ती चालवा.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   **Run on the validator node** खाली तयार असलेली `curl` कमांड कॉपी करा आणि व्हॅलिडेटर सर्व्हरवर Terminal मध्ये चालवा.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   **Run on the validator node** खाली दिसणारी `0x…` सार्वजनिक कळ कॉपी करून पुढील कमांडमध्ये पेस्ट करा. व्हॅलिडेटर सर्व्हरवर PowerShell मध्ये ती कमांड चालवा.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![व्हॅलिडेटर सर्व्हरवर सत्राच्या कळा तयार करून keys आणि proof कॉपी करा](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. सर्व्हरच्या प्रतिसादातील `"keys"` ची हेक्साडेसिमल स्ट्रिंग **Keys** मध्ये पेस्ट करा.
+4. सर्व्हरच्या प्रतिसादातील `"proof"` ची हेक्साडेसिमल स्ट्रिंग **Proof** मध्ये पेस्ट करा.
+5. **Pasted** खालील `grandpa` आणि नोडने `keys` मध्ये परत पाठवलेले 32 बाइटचे मूल्य जुळते का ते पाहा.
+6. **Account password** मध्ये पासवर्ड भरा. एक्स्टेंशनच्या खात्यांसाठी हा रकाना नसतो. स्वाक्षरी थेट एक्स्टेंशनमध्ये होते.
+7. **Sign and send** वर क्लिक करा. विंडो बंद झाल्यावर **Session keys registered** हा संदेश येईपर्यंत थांबा. पुन्हा **Session keys** उघडा आणि **Registered now** मधील नोंद तपासा.
+
+</Steps>
+
+![Session keys उघडा, सर्व्हरवर कळा तयार करा, Keys आणि Proof भरा, पासवर्ड द्या आणि Sign and send वर क्लिक करा](../../../../assets/screenshots/validator-modal.png)
+
+पुन्हा **Seat and session keys** उघडा आणि **Seat** निवडा.
+
+<Steps>
+
+1. **Stake amount** मध्ये **minimum stake** इतकी किंवा त्याहून अधिक रक्कम भरा.
+2. `membership` पासून `balance` पर्यंतच्या सहाही ओळी तपासा. स्वाक्षरीपूर्वी सर्व त्रुटी दूर करा.
+3. **Account password** मध्ये पासवर्ड भरा. एक्स्टेंशनच्या खात्यांसाठी हा रकाना नसतो. स्वाक्षरी थेट एक्स्टेंशनमध्ये होते.
+4. **Join the set** वर क्लिक करा. विंडो बंद झाल्यावर **Queued for the validator set** हा संदेश येईपर्यंत थांबा. पुन्हा **Seat** उघडून स्थिती `queued` आहे का ते पाहा आणि **in escrow** मधील जमा रक्कम तपासा.
+5. नोड ऑनलाइन ठेवा. साधारणपणे दोनदा सत्र बदलल्यानंतर स्थिती `serving` होते. सत्रादरम्यान **GRANDPA vote** आणि **state proofs** या नोंदी तपासा.
+
+</Steps>
+
+![सुरुवातीचा स्टेक आणि प्रवेशासाठीच्या सहा तपासण्या](../../../../assets/screenshots/validator-seat.png)
+
+![चालू सत्रातील मत, स्थितीचे पुरावे, मताचे व बक्षिसाचे वजन आणि चुकलेल्या सत्रांची संख्या](../../../../assets/screenshots/validator-seat-active.png)
+
+**स्टेक वाढवा**
+
+<Steps>
+
+1. तुम्ही रांगेत असाल, तुमची निवड झाली असेल किंवा तुम्ही काम करत असाल तर **Seat** टॅबवर **Add stake** निवडा.
+2. **Target stake** मध्ये वाढीनंतरची एकूण रक्कम भरा किंवा **Amount to add** मध्ये फक्त वाढीची रक्कम भरा. दुसरा रकाना आपोआप भरला जातो. उदाहरणार्थ, `200000 + 5000 = 205000 NUMN`. फक्त वाढीची रक्कम एस्क्रो खात्यात जाते. **minimum addition** आणि **available** तपासा. स्टेकचा काही भाग स्वतंत्रपणे काढता येत नाही. किमान एका वजन एककाइतकी रक्कम जोडा. वाढीनंतरची एकूण रक्कम किमान स्टेकइतकी तरी हवी.
+3. **Account password** मध्ये पासवर्ड भरा. एक्स्टेंशनच्या खात्यांसाठी हा रकाना नसतो. स्वाक्षरी थेट एक्स्टेंशनमध्ये होते.
+4. **Add stake** वर क्लिक करा. विंडो बंद झाल्यावर **Validator bond increased** हा संदेश येईपर्यंत थांबा. पुन्हा **Seat** उघडून **in escrow** मधील नवीन एकूण रक्कम तपासा.
+
+</Steps>
+
+![स्टेकची अपेक्षित एकूण रक्कम आणि त्यात घालायची भर](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+प्रथम खात्याची सार्वजनिक कळ हेक्साडेसिमल स्वरूपात शोधा आणि व्हॅलिडेटर सर्व्हरवर सत्राच्या कळा तयार करा.
+
+<Steps>
+
+1. स्वतःच्या संगणकावर `key inspect` चालवा आणि `Public key (hex)` ओळीतील `0x…` हे मूल्य कॉपी करा.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![numen key inspect चालवून Public key चे हेक्साडेसिमल मूल्य कॉपी करा](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. ही `0x…` सार्वजनिक कळ `author_rotateKeysWithOwner` च्या `params` मध्ये भरा. व्हॅलिडेटर सर्व्हरवरून `http://localhost:9944` या पत्त्यावर विनंती पाठवा.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![व्हॅलिडेटर सर्व्हरवर सत्राच्या कळा तयार करून keys आणि proof कॉपी करा](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. खालील स्क्रिप्टसाठी एकाच JSON प्रतिसादातील `"keys"` आणि `"proof"` या हेक्साडेसिमल स्ट्रिंग कॉपी करा.
+
+</Steps>
+
+**स्वतःच्या संगणकावर** [Polkadot-API](/mr/developers/polkadot-api/) सेट अप करा. तुमचा व्हॅलिडेटर ज्या नेटवर्कवर चालतो त्याच नेटवर्कच्या रनटाइमचा मेटाडेटा वापरा.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+स्क्रिप्ट `validator.js` नावाने सेव्ह करा. `address` मध्ये व्हॅलिडेटरचा पत्ता द्या आणि एकाच प्रतिसादातून `KEYS` आणि `PROOF` कॉपी करा. नेटवर्कने ठरवलेली किमान रक्कम पहिल्यांदा जमा करण्यासाठी `node validator.js join` चालवा. डेरिव्हेशन पथ नसलेले sr25519 खाते वापरा. खाते पुनर्प्राप्तीचे शब्द फक्त स्वतःच्या संगणकावर स्क्रिप्टने विचारल्यावरच द्या.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+नेटवर्कने अंतिम केलेली स्थिती पाहण्यासाठी `node validator.js status` चालवा. स्टेक सक्रिय असेल तर `node validator.js add 5000` चालवल्याने 5,000 NUMN ची भर पडते. `5000` ऐवजी किती NUMN जोडायचे ते पूर्णांकात लिहा. स्क्रिप्ट त्या रकमेचे मूळ एककांत रूपांतर करते.
+
+</TabItem>
+
+</Tabs>
+
+## सक्रिय होण्याची वेळ आणि ऑफलाइन राहिल्यास दंड
+
+- [ब्लॉक एक्सप्लोररमध्ये](https://explorer.numen-network.org) `ValidatorBonded` ही घटना शोधा. रांगेतील व्हॅलिडेटर साधारणपणे दोनदा सत्र बदलल्यानंतर काम सुरू करतो. मताचे वजन (**voting weight**) आणि बक्षीस ठरवण्यासाठीचे वजन (**reward weight**) संपूर्ण सत्रभर स्थिर राहते.
+- सत्र संपण्याआधी GRANDPA ला मत आवश्यक असल्यास ते नोंदले आहे का ते पाहा. स्थितीचे दोन्ही पुरावे सादर झाले आहेत आणि कोणत्याही पुराव्यावर आक्षेप आलेला नाही याची खात्री करा. सत्र सुरू असताना `1 of 2` दिसणे स्वाभाविक असू शकते. **missed sessions** वाढल्यास सिंकची प्रगती आणि लॉग तपासा. वारंवार कामे चुकल्यास संचातील जागा जाऊ शकते. परस्परविरोधी मतांवर स्वाक्षरी केल्यास किंवा पुरावा बनावट ठरल्यास संपूर्ण स्टेक जप्त होऊ शकतो.
+
+## व्हॅलिडेटर दुसऱ्या सर्व्हरवर हलवणे
+
+सध्याचे खाते आणि स्टेक कायम ठेवा. जुना नोड चालू ठेवा. **Leave the set** वर क्लिक करू नका आणि जुना कीस्टोअर कॉपी करू नका.
+
+नवीन सर्व्हरवर [व्हॅलिडेटर नोड सेट अप करून सिंक करा](#व्हॅलिडेटर-नोड-सेट-अप-करून-सिंक-करा) मधील सूचना पाळा. [सत्राच्या कळांची नोंदणी](#सत्राच्या-कळा-नोंदवून-व्हॅलिडेटरच्या-संचात-सामील-व्हा) मधील **Wallet** टॅबचे फक्त पहिले दोन टप्पे पूर्ण करा. कळा फक्त नवीन सर्व्हरवर तयार करा. स्वाक्षरीपूर्वी नवीन सार्वजनिक कळ जुन्या कळीपेक्षा वेगळी असल्याची खात्री करा. **पुन्हा स्टेक करण्याची गरज नाही.**
+
+<Steps>
+
+1. **Registered now** मध्ये नवीन नोडची सार्वजनिक कळ दिसते का ते तपासा.
+2. लाल संदेशातील ब्लॉक क्रमांक नोंदवा. जबाबदारी हस्तांतरित होईपर्यंत दोन्ही नोड ऑनलाइन ठेवा.
+
+</Steps>
+
+![Registered now मध्ये नवीन नोडची सार्वजनिक कळ दिसते का ते तपासा.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. [Sessions](https://explorer.numen-network.org/validators?tab=sessions) मधील चालू सत्राचा क्रमांक नोंदवा.
+2. पहिल्या ओळीत सत्र 15,520 दिसते. सत्र 15,522 मध्ये ब्लॉक 931,320 पासून नवीन नोड काम सांभाळेल.
+
+</Steps>
+
+![पहिल्या ओळीत सत्र 15,520 दिसते. सत्र 15,522 मध्ये ब्लॉक 931,320 पासून नवीन नोड काम सांभाळेल.](../../../../assets/screenshots/validator-move-sessions.png)
+
+त्या ब्लॉकवर पोहोचल्यावर [नवीन नोडचे मत तपासा](#सक्रिय-होण्याची-वेळ-आणि-ऑफलाइन-राहिल्यास-दंड). **Seat** मध्ये **GRANDPA vote** → `recorded this session` दिसते का ते पाहा. `none recorded yet` दिसत असल्यास जुना नोड चालू ठेवा आणि नवीन नोडचे सिंक, लॉग व नोंदणीकृत की तपासा. नवीन नोडने मतदान केल्यानंतर फक्त जुन्या सर्व्हरवर [पार्श्वभूमीतील सेवा थांबवणे](#पार्श्वभूमीतील-सेवा-थांबवणे) मधील सूचना पाळा.
+
+## व्हॅलिडेटरच्या संचातून बाहेर पडा
+
+बाहेर पडण्याची विनंती केल्यापासून पुन्हा सामील होण्यासाठीचा प्रतीक्षा कालावधी सुरू होतो. स्टेक मोकळा होण्याचा कालावधी मात्र कामे संपल्यावर सुरू होतो. तो संपताना किंवा त्यानंतर पहिल्यांदा सत्र बदलते तेव्हापासून परतावा मिळू शकतो. ब्लॉक अंतिम होण्यास लागणारा वेळ आणि देयकांची रांग यांमुळे परताव्याला उशीर होऊ शकतो. `BondRefunded` ही घटना आणि खात्याची शिल्लक तपासा. स्टेक शून्य असल्यास परतावा मिळत नाही.
+
+पुन्हा सामील होण्याचा प्रतीक्षा कालावधी संपल्यावर परतावा प्रलंबित असलेला स्टेक पुन्हा वापरता येतो. आधीचा स्टेक किमान मर्यादेइतका असल्यास **Amount to add** मध्ये `0` भरा. तुम्ही पुन्हा सामील झाल्यावर परतावा रद्द होतो.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+प्रथम **Accounts** पानावर व्हॅलिडेटर खात्याच्या कार्डमधून **Seat and session keys** उघडा.
+
+<Steps>
+
+1. वॉलेटमध्ये **Accounts** उघडा. व्हॅलिडेटर खात्याच्या कार्डच्या वरच्या उजव्या कोपऱ्यातील `⋮` मेनूवर क्लिक करा.
+2. **Validator** अंतर्गत **Seat and session keys** वर क्लिक करा.
+
+</Steps>
+
+![व्हॅलिडेटर खात्याच्या कार्डचा मेनू उघडून Seat and session keys निवडा](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. **Seat** मध्ये **Exit** निवडा. कामे संपण्याची अंदाजित वेळ (**estimated end**), पुन्हा सामील होण्यासाठीचा प्रतीक्षा कालावधी (**rejoin cooldown**) आणि सर्वात लवकर परतावा कधी मिळू शकतो (**earliest refund**) हे तपासा.
+2. **Account password** मध्ये पासवर्ड भरा. एक्स्टेंशनच्या खात्यांसाठी हा रकाना नसतो. स्वाक्षरी थेट एक्स्टेंशनमध्ये होते.
+3. **Leave the set** वर क्लिक करा. विंडो बंद झाल्यावर **Leaving the validator set** हा संदेश येईपर्यंत थांबा.
+4. पुन्हा **Seat** उघडा. `exit requested` या स्थितीत कामे बाकी असतील किंवा `waiting for duties to end` दिसत असेल तर नोड ऑनलाइन ठेवा. **refund** मधील `eligible from block` वरून परतावा मिळू शकणारा पहिला ब्लॉक समजतो. `awaiting automatic payout` म्हणजे देयक अद्याप प्रलंबित आहे.
+
+</Steps>
+
+![बाहेर पडण्याची वेळ आणि सर्वात लवकर परतावा कधी मिळू शकतो](../../../../assets/screenshots/validator-leave.png)
+
+**बाहेर पडण्याची विनंती केल्यानंतरही बाकी असलेली कामे**
+
+![बाहेर पडण्याची विनंती केल्यानंतरही बाकी असलेली कामे](../../../../assets/screenshots/validator-leave-pending.png)
+
+**रांगेतून बाहेर पडल्यानंतर परताव्याची पात्रता**
+
+![रांगेतून बाहेर पडल्यानंतर परताव्याची पात्रता](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+`numen-validator` फोल्डरमध्ये `node validator.js exit` चालवा. `duties` चे मूल्य `false` होईपर्यंत `node validator.js status` पुन्हा चालवून तपासा. स्टेक शून्यापेक्षा जास्त असल्यास `unlock_block` वरून परतावा मिळू शकणारा पहिला ब्लॉक समजतो.
+
+</TabItem>
+
+</Tabs>
+
+## पार्श्वभूमीतील सेवा थांबवणे
+
+सर्व्हर बदलताना नवीन नोडने मतदान केल्यावर फक्त जुन्या सर्व्हरवर या कमांड चालवा. व्हॅलिडेटर समूह सोडताना जबाबदाऱ्या संपेपर्यंत थांबा.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

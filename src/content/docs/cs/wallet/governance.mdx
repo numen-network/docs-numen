@@ -1,0 +1,561 @@
+---
+title: "Správa sítě a hlasování"
+description: "Ve webové peněžence můžete hlasovat jednotlivě i hromadně, delegovat hlasy, vyhlašovat referenda ve všech kategoriích, spouštět platby z pokladny a žádat o vrácení záloh. Zjistěte, jak fungují volby Aye, Nay, Abstain a násobitele Conviction."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Webová peněženka slouží hlavně k podepisování úkonů správy sítě. Zobrazuje jen základní statistiky. Úplné záznamy z blockchainu a grafy najdete ve [vyhledávači bloků](https://explorer.numen-network.org/governance).
+
+<Aside type="tip">Účet z rozšíření prohlížeče nemusíte před hlasováním importovat na stránku **Accounts**. V kterémkoli okně správy sítě vyberte rozšíření v **Voting as** nebo v části **Browser extensions** rozbalovací nabídky. Klikněte na **Connect**. Na této kartě prohlížeče můžete podepisovat, aniž byste účet přidávali do **Accounts**. Pro vyhlášení referenda stále potřebujete účet Substrate (`nu…`) s vyhovující identitou v blockchainu, ať už je místní, nebo v rozšíření.</Aside>
+
+## Hlasování v referendech
+
+### Hlasování v jednom referendu
+
+Nejprve otevřete **Governance** a najděte kartu referenda, ve kterém chcete hlasovat.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**. Na výchozí kartě **Referenda** má každé probíhající referendum svůj panel. Najdete v něm číslo, název, požadovaný výdaj nebo volání a aktuální hodnoty **Approval** a **Support**.
+2. Vlevo dole na kartě referenda klikněte na **Vote**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a vlevo dole na kartě referenda na Vote](../../../../assets/screenshots/wallet-governance-board.png)
+
+Vyberte účet, způsob hlasování, násobitel a částku.
+
+<Steps>
+
+1. V **Voting as** zvolte účet, ze kterého hlasujete. Chcete-li podepsat hlas přímo z rozšíření, které jste ještě neimportovali, klikněte na **Connect**.
+2. V části **VOTE** zvolte **Aye** pro hlasování pro návrh, **Nay** pro hlasování proti nebo **Abstain**, chcete-li se zdržet.
+3. V **Conviction** vyberte násobitel podle délky blokace. Při volbě **Abstain** se pole skryje.
+4. Do **Amount** zadejte, kolik NUMN chcete k hlasu přiřadit. Tlačítko **MAX** doplní celý zůstatek dostupný pro hlasování.
+5. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+6. Klikněte na **Sign and send**. Pokud chcete hlas stáhnout před koncem hlasování, klikněte na kartě referenda na **Take back** a podepište transakci. Po potvrzení stažení hlasu uvolněte dostupné prostředky přes [Release vote locks](/cs/wallet/governance/#uvolnění-prostředků-po-hlasování).
+
+</Steps>
+
+![Vyberte účet ve Voting as, zvolte Aye, Nay nebo Abstain, nastavte Conviction a Amount a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Hromadné hlasování
+
+Probíhají-li alespoň dvě referenda současně, můžete pomocí **Batch vote** hlasovat ve více referendech jedním podpisem. Pro všechny hlasy použijete stejnou částku v NUMN a ta se zablokuje jen jednou.
+
+Nejprve otevřete **Governance** a klikněte na **Batch vote**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Batch vote**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Batch vote](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Vyberte účet, na jednotlivých řádcích určete svůj hlas a nastavte společný násobitel a částku.
+
+<Steps>
+
+1. V **Voting as** zvolte účet, ze kterého hlasujete. Chcete-li podepsat hlas přímo z rozšíření, které jste ještě neimportovali, klikněte na **Connect**.
+2. V nabídce vpravo u každého referenda, ve kterém chcete hlasovat, změňte **Skip** na **Aye**, **Nay** nebo **Abstain**. Na řádcích ponechaných na **Skip** neodešlete hlas.
+3. Vlevo dole v **Conviction** vyberte násobitel. Platí pro všechny hlasy **Aye** i **Nay** v této dávce.
+4. Vpravo dole v **Amount** uveďte částku v NUMN pro každé referendum.
+5. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+6. Kliknutím na **Sign and send** odešlete všechny hlasy najednou.
+
+</Steps>
+
+![Ve Voting as vyberte účet, na každém řádku zvolte hlas, nastavte Conviction a Amount a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Delegování hlasů
+
+Pokud chcete, aby se váš zůstatek promítl do hlasování, ale nechcete sami posuzovat každý návrh, delegujte hlasovací právo na jiný účet. Vaše hlasy se pak řídí jeho hlasováním.
+
+### Předání hlasovacího práva
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě účtu **Delegate votes**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu.
+2. V části **Delegate** klikněte na **Delegate votes**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu a klikněte na Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Zaškrtněte kategorie, vyberte zástupce a odešlete delegaci.
+
+<Steps>
+
+1. V části **Tracks** zaškrtněte kategorie, ve kterých delegujete hlas. Pro nezaškrtnuté kategorie se hlasování zástupce nepoužije.
+2. V **Delegate to** vyberte nebo vložte adresu zástupce v síti Numen.
+3. V **Conviction** vyberte násobitel podle délky blokace.
+4. Do **Amount** zadejte částku, která určí delegovanou hlasovací sílu.
+5. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+6. Klikněte na **Sign and send**.
+
+</Steps>
+
+![V Tracks zaškrtněte kategorie, v Delegate to vyberte zástupce, nastavte Conviction a Amount a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Odvolání delegace
+
+Nejprve z nabídky na kartě účtu otevřete **Take a delegation back**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu.
+2. V části **Delegate** klikněte na **Take a delegation back**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu a klikněte na Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Zaškrtněte kategorie, kde si chcete vzít hlas zpět, a podepište odvolání.
+
+<Steps>
+
+1. V části **TRACKS** zaškrtněte kategorie, ve kterých chcete delegaci ukončit.
+2. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+3. Klikněte na **Sign and send**. Zůstatek zůstane zablokovaný po dobu danou původním násobitelem. Po uplynutí této doby postupujte podle [návodu na uvolnění prostředků po hlasování](/cs/wallet/governance/#uvolnění-prostředků-po-hlasování).
+
+</Steps>
+
+![Zaškrtněte kategorie, zadejte Account password a klikněte na Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Vyhlášení referenda
+
+Následující referenda může vyhlásit jen účet Numen s [ověřenou identitou splňující podmínky sítě](/cs/wallet/on-chain-identity/). Před podáním návrhu si identitu nechte ověřit.
+
+<Aside type="caution">Samotným podáním návrhu **rozhodovací fáze nezačíná**. Do 14 dnů musí někdo na kartě referenda kliknout na **Place decision deposit** a složit rozhodovací zálohu. Jinak platnost návrhu automaticky vyprší.</Aside>
+
+### Návrh výdaje z pokladny
+
+Můžete požádat o jednorázovou platbu z pokladny nebo výplatu po částech podle milníků.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Vyplňte název, odůvodnění a rozpis plateb. Potom návrh odešlete do blockchainu.
+
+<Steps>
+
+1. V poli **Track** ponechte výchozí volbu **Spender**. Peněženka podle celkové požadované částky automaticky zvolí `Small spender`, `Medium spender` nebo `Big spender`.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** popište rozsah prací, milníky a rozpočet po položkách. Uložení textu v blockchainu vyžaduje vratnou zálohu 5 NUMN plus 0,01 NUMN za každý bajt.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. U každé platby vyplňte **Address**, **Amount** a datum **Release**. Další milníky přidejte tlačítkem **Add**. Pokud má být platba dostupná hned po nabytí účinnosti, nechte **Release** prázdné. Jde o konkrétní kalendářní data, ne o lhůty od schválení. Hlasování může trvat až 28 dní, proto při plánování počítejte s rezervou.
+6. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+7. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![V Track ponechte Spender, vyplňte Title a Description, vyberte účet ve Voting as, doplňte platby a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte nový návrh, dole na kartě klikněte na **Place decision deposit** a podepište transakci. Zálohu může složit kdokoli.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Referendum o stanovisku komunity
+
+Pomocí **Wish for change** můžete nechat veřejně hlasovat o plánu rozvoje sítě, postoji komunity nebo pravidlech správy. Výsledek se závazně zaznamená do blockchainu, ale hlasování samo nepřevádí prostředky ani nemění oprávnění. Kategorie je vhodná i pro jiné otázky, u kterých má být výsledek veřejně dohledatelný.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Wish for change**, sepište návrh a odešlete ho.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Wish for change**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. Do **Description** napište celé znění návrhu. Název i text se stanou součástí poznámky zapsané v blockchainu. Před odesláním je zkontrolujte, po podpisu už je nelze změnit.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+6. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Vyberte Wish for change, vyplňte Title a Description, zvolte účet ve Voting as a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na přidání registrátora identit
+
+Tímto postupem navrhnete nového registrátora, který bude ověřovat identity v blockchainu.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Identity admin** a uveďte účet kandidáta na registrátora.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Identity admin**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** popište, jak kandidát ověřuje identitu, za jakých podmínek službu nabízí a kolik účtuje.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. V **Change** ponechte **Add a registrar**.
+6. V poli **Account** vyberte nebo vložte adresu kandidáta ve formátu Numen `nu…`.
+7. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+8. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Identity admin a účet ve Voting as, ponechte Add a registrar, vyberte Account a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na odebrání registrátora identit
+
+Můžete navrhnout odebrání registrátora, který je neaktivní nebo zanedbává své povinnosti.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Identity admin** a vyberte registrátora, kterého chcete odebrat.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Identity admin**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** uveďte důvody odebrání a doložte je.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Klikněte na **Change** a vyberte **Remove a registrar**.
+6. Klikněte na **Registrar** a podle indexu a adresy vyberte registrátora k odebrání.
+7. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+8. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Identity admin, účet ve Voting as a Remove a registrar, vyberte registrátora v Registrar a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na přidání správce uživatelských jmen
+
+Můžete zmocnit účet, aby na blockchainu přiděloval uživatelská jména s určenou příponou až do stanoveného počtu.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Identity admin** a vyplňte adresu správce, příponu a počet jmen.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Identity admin**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** vysvětlete účel přípony a pravidla přidělování jmen.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Klikněte na **Change** a vyberte **Add a username authority**.
+6. V poli **Account** vyberte nebo vložte adresu správce ve formátu Numen `nu…`.
+7. Do **Suffix** zadejte příponu složenou z malých písmen a číslic bez teček. Maximální počet znaků je uveden vpravo.
+8. Do **Allocation** zadejte nejvyšší počet uživatelských jmen, která smí správce přidělit.
+9. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+10. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Identity admin a účet ve Voting as, vyplňte Account, Suffix a Allocation a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na odebrání správce uživatelských jmen
+
+Tímto postupem navrhnete odvolání oprávnění stávajícího správce přidělovat uživatelská jména.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Identity admin** a vyberte správce, kterému chcete odebrat oprávnění.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Identity admin**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** zdůvodněte odebrání oprávnění.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Klikněte na **Change** a vyberte **Remove a username authority**.
+6. Klikněte na **Authority** a vyberte příponu a adresu správce, kterého chcete odebrat.
+7. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+8. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Identity admin, účet ve Voting as a Remove a username authority, vyberte správce v Authority a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na zrušení probíhajícího referenda
+
+V případě chybných parametrů, duplicitního návrhu nebo referenda, které už není třeba, zvolte **Referendum canceller**. Touto cestou můžete referendum zastavit bez postihu navrhovatele. Rozhodovací fáze trvá 7 dní. Pokud návrh na zrušení projde, lze získat zpět zálohu za podání i rozhodovací zálohu zrušeného referenda.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Referendum canceller** a vyberte probíhající referendum, které chcete zastavit.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Referendum canceller**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** vysvětlete, proč má být referendum zrušeno.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Klikněte na **Referendum** a podle čísla a názvu vyberte referendum, které chcete zastavit.
+6. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+7. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Referendum canceller a účet ve Voting as, vyberte cíl v Referendum a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** vyhledejte kartu nového referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 1 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Návrh na ukončení škodlivého referenda s propadnutím záloh
+
+V případě podvodu, phishingu nebo spamu použijte **Referendum killer**. Pokud návrh projde, dotčené referendum se okamžitě zastaví. Záloha za podání i případná rozhodovací záloha propadnou pokladně.
+
+Nejprve otevřete **Governance** a klikněte na **Referendum**.
+
+<Steps>
+
+1. V horní navigaci klikněte na **Governance**.
+2. Na panelu nástrojů klikněte na **Referendum**.
+
+</Steps>
+
+![V záhlaví klikněte na Governance a na panelu nástrojů na Referendum](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Přepněte na **Referendum killer** a vyberte probíhající referendum, které chcete zastavit.
+
+<Steps>
+
+1. Klikněte na **Track** a vyberte **Referendum killer**.
+2. Do **Title** zadejte název návrhu o délce nejvýše 120 znaků.
+3. V **Description** předložte důkazy o zneužití.
+4. V **Voting as** vyberte účet navrhovatele s ověřenou identitou. Na něm se zablokují zálohy za podání návrhu a za text.
+5. Klikněte na **Referendum** a podle čísla a názvu vyberte referendum, které chcete zastavit.
+6. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+7. Klikněte na **Sign and send**. Za podání návrhu se zablokuje záloha 5 NUMN.
+
+</Steps>
+
+![Zvolte Referendum killer a účet ve Voting as, vyberte škodlivé referendum v Referendum a klikněte na Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Nakonec na kartě nového referenda složte rozhodovací zálohu, aby mohla začít rozhodovací fáze.
+
+<Steps>
+
+1. V **Referenda** najděte nový návrh na ukončení škodlivého referenda. Do 14 dnů klikněte na **Place decision deposit** a podpisem potvrďte složení rozhodovací zálohy 10 000 NUMN, aby mohla začít rozhodovací fáze.
+
+</Steps>
+
+![Dole na kartě nového referenda klikněte na Place decision deposit](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Vyplacení schváleného výdaje z pokladny
+
+Schválené platby z pokladny se nevyplácejí automaticky. Výplatu může spustit kdokoli. Pokud o ni nikdo nepožádá do 30 dnů od zpřístupnění platby, nárok zaniká.
+
+<Steps>
+
+1. V **Governance** klikněte na kartu **Approved spends**.
+2. Vlevo dole na kartě výdaje ve stavu `READY` klikněte na **Pay out** nebo na panelu nástrojů zvolte **Claim every ready spend**. Podpisem odešlete peníze příjemci uvedenému v referendu.
+
+</Steps>
+
+![Otevřete Approved spends a klikněte na Pay out nebo Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Uvolnění prostředků vázaných na správu sítě
+
+### Uvolnění prostředků po hlasování
+
+Po stažení hlasu, skončení referenda nebo ukončení delegace můžete následujícím postupem uvolnit prostředky, u kterých už uplynula doba blokace nebo na které se žádná čekací doba nevztahuje.
+
+Nejprve z nabídky na kartě účtu otevřete **Release vote locks**.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu.
+2. V části **Account** klikněte na **Release vote locks**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu a klikněte na Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Zkontrolujte částku k uvolnění a podepište transakci.
+
+<Steps>
+
+1. V **For** potvrďte nebo vyberte účet, pro který chcete prostředky uvolnit. Po uplynutí doby blokace to můžete udělat i pro cizí účet.
+2. Dole zkontrolujte rozpis blokací podle kategorií a celkovou částku, kterou bude možné znovu převést.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Potvrďte účet v poli For, zkontrolujte součet, zadejte heslo a klikněte na Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Vrácení záloh za referenda
+
+<Steps>
+
+1. V **Governance** klikněte na kartu **Deposits to return**.
+2. Na panelu nástrojů klikněte na **Return every deposit** pro vrácení všech dostupných záloh najednou. U jednotlivé položky můžete kliknout na **Return it** nebo **Clear it** přímo na kartě.
+
+</Steps>
+
+![Otevřete Deposits to return a na panelu nástrojů klikněte na Return every deposit](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Rozhodovací záloha.** Vrací se v plné výši při schválení, zamítnutí, vypršení platnosti i zrušení referenda. Propadá pouze při ukončení přes `Referendum killer`.
+- **Záloha za podání ve výši 5 NUMN.** Vrací se po schválení nebo zrušení referenda. Nevrací se při zamítnutí, vypršení lhůty bez rozhodovací zálohy ani při ukončení přes `Referendum killer`.
+- **Zálohy za text a předobraz volání.** Za uložení se skládá 5 NUMN plus 0,01 NUMN za bajt. Po skončení referenda data odstraňte a zálohy dostanete zpět.
+
+## Časté dotazy
+
+### Co znamenají Aye, Nay a Abstain?
+
+Referendum musí po celou dobu potvrzování splňovat obě prahové hodnoty. **Approval** udává podíl hlasů pro návrh na všech hlasech pro a proti po započtení násobitelů. **Support** poměřuje skutečnou částku v NUMN za hlasy pro a za zdržení se hlasování s aktivním objemem vydaných mincí v síti.
+
+| Volba | Vliv na Approval | Vliv na Support | Kdy ji použít |
+| --- | --- | --- | --- |
+| **Aye** | Zvýší počet hlasů pro o částku násobenou Conviction a zvýší Approval | Přičte vložené NUMN bez násobitele | Podporujete přijetí návrhu |
+| **Nay** | Přičte vážené hlasy proti a sníží Approval | Nezapočítává se. Hlas proti tak nepomáhá návrhu překročit práh podpory | Jste proti návrhu |
+| **Abstain** | Nepřidá hlasy pro ani proti. Approval se nezmění | Přičte vložené NUMN bez násobitele a bez blokace po skončení referenda | Chcete přispět k dosažení prahu Support bez vlivu na Approval |
+
+### K čemu slouží Conviction?
+
+Čím vyšší násobitel **Conviction** zvolíte, tím větší váhu má stejná částka v NUMN při výpočtu **Approval**. Pokud vaše strana zvítězí, prodlouží se i doba blokace po referendu.
+
+| Volba | Váha hlasu | Blokace po referendu, pokud vaše strana zvítězí |
+| --- | --- | --- |
+| `0.1x` | 0,1× | Bez blokace |
+| `1x` | 1× | 7 dní |
+| `2x` | 2× | 14 dní |
+| `3x` | 3× | 28 dní |
+| `4x` | 4× | 56 dní |
+| `5x` | 5× | 112 dní |
+| `6x` | 6× | 224 dní |
+
+- Násobitel mění váhu hlasů **Aye** a **Nay** pouze při výpočtu **Approval**. Do **Support** se započítává skutečná částka v NUMN. Při volbě **Abstain** se násobitel nenastavuje.
+- NUMN použité k hlasování zůstávají na vašem účtu. Hlasovat lze i s už zablokovanými prostředky, třeba s postupně uvolňovaným zůstatkem.
+- Při hlasování v několika referendech z jednoho účtu se blokuje jen nejvyšší jednotlivá částka. Částky se nesčítají.
+- Pokud vaše strana zvítězí a zvolili jste násobitel `1x` nebo vyšší, doba blokace běží od konce referenda. Stažením hlasu přes **Take back** během hlasování nezačne žádná nová doba blokace. Po stažení hlasu nebo uplynutí lhůty uvolněte dostupné prostředky přes [Release vote locks](/cs/wallet/governance/#uvolnění-prostředků-po-hlasování).
+
+### Jak dlouho budou moje mince zablokované?
+
+Částka je vázaná, dokud se váš hlas započítává. Pokud vaše strana prohraje, zdržíte se hlasování nebo zvolíte `0.1x`, po skončení referenda se blokace za tento hlas neprodlužuje. Část zůstatku nebo celý zůstatek mohou dál vázat jiné hlasy či delegace.

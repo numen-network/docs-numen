@@ -1,0 +1,57 @@
+---
+title: "Atividade"
+description: "Consulte as transações recentes, corrija as chamadas que falharam e tente de novo."
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Toda transação enviada pela aba atual do navegador aparece no painel lateral **Activity**, no canto superior direito. Fechar a aba limpa essa lista. O histórico completo continua disponível no [explorador de blocos](https://explorer.numen-network.org).
+
+## Consultar o histórico de transações
+
+Primeiro, clique em **Activity** no canto superior direito da página.
+
+<Steps>
+
+1. Na barra de navegação superior, clique em **Activity** na extremidade direita.
+
+</Steps>
+
+![Clique em Activity no canto superior direito da carteira](../../../../assets/screenshots/wallet-activity-open.png)
+
+Depois, confira a transferência confirmada em **History**.
+
+<Steps>
+
+1. Em **History**, localize o cartão **Transfer** e confira o indicador de status, o destinatário, o valor e o hash da transação. Você pode copiar o hash ou clicar nele para abrir o explorador.
+
+</Steps>
+
+![Registro de uma transferência finalizada em History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Corrigir e reenviar uma transação que falhou
+
+Se uma transação falhar por senha incorreta ou saldo insuficiente, um indicador vermelho com a contagem de erros aparecerá em **Activity** no canto superior direito.
+
+Primeiro, clique em **Activity** no canto superior direito da página.
+
+<Steps>
+
+1. No canto superior direito, clique em **Activity** com o indicador vermelho.
+
+</Steps>
+
+![Clique em Activity com o indicador vermelho no canto superior direito](../../../../assets/screenshots/wallet-activity-open.png)
+
+Em seguida, confira o motivo do erro e reabra o formulário com os dados já preenchidos.
+
+<Steps>
+
+1. Leia a mensagem de erro em vermelho na seção **Needs attention**.
+2. Clique em **Edit and retry** para reabrir o formulário com o destinatário e o valor preenchidos. Corrija o problema e reenvie a transação. Para apenas remover o aviso, clique em **Dismiss**.
+
+</Steps>
+
+![Leia a mensagem em vermelho em Needs attention e clique em Edit and retry](../../../../assets/screenshots/wallet-activity.png)

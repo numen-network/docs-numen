@@ -1,0 +1,273 @@
+---
+title: "Chuyển tài sản"
+description: "Nhận và gửi tài sản trên mạng Numen bằng ví web."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Trang này hướng dẫn chuyển tài sản trong mạng Numen. Để chuyển giữa các mạng, xem [Cầu nối](/vi/wallet/bridge/). Kiểm tra kỹ mạng của người nhận trước khi gửi. Chọn sai mạng có thể khiến bạn mất tiền vĩnh viễn.</Aside>
+
+## Nhận NUMN
+
+### Nhận NUMN tại địa chỉ `nu…`
+
+Dùng địa chỉ `nu…` để nhận NUMN từ một ví web Numen khác, từ phần mềm đào, từ nơi cấp token thử nghiệm hoặc từ sàn hỗ trợ mạng Numen gốc.
+
+Trước tiên, nhấn **Receive** trên thẻ tài khoản nhận.
+
+<Steps>
+
+1. Mở **Accounts** trong ví, tìm thẻ tài khoản nhận rồi nhấn **Receive** ở cuối thẻ.
+
+</Steps>
+
+![Nhấn Receive ở cuối thẻ tài khoản nhận](../../../../assets/screenshots/wallet-receive-open.png)
+
+Tiếp theo, sao chép địa chỉ ở mục **Numen address**.
+
+<Steps>
+
+1. Nhấn **Copy** bên dưới **Numen address** rồi gửi địa chỉ `nu…` đó cho người gửi. Bạn cũng có thể để họ quét mã QR.
+2. Nhấn **Done** để đóng hộp thoại. Ngay khi giao dịch được đưa vào khối, số dư trên thẻ sẽ cập nhật.
+
+</Steps>
+
+![Nhấn Copy bên dưới Numen address rồi nhấn Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Nhận NUMN từ ví EVM tại địa chỉ `0x`
+
+Dùng địa chỉ `0x` dành riêng cho Numen của tài khoản nếu người gửi dùng MetaMask hoặc ví EVM khác trên Numen chỉ chấp nhận địa chỉ `0x`. Nếu nhận bằng thẻ của ví EVM đã kết nối qua tiện ích, hãy nhấn **Receive** và sao chép trực tiếp **EVM address**.
+
+Trước tiên, mở phần xem địa chỉ `0x` dành riêng cho Numen trên thẻ nhận.
+
+<Steps>
+
+1. Trong **Accounts**, tìm thẻ tài khoản nhận và nhấn **View Numen-only 0x address** bên dưới địa chỉ `nu…`. Bạn cũng có thể nhấn **Receive** rồi chọn **Receive from MetaMask or an EVM app**.
+
+</Steps>
+
+![Nhấn View Numen-only 0x address trên thẻ tài khoản Numen](../../../../assets/screenshots/wallet-receive-evm-open.png)
+
+Tiếp theo, xác nhận tiền được gửi từ mạng Numen.
+
+<Steps>
+
+1. Trong **Check sender's network**, nhấn **Numen network**. Địa chỉ `0x` dẫn xuất này chỉ dùng được trên Numen. Không dùng địa chỉ này để nhận tiền từ Ethereum, Base, các chuỗi khác hoặc sàn giao dịch.
+
+</Steps>
+
+![Chọn Numen network trong Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Cuối cùng, sao chép địa chỉ `0x` dành riêng cho Numen.
+
+<Steps>
+
+1. Nhấn **Copy** bên dưới **0x address** rồi gửi địa chỉ `0x` đó cho người gửi. Nếu thấy **Not activated** thì tài khoản chưa tồn tại trên chuỗi. Hãy chuyển một lượng NUMN bất kỳ vào địa chỉ `nu…` của tài khoản trước để tự động kích hoạt. Nếu có người đã gửi NUMN vào địa chỉ `0x` trước khi kích hoạt, thẻ sẽ hiện thông báo đỏ **You have NUMN to claim**. Làm theo hướng dẫn [nhận NUMN đã gửi đến địa chỉ 0x dẫn xuất trước khi kích hoạt](/vi/wallet/transfer/#nhận-numn-đã-gửi-đến-địa-chỉ-0x-dẫn-xuất-trước-khi-kích-hoạt) bên dưới để đưa tiền vào tài khoản.
+2. Nhấn **Done** để đóng hộp thoại.
+
+</Steps>
+
+![Nhấn Copy bên dưới 0x address rồi nhấn Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Nhận NUMN đã gửi đến địa chỉ `0x` dẫn xuất trước khi kích hoạt
+
+Nếu ai đó gửi NUMN gốc đến địa chỉ `0x` dẫn xuất của một tài khoản mới trước khi tài khoản `nu…` tồn tại trên chuỗi, thẻ sẽ hiện thông báo đỏ **You have NUMN to claim**.
+
+<Aside type="note">Nếu tài khoản `nu…` chưa có NUMN có thể chuyển, trước hết hãy gửi một ít NUMN trực tiếp vào địa chỉ `nu…` của tài khoản để trả phí nhận tiền.</Aside>
+
+Trước tiên, nhấn **Claim** cạnh thông báo đỏ trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong **Accounts**, tìm thẻ Numen có thông báo đỏ và nhấn **Claim** ở bên phải.
+
+</Steps>
+
+![Nhấn Claim cạnh thông báo đỏ trên thẻ tài khoản Numen](../../../../assets/screenshots/evm-claim-open.png)
+
+Tiếp theo, kiểm tra số tiền và ký để nhận.
+
+<Steps>
+
+1. Trên thẻ tóm tắt, kiểm tra địa chỉ **EVM address** dẫn xuất, tài khoản đang giữ tiền (**held at**) và số tiền (**amount**).
+2. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+3. Nhấn **Sign and claim**. Ngay khi giao dịch được đưa vào khối, tiền sẽ được cộng vào số dư có thể chuyển, đồng thời liên kết với địa chỉ `0x` được kích hoạt.
+
+</Steps>
+
+![Kiểm tra thông tin nhận tiền, nhập Account password rồi nhấn Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Gửi NUMN
+
+### Gửi NUMN đến một địa chỉ
+
+Trước tiên, trong **Accounts**, nhấn **Send** trên thẻ tài khoản gửi.
+
+<Steps>
+
+1. Mở **Accounts** trong ví rồi nhấn **Send** ở góc dưới bên trái thẻ gửi.
+
+</Steps>
+
+![Nhấn Send ở góc dưới bên trái thẻ gửi](../../../../assets/screenshots/wallet-send-open.png)
+
+Tiếp theo, điền địa chỉ nhận, số tiền và mật khẩu rồi gửi.
+
+<Steps>
+
+1. Trong **Address**, chọn hoặc dán địa chỉ `nu…` hoặc địa chỉ EVM `0x` trên Numen của người nhận. Khi bạn nhập địa chỉ `0x`, bạn sẽ thấy `Numen account nu…` tương ứng ngay bên dưới. Đối chiếu với tài khoản trong yêu cầu ký hoặc trên trình khám phá khối.
+2. Nhập số tiền vào **Amount**. Tùy chọn **MAX** tự để lại tiền trả phí. Nếu đánh dấu **Send the full balance, closing this account**, bạn sẽ gửi hết số dư và đóng tài khoản.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Sign and send**. Khi hộp thoại đóng, thông báo ở góc màn hình sẽ cho biết lúc giao dịch được đưa vào khối. Khi GRANDPA xác nhận khối lần cuối, bạn sẽ thấy **Transfer confirmed** và giao dịch có nhãn **FINAL** trong thanh bên **Activity**.
+
+</Steps>
+
+![Điền Address, Amount và Account password rồi nhấn Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Gửi NUMN đến nhiều địa chỉ trong một lần
+
+Chỉ cần ký một lần để thanh toán cho nhiều người. Cả lô được thực hiện cùng nhau. Nếu một khoản không thành công, không khoản nào có hiệu lực.
+
+Trước tiên, trong **Accounts**, nhấn **Send** trên thẻ tài khoản gửi.
+
+<Steps>
+
+1. Mở **Accounts** trong ví rồi nhấn **Send** ở góc dưới bên trái thẻ gửi.
+
+</Steps>
+
+![Nhấn Send ở góc dưới bên trái thẻ gửi](../../../../assets/screenshots/wallet-send-open.png)
+
+Tiếp theo, chuyển sang **Batch**, điền mỗi người nhận một dòng rồi gửi.
+
+<Steps>
+
+1. Nhấn thẻ **Batch** ở góc trên bên phải hộp thoại.
+2. Điền **Address** và **Amount** trên từng dòng. Nhấn **Add** để thêm từng người nhận và kiểm tra tổng số tiền ở góc dưới bên phải danh sách.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Sign and send**.
+
+</Steps>
+
+![Chuyển sang Batch, điền các dòng người nhận rồi gửi](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Gửi NUMN từ tài khoản của tiện ích ví EVM
+
+Từ thẻ MetaMask hoặc một tiện ích ví EVM khác đã kết nối, bạn có thể gửi NUMN thẳng vào bất kỳ tài khoản `nu…` nào, kể cả tài khoản chưa kích hoạt. Để gửi từ ví EVM đến địa chỉ `0x` khác, hãy chuyển ngay trong tiện ích ví EVM.
+
+Trước tiên, trong **Accounts**, nhấn **Send** trên thẻ ví EVM đã kết nối.
+
+<Steps>
+
+1. Trong **Accounts**, tìm thẻ ví EVM có nhãn `EXTENSION` rồi nhấn **Send** ở góc dưới bên trái.
+
+</Steps>
+
+![Nhấn Send ở góc dưới bên trái thẻ ví EVM đã kết nối](../../../../assets/screenshots/evm-move-open.png)
+
+Tiếp theo, chọn tài khoản `nu…` nhận tiền và xác nhận trong tiện ích ví.
+
+<Steps>
+
+1. Giữ **Token** là **NUMN** (`tNUMN` trên mạng thử nghiệm).
+2. Trong **Into**, chọn tài khoản `nu…` nhận tiền từ danh sách tài khoản. Nếu địa chỉ chưa có trong danh sách, trước tiên hãy nhấn **Account** trên thanh công cụ và thêm địa chỉ trong **Watch only**.
+3. Nhập số tiền vào **Amount**. Tùy chọn **MAX** tự để lại tiền trả phí gas.
+4. Nhấn **Ask MetaMask** rồi xác nhận ký trong cửa sổ ví. Tên nút thay đổi theo ví đã kết nối.
+
+</Steps>
+
+![Giữ Token là NUMN, chọn tài khoản nhận trong Into, nhập Amount rồi nhấn Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Nhận token ERC-20
+
+Khi nhận token ERC-20 từ một ví web Numen khác, hãy gửi địa chỉ `nu…` của bạn theo hướng dẫn [nhận NUMN tại địa chỉ nu…](/vi/wallet/transfer/#nhận-numn-tại-địa-chỉ-nu). Nếu người gửi dùng MetaMask hoặc ví EVM chỉ chấp nhận địa chỉ `0x`, hãy làm theo các bước dưới đây để chia sẻ địa chỉ `0x` dành riêng cho Numen. Trên thẻ tiện ích ví EVM đã kết nối, nhấn **Receive** và sao chép trực tiếp **EVM address**.
+
+Trước tiên, mở phần xem địa chỉ `0x` dành riêng cho Numen và xác nhận mạng.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn **View Numen-only 0x address** trên thẻ tài khoản nhận.
+2. Trong **Check sender's network**, nhấn **Numen network**.
+
+</Steps>
+
+![Chọn Numen network trong Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Tiếp theo, sao chép địa chỉ `0x` dành riêng cho Numen.
+
+<Steps>
+
+1. Nhấn **Copy** bên dưới **0x address** rồi gửi địa chỉ `0x` đó cho người gửi. Ngay cả khi tài khoản Numen mới hiện **Not activated**, hợp đồng vẫn ghi nhận đầy đủ số token gửi đến. Khi muốn chuyển token đi, hãy gửi một ít NUMN vào địa chỉ `nu…` của tài khoản trước.
+2. Nhấn **Done** để đóng hộp thoại.
+
+</Steps>
+
+![Nhấn Copy bên dưới 0x address rồi nhấn Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Gửi token ERC-20
+
+Phí gửi token được trả bằng NUMN. Hãy giữ đủ NUMN trong tài khoản gửi.
+
+### Gửi token ERC-20 từ tài khoản Numen
+
+Trước tiên, trong **Accounts**, nhấn **Tokens** trên thẻ tài khoản Numen.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn **Tokens** ở góc dưới bên phải thẻ tài khoản Numen.
+
+</Steps>
+
+![Nhấn Tokens ở góc dưới bên phải thẻ tài khoản Numen](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Tiếp theo, nhấn biểu tượng gửi ở dòng token.
+
+<Steps>
+
+1. Tìm token trong **Token balances** rồi nhấn biểu tượng máy bay giấy ở bên phải.
+
+</Steps>
+
+![Nhấn biểu tượng gửi ở dòng token trong Token balances](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Nếu chưa thấy token trong danh sách, làm theo [hướng dẫn này](/vi/wallet/tokens/#thêm-và-hiển-thị-token-erc-20) để hiển thị token.</Aside>
+
+Cuối cùng, điền địa chỉ nhận, số lượng và mật khẩu rồi gửi.
+
+<Steps>
+
+1. Trong **To**, chọn hoặc dán địa chỉ Numen `nu…` hoặc địa chỉ EVM `0x` trên Numen của người nhận. Tài khoản gốc trong danh sách hiện dưới dạng địa chỉ `nu…`. Khi gửi, ví tự chuyển sang địa chỉ `0x` dẫn xuất tương ứng.
+2. Nhập số token cần gửi vào **Amount**. Tùy chọn **MAX** điền toàn bộ số dư của token đó.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Sign and send**.
+
+</Steps>
+
+![Điền To, Amount và Account password rồi nhấn Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Gửi token ERC-20 từ tài khoản của tiện ích ví EVM
+
+Trước tiên, trong **Accounts**, nhấn **Send** trên thẻ ví EVM đã kết nối.
+
+<Steps>
+
+1. Trong **Accounts**, tìm thẻ ví EVM có nhãn `EXTENSION` và nhấn **Send** ở góc dưới bên trái. Bạn cũng có thể nhấn **Tokens** ở góc dưới bên phải rồi nhấn biểu tượng gửi ở dòng token.
+
+</Steps>
+
+![Nhấn Send ở góc dưới bên trái thẻ ví EVM đã kết nối](../../../../assets/screenshots/evm-move-open.png)
+
+Tiếp theo, chọn token, điền địa chỉ nhận và xác nhận trong tiện ích ví.
+
+<Steps>
+
+1. Nhấn **Token** rồi chọn token ERC-20 cần gửi.
+2. Trong **To**, chọn hoặc dán địa chỉ Numen `nu…` hoặc địa chỉ EVM `0x` trên Numen của người nhận.
+3. Nhập số token cần gửi vào **Amount**. Tùy chọn **MAX** điền toàn bộ số dư của token đó.
+4. Nhấn **Ask MetaMask** rồi xác nhận ký trong cửa sổ ví. Tên nút thay đổi theo ví đã kết nối.
+
+</Steps>
+
+![Chọn token ERC-20, điền To và Amount rồi nhấn Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

@@ -1,0 +1,599 @@
+---
+title: "Správa validátora"
+description: "Spusťte validátor sítě Numen, zaregistrujte klíč GRANDPA, upravte výši vkladu a sledujte plnění povinností i vrácení vkladu."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Než začnete
+
+| Položka | Požadavky |
+| --- | --- |
+| Server | 2 jádra CPU, 4 GB RAM, 10 GB na SSD, stabilní připojení k veřejnému internetu, otevřený port TCP 30333 a obousměrný provoz na portu UDP 123 pro NTP |
+| Umístění | Zvolte datové centrum ve významném propojovacím uzlu, například ve Frankfurtu, Amsterdamu, Londýně, Ashburnu, New Yorku, Los Angeles, Tokiu, Singapuru nebo Hongkongu. Nepoužívejte domácí připojení ani malé lokální centrum na okraji sítě. Dejte přednost poskytovateli cloudu a kontinentu s menším počtem aktivních validátorů. |
+| Účet | Účet Numen s [ověřenou identitou v řetězci](/cs/wallet/on-chain-identity/) a hodnocením `Reasonable` nebo `KnownGood` |
+
+## Oddělte klíč účtu od klíče relace
+
+- **Klíčem účtu** podepisujte transakce na vlastním počítači. Neukládejte ho na server validátora.
+- **Klíč relace** slouží uzlu k hlasování v GRANDPA i k odesílání důkazů o stavu. Na každém serveru vygenerujte nový klíč. Se stejným klíčem na dvou uzlech riskujete dvojí podpis.
+
+## Nastavení a synchronizace uzlu validátora
+
+Podle [návodu ke spuštění uzlu](/cs/node/run-a-node/) stáhněte archiv pro svůj operační systém. Ve firewallu otevřete port TCP 30333 pro přístup z internetu. JSON-RPC nechte naslouchat jen na `127.0.0.1`, aby nikdo zvenčí nemohl volat metody pro generování klíčů.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Na serveru zkopírujte `numen` a `mainnet-raw.json` do adresáře `/numen`. Podle následujících kroků nastavte a spusťte službu `systemd`. Místo `<path>` zadejte absolutní cestu k datovému adresáři, například `/numen/data`.
+
+<Steps>
+
+1. **Při prvním nastavení vygenerujte trvalý síťový klíč uzlu.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Vytvořte soubor `/etc/systemd/system/numen.service` a zapněte v něm volbu `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Spusťte službu a sledujte její protokol.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Rozbalte spustitelný soubor `numen` a odeberte mu příznak karantény. Zkopírujte ho spolu s `mainnet-raw.json` do `/usr/local/numen`. Podle návodu níže nastavte a načtěte službu pomocí `launchd`. Místo `<path>` zadejte absolutní cestu k datovému adresáři, například `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Při prvním nastavení vygenerujte trvalý síťový klíč uzlu.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Vytvořte soubor `/Library/LaunchDaemons/org.numen.node.plist` a zapněte v něm volbu `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Nastavte přístupová práva k souboru, načtěte službu a sledujte její protokol.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Spusťte PowerShell jako správce. Zkopírujte `numen.exe` a `mainnet-raw.json` do `C:\numen` a přes `winget` nainstalujte [NSSM](https://nssm.cc/). Otevřete nové okno PowerShellu jako správce, aby se příkaz `nssm` našel v `PATH`. Podle návodu níže zaregistrujte a spusťte službu. Místo `<path>` zadejte absolutní cestu k datovému adresáři, například `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Při prvním nastavení vygenerujte trvalý síťový klíč uzlu.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Zaregistrujte službu `numen` s volbou `--validator`.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Spusťte službu a sledujte její protokol.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Před registrací klíčů v řetězci zkontrolujte v protokolu uzlu následující tři řádky.
+
+<Steps>
+
+1. U položky `Role` musí být `AUTHORITY`. Tím si ověříte, že je volba `--validator` aktivní.
+2. Na řádku `Running JSON-RPC server` mají být pouze místní adresy `127.0.0.1:9944` a `[::1]:9944`.
+3. Počkejte, až uzel dožene síť. U nejnovějšího bloku se stav `Syncing` změní na `Idle`.
+
+</Steps>
+
+![V protokolu ověřte roli AUTHORITY, místní adresy RPC a výšku bloku při přechodu do stavu Idle](../../../../assets/screenshots/validator-node-logs.png)
+
+## Šest podmínek pro přijetí
+
+Při podání žádosti síť zkontroluje všech šest podmínek najednou.
+
+1. Účet nemá místo v sadě ani nevyřízenou žádost a už neplní žádné dřívější povinnosti.
+2. Součet zvolených validátorů a čekatelů je nižší než limit sítě.
+3. Účet má zaregistrovaný klíč GRANDPA, který síť stále uznává.
+4. Váš účet nebo jeho nadřazený účet má hodnocení `Reasonable` nebo `KnownGood` a uvedený kontakt na X, Telegramu nebo Discordu.
+5. Uplynula čekací lhůta po vystoupení nebo vyřazení ze sady.
+6. Převoditelný zůstatek stačí na složení vkladu do úschovy. Ponechte si dost na poplatky a minimální zůstatek účtu.
+
+## Registrace klíčů relace a vstup do sady validátorů
+
+Níže zvolte **Wallet** nebo **Node.js** a postupujte krok za krokem.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Nejprve na stránce **Accounts** otevřete na kartě účtu validátora **Seat and session keys**.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu validátora.
+2. V části **Validator** klikněte na **Seat and session keys**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu validátora a vyberte Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Poté přejděte na **Session keys**, na serveru vygenerujte klíče a zaregistrujte je v řetězci.
+
+<Steps>
+
+1. Vpravo nahoře v dialogu klikněte na kartu **Session keys**.
+2. Vygenerujte klíče relace na serveru validátora podle jeho operačního systému. Níže najdete ukázku výstupu.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Zkopírujte předvyplněný příkaz `curl` z části **Run on the validator node** a spusťte ho přes SSH na serveru validátora.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Zkopírujte předvyplněný příkaz `curl` z části **Run on the validator node** a spusťte ho v Terminálu na serveru validátora.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Zkopírujte veřejný klíč `0x…` z části **Run on the validator node** do následujícího příkazu a spusťte ho v PowerShellu na serveru validátora.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Na serveru validátora vygenerujte klíče relace a zkopírujte hodnoty keys a proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Vložte šestnáctkový řetězec `"keys"` z odpovědi serveru do pole **Keys**.
+4. Vložte šestnáctkový řetězec `"proof"` z odpovědi serveru do pole **Proof**.
+5. Ověřte, že `grandpa` v části **Pasted** odpovídá 32bajtové hodnotě `keys`, kterou vrátil uzel.
+6. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+7. Klikněte na **Sign and send**. Po zavření dialogu vyčkejte na zprávu **Session keys registered**. Otevřete znovu **Session keys** a zkontrolujte údaj **Registered now**.
+
+</Steps>
+
+![Na kartě Session keys vygenerujte klíče na serveru, vyplňte Keys a Proof, zadejte heslo a klikněte na Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Vraťte se do **Seat and session keys** a vyberte **Seat**.
+
+<Steps>
+
+1. Do pole **Stake amount** zadejte alespoň částku uvedenou u **minimum stake**.
+2. Zkontrolujte všech šest řádků od `membership` po `balance`. Před podpisem vyřešte všechny chyby.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Join the set**. Po zavření dialogu počkejte na zprávu **Queued for the validator set**. Otevřete znovu **Seat** a ověřte stav `queued` i částku v úschově u **in escrow**.
+5. Nechte uzel online. Po dvou přechodech mezi relacemi se obvykle zobrazí `serving`. Během relace kontrolujte **GRANDPA vote** a **state proofs**.
+
+</Steps>
+
+![Výše prvního vkladu a šest kontrol při vstupu do sady](../../../../assets/screenshots/validator-seat.png)
+
+![Hlas, důkazy o stavu a váhy v této relaci spolu s počtem zmeškaných relací](../../../../assets/screenshots/validator-seat-active.png)
+
+**Navýšení vkladu**
+
+<Steps>
+
+1. Pokud čekáte ve frontě, byli jste zvoleni nebo už plníte povinnosti, na kartě **Seat** vyberte **Add stake**.
+2. Do **Target stake** zadejte novou celkovou částku nebo do **Amount to add** částku navíc. Druhé pole se dopočítá. Například `200000 + 5000 = 205000 NUMN`. Do úschovy jde jen rozdíl. Zkontrolujte **minimum addition** a **available**. Část vkladu nelze vybrat. Navýšení musí odpovídat alespoň jedné jednotce váhy a celkový vklad musí dosáhnout požadovaného minima.
+3. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+4. Klikněte na **Add stake**. Po zavření dialogu počkejte na zprávu **Validator bond increased**. Znovu otevřete **Seat** a u **in escrow** zkontrolujte nový celkový vklad.
+
+</Steps>
+
+![Cílová výše vkladu a částka navíc](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Nejprve zjistěte veřejný klíč účtu v šestnáctkovém zápisu a na serveru validátora vygenerujte klíče relace.
+
+<Steps>
+
+1. Na vlastním počítači spusťte `key inspect` a z řádku `Public key (hex)` zkopírujte hodnotu `0x…`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Spusťte numen key inspect a zkopírujte šestnáctkovou hodnotu Public key](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Vložte veřejný klíč `0x…` do `params` volání `author_rotateKeysWithOwner`. Na serveru validátora odešlete požadavek na `http://localhost:9944`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Na serveru validátora vygenerujte klíče relace a zkopírujte hodnoty keys a proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Z odpovědi JSON si do skriptu níže zkopírujte oba šestnáctkové řetězce `"keys"` a `"proof"`.
+
+</Steps>
+
+Na **vlastním počítači** nastavte [Polkadot-API](/cs/developers/polkadot-api/). Použijte metadata běhového prostředí ze stejné sítě, na které běží validátor.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Uložte skript jako `validator.js`. Do `address` zadejte adresu validátora a ze stejné odpovědi zkopírujte `KEYS` a `PROOF`. Příkazem `node validator.js join` složte první vklad v minimální výši stanovené sítí. Obnovovací frázi účtu sr25519 bez odvozovací cesty zadávejte pouze na výzvu na vlastním počítači.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+Příkazem `node validator.js status` zkontrolujte stav po finalizaci. U aktivního vkladu příkaz `node validator.js add 5000` přidá 5 000 NUMN. Místo `5000` uveďte přírůstek v celých NUMN. Na základní jednotky ho přepočítá skript.
+
+</TabItem>
+
+</Tabs>
+
+## Začátek činnosti a sankce za výpadky
+
+- Ve [vyhledávači bloků](https://explorer.numen-network.org) najděte událost `ValidatorBonded`. Validátor ve frontě obvykle začne plnit povinnosti po dvou přechodech mezi relacemi. Hlasovací váha (**voting weight**) i váha pro rozdělení odměn (**reward weight**) zůstávají po celou relaci stejné.
+- Do konce relace ověřte, že byl zaznamenán hlas, pokud ho GRANDPA vyžaduje, a že byly odeslány dva nezpochybněné důkazy o stavu. V průběhu relace může být `1 of 2` v pořádku. Pokud roste **missed sessions**, zkontrolujte synchronizaci a protokol uzlu. Při opakovaném neplnění povinností můžete přijít o místo. Za dvojí podpis nebo prokázaný podvod při předložení důkazu můžete přijít o celý vklad.
+
+## Přesun validátora na jiný server
+
+Ponechte si účet i vklad. Starý uzel nechte běžet. Neklikejte na **Leave the set** a nekopírujte úložiště klíčů.
+
+Na novém serveru postupujte podle části [Nastavení a synchronizace uzlu validátora](#nastavení-a-synchronizace-uzlu-validátora). V části [Registrace klíčů relace](#registrace-klíčů-relace-a-vstup-do-sady-validátorů) proveďte jen první dva kroky na kartě **Wallet**. Klíče vygenerujte pouze na novém serveru. Před podpisem ověřte, že se veřejný klíč změnil. **Další vklad není potřeba.**
+
+<Steps>
+
+1. Zkontrolujte, zda **Registered now** uvádí veřejný klíč nového uzlu.
+2. Poznamenejte si číslo bloku vyznačené červeně. Až do přepnutí nechte oba uzly běžet.
+
+</Steps>
+
+![Zkontrolujte, zda Registered now uvádí veřejný klíč nového uzlu.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Na stránce [Sessions](https://explorer.numen-network.org/validators?tab=sessions) si poznamenejte číslo aktuální relace.
+2. První řádek ukazuje relaci 15 520. K přepnutí dojde v bloku 931 320 v relaci 15 522.
+
+</Steps>
+
+![První řádek ukazuje relaci 15 520. K přepnutí dojde v bloku 931 320 v relaci 15 522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+Po dosažení tohoto bloku [zkontrolujte hlasování nového uzlu](#začátek-činnosti-a-sankce-za-výpadky). Otevřete **Seat** a ověřte, že vidíte **GRANDPA vote** → `recorded this session`. Pokud vidíte `none recorded yet`, starý uzel nevypínejte. Zkontrolujte synchronizaci, protokoly a registrovaný klíč nového uzlu. Jakmile nový uzel hlasuje, postupujte podle části [Zastavení služby na pozadí](#zastavení-služby-na-pozadí) pouze na starém serveru.
+
+## Vystoupení ze sady validátorů
+
+Žádostí o vystoupení začíná čekací lhůta pro návrat. Lhůta pro uvolnění vkladu začne běžet až po skončení povinností. Vklad se může vrátit nejdříve při prvním přechodu do nové relace v okamžiku uplynutí této lhůty nebo později. Výplatu může zdržet finalizace bloků nebo fronta výplat. Zkontrolujte událost `BondRefunded` a zůstatek účtu. Je-li vklad nulový, není co vracet.
+
+Po uplynutí lhůty pro návrat můžete znovu použít vklad čekající na vrácení. Pokud dosahuje minima, zadejte do **Amount to add** hodnotu `0`. Návratem do sady vrácení vkladu zrušíte.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Nejprve na stránce **Accounts** otevřete na kartě účtu validátora **Seat and session keys**.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu validátora.
+2. V části **Validator** klikněte na **Seat and session keys**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu validátora a vyberte Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. Na kartě **Seat** vyberte **Exit**. Zkontrolujte odhad konce povinností (**estimated end**), čekací lhůtu pro návrat (**rejoin cooldown**) a nejbližší možný termín vrácení vkladu (**earliest refund**).
+2. Do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje, podepisujete přímo v rozšíření.
+3. Klikněte na **Leave the set**. Po zavření dialogu vyčkejte na zprávu **Leaving the validator set**.
+4. Znovu otevřete **Seat**. Dokud se u `exit requested` zobrazují povinnosti nebo vidíte `waiting for duties to end`, nechte uzel online. V části **refund** udává `eligible from block` nejnižší možnou výšku bloku pro vrácení vkladu. Stav `awaiting automatic payout` znamená, že výplata zatím čeká na zpracování.
+
+</Steps>
+
+![Termín ukončení povinností a nejbližší možný termín vrácení vkladu](../../../../assets/screenshots/validator-leave.png)
+
+**Povinnosti pokračují i po žádosti o vystoupení**
+
+![Povinnosti pokračují i po žádosti o vystoupení](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Nárok na vrácení vkladu při odchodu z fronty**
+
+![Nárok na vrácení vkladu při odchodu z fronty](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+V adresáři `numen-validator` spusťte `node validator.js exit`. Opakujte `node validator.js status`, dokud nebude mít `duties` hodnotu `false`. Pokud je vklad kladný, `unlock_block` udává nejnižší možnou výšku bloku pro vrácení vkladu.
+
+</TabItem>
+
+</Tabs>
+
+## Zastavení služby na pozadí
+
+Při přesunu spusťte příkazy pouze na starém serveru po prvním hlasu nového uzlu. Při odchodu z množiny validátorů počkejte na konec svých povinností.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

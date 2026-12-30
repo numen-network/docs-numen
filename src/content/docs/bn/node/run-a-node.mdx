@@ -1,0 +1,733 @@
+---
+title: "নোড চালানো"
+description: "আগে থেকে কম্পাইল করা বাইনারি দিয়ে Numen চেইন সিঙ্ক করুন। নোডের সঙ্গে eth-rpc যুক্ত করে দুটোই ব্যাকগ্রাউন্ড সার্ভিস হিসেবে চালান।"
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen নোড চেইন সিঙ্ক করে, স্থানীয় RPC অনুরোধের উত্তর দেয় এবং অন্য নোডে ব্লক পাঠায়। এর জন্য অ্যাকাউন্ট খোলা, নিবন্ধন করা বা টোকেন স্টেক করার দরকার নেই।
+
+## যা লাগবে
+
+| কনফিগারেশন | CPU | RAM | ডিস্ক |
+| --- | --- | --- | --- |
+| ন্যূনতম | ১টি কোর | ১ GB | ৫ GB |
+| প্রস্তাবিত | ৪টি কোর | ৪ GB | ২০ GB |
+
+অন্য নোড যাতে সংযোগ করতে পারে, সে জন্য ফায়ারওয়ালে TCP পোর্ট 30333 খুলুন। NTP দিয়ে সিস্টেমের ঘড়ি ঠিক রাখতে UDP পোর্ট 123-এ দুই দিকেই ট্র্যাফিক চলতে দিন। সিস্টেমের ঘড়ি ২ সেকেন্ডের বেশি পিছিয়ে থাকলে আপনার নোড অন্য নোডের ব্লক প্রত্যাখ্যান করতে পারে। ঘড়ি ২ সেকেন্ডের বেশি এগিয়ে থাকলে অন্য নোডগুলো আপনার তৈরি ব্লক প্রত্যাখ্যান করতে পারে। দুই ক্ষেত্রেই আপনার নোড চেইনের আলাদা শাখায় একা পড়ে যেতে পারে।
+
+## ডাউনলোড
+
+[রিলিজ পৃষ্ঠা](https://github.com/numen-network/numen/releases) থেকে Linux `x86_64`, macOS `arm64` বা Windows `x86_64`-এর প্যাকেজ ডাউনলোড করুন। অন্য প্ল্যাটফর্মে [সোর্স কোড থেকে বিল্ড করুন](/bn/node/build-from-source/)। প্রতিটি প্যাকেজে নোডের এক্সিকিউটেবল, `eth-rpc` ও `mainnet-raw.json` থাকে।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+প্যাকেজের ফাইলগুলো বের করুন। ব্রাউজার যে কোয়ারেন্টিন অ্যাট্রিবিউট যোগ করেছে, সেটি সরিয়ে দিন। এতে Gatekeeper ডিজিটাল স্বাক্ষরবিহীন বাইনারি চালাতে দেবে।
+
+</TabItem>
+<TabItem label="Windows">
+
+প্রথমে [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) ইনস্টল করুন, তারপর প্যাকেজের ফাইলগুলো বের করুন।
+
+</TabItem>
+</Tabs>
+
+## নোড চালু করুন
+
+ডিফল্টভাবে RPC সার্ভার `ws://127.0.0.1:9944` ঠিকানায় অনুরোধ নেয়। ডেটার জন্য আলাদা ফোল্ডার বেছে নিতে `--base-path <dir>` দিন।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+ডিফল্ট সেটিং দিয়ে মেইননেট সিঙ্ক করা শুরু করুন। নোড চেইনের ডেটা `~/.local/share/numen/` ফোল্ডারে রাখে।
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[ব্লক এক্সপ্লোরার](https://github.com/numen-network/explorer) বা পুরোনো ব্লকে EVM কোয়েরির জন্য চেইনের অবস্থার পুরো ইতিহাস রাখতে `--state-pruning archive` যোগ করুন।
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+টেস্টনেট সিঙ্ক করতে একই ফোল্ডারে [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ডাউনলোড করে ফাইলটির পাথ `--chain`-এ দিন।
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+ডিফল্ট সেটিং দিয়ে মেইননেট সিঙ্ক করা শুরু করুন। নোড চেইনের ডেটা `~/Library/Application Support/numen/` ফোল্ডারে রাখে।
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[ব্লক এক্সপ্লোরার](https://github.com/numen-network/explorer) বা পুরোনো ব্লকে EVM কোয়েরির জন্য চেইনের অবস্থার পুরো ইতিহাস রাখতে `--state-pruning archive` যোগ করুন।
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+টেস্টনেট সিঙ্ক করতে একই ফোল্ডারে [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ডাউনলোড করে ফাইলটির পাথ `--chain`-এ দিন।
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+ডিফল্ট সেটিং দিয়ে মেইননেট সিঙ্ক করা শুরু করুন। নোড চেইনের ডেটা `%LOCALAPPDATA%\numen.exe\data\` ফোল্ডারে রাখে।
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[ব্লক এক্সপ্লোরার](https://github.com/numen-network/explorer) বা পুরোনো ব্লকে EVM কোয়েরির জন্য চেইনের অবস্থার পুরো ইতিহাস রাখতে `--state-pruning archive` যোগ করুন।
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+টেস্টনেট সিঙ্ক করতে একই ফোল্ডারে [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ডাউনলোড করে ফাইলটির পাথ `--chain`-এ দিন।
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC চালু করুন
+
+`eth_*`, `net_*` ও `web3_*` মেথড চালু করতে নোডের সঙ্গে একই রিলিজ প্যাকেজের `eth-rpc` ব্যবহার করুন। একটি টার্মিনালে `--state-pruning archive` ও `--eth-rpc` দিয়ে নোড চালান। দ্বিতীয় টার্মিনালে `eth-rpc` চালিয়ে নোডের WebSocket পোর্টে সংযোগ দিন।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+সব ব্লকের ইতিহাস পেতে Ethereum টুলে `http://127.0.0.1:9944` ঠিকানা দিন। সরাসরি `eth-rpc` ব্যবহার করতে `http://127.0.0.1:8545` দিন। নোড ও `eth-rpc` সব সময় একই রিলিজ থেকে একসঙ্গে আপডেট করুন।
+
+## ব্যাকগ্রাউন্ড সার্ভিস হিসেবে চালানো
+
+নোড ও `eth-rpc` সার্ভিস হিসেবে নিবন্ধন করুন। এতে সিস্টেম চালু হলেই দুটো প্রোগ্রাম চলবে এবং ক্র্যাশ করলে নিজে থেকেই আবার চালু হবে।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`, `eth-rpc` ও `mainnet-raw.json` রাখুন `/numen` ফোল্ডারে। নিচের কনফিগারেশন `/etc/systemd/system/numen.service` ফাইলে সংরক্ষণ করুন। Ethereum RPC দরকার না হলে `--state-pruning archive` ও `--eth-rpc` বাদ দিন।
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ethereum RPC চালালে `/etc/systemd/system/numen-eth-rpc.service` ফাইলটিও সংরক্ষণ করুন।
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+সার্ভিসগুলো চালু করে লগ দেখুন।
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`, `eth-rpc` ও `mainnet-raw.json` কপি করে `/usr/local/numen` ফোল্ডারে রাখুন।
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` ফাইলটি সংরক্ষণ করুন। Ethereum RPC দরকার না হলে `--state-pruning`, `archive`, `--eth-rpc` ও `http://127.0.0.1:8545` লেখা লাইনগুলো বাদ দিন।
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ethereum RPC চালালে `/Library/LaunchDaemons/org.numen.eth-rpc.plist` ফাইলটিও সংরক্ষণ করুন।
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist ফাইলগুলোর অনুমতি ঠিক করুন, সার্ভিসগুলো লোড করুন এবং লগ দেখতে থাকুন।
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+অ্যাডমিনিস্ট্রেটর হিসেবে PowerShell খুলুন। `numen.exe`, `eth-rpc.exe` ও `mainnet-raw.json` কপি করে `C:\numen` ফোল্ডারে রাখুন। `winget` দিয়ে [NSSM](https://nssm.cc/) ইনস্টল করুন।
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+অ্যাডমিনিস্ট্রেটর হিসেবে নতুন PowerShell উইন্ডো খুলুন, যাতে `nssm` কমান্ডটি `PATH`-এ পাওয়া যায়। `numen` সার্ভিসটি নিবন্ধন করুন। Ethereum RPC দরকার না হলে `--state-pruning archive` ও `--eth-rpc` লেখা লাইনগুলো বাদ দিন।
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ethereum RPC চালালে `numen-eth-rpc` সার্ভিসটিও নিবন্ধন করুন।
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+সার্ভিসগুলো চালু করে নোডের লগ দেখুন। `eth-rpc`-এর লগ দেখতে পাথের জায়গায় `C:\numen\eth-rpc.log` দিন।
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+লগে এই চারটি বিষয় যাচাই করুন।
+
+<Steps>
+
+1. `numen` যে `127.0.0.1:9944` ঠিকানায় JSON-RPC সার্ভার চালু করেছে, তা নিশ্চিত করুন।
+2. ব্লক ইমপোর্ট হওয়ার সময় `Syncing` লেখা লাইনগুলোতে দেখুন `best`-এর মান `target`-এর কাছাকাছি যাচ্ছে কি না।
+3. নেটওয়ার্কের সর্বশেষ ব্লকের উচ্চতায় `Idle` দেখা পর্যন্ত অপেক্ষা করুন। তখন নোড পুরোপুরি সিঙ্ক হয়েছে।
+4. `eth-rpc` চালালে তার লগে দেখুন `eth-rpc`-এর JSON-RPC সার্ভার `127.0.0.1:8545` ঠিকানায় চালু হয়েছে কি না।
+
+</Steps>
+
+![লগে নোডের পোর্ট 9944, Syncing-এর অগ্রগতি, সিঙ্ক শেষে Idle অবস্থা এবং eth-rpc-এর পোর্ট 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## বাইনারি আপডেট
+
+সার্ভিসগুলো বন্ধ করে পুরোনো বাইনারির জায়গায় নতুন রিলিজের বাইনারি রাখুন। তারপর আবার সার্ভিসগুলো চালু করুন। নোড আগের চেইন ডেটা ব্যবহার করবে।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## নিরাপদে সবার জন্য RPC চালু করা
+
+localhost-এর ডিফল্ট RPC পোর্ট সরাসরি ইন্টারনেটে কখনো খুলবেন না। মেথড সীমিত না করলে একই পোর্টে প্রশাসনিক কাজও করা যায়। বাইরের ক্লায়েন্টের জন্য `--rpc-external --rpc-methods safe --rpc-cors all` ব্যবহার করুন। কল ও সংযোগের সীমা ঠিক করতে `--rpc-rate-limit <calls-per-min>` এবং `--rpc-max-connections <n>` যোগ করুন। নোডের সামনে Caddy বা Nginx বসিয়ে TLS সংযোগ (`wss://`) সেখানেই শেষ করুন।
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## কমান্ড লাইনের অপশন
+
+`numen` চালুর সব অপশন ও সাবকমান্ড নিচে ১১টি দলে সাজানো হয়েছে। কোন অপশন একসঙ্গে দিতে হয় বা একসঙ্গে দেওয়া যায় না, তা বোঝাতে সংশ্লিষ্ট অংশের শুরুতে প্রচলিত সমন্বয়গুলো দেওয়া হয়েছে।
+
+### চেইনের স্পেসিফিকেশন, ভূমিকা ও ডেটার পাথ
+
+পাবলিক নেটওয়ার্কে যোগ দিতে JSON ফাইলের (`mainnet-raw.json` বা `testnet-raw.json`) পাথ `--chain`-এ দিন। বিল্ট-ইন নাম `mainnet` বা `testnet` দিলে বাইনারি নতুন জেনেসিস ব্লক তৈরি করে। নোডটি তখন পিয়ারবিহীন একটি ফাঁকা প্রাইভেট চেইনে আটকে থাকে।
+
+`--dev` দিয়ে স্থানীয় মেশিনে এক নোডের নেটওয়ার্ক চালু হয়। এতে `--chain dev`, `--alice` (কীস্টোরে Alice-এর সেশন কীসহ `--name Alice --validator`), `--rpc-cors all`, `--tmp` (যদি `--base-path` না দেন), `--no-mdns`, `--discover-local` ও `--allow-private-ip` সক্রিয় হয়।
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--chain <SPEC>` | `--dev` ছাড়া অন্য ক্ষেত্রে আবশ্যক | চেইনের JSON ফাইলের পাথ বা ডেভেলপমেন্টের জন্য বিল্ট-ইন প্রিসেট (`dev`, `local`, `integration`)। পাবলিক নেটওয়ার্কের জন্য সব সময় `mainnet-raw.json` বা `testnet-raw.json` দিন। বিল্ট-ইন `mainnet` বা `testnet` ব্যবহার করবেন না |
+| `--dev` | বন্ধ | স্থানীয় মেশিনে এক নোডের ডেভেলপমেন্ট চেইন চালায় |
+| `-d, --base-path <PATH>` | অপারেটিং সিস্টেমের ডেটা ফোল্ডার | চেইনের ডেটাবেস, নেটওয়ার্ক কী ও কীস্টোরের মূল ফোল্ডার বেছে নেয় |
+| `--tmp` | বন্ধ (`--dev` দিলে এবং `--base-path` না দিলে নিজে থেকেই চালু) | এলোমেলো নামে অস্থায়ী ফোল্ডার তৈরি করে। প্রোগ্রাম বন্ধ হলে ডেটাবেস, নেটওয়ার্ক কী ও কীস্টোর মুছে দেয় |
+| `--name <NAME>` | স্বয়ংক্রিয়ভাবে বাছা নাম | পিয়ার ও টেলিমেট্রিতে দেখা যায় এমন নোডের নাম, সর্বোচ্চ ৬৪ অক্ষর |
+| `--validator` | বন্ধ | GRANDPA-তে ভোট দিতে ও চেইনের অবস্থার প্রমাণ পাঠাতে নোডকে `AUTHORITY` হিসেবে চালায়। ডিফল্টভাবে P2P-তে সরাসরি TCP ব্যবহার করে এবং অফচেইন ওয়ার্কার চালু করে |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | বন্ধ | পরীক্ষার জন্য ভ্যালিডেটর চালুর শর্টকাট। টেস্ট অ্যাকাউন্টের সেশন কী আগেই কীস্টোরে রেখে `--name <Role> --validator` চালানোর সমান |
+| `-h, --help` | নেই | সংক্ষিপ্ত (`-h`) বা সম্পূর্ণ (`--help`) সহায়িকা দেখিয়ে বন্ধ হয় |
+| `-V, --version` | নেই | বাইনারির সংস্করণ দেখিয়ে বন্ধ হয় |
+
+### কমান্ড লাইন থেকে ওয়ালেট তৈরি ও কী পরিচালনা
+
+`numen key` দিয়ে নোড চালু না করেই অফলাইনে অ্যাকাউন্ট তৈরি, ঠিকানা যাচাই, কীস্টোরে সেশন কী সংরক্ষণ ও P2P পরিচয়ের কী পরিচালনা করতে পারেন। ডিফল্ট SS58 প্রিফিক্স `14240` হওয়ায় `generate` সরাসরি ব্যবহারযোগ্য `nu…` ঠিকানা দেয়। গ্রাফিক্যাল ইন্টারফেস নেই এমন সার্ভারেও এভাবে `--miner`-এর জন্য পুরস্কার পাওয়ার ঠিকানা তৈরি করা যায়। পরে টাকা পাঠাতে চাইলে [অ্যাকাউন্ট খোলার নির্দেশিকা](/bn/wallet/create-an-account/) মেনে ১২টি শব্দ ওয়েব ওয়ালেটে ইমপোর্ট করুন।
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` ও `key inspect` টার্মিনালে গোপন তথ্য দেখায়। `--keystore-path` দিলেও ডিস্কে কিছু লেখে না। উইন্ডো বন্ধ করার আগে রিকভারি ফ্রেজের কপি অফলাইনে রাখুন। দুই কমান্ডেই `--password` দিলে BIP39 দিয়ে কী তৈরির সময় একটি অতিরিক্ত পাসফ্রেজ (`seed///password`) ব্যবহার করা হয়। এতে তৈরি হওয়া `nu…` ঠিকানা বদলে যায়। পাসফ্রেজ সেট করে থাকলে ওয়েব ওয়ালেটে **From seed** দিয়ে ইমপোর্টের সময় ১২টি শব্দের ঠিক পরেই `///password` যোগ করুন। এটি বাদ দিলে অন্য একটি খালি ঠিকানা খুলবে।</Aside>
+
+| সাবকমান্ড | কাজ |
+| --- | --- |
+| `key generate` | অফলাইনে একটি নতুন র‍্যান্ডম অ্যাকাউন্ট তৈরি করে তার রিকভারি ফ্রেজ, হেক্স সিড, পাবলিক কী এবং `nu…` ঠিকানা দেখায় |
+| `key inspect [URI]` | রিকভারি ফ্রেজ (ঐচ্ছিকভাবে `//hard`, `/soft` বা `///password` সহ), হেক্স সিড, `nu…` ঠিকানা, পাবলিক কী অথবা ফাইলের পাথ থেকে পাবলিক কী ও `nu…` ঠিকানা বের করে। `[URI]` না দিলে ইনপুট চায় |
+| `key insert` | সেশন কী-এর ধরন অনুযায়ী নোডের ডিস্কে থাকা কীস্টোরে প্রাইভেট কী রাখে। `key`-এর সাবকমান্ডগুলোর মধ্যে শুধু এটিই কীস্টোরে লেখে |
+| `key generate-node-key` | `ed25519` অ্যালগরিদমে P2P নেটওয়ার্ক কী তৈরি করে। এই কী নোডের `PeerId` নির্ধারণ করে। এটি ওয়ালেট অ্যাকাউন্ট নয় এবং এতে তহবিল থাকে না |
+| `key inspect-node-key` | P2P নেটওয়ার্ক কী পড়ে তার `PeerId` দেখায় |
+
+`numen key`-এর সাবকমান্ডগুলোর অপশন নিচে দেওয়া হয়েছে। চেইনের ফোল্ডার খুঁজতে `key insert`-এ `--chain`, `--dev` ও `--base-path` দেওয়া যায়। লগের অপশনও ব্যবহার করতে পারেন।
+
+| অপশন | সাবকমান্ড | ডিফল্ট | কাজ |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | রিকভারি ফ্রেজের শব্দসংখ্যা (১২, ১৫, ১৮, ২১ বা ২৪) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | স্বাক্ষরের পদ্ধতি, `insert`-এর জন্য আবশ্যক। `sr25519`, `ed25519` বা `ecdsa` বেছে নিন |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | আউটপুটের ধরন (`text` বা `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | ঠিকানার SS58 প্রিফিক্স বদলায়। `inspect-node-key`-এ অপশনটি পুরোনো এবং এখন আর কাজ করে না |
+| `--public` | `inspect` | বন্ধ | `[URI]`-কে রিকভারি ফ্রেজ বা সিডের বদলে `0x…` বিন্যাসের হেক্স পাবলিক কী হিসেবে পড়ে |
+| `--expect-public <KEY>` | `inspect` | বন্ধ | ডেরিভেশন পাথ ছাড়া শুধু রিকভারি ফ্রেজটি দেওয়া পাবলিক কী বা ঠিকানার সঙ্গে মেলে কি না দেখে। `--public`-এর সঙ্গে ব্যবহার করা যায় না |
+| `--key-type <TYPE>` | `insert` | আবশ্যক | কীস্টোরে চার অক্ষরের ট্যাগ। রানটাইম 10400-এ GRANDPA সেশন কী-এর জন্য `gran` ব্যবহার করুন |
+| `--suri <SURI>` | `insert` | টার্মিনালে জানতে চাইবে | ইমপোর্টের জন্য রিকভারি ফ্রেজ, হেক্স সিড বা ফাইলের পাথ |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | নেই | কমান্ড লাইনের আর্গুমেন্ট, ফাইল বা প্রম্পট থেকে পাসফ্রেজ নেয়। কী তৈরিতে এটি ব্যবহৃত হয় বলে কী ও ঠিকানা দুটোই বদলে যায় |
+| `--keystore-path <PATH>` | `insert` | চেইনের কীস্টোর | `insert`-এর কীস্টোর ফোল্ডার, ডিফল্ট পাথ `<chain-dir>/keystore`। `generate` ও `inspect` এই অপশন উপেক্ষা করে |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | স্ট্যান্ডার্ড ইনপুট ও আউটপুট | P2P কী ফাইলের পাথ। ফাইল বা মূল ফোল্ডার না দিলে তৈরির সময় প্রাইভেট কী stdout-এ ও `PeerId` stderr-এ লেখা হয়। যাচাইয়ের সময় stdin থেকে পড়ে |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | বন্ধ | P2P কী সরাসরি ৩২ বাইটের বাইনারি হিসেবে পড়ে বা লেখে। ডিফল্ট ফরম্যাট হেক্স টেক্সট |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | বন্ধ | `--chain <SPEC>`-এর সঙ্গে দিলে ডেটা ফোল্ডারের `network` সাবফোল্ডারে নোডের কী লেখে। আগে থেকে থাকা কী বদলায় না |
+
+### মাইনিংয়ের অপশন একসঙ্গে ব্যবহার
+
+`--miner` ও `--node-miner` দিয়ে ব্লক টেমপ্লেট তৈরি, বাইরের মাইনারের RPC ও নোডের নিজস্ব CPU স্ক্যান থ্রেড নিয়ন্ত্রণ করা যায়। `--node-miner` দিলে কিন্তু `--miner` না দিলে নোড ত্রুটি দেখিয়ে বন্ধ হয়ে যায়।
+
+| মোড | অপশনের সমন্বয় | নোডের কাজ |
+| --- | --- | --- |
+| সাধারণ সিঙ্ক | কোনোটিই নয় | শুধু ব্লক সিঙ্ক করে ও অন্য নোডে পাঠায়। ব্লক টেমপ্লেট তৈরি করে না বা `mining_*` RPC চালু করে না |
+| বাইরের মাইনার বা পুল | `--miner <SS58>` | পুরস্কার `nu…` ঠিকানায় পাঠায় এবং `numen-miner`-এর জন্য `mining_getTask`, `mining_subscribeTask` ও `mining_submitSeal` চালু করে। স্থানীয় স্ক্যান থ্রেডের সংখ্যা `0` |
+| নোডে পুরো CPU দিয়ে মাইনিং | `--miner <SS58> --node-miner` | CPU-এর সব লজিক্যাল কোরে স্ক্যান চালায় (`--node-miner 0`-এর সমতুল্য)। `mining_*` চালু থাকে |
+| নোডে সীমিত CPU দিয়ে মাইনিং | `--miner <SS58> --node-miner <N>` | স্থানীয়ভাবে `<N>`টি স্ক্যান থ্রেড চালায় এবং `mining_*` চালু রাখে |
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--miner <SS58>` | বন্ধ | ব্লকের পুরস্কার পাওয়ার SS58 ঠিকানা `nu…` সেট করে এবং বাইরের মাইনারের জন্য JSON-RPC চালু করে |
+| `--node-miner [<THREADS>]` | বন্ধ | `--miner` আবশ্যক। নোডের নিজস্ব প্রসেসে সব কোরে (মান না দিলে বা `0` দিলে) অথবা `<THREADS>`টি কোরে PoScan চালায় |
+
+### Ethereum RPC কল ফরোয়ার্ড করা
+
+`--eth-rpc` দিলে নোডের JSON-RPC পোর্টেই (ডিফল্ট `9944`) `eth_*`, `net_*`, `web3_*` ও `eth_subscribe` পাওয়া যায়। আর্কাইভ মোডে একই পোর্ট দিয়ে প্রথম দিকের ব্লকও দেখা যায়।
+
+| মোড | অপশনের সমন্বয় | কোন ব্লক দেখা যাবে |
+| --- | --- | --- |
+| সাম্প্রতিক ও নতুন রানটাইমের ব্লক | `--eth-rpc http://127.0.0.1:8545` | সব Ethereum কল `eth-rpc`-এ পাঠায়। `pallet-revive`-এ যাওয়ার আগের ব্লক পাওয়া যায় না |
+| জেনেসিস থেকে সর্বশেষ ব্লক | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | পরিবর্তনের আগের Frontier ব্লক নোড নিজেই ইনডেক্স করে ও সংশ্লিষ্ট কোয়েরির উত্তর দেয়। পরের ব্লকের কোয়েরি এবং সাবস্ক্রিপশন `eth-rpc`-এ পাঠায়। বিভিন্ন সময়ের ব্লক দেখতে গিয়ে বারবার রানটাইম লোড হওয়া এড়াতে `--runtime-cache-size` বাড়ান |
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | বন্ধ | যে `eth-rpc` সার্ভারে অনুরোধ পাঠানো হবে তার URL (`http://`, `https://`, `ws://` বা `wss://`) |
+
+### ডেটা ছাঁটাই, ডেটাবেস ও সিঙ্ক
+
+প্রথমবার চালানোর সময় ডেটাবেসে স্টেট রাখার মোড স্থির হয়ে যায়। নোড আবার চালিয়ে ছাঁটাই মোড থেকে আর্কাইভ মোডে বা উল্টো দিকে যাওয়া যায় না। শুধু কতটি ব্লকের স্টেট রাখা হবে সেই সংখ্যা বদলানো যায়। সংখ্যা বাড়ালে মুছে যাওয়া ডেটা ফেরে না। মোড বদলানোর আগে `purge-chain` দিয়ে চেইনের ডেটাবেস মুছুন।
+
+| প্রোফাইল | অপশনের সমন্বয় | সিঙ্ক ও ডিস্ক ব্যবহার |
+| --- | --- | --- |
+| ডিফল্ট ছাঁটাইসহ পূর্ণ নোড | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | প্রতিটি ব্লক আবার চালায়। চূড়ান্ত হওয়া সর্বশেষ ২৫৬টি ব্লকের স্টেট এবং মূল চেইনের ব্লকগুলোর বডি রাখে। ডিস্কে সবচেয়ে কম জায়গা লাগে |
+| দ্রুত সিঙ্কের পূর্ণ নোড | `--state-pruning 256`<br />`--sync fast` | পুরোনো ব্লক না চালিয়ে মার্কল প্রমাণসহ সাম্প্রতিক স্টেট ডাউনলোড করে দ্রুত নেটওয়ার্কের সমান উচ্চতায় পৌঁছায় |
+| পূর্ণ আর্কাইভ নোড | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | এক্সপ্লোরার, পুরোনো ব্লকে EVM কল ও মেশ এক্সপোর্টের জন্য জেনেসিস থেকে সব স্টেট ও ব্লক বডি রাখে। `fast` বা `fast-unsafe` দিয়ে সিঙ্ক করা যায় না |
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | সব ব্লকের (`archive`), মূল চেইনের চূড়ান্ত ব্লকগুলোর (`archive-canonical`) অথবা সর্বশেষ `<N>`টি চূড়ান্ত ব্লকের স্টেট রাখে |
+| `--blocks-pruning <MODE>` | `archive-canonical` | ব্লকের বডি ও চূড়ান্ত হওয়ার প্রমাণ রাখার মোড (`archive`, `archive-canonical` বা `<N>`) |
+| `--sync <MODE>` | `full` | `full` প্রতিটি ব্লক চালায়। `fast` ছাঁটাই করা নোডে প্রমাণসহ স্টেট ডাউনলোড করে, আর `fast-unsafe` প্রমাণ ছাড়াই স্টেট নেয়। Numen-এ ওয়ার্প প্রোভাইডার সেট করা নেই বলে `warp` দিলে নোড চালুর সময় ত্রুটি হয় |
+| `--database <DB>` | `rocksdb` | স্টোরেজ ইঞ্জিন (`rocksdb`, `paritydb` বা `auto`)। শেষ অপশনটি বর্তমান ডেটাবেস রেখে দেয় এবং নতুন ডেটাবেসের জন্য ParityDB ব্যবহার করে। `paritydb-experimental` হলো `paritydb`-এর পুরোনো নাম |
+| `--db-cache <MiB>` | `1024` | RocksDB ক্যাশের মেমোরি সীমা MiB-তে |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | স্টেট ট্রাইয়ের ক্যাশের আকার বাইটে। বন্ধ করতে `0` দিন |
+| `--warm-up-trie-cache [<MODE>]` | বন্ধ | চালু হওয়ার পর ট্রাই ক্যাশ আগেই ভরে নেয়। মান না দিলে `non-blocking` ব্যবহার করে। `non-blocking` বা `blocking` দেওয়া যায়। প্রোডাকশনে `blocking` এড়িয়ে চলুন |
+
+### JSON-RPC, পাবলিক অ্যাক্সেস ও কলের সীমা
+
+ডিফল্টভাবে নোড শুধু localhost-এর `9944` পোর্টে অনুরোধ নেয় এবং প্রশাসনিক কলের অনুমতি দেয়। পাবলিক RPC চালাতে, রিভার্স প্রক্সি ব্যবহার করতে বা প্রশাসনিক ও পাবলিক পোর্ট আলাদা করতে নিচের সমন্বয়গুলো ব্যবহার করুন।
+
+| কনফিগারেশন | অপশনের সমন্বয় | ফলাফল |
+| --- | --- | --- |
+| নিরাপদ পাবলিক RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | সব নেটওয়ার্ক ইন্টারফেসে অনুরোধ নেয়, কী ও প্রশাসনসংক্রান্ত অনিরাপদ মেথড বন্ধ করে এবং যেকোনো উৎস থেকে ব্রাউজারের অনুরোধ গ্রহণ করে |
+| প্রক্সির পেছনে IP অনুযায়ী সীমা | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy বা Nginx-এর হেডার থেকে IP নিয়ে প্রতি মিনিটে কলের সংখ্যা সীমিত করে। অভ্যন্তরীণ ইনডেক্সারের সাবনেটগুলো এই সীমার বাইরে থাকে |
+| আলাদা পোর্ট | `--experimental-rpc-endpoint <KV>` একাধিকবার দিন | একই প্রসেস একটি পোর্টে সীমাহীন স্থানীয় RPC এবং অন্য পোর্টে কলের সীমাসহ নিরাপদ RPC চালায় |
+
+এই উদাহরণে একটি প্রসেসে স্থানীয় প্রশাসনিক পোর্ট এবং কলের সীমাসহ পাবলিক পোর্ট খোলা হয়। প্রতিটি পোর্টের সেটিংগুলো কমা দিয়ে আলাদা করুন। `listen-addr=<ip:port>` দেওয়া আবশ্যক। প্রয়োজনে এগুলোও দিতে পারেন। `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`।
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` চালু করার আগে ফায়ারওয়ালে নোডের RPC পোর্টে শুধু স্থানীয় রিভার্স প্রক্সিকে সংযোগের অনুমতি দিন। তা না হলে সরাসরি সংযুক্ত ক্লায়েন্ট `X-Forwarded-For` বা `X-Real-IP` জাল করে কলের সীমা ও অনুমোদিত IP যাচাই এড়িয়ে যেতে পারে।</Aside>
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP ও WebSocket-এ JSON-RPC ব্যবহারের TCP পোর্ট |
+| `--rpc-external` | বন্ধ | সব ইন্টারফেসে অনুরোধ নেয় এবং লগে নিরাপত্তা সতর্কতা লেখে |
+| `--unsafe-rpc-external` | বন্ধ | `--rpc-external`-এর মতোই কাজ করে, তবে সতর্কতা দেখায় না |
+| `--rpc-methods <SET>` | `auto` | `auto` মোডে localhost-এ সব মেথড ও বাইরে থেকে শুধু `safe`-এর মেথড পাওয়া যায়। সরাসরি `safe` বা `unsafe` বেছে নিতে পারেন |
+| `--rpc-cors <ORIGINS>` | Localhost | `Origin`-এর অনুমোদিত মানের তালিকা। ডিফল্টভাবে localhost ও `https://polkadot.js.org`, অথবা `--dev` দিলে `all`। যাচাই এড়াতে `all` দিন |
+| `--rpc-max-connections <N>` | `100` | একসঙ্গে সর্বোচ্চ কতটি RPC সংযোগ খোলা যাবে |
+| `--rpc-max-request-size <MB>` | `15` | HTTP ও WS অনুরোধের সর্বোচ্চ আকার MB-তে |
+| `--rpc-max-response-size <MB>` | `15` | HTTP ও WS উত্তরের সর্বোচ্চ আকার MB-তে (`--eth-rpc`-এর ক্ষেত্রেও প্রযোজ্য) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | প্রতি সংযোগে সক্রিয় সাবস্ক্রিপশনের সীমা |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | প্রতি সংযোগে কিউয়ে যতটি বার্তা জমলে নতুন বার্তা পড়া সাময়িকভাবে থামে |
+| `--rpc-disable-batch-requests` | বন্ধ | অ্যারে হিসেবে পাঠানো JSON-RPC ব্যাচ অনুরোধ প্রত্যাখ্যান করে |
+| `--rpc-max-batch-request-len <N>` | সীমা নেই | একটি JSON-RPC ব্যাচে কলের সর্বোচ্চ সংখ্যা |
+| `--rpc-rate-limit <N>` | বন্ধ | প্রতি সংযোগে প্রতি মিনিটে কলের সীমা |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | খালি তালিকা | কলের সীমা থেকে অব্যাহতি দেওয়া CIDR রেঞ্জ |
+| `--rpc-rate-limit-trust-proxy-headers` | বন্ধ | ক্লায়েন্টের IP বের করতে ও অনুমোদিত তালিকা যাচাই করতে প্রক্সির পাঠানো হেডার বিশ্বাস করে |
+| `--experimental-rpc-endpoint <KV>...` | বন্ধ | এক পোর্টের অপশনের বদলে একাধিক এন্ডপয়েন্ট সেট করে। ওপরের কী ব্যবহার করে প্রতিটি এন্ডপয়েন্টের জন্য অপশনটি দিন |
+
+### P2P নেটওয়ার্ক ও পিয়ার সংযোগ
+
+ডিফল্টভাবে P2P নেটওয়ার্ক `litep2p` ও পোর্ট `30333` ব্যবহার করে। সেন্ট্রি নোডে সংযোগ, NAT-এর পেছন থেকে যোগাযোগ বা Bitswap দিয়ে ডেটা সরবরাহের জন্য নিচের অপশনগুলো একসঙ্গে ব্যবহার করুন।
+
+| কনফিগারেশন | অপশনের সমন্বয় | ফলাফল |
+| --- | --- | --- |
+| সেন্ট্রি নোড বা ব্যক্তিগত পিয়ার | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT দিয়ে পিয়ার খোঁজা বন্ধ করে শুধু সংরক্ষিত পিয়ারের সঙ্গে ব্লক সিঙ্ক করে। ভ্যালিডেটররা তখনও অন্য ভ্যালিডেটরের সঙ্গে যুক্ত হতে পারে |
+| NAT-এর পেছন থেকে পাবলিক ঠিকানা ঘোষণা | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | স্থানীয় ঠিকানায় সংযোগ নেয় এবং পিয়ারকে সংযোগের জন্য বাইরের Multiaddr জানায় |
+| IPFS Bitswap-এ লেনদেন সরবরাহ | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Bitswap দিয়ে ইনডেক্স করা লেনদেন সরবরাহ করে। ডিফল্ট সেটিং `--network-backend litep2p` দরকার। `libp2p` দিলে নোড চালু হয় না |
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P সংযোগ নেওয়ার TCP পোর্ট |
+| `--listen-addr <ADDR>...` | ভ্যালিডেটরের জন্য সরাসরি TCP, অন্যদের জন্য WS ও WebRTC | সংযোগ নেওয়ার Multiaddr। একাধিকবার দেওয়া যায়। `/p2p/<PeerId>` বা `/certhash/<Hash>` প্রত্যয় স্থানীয় নোডের কী দিয়ে যাচাই করা হয় |
+| `--public-addr <ADDR>...` | খালি তালিকা | পিয়ারদের জানানো বাইরের Multiaddr। একাধিক ঠিকানা দেওয়া যায় |
+| `--bootnodes <ADDR>...` | চেইনের স্পেসিফিকেশনের তালিকা | প্রাথমিক সংযোগের জন্য অতিরিক্ত নোডের Multiaddr |
+| `--reserved-nodes <ADDR>...` | খালি তালিকা | যেসব পিয়ারের সঙ্গে স্থায়ী সংযোগকে অগ্রাধিকার দেওয়া হবে |
+| `--reserved-only` | বন্ধ | শুধু `--reserved-nodes`-এর পিয়ারদের সঙ্গে সিঙ্ক করে ও স্বয়ংক্রিয়ভাবে পিয়ার খোঁজা বন্ধ করে |
+| `--out-peers <N>` | `8` | বাইরে কতটি সংযোগ বজায় রাখতে হবে |
+| `--in-peers <N>` | `32` | পূর্ণ নোড থেকে আসা সংযোগের সীমা |
+| `--in-peers-light <N>` | `500` | লাইট ক্লায়েন্ট থেকে আসা সংযোগের সীমা |
+| `--no-private-ip` | মেইননেট ও টেস্টনেটে চালু | RFC1918-এর ব্যক্তিগত IP-তে সংযোগ আটকায়। `--bootnodes` ও `--reserved-nodes`-এর ওপর প্রভাব ফেলে না |
+| `--allow-private-ip` | `local` চেইনে এবং `--dev` দিলে চালু | ব্যক্তিগত IPv4 ও IPv6 ঠিকানায় সংযোগের অনুমতি দেয় |
+| `--no-mdns` | বন্ধ (`--dev` দিলে নিজে থেকে চালু) | LAN-এ mDNS দিয়ে পিয়ার খোঁজা বন্ধ করে |
+| `--discover-local` | পাবলিক নেটওয়ার্কে বন্ধ, `local` ও `--dev` দিলে চালু | DHT দিয়ে LAN-এ ব্যক্তিগত IP-র পিয়ার খোঁজে |
+| `--force-enable-webrtc` | বন্ধ | `--validator` দিলেও WebRTC-র UDP পোর্ট খোলা রাখে। `litep2p` প্রয়োজন এবং নিজে `--listen-addr` সেট করা যাবে না |
+| `--network-backend <BACKEND>` | `litep2p` | P2P স্ট্যাক। `litep2p` কম CPU ব্যবহার করে এবং WebRTC ও IPFS সমর্থন করে। চাইলে পুরোনো `libp2p` বেছে নিতে পারেন |
+| `--max-parallel-downloads <N>` | `5` | একই ঘোষিত ব্লকগুলোর জন্য একসঙ্গে সর্বোচ্চ যতজন পিয়ারকে অনুরোধ পাঠানো যায় |
+| `--max-blocks-per-request <N>` | `64` | প্রতি সিঙ্ক অনুরোধে ব্লকের সীমা। ধীর সংযোগে সময়সীমা পেরিয়ে গেলে মানটি কমান |
+| `--kademlia-disjoint-query-paths` | বন্ধ | রাউটিংয়ে কারসাজি ঠেকাতে S/Kademlia দিয়ে পরস্পর থেকে আলাদা পথে অনুসন্ধান করে |
+| `--kademlia-replication-factor <N>` | `20` | কাছের কতটি পিয়ারে DHT রেকর্ডের কপি রাখতে হবে |
+| `--ipfs-server` | বন্ধ | IPFS-এ যোগ দিয়ে Bitswap মারফত ইনডেক্স করা লেনদেন সরবরাহ করে (শুধু `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | খালি তালিকা | IPFS-এ প্রাথমিক সংযোগের Multiaddr |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | লাইট ক্লায়েন্টের প্রতি রানটাইম কলের সময়সীমা মিলিসেকেন্ডে। `0` দিলে সীমা উঠে যায়। সময় পেরিয়ে গেলে খালি প্রমাণ ফেরত দেয় |
+| `--light-request-call-workers <N>` | CPU কোরের অর্ধেক, সর্বোচ্চ `4` | লাইট ক্লায়েন্টের কল সামলানোর জন্য সমান্তরাল ওয়ার্কারের সংখ্যা। প্রতিটির প্রায় ১২৮ MiB RAM লাগে |
+
+### নোডের নেটওয়ার্ক কী ও কীস্টোর
+
+চালু হওয়ার সময় নোড দুই সেট আলাদা স্থানীয় কী ব্যবহার করে। `--node-key*` অপশনগুলো P2P নেটওয়ার্কে `PeerId` নির্ধারণ করে। অগ্রাধিকার পায় প্রথমে `--node-key`, তারপর `--node-key-file`, শেষে `<chain-dir>/network/secret_ed25519`। ডিস্কে রাখা ভ্যালিডেটরের `grandpa` সেশন কী আনলক করতে `--keystore-path` ও পাসওয়ার্ডের তিনটি অপশনের যেকোনো একটি দিন। প্রোডাকশন ভ্যালিডেটরে `--unsafe-force-node-key-generation` চালু রাখবেন না। ভলিউম মাউন্ট না হলে কোনো সতর্কতা ছাড়াই `PeerId` বদলে যেতে পারে।
+
+ভ্যালিডেটর চালালে [ভ্যালিডেটর পরিচালনা](/bn/validators/validator/) অনুযায়ী সেশন কী নিবন্ধন করুন। **Seat** ট্যাবে **GRANDPA vote** ও **state proofs**-এর দুটো প্রমাণই যাচাই করুন।
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P পরিচয়ের কী তৈরির অ্যালগরিদম (`ed25519`) |
+| `--node-key <HEX>` | বন্ধ | নোডের প্রাইভেট Ed25519 কী সরাসরি কমান্ড লাইনে ৬৪টি হেক্স অক্ষরে দেয়। প্রসেসের তালিকায় কী দেখা যায় বলে শুধু ডেভেলপমেন্ট ও পরীক্ষায় ব্যবহার করুন। `--node-key-file`-এর চেয়ে বেশি অগ্রাধিকার পায় |
+| `--node-key-file <FILE>` | চেইনের নেটওয়ার্ক ফোল্ডার | ৩২ বাইটের বাইনারি বা হেক্স টেক্সট ফাইল থেকে P2P প্রাইভেট কী পড়ে। ডিফল্ট পাথ `<chain-dir>/network/secret_ed25519`। ফাইল না থাকলে ভ্যালিডেটর ছাড়া অন্য নোড নিজে থেকেই কী তৈরি করে |
+| `--unsafe-force-node-key-generation` | বন্ধ | ভ্যালিডেটরে `--node-key-file` ফাইলটি না পেলে চালু হওয়া বন্ধ না করে নতুন কী তৈরি করে। পরেরবার চালুর আগে অপশনটি সরান |
+| `--keystore-path <PATH>` | চেইনের কীস্টোর | ভ্যালিডেটরের সেশন কী-এর ফোল্ডার (ডিফল্ট `<chain-dir>/keystore`) |
+| `--password <PWD>` | নেই | কীস্টোরে কী তৈরির পাসওয়ার্ড সরাসরি কমান্ড লাইনে দেয় |
+| `--password-filename <PATH>` | নেই | কীস্টোরে কী তৈরির পাসওয়ার্ড ফাইল থেকে পড়ে |
+| `--password-interactive` | বন্ধ | নোড চালুর সময় কীস্টোরের পাসওয়ার্ড চায় |
+
+### লেনদেনের পুল, WASM এক্সিকিউটর ও অফচেইন ওয়ার্কার
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | পুলে লেনদেনের সর্বোচ্চ সংখ্যা |
+| `--pool-kbytes <KB>` | `20480` | পুলের সব লেনদেনের জন্য মোট মেমোরির সীমা KB-তে |
+| `--tx-ban-seconds <SEC>` | `1800` | অবৈধ লেনদেন কত সেকেন্ড আটকে রাখবে |
+| `--pool-type <TYPE>` | `fork-aware` | পুলের ধরন (`fork-aware` বা পুরোনো `single-state`) |
+| `--pool-best-blocks-only` | বন্ধ | শুধু সেরা ব্লকের জন্য `fork-aware` পুল আপডেট করে এবং পাশের শাখা উপেক্ষা করে। সমস্যা হলেই কেবল ব্যবহার করুন। চেইন ভাগ হলে এটি ধীর হয়। `single-state`-এ কোনো প্রভাব নেই |
+| `--wasm-execution <METHOD>` | `compiled` | WASM চালানোর পদ্ধতি। `compiled` Wasmtime ব্যবহার করে। অন্য অপশন `interpreted-i-know-what-i-do` ধীর এবং পুরোনো |
+| `--wasmtime-instantiation-strategy <STRAT>` | কপি-অন-রাইটসহ পুল | Wasmtime-এর ডিফল্ট পদ্ধতি `pooling-copy-on-write` সবচেয়ে দ্রুত এবং Linux-এ কপি-অন-রাইট ব্যবহার করে। অন্য পদ্ধতিগুলো হলো `recreate-instance-copy-on-write`, `pooling` ও `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | ক্যাশে থাকা প্রতি রানটাইমের জন্য পুলে WASM ইনস্ট্যান্সের সংখ্যা, সর্বোচ্চ `32` |
+| `--runtime-cache-size <N>` | `2` | মেমোরিতে রাখা রানটাইমের আলাদা সংস্করণের সংখ্যা। একাধিক আপগ্রেডের ইতিহাসসহ আর্কাইভ RPC নোডে `4` দিন |
+| `--wasm-runtime-overrides <PATH>` | বন্ধ | স্থানীয় WASM মডিউলের ফোল্ডার। এগুলো চেইনে একই `spec_version` থাকা রানটাইমের জায়গায় চলে। শুধু স্থানীয় ডিবাগিংয়ের জন্য। পাবলিক নেটওয়ার্কের ঐকমত্যে অংশ নেওয়া নোডে কখনো ব্যবহার করবেন না |
+| `--offchain-worker <MODE>` | `when-authority` | অফচেইন ওয়ার্কার কখন চালু হবে। `when-authority` মোডে `--validator` দিলে চালু হয়। বাকি অপশন `always` ও `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | ব্লক ইমপোর্টের সময় রানটাইমকে স্থানীয় অফচেইন স্টোরেজে লিখতে দেয় (`true` বা `false`) |
+
+### লগ, ট্রেসিং, Prometheus ও টেলিমেট্রি
+
+| অপশন | ডিফল্ট | কাজ |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | পুরো নোড বা নির্দিষ্ট অংশের লগ ফিল্টার, যেমন `-l error,pow=debug`। স্তরগুলো হলো `error`, `warn`, `info`, `debug` ও `trace` |
+| `--detailed-log-output` | বন্ধ | প্রতিটি লাইনে উৎস, স্তর ও থ্রেডের নাম যোগ করে। `info`-এর চেয়ে বিস্তারিত স্তরে নিজে থেকেই চালু হয় |
+| `--disable-log-color` | বন্ধ | লগ থেকে রঙের ANSI কোড সরায় |
+| `--enable-log-reloading` | বন্ধ | `system_addLogFilter` ও `system_resetLogFilter` RPC দিয়ে নোড চলার সময় ফিল্টার বদলাতে দেয়। এতে কাজের গতি অনেক কমে যায় |
+| `--tracing-targets <TARGETS>` | বন্ধ | প্রোফাইলিংয়ের ফিল্টার, বিন্যাস `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | প্রোফাইলিংয়ের ফলাফল যেখানে পাঠানো হবে (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus মেট্রিক এক্সপোর্টারের TCP পোর্ট |
+| `--prometheus-external` | বন্ধ | সব ইন্টারফেসে Prometheus এক্সপোর্টার চালু করে (ডিফল্টভাবে শুধু localhost) |
+| `--no-prometheus` | বন্ধ | Prometheus মেট্রিকের ডিফল্ট এন্ডপয়েন্ট বন্ধ করে |
+| `--no-telemetry` | বন্ধ | চেইনের স্পেসিফিকেশনে থাকা টেলিমেট্রি এন্ডপয়েন্টে তথ্য পাঠানো বন্ধ করে |
+| `--telemetry-url <SPEC>` | চেইনের স্পেসিফিকেশনের তালিকা | টেলিমেট্রির ঠিকানা ও তথ্যের বিস্তারিত মাত্রা `0` থেকে `9` পর্যন্ত, যেমন `'wss://example.com/submit 0'`। একাধিকবার দেওয়া যায় |
+
+### SDK থেকে আসা নিষ্ক্রিয় অপশন ও রক্ষণাবেক্ষণের সাবকমান্ড
+
+নিচের ৮টি অপশন Polkadot SDK-এর সাধারণ কমান্ড লাইন ইন্টারফেস থেকে এসেছে। Numen-এ এগুলোর কোনো প্রভাব নেই।
+
+| অপশন | Numen-এ কী ঘটে |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK থেকে নেটিভ রানটাইম চালানোর সুবিধা সরানো হয়েছে। প্রতিটি ব্লক WASM-এ চলে। ৬টি অপশনই শুধু দেখায় যে এগুলো আর ব্যবহৃত হয় না |
+| `--no-grandpa` | Numen এই অপশন উপেক্ষা করে। নোড সব সময় GRANDPA ভোটার বা পর্যবেক্ষকের কাজ শুরু করে |
+| `--force-authoring` | সময়ের স্লটভিত্তিক ঐকমত্যের জন্য তৈরি। Numen-এর PoW মাইনিং শুধু বড় সিঙ্কের সময় থামে। এই অপশন ছাড়াই নোড অফলাইনে ব্লক তৈরি করে |
+
+`key` ছাড়াও `numen`-এ ডেটাবেস রক্ষণাবেক্ষণ, ব্লক ইমপোর্ট ও এক্সপোর্ট এবং হার্ডওয়্যার পরীক্ষার জন্য ৯টি সাবকমান্ড আছে। `export-chain-spec` ছাড়া সবগুলোতে ডেটাবেস বাছাই ও কনফিগার করতে `--chain`, `--dev`, `--base-path`, `--database` ও `--db-cache` এবং লগের অপশন দেওয়া যায়। নিচে প্রতিটির নিজস্ব অপশন ও নির্দিষ্ট ক্রমে দেওয়ার আর্গুমেন্ট দেখুন।
+
+| সাবকমান্ড | নিজস্ব আর্গুমেন্ট ও অপশন | কাজ |
+| --- | --- | --- |
+| `purge-chain` | `-y` | চেইনের ব্লক ডেটাবেস মুছে দেয়। কীস্টোর ও নেটওয়ার্ক কী অক্ষত রাখে। নিশ্চিতকরণ এড়াতে `-y` যোগ করুন। `--state-pruning` বদলানোর আগে কাজে লাগে |
+| `revert [NUM]` | `[NUM]` (ডিফল্ট `256`) | ডেটাবেসের সর্বশেষ ব্লক থেকে শুরু করে যে ব্লকগুলো এখনো চূড়ান্ত হয়নি সেগুলো ফিরিয়ে নেয় |
+| `chain-info` | অতিরিক্ত অপশন নেই | চেইনের ডেটাবেসের কলাম মেটাডেটার পরিসংখ্যান দেখায় |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | হ্যাশ বা উচ্চতা দিয়ে স্থানীয় ডেটাবেসের একটি ব্লক আবার চালায় ও যাচাই করে |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (ডিফল্ট stdout)<br />`--from <BLOCK>` (ডিফল্ট `1`)<br />`--to <BLOCK>` (ডিফল্ট সেরা ব্লক)<br />`--binary` | নির্বাচিত পরিসরের ব্লক JSON বা বাইনারি (`--binary`) ফরম্যাটে এক্সপোর্ট করে |
+| `import-blocks [INPUT]` | `[INPUT]` (ডিফল্ট stdin)<br />`--binary`<br />`--default-heap-pages <N>` | JSON বা বাইনারি (`--binary`) থেকে ব্লক ইমপোর্ট করে যাচাই করে |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (ডিফল্ট সেরা ব্লক) | নির্দিষ্ট ব্লকের স্টেট চেইনের স্পেসিফিকেশন হিসেবে JSON-এ এক্সপোর্ট করে |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | চেইনের স্পেসিফিকেশন JSON-এ এক্সপোর্ট করে। `--raw` দিলে জেনেসিস স্টোরেজের মূল কী পাওয়া যায়। `--output` না দিলে stdout-এ লেখে |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | কর্মক্ষমতা পরীক্ষার টুল। রিলিজের বাইনারিতে `numen benchmark machine --chain mainnet-raw.json` চালিয়ে রেফারেন্স মেশিনের সঙ্গে CPU, RAM ও ডিস্কের তুলনা করুন (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`)। `pallet` ও `storage` চালাতে `--features runtime-benchmarks` দিয়ে সোর্স কোড থেকে বিল্ড করুন |

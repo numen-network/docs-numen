@@ -35,7 +35,7 @@ Choisissez ensuite votre compte de vote, le sens du vote, le multiplicateur de c
 3. Sélectionnez un multiplicateur de verrouillage dans **Conviction** (masqué lorsque **Abstain** est sélectionné).
 4. Saisissez la quantité de NUMN à engager dans le vote dans **Amount** (**MAX** remplit la totalité de votre solde utilisable pour voter).
 5. Saisissez votre mot de passe dans **Account password** (les comptes d'extension signent dans l'extension et n'affichent pas ce champ).
-6. Cliquez sur **Sign and send**. Pour retirer un vote existant ultérieurement, cliquez sur **Take back** sur la carte de ce référendum et signez.
+6. Cliquez sur **Sign and send**. Pour retirer votre vote avant la clôture, cliquez sur **Take back** sur la fiche du référendum et signez. Une fois le retrait confirmé, utilisez [Release vote locks](/fr/wallet/governance/#déverrouiller-les-verrous-de-vote-expirés) pour débloquer le montant disponible.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Les dépenses de trésorerie adoptées ne sont pas versées automatiquement. N'i
 
 ### Déverrouiller les verrous de vote expirés
 
-Une fois qu'un référendum est terminé ou qu'une délégation prend fin et que les jours de verrouillage liés à la conviction sont écoulés, libérez le montant verrouillé pour le réintégrer à votre solde transférable.
+Après le retrait d’un vote, la clôture d’un référendum ou la fin d’une délégation, suivez ces étapes pour libérer les fonds sans délai d’attente ou dont le délai a expiré.
 
 Ouvrez d'abord **Release vote locks** depuis le menu de votre carte de compte.
 
@@ -539,9 +539,9 @@ Chaque référendum doit franchir à la fois les seuils **Approval** et **Suppor
 
 ### Que signifie Conviction
 
-**Conviction** échange une durée de verrouillage après la fin du référendum contre un poids de vote supérieur. Plus le verrouillage est long, plus un même solde de NUMN pèse lourd dans **Approval**.
+Plus le multiplicateur **Conviction** est élevé, plus le même montant de NUMN pèse dans le calcul d’**Approval**. Si votre camp l’emporte, le blocage après le référendum dure aussi plus longtemps.
 
-| Option | Poids du vote | Verrouillage après la fin du référendum |
+| Option | Poids du vote | Durée du blocage si votre camp l’emporte |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Aucun verrouillage |
 | `1x` | 1x | 7 jours |
@@ -554,8 +554,8 @@ Chaque référendum doit franchir à la fois les seuils **Approval** et **Suppor
 - Les multiplicateurs n'amplifient le poids des votes **Aye** et **Nay** que dans **Approval**. **Support** comptabilise toujours le capital brut en NUMN, et **Abstain** ne comporte pas de sélecteur de conviction.
 - Les NUMN engagés dans un vote restent sur votre propre compte, et les soldes déjà verrouillés (comme les soldes en cours d'acquisition linéaire) peuvent également servir à voter.
 - Voter sur plusieurs référendums depuis un même compte ne verrouille que le montant du vote le plus élevé au lieu de les additionner.
-- Les jours de verrouillage sont décomptés à partir de la fin du référendum (ou à partir du moment où vous retirez un vote `1x` ou supérieur via **Take back**). Une fois le délai expiré, exécutez une fois [Déverrouiller les verrous de vote expirés](/fr/wallet/governance/#déverrouiller-les-verrous-de-vote-expirés) pour réintégrer le solde verrouillé dans votre solde transférable.
+- Si votre camp l’emporte et que vous avez choisi `1x` ou plus, le délai de blocage court à partir de la clôture du référendum. Retirer votre vote avec **Take back** avant la clôture ne déclenche aucun délai. Après le retrait ou à l’expiration du délai, utilisez [Release vote locks](/fr/wallet/governance/#déverrouiller-les-verrous-de-vote-expirés) pour débloquer les fonds disponibles.
 
 ### Combien de temps mes jetons restent-ils verrouillés
 
-Vos jetons restent verrouillés tant que le référendum est en cours. Une fois le référendum terminé ou votre vote retiré, ils demeurent verrouillés pendant la durée fixée par le multiplicateur de conviction que vous avez choisi.
+Le montant reste bloqué tant que votre vote compte. Si votre camp perd, si vous vous abstenez ou si vous choisissez `0.1x`, aucun délai supplémentaire ne s’applique après le référendum. D’autres votes ou délégations peuvent encore bloquer tout ou partie du solde.

@@ -35,7 +35,7 @@ Następnie wybierz konto głosujące, kierunek głosu, mnożnik przekonania oraz
 3. W polu **Conviction** wybierz mnożnik okresu blokady (ukryty po wybraniu **Abstain**).
 4. W polu **Amount** wpisz kwotę NUMN przeznaczoną na głos (przycisk **MAX** wstawia pełne saldo dostępne do głosowania).
 5. Wpisz hasło w polu **Account password** (konta z rozszerzeń podpisują w rozszerzeniu i pomijają to pole).
-6. Kliknij **Sign and send**. Aby później wycofać oddany głos, kliknij **Take back** na karcie tego referendum i podpisz transakcję.
+6. Kliknij **Sign and send**. Aby wycofać głos przed końcem głosowania, kliknij **Take back** na karcie referendum i podpisz transakcję. Po potwierdzeniu wycofania głosu użyj [Release vote locks](/pl/wallet/governance/#odblokowanie-wygasłych-blokad-głosowania), aby odblokować dostępne środki.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Przyjęte wypłaty ze skarbca nie są przelewane samoczynnie. Wywołanie wypłat
 
 ### Odblokowanie wygasłych blokad głosowania
 
-Po rozstrzygnięciu referendum lub zakończeniu delegacji i upływie dni blokady wynikających z mnożnika przekonania możesz zwolnić zablokowaną kwotę z powrotem do salda dostępnego do przelewu.
+Po wycofaniu głosu, zakończeniu referendum lub cofnięciu delegacji wykonaj poniższe kroki, aby zwolnić środki, których okres blokady minął albo które nie wymagają oczekiwania.
 
 Najpierw otwórz **Release vote locks** z menu karty konta.
 
@@ -539,9 +539,9 @@ Aby referendum zostało przyjęte, musi przez cały okres potwierdzania utrzymyw
 
 ### Co oznacza mnożnik przekonania (Conviction)
 
-Parametr **Conviction** zamienia czas blokady środków po zakończeniu referendum na większą wagę głosu. Dłuższa blokada daje tej samej kwocie NUMN większą wagę we wskaźniku **Approval**.
+Im wyższy mnożnik **Conviction**, tym większą wagę ma ta sama kwota NUMN przy obliczaniu **Approval**. Jeśli wygra Twoja strona, dłużej potrwa też blokada po referendum.
 
-| Opcja | Waga głosu | Blokada po zakończeniu referendum |
+| Opcja | Waga głosu | Okres blokady w razie wygranej |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Brak blokady |
 | `1x` | 1x | 7 dni |
@@ -554,8 +554,8 @@ Parametr **Conviction** zamienia czas blokady środków po zakończeniu referend
 - Mnożniki skalują wagę głosów **Aye** oraz **Nay** wyłącznie we wskaźniku **Approval**. Wskaźnik **Support** zawsze liczy czystą kwotę kapitału NUMN, a przy głosie **Abstain** wybór mnożnika nie występuje.
 - NUMN użyte do głosowania pozostają na Twoim koncie, a salda już zablokowane (na przykład objęte vestingiem) również mogą głosować.
 - Głosowanie w kilku referendach z jednego konta blokuje wyłącznie najwyższą pojedynczą kwotę głosu, a nie ich sumę.
-- Dni blokady liczą się od dnia zakończenia referendum (albo od chwili wycofania głosu z mnożnikiem `1x` lub wyższym za pomocą **Take back**). Po upływie tego czasu wykonaj raz procedurę [Odblokowanie wygasłych blokad głosowania](/pl/wallet/governance/#odblokowanie-wygasłych-blokad-głosowania), aby przenieść zablokowane środki z powrotem do salda dostępnego do przelewu.
+- Jeśli wygra Twoja strona, a mnożnik wynosi co najmniej `1x`, okres blokady liczy się od zakończenia referendum. Wycofanie głosu za pomocą **Take back** w trakcie głosowania nie rozpoczyna nowego okresu blokady. Po wycofaniu głosu lub upływie tego okresu użyj [Release vote locks](/pl/wallet/governance/#odblokowanie-wygasłych-blokad-głosowania), aby odblokować dostępne środki.
 
 ### Jak długo moje monety pozostają zablokowane
 
-Monety pozostają zablokowane przez cały czas trwania referendum. Po zakończeniu referendum lub wycofaniu głosu pozostają zablokowane jeszcze przez okres odpowiadający wybranemu mnożnikowi Conviction.
+Kwota jest zablokowana, dopóki głos się liczy. Przegrana, wstrzymanie się od głosu ani wybór `0.1x` nie powodują dodatkowej blokady po referendum. Inne głosy lub delegacje mogą nadal blokować część albo całość środków.

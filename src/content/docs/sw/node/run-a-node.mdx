@@ -1,0 +1,733 @@
+---
+title: "Kuendesha nodi"
+description: "Sawazisha mnyororo wa Numen kwa programu iliyojengwa tayari, unganisha eth-rpc na usanidi programu zote mbili ziendeshwe kama huduma chinichini."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Nodi ya Numen husawazisha mnyororo, hujibu maombi ya RPC kwenye kompyuta yako na kupitisha vitalu kwa nodi nyingine. Huhitaji akaunti, usajili wala dhamana.
+
+## Mahitaji
+
+| Kiwango | CPU | RAM | Nafasi ya diski |
+| --- | --- | --- | --- |
+| Kiwango cha chini | Kiini 1 | GB 1 | GB 5 |
+| Kinachopendekezwa | Viini 4 | GB 4 | GB 20 |
+
+Kwenye ngome ya mtandao, fungua mlango wa TCP 30333 ili nodi nyingine ziweze kuunganishwa na yako. Ruhusu mawasiliano ya UDP kuingia na kutoka kupitia mlango wa 123 ili NTP isahihishe saa ya mfumo. Saa ya mfumo ikichelewa kwa zaidi ya sekunde 2, nodi yako inaweza kukataa vitalu kutoka kwa nodi nyingine. Saa hiyo ikiwa mbele kwa zaidi ya sekunde 2, nodi nyingine zinaweza kukataa vitalu unavyotengeneza. Katika hali zote mbili, nodi yako inaweza kujikuta peke yake kwenye tawi tofauti la mnyororo.
+
+## Kupakua
+
+Kwenye [ukurasa wa matoleo](https://github.com/numen-network/numen/releases), pakua kifurushi cha Linux `x86_64`, macOS `arm64` au Windows `x86_64`. Kwa mifumo mingine, [jenga nodi kutoka kwenye msimbo wa chanzo](/sw/node/build-from-source/). Kila kifurushi kina programu ya nodi, `eth-rpc` na `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Fungua kifurushi na uondoe alama ya karantini iliyowekwa na kivinjari ili Gatekeeper iruhusu programu zisizotiwa saini kuanza.
+
+</TabItem>
+<TabItem label="Windows">
+
+Sakinisha [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) kwanza, kisha ufungue kifurushi.
+
+</TabItem>
+</Tabs>
+
+## Kuanzisha nodi
+
+Kwa kawaida RPC hupokea maombi kwenye `ws://127.0.0.1:9944`. Tumia `--base-path <dir>` kuchagua saraka nyingine ya data.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Anza kusawazisha nodi na mtandao mkuu kwa mipangilio ya kawaida. Nodi huhifadhi data ya mnyororo katika `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Ongeza `--state-pruning archive` ili kuhifadhi historia yote ya hali ya mnyororo kwa ajili ya [kivinjari cha vitalu](https://github.com/numen-network/explorer) au maombi ya EVM kuhusu vitalu vya zamani.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Ili kusawazisha na mtandao wa majaribio, pakua [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) katika saraka hiyo hiyo na utaje faili hiyo kwa `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Anza kusawazisha nodi na mtandao mkuu kwa mipangilio ya kawaida. Nodi huhifadhi data ya mnyororo katika `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Ongeza `--state-pruning archive` ili kuhifadhi historia yote ya hali ya mnyororo kwa ajili ya [kivinjari cha vitalu](https://github.com/numen-network/explorer) au maombi ya EVM kuhusu vitalu vya zamani.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Ili kusawazisha na mtandao wa majaribio, pakua [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) katika saraka hiyo hiyo na utaje faili hiyo kwa `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Anza kusawazisha nodi na mtandao mkuu kwa mipangilio ya kawaida. Nodi huhifadhi data ya mnyororo katika `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Ongeza `--state-pruning archive` ili kuhifadhi historia yote ya hali ya mnyororo kwa ajili ya [kivinjari cha vitalu](https://github.com/numen-network/explorer) au maombi ya EVM kuhusu vitalu vya zamani.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Ili kusawazisha na mtandao wa majaribio, pakua [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) katika saraka hiyo hiyo na utaje faili hiyo kwa `--chain`.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Kutoa huduma ya JSON-RPC ya Ethereum
+
+Ili kutumia mbinu `eth_*`, `net_*` na `web3_*`, unganisha nodi na `eth-rpc` kutoka kifurushi kilekile. Anzisha nodi katika dirisha moja la terminali kwa `--state-pruning archive` na `--eth-rpc`. Fungua dirisha la pili, anzisha `eth-rpc` na uielekeze kwenye mlango wa WebSocket wa nodi.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Elekeza zana za Ethereum kwenye `http://127.0.0.1:9944` ili kupata historia yote ya vitalu, au kwenye `http://127.0.0.1:8545` ili kufikia `eth-rpc` moja kwa moja. Unaposasisha nodi na `eth-rpc`, zisasishe pamoja kwa faili za toleo moja.
+
+## Kuendesha huduma chinichini
+
+Sajili nodi na `eth-rpc` kama huduma ili zianze kompyuta inapowashwa na zianze upya zenyewe zikikwama na kufungwa.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Weka `numen`, `eth-rpc` na `mainnet-raw.json` katika `/numen`. Hifadhi mipangilio ifuatayo katika `/etc/systemd/system/numen.service`. Ikiwa huhitaji RPC ya Ethereum, ondoa `--state-pruning archive` na `--eth-rpc`.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ukitoa huduma ya RPC ya Ethereum, hifadhi pia faili `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Washa huduma na ukague kumbukumbu zake.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Nakili `numen`, `eth-rpc` na `mainnet-raw.json` hadi `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Hifadhi faili `/Library/LaunchDaemons/org.numen.node.plist`. Ikiwa huhitaji RPC ya Ethereum, ondoa mistari yenye `--state-pruning`, `archive`, `--eth-rpc` na `http://127.0.0.1:8545`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ukitoa huduma ya RPC ya Ethereum, hifadhi pia faili `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Weka ruhusa za faili za plist, pakia huduma na ufuatilie kumbukumbu.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Fungua PowerShell ukiwa msimamizi. Nakili `numen.exe`, `eth-rpc.exe` na `mainnet-raw.json` hadi `C:\numen` kisha usakinishe [NSSM](https://nssm.cc/) kwa `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Fungua dirisha jipya la PowerShell ukiwa msimamizi ili `nssm` ipatikane kwenye `PATH`. Sajili huduma ya `numen`. Ikiwa huhitaji RPC ya Ethereum, ondoa mistari yenye `--state-pruning archive` na `--eth-rpc`.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ukitoa huduma ya RPC ya Ethereum, sajili pia `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Anzisha huduma na ufuatilie kumbukumbu za nodi. Ili kukagua `eth-rpc`, tumia njia `C:\numen\eth-rpc.log` badala yake.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Hakikisha mambo haya manne kwenye kumbukumbu.
+
+<Steps>
+
+1. Hakikisha `numen` imeanzisha seva ya JSON-RPC kwenye `127.0.0.1:9944`.
+2. Nodi inapoingiza vitalu, angalia mistari ya `Syncing` ili kuona `best` ikikaribia `target`.
+3. Subiri `Idle` ionekane kwenye urefu wa kitalu cha hivi karibuni cha mtandao. Hapo nodi imemaliza kusawazisha.
+4. Ikiwa unaendesha `eth-rpc`, kagua kumbukumbu za `eth-rpc` ili kuthibitisha kuwa seva ya JSON-RPC inafanya kazi kwenye `127.0.0.1:8545`.
+
+</Steps>
+
+![Kumbukumbu zinaonyesha mlango wa nodi 9944, maendeleo ya Syncing, hali ya Idle baada ya kusawazisha na mlango wa eth-rpc 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## Kusasisha programu
+
+Simamisha huduma, badilisha programu kwa zile za kifurushi kipya na uanzishe huduma tena. Nodi itaendelea kutumia data ya mnyororo iliyopo.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Kufungua RPC kwa umma kwa usalama
+
+Usifungue kamwe mlango wa kawaida wa RPC wa localhost moja kwa moja kwa intaneti. Bila vizuizi, mlango huo unaruhusu pia amri za usimamizi. Tumia `--rpc-external --rpc-methods safe --rpc-cors all` kwa watumiaji wa nje. Ongeza `--rpc-rate-limit <calls-per-min>` na `--rpc-max-connections <n>` kupunguza idadi ya maombi na miunganisho. Weka Caddy au Nginx mbele ya nodi ili ishughulikie miunganisho ya TLS (`wss://`).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Chaguo za mstari wa amri
+
+Chaguo zote za kuanzisha `numen` na amri zake ndogo zimepangwa katika makundi 11. Pale ambapo baadhi ya chaguo hutumiwa pamoja au haziwezi kuchanganywa, utaona kwanza mifano ya kawaida ya matumizi.
+
+### Vipimo vya mnyororo, jukumu na njia za data
+
+Ili kujiunga na mtandao wa umma, taja njia ya faili ya JSON (`mainnet-raw.json` au `testnet-raw.json`) katika `--chain`. Ukitumia majina ya ndani `mainnet` au `testnet`, programu huunda kitalu kipya cha mwanzo. Nodi yako itabaki kwenye mnyororo binafsi usio na nodi nyingine.
+
+`--dev` huanzisha mtandao wa ndani wenye nodi moja. Huwasha `--chain dev`, `--alice` (sawa na `--name Alice --validator` huku funguo za kipindi za Alice zikiwa kwenye hifadhi), `--rpc-cors all`, `--tmp` (isipokuwa ukitaja `--base-path`), `--no-mdns`, `--discover-local` na `--allow-private-ip`.
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--chain <SPEC>` | Lazima isipokuwa ukitumia `--dev` | Njia ya faili ya JSON ya vipimo vya mnyororo au usanidi wa majaribio uliopo (`dev`, `local`, `integration`). Kwa mitandao ya umma, tumia `mainnet-raw.json` au `testnet-raw.json` kila mara. Usitumie majina ya ndani `mainnet` au `testnet` |
+| `--dev` | Imezimwa | Huanzisha mnyororo wa ndani wa majaribio wenye nodi moja |
+| `-d, --base-path <PATH>` | Saraka ya data ya mfumo endeshi | Huchagua saraka kuu ya hifadhidata ya mnyororo, ufunguo wa mtandao na hifadhi ya funguo |
+| `--tmp` | Imezimwa (huwashwa na `--dev` bila `--base-path`) | Hutumia saraka ya muda yenye jina la nasibu. Unapofunga nodi, hufuta hifadhidata, ufunguo wa mtandao na hifadhi ya funguo |
+| `--name <NAME>` | Jina la nasibu | Jina la nodi linaloonekana na nodi nyingine na kwenye taarifa za ufuatiliaji, hadi herufi 64 |
+| `--validator` | Imezimwa | Huanzisha nodi kama `AUTHORITY` ili kupiga kura za GRANDPA na kutuma uthibitisho wa hali. Kwa kawaida hutumia TCP moja kwa moja kwa P2P na huwasha kazi zinazoendeshwa nje ya mnyororo |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Imezimwa | Njia za haraka za kuanzisha wathibitishaji wa majaribio. Ni sawa na `--name <Role> --validator` huku funguo za kipindi za akaunti ya majaribio zikiwa tayari kwenye hifadhi |
+| `-h, --help` | Hakuna | Huonyesha msaada mfupi (`-h`) au kamili (`--help`) kisha hufunga programu |
+| `-V, --version` | Hakuna | Huonyesha toleo la programu kisha huifunga |
+
+### Kuunda pochi na kusimamia funguo kwa mstari wa amri
+
+Kwa `numen key` unaweza kuunda akaunti bila intaneti, kukagua anwani, kuandika funguo za kipindi kwenye hifadhi na kusimamia funguo za utambulisho wa P2P bila kuanzisha nodi. Kiambishi awali cha kawaida cha SS58 ni `14240`, kwa hiyo `generate` hutoa anwani ya `nu…` iliyo tayari kutumika. Kwenye seva isiyo na kiolesura cha picha, tumia amri hii kuunda anwani ya kupokea zawadi kwa `--miner`. Ukitaka kutuma fedha baadaye, ingiza maneno 12 kwenye pochi ya wavuti kwa kufuata [mwongozo wa kufungua akaunti](/sw/wallet/create-an-account/).
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` na `key inspect` huonyesha taarifa za siri kwenye terminali. Haziandiki chochote kwenye diski hata ukitaja `--keystore-path`. Hifadhi nakala ya maneno ya kurejesha akaunti nje ya mtandao kabla ya kufunga dirisha. Kwa amri zote mbili, `--password` huongeza nenosiri katika utengenezaji wa ufunguo wa BIP39 (`seed///password`). Hilo hubadilisha anwani ya `nu…` inayopatikana. Ukiweka nenosiri, ongeza `///password` mara tu baada ya maneno 12 unapoingiza akaunti kupitia **From seed** kwenye pochi ya wavuti. Usipoliweka, utafungua anwani tofauti isiyo na fedha.</Aside>
+
+| Amri ndogo | Kazi yake |
+| --- | --- |
+| `key generate` | Huunda akaunti ya nasibu bila intaneti na kuonyesha maneno ya kuirejesha, thamani ya kuanzia katika mfumo wa heksadesimali, ufunguo wa umma na anwani ya `nu…` |
+| `key inspect [URI]` | Hupata ufunguo wa umma na anwani ya `nu…` kutokana na maneno ya kurejesha akaunti (unaweza kuongeza `//hard`, `/soft` au `///password`), thamani ya kuanzia ya heksadesimali, anwani ya `nu…`, ufunguo wa umma au njia ya faili. Usipotaja `[URI]`, programu itakuuliza |
+| `key insert` | Huweka ufunguo wa siri kwenye hifadhi ya nodi kwenye diski kulingana na aina ya ufunguo wa kipindi. Hii ndiyo amri ndogo pekee ya `key` inayoandika kwenye hifadhi hiyo |
+| `key generate-node-key` | Huunda ufunguo wa P2P wa aina ya `ed25519` unaoamua `PeerId` ya nodi. Ufunguo huu si akaunti ya pochi na hauna fedha |
+| `key inspect-node-key` | Husoma ufunguo wa P2P na kuonyesha `PeerId` yake |
+
+Hizi ni chaguo za amri ndogo za `numen key`. Ili kupata saraka ya mnyororo, `key insert` pia hukubali `--chain`, `--dev` na `--base-path`. Unaweza pia kutumia chaguo za kumbukumbu.
+
+| Chaguo | Amri ndogo | Thamani ya awali | Kazi yake |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Idadi ya maneno ya kurejesha akaunti (12, 15, 18, 21 au 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Mfumo wa saini unaohitajika kwa `insert`. Chagua `sr25519`, `ed25519` au `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Muundo wa matokeo (`text` au `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Hubadilisha kiambishi awali cha anwani ya SS58. Kwenye `inspect-node-key` chaguo hili limepitwa na wakati na halina athari |
+| `--public` | `inspect` | Imezimwa | Huchukulia `[URI]` kuwa ufunguo wa umma wa heksadesimali `0x…` badala ya maneno ya kurejesha akaunti au thamani ya kuanzia |
+| `--expect-public <KEY>` | `inspect` | Imezimwa | Hukagua kama maneno pekee bila njia za kutengeneza funguo yanalingana na ufunguo wa umma au anwani uliyotaja. Halitumiki pamoja na `--public` |
+| `--key-type <TYPE>` | `insert` | Lazima | Lebo ya herufi nne katika hifadhi ya funguo. Kwa runtime 10400 tumia `gran` kwa ufunguo wa kipindi wa GRANDPA |
+| `--suri <SURI>` | `insert` | Huulizwa kwenye terminali | Maneno ya kurejesha akaunti, thamani ya kuanzia ya heksadesimali au njia ya faili ya kuingiza |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Hakuna | Hupokea nenosiri kwa mstari wa amri, faili au swali la terminali. Nenosiri hutumika kutengeneza ufunguo na hubadilisha ufunguo na anwani |
+| `--keystore-path <PATH>` | `insert` | Hifadhi ya funguo ya mnyororo | Saraka ya hifadhi ya funguo kwa `insert`. Kwa kawaida ni `<chain-dir>/keystore`. Amri za `generate` na `inspect` hupuuza chaguo hili |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Ingizo na toleo la kawaida | Njia ya faili ya ufunguo wa P2P. Bila faili wala saraka kuu, amri ya kutengeneza ufunguo hutuma ufunguo wa siri kwa stdout na `PeerId` kwa stderr. Amri ya kukagua husoma kutoka stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Imezimwa | Husoma au kuandika ufunguo wa P2P kama baiti 32 ghafi. Kwa kawaida hutumia maandishi ya heksadesimali |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Imezimwa | Pamoja na `--chain <SPEC>` huandika ufunguo wa nodi katika saraka ndogo `network` ya saraka ya data. Haiandiki juu ya ufunguo uliopo |
+
+### Kuchanganya chaguo za uchimbaji
+
+`--miner` na `--node-miner` hudhibiti uundaji wa violezo vya vitalu, RPC ya uchimbaji wa nje na nyuzi za uchanganuzi wa CPU ndani ya nodi. Ukitumia `--node-miner` bila `--miner`, nodi huonyesha hitilafu na haianzi.
+
+| Hali | Chaguo pamoja | Kazi ya nodi |
+| --- | --- | --- |
+| Ulandanishi wa kawaida | Hakuna kati ya hizo mbili | Husawazisha na kupitisha vitalu pekee. Haiundi violezo vya vitalu wala kufungua RPC za `mining_*` |
+| Programu ya nje au kikundi cha uchimbaji | `--miner <SS58>` | Hulipa zawadi kwenye anwani ya `nu…` na kufungua `mining_getTask`, `mining_subscribeTask` na `mining_submitSeal` kwa `numen-miner`. Idadi ya nyuzi za uchanganuzi ndani ya nodi ni `0` |
+| Uchimbaji ndani ya nodi kwa CPU yote | `--miner <SS58> --node-miner` | Hutumia viini vyote vya kimantiki vya CPU (sawa na `--node-miner 0`) na kuacha `mining_*` wazi |
+| Uchimbaji ndani ya nodi kwa kikomo cha CPU | `--miner <SS58> --node-miner <N>` | Huendesha nyuzi `<N>` za uchanganuzi ndani ya nodi na kuacha `mining_*` wazi |
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--miner <SS58>` | Imezimwa | Huweka anwani ya SS58 ya `nu…` ya kupokea zawadi za vitalu na kufungua JSON-RPC ya uchimbaji wa nje |
+| `--node-miner [<THREADS>]` | Imezimwa | Inahitaji `--miner`. Huendesha PoScan ndani ya nodi kwenye viini vyote (bila thamani au kwa `0`) au kwenye viini `<THREADS>` |
+
+### Kupitisha maombi ya RPC ya Ethereum
+
+`--eth-rpc` huwezesha `eth_*`, `net_*`, `web3_*` na `eth_subscribe` moja kwa moja kwenye mlango wa JSON-RPC wa nodi (kwa kawaida `9944`). Ukihifadhi historia yote, unaweza kuulizia hata vitalu vya kwanza kupitia mlango huohuo.
+
+| Hali | Chaguo pamoja | Vitalu unavyoweza kuulizia |
+| --- | --- | --- |
+| Vitalu vya karibuni na vya runtime mpya | `--eth-rpc http://127.0.0.1:8545` | Hutuma maombi yote ya Ethereum kwa `eth-rpc`. Vitalu vya kabla ya kuhamia `pallet-revive` havipatikani |
+| Kuanzia kitalu cha kwanza hadi cha mwisho | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Nodi huorodhesha na kujibu maombi kuhusu vitalu vya Frontier vya kabla ya uhamisho. Hupeleka maombi kuhusu vitalu vya baadaye na usajili wa taarifa kwa `eth-rpc`. Ongeza `--runtime-cache-size` ili kuepuka kupakia matoleo ya runtime mara kwa mara unapoulizia vipindi tofauti |
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Imezimwa | URL ya seva ya `eth-rpc` inayopokea maombi (`http://`, `https://`, `ws://` au `wss://`) |
+
+### Upunguzaji wa data, hifadhidata na ulandanishi
+
+Nodi huweka namna ya kuhifadhi hali katika hifadhidata mara ya kwanza inapoanza. Huwezi kubadili kati ya kupunguza data na kuhifadhi historia yote kwa kuanzisha nodi upya. Unaweza tu kubadili idadi ya vitalu vya kuhifadhi. Kuiongeza hakurudishi data iliyofutwa. Kabla ya kubadili namna ya kuhifadhi, futa hifadhidata ya mnyororo kwa `purge-chain`.
+
+| Usanidi | Chaguo pamoja | Ulandanishi na nafasi ya diski |
+| --- | --- | --- |
+| Nodi kamili ya kawaida inayopunguza data | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Hutekeleza tena kila kitalu. Huhifadhi hali za vitalu 256 vya mwisho vilivyothibitishwa kabisa na maudhui ya vitalu vya mnyororo mkuu. Hutumia nafasi ndogo zaidi |
+| Nodi kamili ya ulandanishi wa haraka | `--state-pruning 256`<br />`--sync fast` | Huruka utekelezaji wa vitalu vya zamani na kupakua hali ya karibuni pamoja na uthibitisho wa Merkle ili kufikia hatua ya mtandao haraka |
+| Nodi ya historia kamili | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Huhifadhi hali na maudhui ya kila kitalu kuanzia mwanzo kwa vivinjari vya vitalu, maombi ya zamani ya EVM na kutoa data ya wavu wa modeli ya 3D. Hairuhusu ulandanishi wa `fast` wala `fast-unsafe` |
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Huhifadhi hali za vitalu vyote (`archive`), vitalu vilivyothibitishwa kabisa kwenye mnyororo mkuu (`archive-canonical`) au vitalu `<N>` vya mwisho vilivyothibitishwa kabisa |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Uhifadhi wa maudhui ya vitalu na ushahidi wa uthibitisho wa mwisho (`archive`, `archive-canonical` au `<N>`) |
+| `--sync <MODE>` | `full` | `full` hutekeleza kila kitalu. `fast` hupakua hali na uthibitisho kwenye nodi inayopunguza data. `fast-unsafe` hupakua bila uthibitisho. Numen haina mtoa huduma wa warp, kwa hiyo `warp` husababisha hitilafu wakati wa kuanza |
+| `--database <DB>` | `rocksdb` | Mfumo wa hifadhidata (`rocksdb`, `paritydb` au `auto`). Chaguo la mwisho huacha hifadhidata iliyopo na kutumia ParityDB kwa mpya. `paritydb-experimental` ni jina la zamani la `paritydb` |
+| `--db-cache <MiB>` | `1024` | Kikomo cha kashe ya RocksDB katika MiB |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Ukubwa wa kashe ya mti wa hali kwa baiti. Tumia `0` kuizima |
+| `--warm-up-trie-cache [<MODE>]` | Imezimwa | Hujaza kashe ya mti baada ya kuanza. Bila thamani hutumia `non-blocking`. Unaweza kuweka `non-blocking` au `blocking`. Epuka `blocking` kwenye nodi inayotoa huduma halisi |
+
+### JSON-RPC, ufikiaji wa umma na mipaka ya maombi
+
+Kwa kawaida nodi hupokea maombi kwenye mlango `9944` wa localhost pekee na huruhusu amri za usimamizi. Tumia mipangilio ifuatayo kutoa huduma kwa umma, kutumia proksi ya nyuma au kutenga mlango wa usimamizi na ule wa umma.
+
+| Usanidi | Chaguo pamoja | Matokeo |
+| --- | --- | --- |
+| RPC salama ya umma | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Hupokea maombi kwenye violesura vyote vya mtandao, huzuia amri hatari za funguo na usimamizi na hukubali maombi ya kivinjari kutoka chanzo chochote |
+| Kikomo kwa kila IP nyuma ya proksi | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Hutumia vichwa vya IP kutoka Caddy au Nginx kuweka kikomo cha maombi kwa dakika. Mitandao midogo ya ndani ya huduma za kuunda faharasa haiwekewi kikomo |
+| Milango tofauti | Rudia `--experimental-rpc-endpoint <KV>` | Mchakato mmoja hutoa RPC ya ndani bila mipaka kwenye mlango mmoja na RPC salama yenye kikomo cha maombi kwenye mwingine |
+
+Mfano huu hufungua mlango wa ndani wa usimamizi na mlango wa umma wenye kikomo cha maombi katika mchakato mmoja. Tenganisha mipangilio ya kila mlango kwa koma. Lazima uweke `listen-addr=<ip:port>`. Unaweza pia kuongeza `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Kabla ya kuwasha `--rpc-rate-limit-trust-proxy-headers`, sanidi ngome ya mtandao ili proksi yako ya ndani peke yake iweze kufikia mlango wa RPC wa nodi. Vinginevyo, watumiaji wanaounganishwa moja kwa moja wanaweza kughushi `X-Forwarded-For` au `X-Real-IP` na kukwepa kikomo cha maombi na ukaguzi wa orodha ya IP zinazoruhusiwa.</Aside>
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Mlango wa TCP kwa JSON-RPC kupitia HTTP na WebSocket |
+| `--rpc-external` | Imezimwa | Hupokea maombi kwenye violesura vyote na kuandika onyo la usalama kwenye kumbukumbu |
+| `--unsafe-rpc-external` | Imezimwa | Sawa na `--rpc-external` bila onyo |
+| `--rpc-methods <SET>` | `auto` | Kwa `auto`, amri zote zinapatikana kwenye localhost na zile za `safe` pekee zinapatikana kutoka nje. Unaweza pia kuchagua `safe` au `unsafe` |
+| `--rpc-cors <ORIGINS>` | Localhost | Orodha ya thamani zinazoruhusiwa za `Origin`. Kwa kawaida ni localhost na `https://polkadot.js.org`, au `all` unapotumia `--dev`. Weka `all` kuruka ukaguzi |
+| `--rpc-max-connections <N>` | `100` | Kikomo cha miunganisho ya RPC kwa wakati mmoja |
+| `--rpc-max-request-size <MB>` | `15` | Ukubwa wa juu wa ombi la HTTP au WS kwa MB |
+| `--rpc-max-response-size <MB>` | `15` | Ukubwa wa juu wa jibu la HTTP au WS kwa MB (huhusu pia `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Kikomo cha usajili hai wa taarifa kwa kila muunganisho |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Idadi ya juu ya ujumbe kwenye foleni ya kila muunganisho kabla ya kusitisha usomaji kwa muda |
+| `--rpc-disable-batch-requests` | Imezimwa | Hukataa maombi mengi ya JSON-RPC yaliyowekwa katika safu moja |
+| `--rpc-max-batch-request-len <N>` | Hakuna kikomo | Kikomo cha maombi kwa fungu moja la JSON-RPC |
+| `--rpc-rate-limit <N>` | Imezimwa | Kikomo cha maombi kwa dakika kwa kila muunganisho |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Orodha tupu | Masafa ya CIDR yasiyowekewa kikomo cha maombi |
+| `--rpc-rate-limit-trust-proxy-headers` | Imezimwa | Hutegemea vichwa vinavyotumwa na proksi kutambua IP ya mteja na kukagua orodha ya IP zinazoruhusiwa |
+| `--experimental-rpc-endpoint <KV>...` | Imezimwa | Huchukua nafasi ya chaguo za mlango mmoja. Rudia chaguo hili kwa kutumia mipangilio ya hapo juu ili kusanidi vituo kadhaa vya RPC |
+
+### Mtandao wa P2P na miunganisho ya nodi
+
+Kwa kawaida P2P hutumia `litep2p` kwenye mlango `30333`. Changanya chaguo hizi ili kuunganisha nodi za ulinzi, kuvuka NAT au kutoa data kwa Bitswap.
+
+| Usanidi | Chaguo pamoja | Matokeo |
+| --- | --- | --- |
+| Nodi za ulinzi au miunganisho binafsi | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Huzima utafutaji wa nodi kupitia DHT na kusawazisha vitalu na nodi zilizoteuliwa pekee. Wathibitishaji bado wanaweza kuunganishwa na wathibitishaji wengine |
+| Kutangaza anwani ya umma ukiwa nyuma ya NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Hupokea miunganisho kwenye anwani ya ndani huku ikitangaza Multiaddr ya nje ambayo nodi nyingine zitumie |
+| Kutoa miamala kupitia IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Hutoa miamala iliyowekwa kwenye faharasa kupitia Bitswap. Inahitaji usanidi wa kawaida `--network-backend litep2p`. Ukitumia `libp2p`, nodi haitaanza |
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Mlango wa TCP wa kupokea miunganisho ya P2P |
+| `--listen-addr <ADDR>...` | TCP moja kwa moja kwa wathibitishaji, WS na WebRTC kwa wengine | Anwani za Multiaddr za kupokea miunganisho. Unaweza kurudia chaguo hili. Nodi hulinganisha viambishi vya mwisho `/p2p/<PeerId>` au `/certhash/<Hash>` na ufunguo wake |
+| `--public-addr <ADDR>...` | Orodha tupu | Anwani za nje za Multiaddr zinazotangazwa kwa nodi nyingine. Unaweza kutaja zaidi ya moja |
+| `--bootnodes <ADDR>...` | Orodha katika vipimo vya mnyororo | Anwani za ziada za Multiaddr za kujiunga na mtandao |
+| `--reserved-nodes <ADDR>...` | Orodha tupu | Nodi zinazopewa kipaumbele ili kudumisha miunganisho nazo |
+| `--reserved-only` | Imezimwa | Husawazisha na nodi za `--reserved-nodes` pekee na kuzima utafutaji wa nodi kiotomatiki |
+| `--out-peers <N>` | `8` | Idadi ya miunganisho inayotoka ya kudumisha |
+| `--in-peers <N>` | `32` | Kikomo cha miunganisho inayoingia kutoka nodi kamili |
+| `--in-peers-light <N>` | `500` | Kikomo cha miunganisho inayoingia kutoka programu nyepesi za mteja |
+| `--no-private-ip` | Imewashwa kwenye mtandao mkuu na wa majaribio | Huzuia miunganisho ya IP binafsi za RFC1918. Haiathiri `--bootnodes` wala `--reserved-nodes` |
+| `--allow-private-ip` | Imewashwa kwa minyororo ya `local` na kwa `--dev` | Huruhusu miunganisho ya anwani binafsi za IPv4 na IPv6 |
+| `--no-mdns` | Imezimwa (huwashwa na `--dev`) | Huzima utafutaji wa nodi kwenye LAN kwa mDNS |
+| `--discover-local` | Imezimwa kwenye mitandao ya umma, imewashwa kwa `local` na `--dev` | Hutafuta nodi zenye anwani binafsi kwenye LAN kupitia DHT |
+| `--force-enable-webrtc` | Imezimwa | Huacha milango ya UDP ya WebRTC wazi hata ukitumia `--validator`. Inahitaji `litep2p` bila kuweka `--listen-addr` yako mwenyewe |
+| `--network-backend <BACKEND>` | `litep2p` | Mfumo wa P2P. `litep2p` hutumia CPU kidogo na inaauni WebRTC na IPFS. Unaweza pia kuchagua mfumo wa zamani `libp2p` |
+| `--max-parallel-downloads <N>` | `5` | Kikomo cha nodi zinazoulizwa kwa wakati mmoja kuhusu vitalu vilevile vilivyotangazwa |
+| `--max-blocks-per-request <N>` | `64` | Kikomo cha vitalu kwa kila ombi la ulandanishi. Punguza idadi hii muda wa kusubiri ukiisha kwenye mtandao wa polepole |
+| `--kademlia-disjoint-query-paths` | Imezimwa | Hutumia njia tofauti zisizokutana za utafutaji wa S/Kademlia ili kupunguza hatari ya kupotoshwa kwa maombi |
+| `--kademlia-replication-factor <N>` | `20` | Idadi ya nodi zilizo karibu zaidi zinazopaswa kupokea nakala ya rekodi ya DHT |
+| `--ipfs-server` | Imezimwa | Hujiunga na IPFS na kutoa miamala iliyo kwenye faharasa kwa Bitswap (kwa `litep2p` pekee) |
+| `--ipfs-bootnodes <ADDR>...` | Orodha tupu | Anwani za Multiaddr za kujiunga na IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Kikomo cha muda kwa milisekunde kwa kila ombi la mteja mwepesi kwa runtime. `0` huondoa kikomo. Muda ukiisha, nodi hurudisha uthibitisho tupu |
+| `--light-request-call-workers <N>` | Nusu ya viini vya CPU, hadi `4` | Idadi ya kazi zinazoshughulikia maombi ya wateja wepesi kwa wakati mmoja. Kila moja hutumia takriban MiB 128 za RAM |
+
+### Ufunguo wa mtandao wa nodi na hifadhi ya funguo
+
+Inapoanza, nodi hutumia makundi mawili tofauti ya funguo zilizohifadhiwa kwenye kompyuta. Chaguo za `--node-key*` huamua `PeerId` ya P2P. `--node-key` ina kipaumbele kuliko `--node-key-file`, ambayo nayo ina kipaumbele kuliko `<chain-dir>/network/secret_ed25519`. Tumia `--keystore-path` na mojawapo ya chaguo tatu za nenosiri kufungua ufunguo wa kipindi wa `grandpa` wa mthibitishaji kwenye diski. Usiache `--unsafe-force-node-key-generation` ikiwa imewashwa kwenye mthibitishaji wa mtandao halisi. Diski isipounganishwa, `PeerId` inaweza kubadilika bila onyo.
+
+Ikiwa unaendesha mthibitishaji, fuata [mwongozo wa kusimamia mthibitishaji](/sw/validators/validator/) kusajili ufunguo wa kipindi. Kwenye **Seat**, kagua **GRANDPA vote** na uthibitisho wote wawili chini ya **state proofs**.
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Algoriti ya ufunguo wa utambulisho wa P2P (`ed25519`) |
+| `--node-key <HEX>` | Imezimwa | Hupitisha ufunguo wa siri wa Ed25519 wa nodi moja kwa moja kwa mstari wa amri kama tarakimu 64 za heksadesimali. Huonekana kwenye orodha ya michakato, kwa hiyo tumia kwa utengenezaji na majaribio pekee. Ina kipaumbele kuliko `--node-key-file` |
+| `--node-key-file <FILE>` | Saraka ya mtandao wa mnyororo | Husoma ufunguo wa siri wa P2P kutoka faili ya baiti 32 ghafi au maandishi ya heksadesimali (kwa kawaida `<chain-dir>/network/secret_ed25519`). Ukikosekana, nodi zisizo wathibitishaji huutengeneza zenyewe |
+| `--unsafe-force-node-key-generation` | Imezimwa | Faili `--node-key-file` ikikosekana kwenye mthibitishaji, huunda ufunguo mpya badala ya kusitisha uanzishaji. Ondoa chaguo hili kabla ya kuanzisha tena |
+| `--keystore-path <PATH>` | Hifadhi ya funguo ya mnyororo | Saraka ya funguo za kipindi za mthibitishaji (kwa kawaida `<chain-dir>/keystore`) |
+| `--password <PWD>` | Hakuna | Hupitisha nenosiri la kutengeneza funguo za hifadhi moja kwa moja kwa mstari wa amri |
+| `--password-filename <PATH>` | Hakuna | Husoma nenosiri la kutengeneza funguo za hifadhi kutoka kwenye faili |
+| `--password-interactive` | Imezimwa | Huomba nenosiri la hifadhi ya funguo nodi inapoanza |
+
+### Foleni ya miamala, utekelezaji wa WASM na kazi nje ya mnyororo
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Kikomo cha idadi ya miamala kwenye foleni |
+| `--pool-kbytes <KB>` | `20480` | Kikomo cha jumla ya kumbukumbu kwa miamala ya foleni katika KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Muda wa kuzuia miamala batili kwa sekunde |
+| `--pool-type <TYPE>` | `fork-aware` | Mfumo wa foleni (`fork-aware` au ule wa zamani `single-state`) |
+| `--pool-best-blocks-only` | Imezimwa | Husasisha foleni ya `fork-aware` kwa vitalu bora pekee na kupuuza matawi mengine. Tumia tu kukabiliana na tatizo. Hupunguza kasi wakati mnyororo unapogawanyika na haina athari kwa `single-state` |
+| `--wasm-execution <METHOD>` | `compiled` | Njia ya kuendesha WASM. `compiled` hutumia Wasmtime. Njia nyingine `interpreted-i-know-what-i-do` ni polepole na imepitwa na wakati |
+| `--wasmtime-instantiation-strategy <STRAT>` | Hazina ya nakala zenye CoW | Njia ya kawaida ya Wasmtime `pooling-copy-on-write` ndiyo ya haraka zaidi na hunakili data wakati wa kuandika kwenye Linux. Njia nyingine ni `recreate-instance-copy-on-write`, `pooling` na `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Idadi ya nakala za WASM zilizo tayari kutumika kwa kila runtime iliyo kwenye kashe, hadi `32` |
+| `--runtime-cache-size <N>` | `2` | Idadi ya matoleo ya runtime ya kuweka kwenye kumbukumbu. Tumia `4` kwa nodi za RPC zinazohifadhi historia inayojumuisha masasisho kadhaa |
+| `--wasm-runtime-overrides <PATH>` | Imezimwa | Saraka ya moduli za WASM za ndani zinazochukua nafasi ya runtime ya mnyororo yenye `spec_version` inayolingana. Tumia kwa utatuzi wa ndani pekee. Kamwe usitumie kwenye nodi zinazoshiriki katika makubaliano ya mtandao wa umma |
+| `--offchain-worker <MODE>` | `when-authority` | Wakati wa kuendesha kazi nje ya mnyororo. `when-authority` huziwasha ukitumia `--validator`. Unaweza pia kuchagua `always` au `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | Huruhusu runtime kuandika kwenye hifadhi ya ndani nje ya mnyororo wakati wa kuingiza vitalu (`true` au `false`) |
+
+### Kumbukumbu, ufuatiliaji wa utekelezaji, Prometheus na taarifa za utendaji
+
+| Chaguo | Thamani ya awali | Kazi yake |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Kichujio cha kumbukumbu za nodi nzima au sehemu maalumu, kwa mfano `-l error,pow=debug`. Viwango ni `error`, `warn`, `info`, `debug` na `trace` |
+| `--detailed-log-output` | Imezimwa | Huongeza chanzo, kiwango na jina la uzi kwenye kila mstari. Huwashwa kiotomatiki kwa maelezo ya kina zaidi ya `info` |
+| `--disable-log-color` | Imezimwa | Huondoa misimbo ya rangi ya ANSI kwenye kumbukumbu |
+| `--enable-log-reloading` | Imezimwa | Huruhusu kubadili vichujio bila kuanzisha nodi upya kupitia RPC za `system_addLogFilter` na `system_resetLogFilter`. Hupunguza sana kasi ya kuchakata maombi |
+| `--tracing-targets <TARGETS>` | Imezimwa | Kichujio cha uchambuzi wa utendaji kwa muundo `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Mahali pa kutuma matokeo ya uchambuzi wa utendaji (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Mlango wa TCP wa kutoa vipimo vya Prometheus |
+| `--prometheus-external` | Imezimwa | Hufungua huduma ya vipimo vya Prometheus kwenye violesura vyote (kwa kawaida localhost pekee) |
+| `--no-prometheus` | Imezimwa | Huzima kituo cha kawaida cha vipimo vya Prometheus |
+| `--no-telemetry` | Imezimwa | Husitisha utumaji wa taarifa kwa vituo vya ufuatiliaji vilivyoorodheshwa katika vipimo vya mnyororo |
+| `--telemetry-url <SPEC>` | Orodha katika vipimo vya mnyororo | Anwani ya kituo cha ufuatiliaji na kiwango cha maelezo kuanzia `0` hadi `9`, kwa mfano `'wss://example.com/submit 0'`. Unaweza kurudia chaguo hili |
+
+### Chaguo zilizorithiwa zisizo na athari na amri za matengenezo
+
+Chaguo 8 zifuatazo zinatoka kwenye kiolesura cha pamoja cha mstari wa amri cha Polkadot SDK na hazina athari katika Numen.
+
+| Chaguo | Kinachotokea katika Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK iliondoa utekelezaji wa runtime kwa msimbo asilia. Kila kitalu hutekelezwa kwa WASM. Chaguo zote 6 hutoa tu onyo kuwa zimepitwa na wakati |
+| `--no-grandpa` | Numen haitumii chaguo hili. Nodi daima huanza kazi ya mpiga kura au mwangalizi wa GRANDPA |
+| `--force-authoring` | Lilikusudiwa kwa mifumo ya makubaliano yenye vipindi vya muda maalumu. Uchimbaji wa PoW wa Numen husimama tu wakati wa ulandanishi mkubwa. Nodi huunda vitalu hata bila intaneti bila kuhitaji chaguo hili |
+
+Mbali na `key`, `numen` ina amri ndogo 9 za kutunza hifadhidata, kuingiza na kutoa vitalu na kukagua vifaa. Zote isipokuwa `export-chain-spec` hukubali `--chain`, `--dev`, `--base-path`, `--database` na `--db-cache` kuchagua na kusanidi hifadhidata, pamoja na chaguo za kumbukumbu. Jedwali linaonyesha hoja zinazotegemea nafasi na chaguo za kila amri.
+
+| Amri ndogo | Hoja na chaguo maalumu | Kazi yake |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Hufuta hifadhidata ya vitalu vya mnyororo na kuacha hifadhi ya funguo na ufunguo wa mtandao. Ongeza `-y` kuruka hatua ya kuthibitisha. Hufaa kabla ya kubadili `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (kwa kawaida `256`) | Huondoa vitalu ambavyo bado havijathibitishwa kabisa kuanzia cha mwisho kwenye hifadhidata |
+| `chain-info` | Hakuna chaguo za ziada | Huonyesha takwimu za metadata ya safu wima za hifadhidata ya mnyororo |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Hutekeleza tena na kuhakiki kitalu kimoja kutoka hifadhidata ya ndani kwa hashi au urefu wake |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (kwa kawaida stdout)<br />`--from <BLOCK>` (kwa kawaida `1`)<br />`--to <BLOCK>` (kwa kawaida kitalu bora)<br />`--binary` | Hutoa mfululizo wa vitalu kama JSON au data ya jozi (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (kwa kawaida stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Huingiza na kuhakiki vitalu kutoka JSON au data ya jozi (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (kwa kawaida kitalu bora) | Hutoa hali ya mnyororo kwenye kitalu maalumu kama faili ya JSON ya vipimo vya mnyororo |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Hutoa vipimo vya mnyororo kama JSON. `--raw` hutoa funguo ghafi za hifadhi ya hali ya mwanzo. Bila `--output`, matokeo huenda kwenye stdout |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Zana za kupima utendaji. Katika toleo lililotolewa, endesha `numen benchmark machine --chain mainnet-raw.json` kulinganisha CPU, RAM na diski na kompyuta ya marejeleo (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Kwa `pallet` na `storage`, jenga programu kutoka kwenye msimbo wa chanzo kwa `--features runtime-benchmarks` |

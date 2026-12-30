@@ -1,0 +1,65 @@
+---
+title: "Kusaini na kuthibitisha ujumbe"
+description: "Saini ujumbe kwa akaunti yako na uthibitishe sahihi ulizotumiwa na wengine."
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Kusaini ujumbe na kuthibitisha sahihi hufanyika nje ya mnyororo. Hakuna muamala wala ada. Unaweza kutumia akaunti za Numen `nu…` au pochi za EVM `0x` kwenye kivinjari (`EIP-191`) bila kuingiza akaunti ya kiendelezi kwenye **Accounts** kwanza.
+
+## Kusaini ujumbe kwa akaunti yako
+
+Kwanza, fungua dirisha la kusaini na kuthibitisha ujumbe kwenye **Accounts**.
+
+<Steps>
+
+1. Katika **Accounts**, bofya **Sign/Verify** kwenye upau wa vidhibiti ulio juu au uchague **Sign a message** katika menyu `⋮` ya kadi ya akaunti.
+
+</Steps>
+
+![Bofya Sign/Verify kwenye upau wa vidhibiti](../../../../assets/screenshots/wallet-sign-open.png)
+
+Kisha andika ujumbe, uusaini na unakili sahihi ili umtumie mpokeaji.
+
+<Steps>
+
+1. Baki kwenye kichupo cha **Sign** na uchague akaunti ya kusaini katika **Signed by**. Ikiwa bado hujaingiza kiendelezi cha kivinjari, kichague katika **Signed by** au chini ya **Browser extensions** kwenye orodha kunjuzi. Bofya **Connect** na uidhinishe ombi la ufikiaji katika dirisha la kiendelezi. Unaweza kukitumia kwenye kichupo hiki cha kivinjari bila kuongeza kadi kwenye **Accounts**.
+2. Andika ujumbe vilevile unavyotaka usainiwe katika **Message**.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti ya kiendelezi kisanduku hiki hakionekani. Utasaini ndani ya kiendelezi.
+4. Bofya **Sign it** ili kutengeneza sahihi.
+5. Bofya **Copy the signature** juu kulia mwa **Signature** ili kunakili sahihi ya heksadesimali `0x…`. Tuma sahihi hiyo pamoja na anwani ya akaunti yako na ujumbe uleule uliousaini.
+
+</Steps>
+
+![Chagua akaunti katika Signed by, jaza Message na Account password kisha ubofye Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Bofya Copy the signature ili kunakili sahihi ya heksadesimali](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Kuthibitisha sahihi ya ujumbe uliotumiwa
+
+Kwanza, fungua dirisha la kusaini na kuthibitisha ujumbe kwenye **Accounts**.
+
+<Steps>
+
+1. Katika **Accounts**, bofya **Sign/Verify** kwenye upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Bofya Sign/Verify kwenye upau wa vidhibiti](../../../../assets/screenshots/wallet-sign-open.png)
+
+Kisha fungua **Verify** na ubandike anwani, ujumbe na sahihi.
+
+<Steps>
+
+1. Bofya kichupo cha **Verify** juu kulia mwa dirisha.
+2. Katika **Signed by**, chagua au ubandike anwani ya `nu…` au `0x` ya mtu anayedai kuwa alisaini ujumbe.
+3. Bandika ujumbe bila kubadili chochote katika **Message**. Kila herufi na alama ni muhimu. Nafasi moja ya ziada au mstari mpya hata mmoja utasababisha uthibitishaji ushindwe.
+4. Bandika sahihi ya heksadesimali `0x…` katika **Signature**.
+5. Bofya **Check it** ili kuthibitisha.
+6. Soma jibu chini. Ujumbe wa kijani `That address signed that message` unathibitisha kuwa sahihi ni halali. Ujumbe mwekundu unaonyesha kuwa sahihi hailingani.
+
+</Steps>
+
+![Fungua Verify, jaza anwani, ujumbe na sahihi kisha uangalie matokeo](../../../../assets/screenshots/wallet-verify-message.png)

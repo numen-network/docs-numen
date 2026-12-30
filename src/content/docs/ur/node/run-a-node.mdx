@@ -1,0 +1,733 @@
+---
+title: "نوڈ چلانا"
+description: "پہلے سے تیار بائنری کے ذریعے Numen چین کو نیٹ ورک سے ہم آہنگ کریں، eth-rpc کو نوڈ سے جوڑیں اور دونوں کو پس منظر میں بطور سروس چلائیں۔"
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen نوڈ چین کو نیٹ ورک سے ہم آہنگ رکھتا ہے، مقامی RPC درخواستوں کا جواب دیتا ہے اور دوسرے نوڈز کو بلاک بھیجتا ہے۔ اس کے لیے اکاؤنٹ کھولنے، رجسٹریشن کرانے یا ٹوکن بطور ضمانت رکھنے کی ضرورت نہیں۔
+
+## ضروری وسائل
+
+| ترتیب | CPU | RAM | ڈسک |
+| --- | --- | --- | --- |
+| کم از کم | 1 کور | 1 GB | 5 GB |
+| تجویز کردہ | 4 کور | 4 GB | 20 GB |
+
+فائر وال میں TCP پورٹ 30333 کھولیں تاکہ دوسرے نوڈز آپ کے نوڈ سے جڑ سکیں۔ سسٹم کی گھڑی NTP سے درست رکھنے کے لیے UDP پورٹ 123 پر دونوں سمتوں میں ٹریفک کی اجازت دیں۔ اگر سسٹم کی گھڑی 2 سیکنڈ سے زیادہ پیچھے ہو تو آپ کا نوڈ دوسرے نوڈز کے بلاک مسترد کر سکتا ہے۔ اگر گھڑی 2 سیکنڈ سے زیادہ آگے ہو تو دوسرے نوڈز آپ کے بنائے ہوئے بلاک مسترد کر سکتے ہیں۔ دونوں صورتوں میں آپ کا نوڈ چین کی الگ شاخ پر تنہا رہ سکتا ہے۔
+
+## ڈاؤن لوڈ
+
+[ریلیز کے صفحے](https://github.com/numen-network/numen/releases) سے Linux `x86_64`، macOS `arm64` یا Windows `x86_64` کے لیے پیکیج ڈاؤن لوڈ کریں۔ دوسرے پلیٹ فارم پر [سورس کوڈ سے بلڈ کریں](/ur/node/build-from-source/)۔ ہر پیکیج میں نوڈ کی بائنری، `eth-rpc` اور `mainnet-raw.json` شامل ہیں۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+پیکیج سے فائلیں نکالیں اور براؤزر کا لگایا ہوا قرنطینہ کا نشان ہٹا دیں تاکہ Gatekeeper ڈیجیٹل دستخط کے بغیر بھی بائنری چلنے دے۔
+
+</TabItem>
+<TabItem label="Windows">
+
+پہلے [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) انسٹال کریں، پھر پیکیج سے فائلیں نکالیں۔
+
+</TabItem>
+</Tabs>
+
+## نوڈ شروع کریں
+
+طے شدہ ترتیب میں RPC سرور `ws://127.0.0.1:9944` پر درخواستیں وصول کرتا ہے۔ ڈیٹا کے لیے الگ فولڈر منتخب کرنے کے لیے `--base-path <dir>` دیں۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+طے شدہ ترتیبات کے ساتھ مین نیٹ سے ہم آہنگی شروع کریں۔ نوڈ چین کا ڈیٹا `~/.local/share/numen/` میں محفوظ کرتا ہے۔
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[بلاک ایکسپلورر](https://github.com/numen-network/explorer) یا پرانے بلاکس پر EVM کی پوچھ گچھ کے لیے چین کی حالت کی پوری تاریخ محفوظ رکھنی ہو تو `--state-pruning archive` شامل کریں۔
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+ٹیسٹ نیٹ سے ہم آہنگی کے لیے اسی فولڈر میں [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ڈاؤن لوڈ کریں اور فائل کا راستہ `--chain` کو دیں۔
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+طے شدہ ترتیبات کے ساتھ مین نیٹ سے ہم آہنگی شروع کریں۔ نوڈ چین کا ڈیٹا `~/Library/Application Support/numen/` میں محفوظ کرتا ہے۔
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[بلاک ایکسپلورر](https://github.com/numen-network/explorer) یا پرانے بلاکس پر EVM کی پوچھ گچھ کے لیے چین کی حالت کی پوری تاریخ محفوظ رکھنی ہو تو `--state-pruning archive` شامل کریں۔
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+ٹیسٹ نیٹ سے ہم آہنگی کے لیے اسی فولڈر میں [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ڈاؤن لوڈ کریں اور فائل کا راستہ `--chain` کو دیں۔
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+طے شدہ ترتیبات کے ساتھ مین نیٹ سے ہم آہنگی شروع کریں۔ نوڈ چین کا ڈیٹا `%LOCALAPPDATA%\numen.exe\data\` میں محفوظ کرتا ہے۔
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[بلاک ایکسپلورر](https://github.com/numen-network/explorer) یا پرانے بلاکس پر EVM کی پوچھ گچھ کے لیے چین کی حالت کی پوری تاریخ محفوظ رکھنی ہو تو `--state-pruning archive` شامل کریں۔
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+ٹیسٹ نیٹ سے ہم آہنگی کے لیے اسی فولڈر میں [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ڈاؤن لوڈ کریں اور فائل کا راستہ `--chain` کو دیں۔
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC فعال کریں
+
+`eth_*`، `net_*` اور `web3_*` طریقے دستیاب کرنے کے لیے نوڈ کے ساتھ اسی پیکیج کا `eth-rpc` استعمال کریں۔ ایک ٹرمینل میں `--state-pruning archive` اور `--eth-rpc` کے ساتھ نوڈ شروع کریں۔ دوسرے ٹرمینل میں `eth-rpc` چلائیں اور اسے نوڈ کی WebSocket پورٹ سے جوڑیں۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+تمام بلاکس کی تاریخ دیکھنے کے لیے Ethereum کے ٹولز میں `http://127.0.0.1:9944` استعمال کریں۔ براہ راست `eth-rpc` تک رسائی کے لیے `http://127.0.0.1:8545` دیں۔ نوڈ اور `eth-rpc` کو ہمیشہ ایک ہی ریلیز سے ایک ساتھ اپ ڈیٹ کریں۔
+
+## پس منظر میں سروس چلانا
+
+نوڈ اور `eth-rpc` کو بطور سروس رجسٹر کریں۔ اس طرح دونوں سسٹم کے ساتھ شروع ہوں گے اور اچانک بند ہونے پر خود بخود دوبارہ چلیں گے۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`، `eth-rpc` اور `mainnet-raw.json` کو `/numen` میں رکھیں۔ پھر درج ذیل ترتیبات `/etc/systemd/system/numen.service` میں محفوظ کریں۔ اگر Ethereum RPC کی ضرورت نہیں تو `--state-pruning archive` اور `--eth-rpc` نکال دیں۔
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+اگر Ethereum RPC بھی چلانا ہے تو `/etc/systemd/system/numen-eth-rpc.service` فائل بھی محفوظ کریں۔
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+سروسز فعال کریں اور لاگ دیکھیں۔
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`، `eth-rpc` اور `mainnet-raw.json` کو `/usr/local/numen` میں کاپی کریں۔
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` فائل محفوظ کریں۔ اگر Ethereum RPC کی ضرورت نہیں تو `--state-pruning`، `archive`، `--eth-rpc` اور `http://127.0.0.1:8545` والی سطریں نکال دیں۔
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+اگر Ethereum RPC بھی چلانا ہے تو `/Library/LaunchDaemons/org.numen.eth-rpc.plist` فائل بھی محفوظ کریں۔
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist فائلوں کی اجازتیں مقرر کریں، سروسز لوڈ کریں اور لاگ پر نظر رکھیں۔
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+PowerShell بطور منتظم کھولیں۔ `numen.exe`، `eth-rpc.exe` اور `mainnet-raw.json` کو `C:\numen` میں کاپی کریں اور `winget` کی مدد سے [NSSM](https://nssm.cc/) انسٹال کریں۔
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+بطور منتظم PowerShell کی نئی ونڈو کھولیں تاکہ `nssm` کمانڈ `PATH` میں مل سکے۔ `numen` سروس رجسٹر کریں۔ اگر Ethereum RPC کی ضرورت نہیں تو `--state-pruning archive` اور `--eth-rpc` والی سطریں نکال دیں۔
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+اگر Ethereum RPC چلانا ہے تو `numen-eth-rpc` بھی رجسٹر کریں۔
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+سروسز شروع کریں اور نوڈ کا لاگ دیکھیں۔ `eth-rpc` کا لاگ دیکھنے کے لیے راستے کی جگہ `C:\numen\eth-rpc.log` دیں۔
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+لاگ میں یہ چار باتیں دیکھیں۔
+
+<Steps>
+
+1. تصدیق کریں کہ `numen` نے `127.0.0.1:9944` پر JSON-RPC سرور شروع کر دیا ہے۔
+2. بلاکس درآمد ہوتے وقت `Syncing` والی سطروں میں دیکھیں کہ `best` کی قدر `target` کے قریب پہنچ رہی ہے۔
+3. نیٹ ورک کے تازہ ترین بلاک کی بلندی پر `Idle` نظر آنے کا انتظار کریں۔ اب نوڈ مکمل طور پر ہم آہنگ ہے۔
+4. اگر آپ `eth-rpc` چلا رہے ہیں تو `eth-rpc` کے لاگ میں تصدیق کریں کہ JSON-RPC سرور `127.0.0.1:8545` پر شروع ہو گیا ہے۔
+
+</Steps>
+
+![لاگ میں نوڈ کی پورٹ 9944، Syncing کی پیش رفت، ہم آہنگی مکمل ہونے پر Idle اور eth-rpc کی پورٹ 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## بائنری فائلیں اپ ڈیٹ کریں
+
+سروسز روکیں، پرانی بائنری فائلوں کی جگہ نئی ریلیز کی فائلیں رکھیں اور سروسز دوبارہ شروع کریں۔ چین کا موجودہ ڈیٹا برقرار رہے گا۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## عوامی RPC کو محفوظ طریقے سے فعال کرنا
+
+localhost کی طے شدہ RPC پورٹ کبھی براہ راست انٹرنیٹ پر نہ کھولیں۔ پابندی نہ لگائیں تو اسی پورٹ سے انتظامی کام بھی کیے جا سکتے ہیں۔ بیرونی کلائنٹس کے لیے `--rpc-external --rpc-methods safe --rpc-cors all` استعمال کریں۔ کالز اور کنکشنز محدود کرنے کے لیے `--rpc-rate-limit <calls-per-min>` اور `--rpc-max-connections <n>` شامل کریں۔ نوڈ کے آگے Caddy یا Nginx لگا کر TLS کنکشن (`wss://`) وہیں ختم کریں۔
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## کمانڈ لائن کے اختیارات
+
+`numen` شروع کرنے کے تمام اختیارات اور ذیلی کمانڈز کو ذیل میں 11 گروپوں میں تقسیم کیا گیا ہے۔ جہاں کچھ اختیارات ایک ساتھ دینا ضروری یا ممنوع ہو، وہاں پہلے عام استعمال کی مثالیں دی گئی ہیں۔
+
+### چین کی تفصیلات، نوڈ کا کردار اور ڈیٹا کے راستے
+
+عوامی نیٹ ورک سے جڑنے کے لیے JSON فائل (`mainnet-raw.json` یا `testnet-raw.json`) کا راستہ `--chain` کو دیں۔ پہلے سے موجود نام `mainnet` یا `testnet` دینے پر پروگرام ایک نیا ابتدائی بلاک بنا دیتا ہے۔ نوڈ ایک خالی نجی چین پر رہ جاتا ہے جہاں کوئی دوسرا نوڈ نہیں ہوتا۔
+
+`--dev` مقامی مشین پر ایک نوڈ کا نیٹ ورک شروع کرتا ہے۔ اس میں `--chain dev`، `--alice` (کلیدی ذخیرے میں Alice کی سیشن کلیدوں کے ساتھ `--name Alice --validator`)، `--rpc-cors all`، `--tmp` (اگر `--base-path` نہ دیا ہو)، `--no-mdns`، `--discover-local` اور `--allow-private-ip` فعال ہو جاتے ہیں۔
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--chain <SPEC>` | `--dev` کے سوا ہر صورت میں لازمی | چین کی JSON فائل کا راستہ یا ڈیولپمنٹ کی تیار ترتیب (`dev`، `local`، `integration`)۔ عوامی نیٹ ورک کے لیے ہمیشہ `mainnet-raw.json` یا `testnet-raw.json` دیں۔ پروگرام میں موجود نام `mainnet` یا `testnet` استعمال نہ کریں |
+| `--dev` | بند | مقامی مشین پر ڈیولپمنٹ کے لیے ایک نوڈ کی چین چلاتا ہے |
+| `-d, --base-path <PATH>` | آپریٹنگ سسٹم کا ڈیٹا فولڈر | چین کے ڈیٹابیس، نیٹ ورک کی کلید اور کلیدی ذخیرے کا بنیادی فولڈر مقرر کرتا ہے |
+| `--tmp` | بند (`--dev` کے ساتھ `--base-path` نہ دیں تو خود فعال ہوتا ہے) | بے ترتیب نام کا عارضی فولڈر استعمال کرتا ہے۔ پروگرام بند ہونے پر ڈیٹابیس، نیٹ ورک کی کلید اور کلیدی ذخیرہ مٹا دیتا ہے |
+| `--name <NAME>` | خودکار طور پر منتخب نام | نوڈ کا نام جو دوسرے نوڈز کو اور ٹیلی میٹری میں دکھائی دیتا ہے، زیادہ سے زیادہ 64 حروف |
+| `--validator` | بند | GRANDPA میں ووٹ دینے اور چین کی حالت کے ثبوت بھیجنے کے لیے نوڈ کو `AUTHORITY` کے طور پر شروع کرتا ہے۔ عموماً P2P کے لیے براہ راست TCP استعمال کرتا ہے اور آف چین ورکر فعال کرتا ہے |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | بند | آزمائشی توثیق کنندہ شروع کرنے کے مختصر طریقے۔ نتیجہ وہی ہے جو آزمائشی اکاؤنٹ کی سیشن کلیدیں پہلے سے ذخیرے میں رکھ کر `--name <Role> --validator` چلانے سے ملتا ہے |
+| `-h, --help` | کوئی نہیں | مختصر (`-h`) یا مکمل (`--help`) رہنمائی دکھا کر بند ہو جاتا ہے |
+| `-V, --version` | کوئی نہیں | بائنری کا ورژن دکھا کر بند ہو جاتا ہے |
+
+### کمانڈ لائن سے والیٹ بنانا اور کلیدیں سنبھالنا
+
+`numen key` سے نوڈ شروع کیے بغیر آف لائن اکاؤنٹ بنا سکتے ہیں، پتے جانچ سکتے ہیں، سیشن کی کلیدیں ذخیرے میں لکھ سکتے ہیں اور P2P شناخت کی کلیدیں سنبھال سکتے ہیں۔ SS58 کا طے شدہ سابقہ `14240` ہے، اس لیے `generate` آپ کو فوراً قابل استعمال `nu…` پتا دیتا ہے۔ گرافیکل انٹرفیس کے بغیر سرور پر بھی اس طرح `--miner` کے لیے انعام وصول کرنے کا پتا بنا سکتے ہیں۔ بعد میں رقم بھیجنے کے لیے [اکاؤنٹ بنانے کی ہدایات](/ur/wallet/create-an-account/) کے مطابق وہ 12 الفاظ ویب والیٹ میں درآمد کریں۔
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` اور `key inspect` خفیہ معلومات ٹرمینل میں دکھاتی ہیں۔ `--keystore-path` دینے پر بھی ڈسک پر کچھ نہیں لکھتیں۔ ونڈو بند کرنے سے پہلے اکاؤنٹ بحال کرنے والے الفاظ کی نقل آف لائن محفوظ کر لیں۔ دونوں کمانڈز میں `--password` سے BIP39 کے تحت کلید بناتے وقت اضافی پاس فریز (`seed///password`) شامل ہوتا ہے۔ اس سے بننے والا `nu…` پتا بدل جاتا ہے۔ اگر پاس فریز رکھا تھا تو ویب والیٹ میں **From seed** سے درآمد کرتے وقت 12 الفاظ کے فوراً بعد `///password` لگائیں۔ اسے چھوڑنے سے ایک دوسرا، خالی پتا کھلے گا۔</Aside>
+
+| ذیلی کمانڈ | کام |
+| --- | --- |
+| `key generate` | آف لائن بے ترتیب طریقے سے اکاؤنٹ بنا کر بحالی کے الفاظ، ہیکس میں سیڈ، عوامی کلید اور `nu…` پتا دکھاتی ہے |
+| `key inspect [URI]` | بحالی کے الفاظ (اختیاری `//hard`، `/soft` یا `///password` کے ساتھ)، ہیکس سیڈ، `nu…` پتے، عوامی کلید یا فائل کے راستے سے عوامی کلید اور `nu…` پتا نکالتی ہے۔ `[URI]` نہ دیں تو ان پٹ مانگتی ہے |
+| `key insert` | سیشن کی کلید کی قسم کے تحت نجی کلید نوڈ کی ڈسک پر موجود کلیدی ذخیرے میں لکھتی ہے۔ `key` کی صرف یہی ذیلی کمانڈ ذخیرے میں لکھتی ہے |
+| `key generate-node-key` | `ed25519` کے ذریعے P2P نیٹ ورک کی کلید بناتی ہے جس سے نوڈ کا `PeerId` طے ہوتا ہے۔ یہ والیٹ اکاؤنٹ نہیں اور اس میں رقم نہیں رکھی جاتی |
+| `key inspect-node-key` | P2P نیٹ ورک کی کلید پڑھ کر اس کا `PeerId` دکھاتی ہے |
+
+`numen key` کی ذیلی کمانڈز کے اختیارات نیچے ہیں۔ چین کا فولڈر تلاش کرنے کے لیے `key insert` کے ساتھ `--chain`، `--dev` اور `--base-path` بھی دے سکتے ہیں۔ لاگ کے اختیارات بھی دستیاب ہیں۔
+
+| اختیار | ذیلی کمانڈز | طے شدہ قدر | کام |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | بحالی کے الفاظ کی تعداد (12، 15، 18، 21 یا 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | دستخط کا طریقہ، `insert` کے لیے لازمی۔ `sr25519`، `ed25519` یا `ecdsa` منتخب کریں |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | آؤٹ پٹ کی شکل (`text` یا `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | پتے کا SS58 سابقہ تبدیل کرتا ہے۔ `inspect-node-key` پر یہ پرانا اختیار اب کوئی اثر نہیں رکھتا |
+| `--public` | `inspect` | بند | `[URI]` کو بحالی کے الفاظ یا سیڈ کی بجائے `0x…` کی شکل میں ہیکس عوامی کلید سمجھتا ہے |
+| `--expect-public <KEY>` | `inspect` | بند | جانچتا ہے کہ کلید اخذ کرنے کا راستہ لگائے بغیر صرف بحالی کے الفاظ دی گئی عوامی کلید یا پتے سے میل کھاتے ہیں یا نہیں۔ `--public` کے ساتھ استعمال نہیں ہو سکتا |
+| `--key-type <TYPE>` | `insert` | لازمی | کلیدی ذخیرے میں چار حروف کا ٹیگ۔ رن ٹائم 10400 میں GRANDPA سیشن کی کلید کے لیے `gran` دیں |
+| `--suri <SURI>` | `insert` | ٹرمینل میں پوچھا جائے گا | درآمد کرنے کے لیے بحالی کے الفاظ، ہیکس سیڈ یا فائل کا راستہ |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | کوئی نہیں | کمانڈ لائن، فائل یا ٹرمینل کے سوال سے پاس فریز لیتا ہے۔ پاس فریز کلید اخذ کرنے میں استعمال ہوتا ہے، اس لیے کلید اور پتا دونوں بدل جاتے ہیں |
+| `--keystore-path <PATH>` | `insert` | چین کا کلیدی ذخیرہ | `insert` کے لیے کلیدی ذخیرے کا فولڈر۔ طے شدہ راستہ `<chain-dir>/keystore` ہے۔ `generate` اور `inspect` اسے نظر انداز کرتی ہیں |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | معیاری ان پٹ اور آؤٹ پٹ | P2P کلید کی فائل کا راستہ۔ فائل یا بنیادی فولڈر نہ دیں تو کلید بنانے کی کمانڈ نجی کلید stdout پر اور `PeerId` کو stderr پر لکھتی ہے۔ جانچ کی کمانڈ stdin سے پڑھتی ہے |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | بند | P2P کلید کو براہ راست 32 بائٹ کی صورت میں پڑھتا یا لکھتا ہے۔ عام طور پر ہیکس متن استعمال ہوتا ہے |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | بند | `--chain <SPEC>` کے ساتھ نوڈ کی کلید ڈیٹا فولڈر کے اندر `network` فولڈر میں لکھتا ہے۔ موجودہ کلید نہیں بدلتا |
+
+### مائننگ کے اختیارات ایک ساتھ استعمال کرنا
+
+`--miner` اور `--node-miner` سے بلاک کے سانچوں کی تیاری، بیرونی مائننگ کا RPC اور نوڈ کے اندر CPU پر اسکین کرنے والے تھریڈز کنٹرول ہوتے ہیں۔ `--node-miner` کو `--miner` کے بغیر دیں تو نوڈ خرابی دکھا کر رک جاتا ہے۔
+
+| طریقہ | اختیارات کا مجموعہ | نوڈ کا کام |
+| --- | --- | --- |
+| عام ہم آہنگی | دونوں میں سے کوئی نہیں | صرف بلاک ہم آہنگ کر کے آگے بھیجتا ہے۔ بلاک کے سانچے نہیں بناتا اور `mining_*` RPC نہیں کھولتا |
+| بیرونی مائنر یا پول | `--miner <SS58>` | انعام `nu…` پتے پر بھیجتا ہے اور `numen-miner` کے لیے `mining_getTask`، `mining_subscribeTask` اور `mining_submitSeal` دستیاب کرتا ہے۔ مقامی اسکین تھریڈز کی تعداد `0` ہے |
+| نوڈ کے اندر پورے CPU سے مائننگ | `--miner <SS58> --node-miner` | CPU کے تمام منطقی کور پر اسکین چلاتا ہے (جیسے `--node-miner 0`)۔ `mining_*` بھی دستیاب رہتے ہیں |
+| نوڈ کے اندر محدود CPU سے مائننگ | `--miner <SS58> --node-miner <N>` | مقامی طور پر `<N>` اسکین تھریڈز چلاتا ہے اور `mining_*` دستیاب رکھتا ہے |
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--miner <SS58>` | بند | بلاک کے انعام کے لیے `nu…` والا SS58 پتا مقرر کرتا ہے اور بیرونی مائننگ کے لیے JSON-RPC کھولتا ہے |
+| `--node-miner [<THREADS>]` | بند | `--miner` لازمی ہے۔ نوڈ کے اندر تمام کور پر (قدر نہ دیں یا `0` دیں) یا `<THREADS>` کور پر PoScan چلاتا ہے |
+
+### Ethereum RPC کالز آگے بھیجنا
+
+`--eth-rpc` سے نوڈ کی JSON-RPC پورٹ (عام طور پر `9944`) پر ہی `eth_*`، `net_*`، `web3_*` اور `eth_subscribe` دستیاب ہو جاتے ہیں۔ آرکائیو موڈ میں اسی پورٹ سے ابتدائی بلاک بھی دیکھ سکتے ہیں۔
+
+| طریقہ | اختیارات کا مجموعہ | دستیاب تاریخ |
+| --- | --- | --- |
+| حالیہ اور نئے رن ٹائم کے بلاک | `--eth-rpc http://127.0.0.1:8545` | تمام Ethereum کالز `eth-rpc` کو بھیجتا ہے۔ `pallet-revive` پر منتقلی سے پہلے کے بلاک دستیاب نہیں ہوتے |
+| پہلے سے تازہ ترین بلاک تک | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | منتقلی سے پہلے کے Frontier بلاکس کا انڈیکس اور ان سے متعلق درخواستیں نوڈ خود سنبھالتا ہے۔ بعد کے بلاکس کی درخواستیں اور سبسکرپشنز `eth-rpc` کو بھیجتا ہے۔ مختلف ادوار کا ڈیٹا دیکھتے وقت رن ٹائم بار بار لوڈ ہونے سے بچنے کے لیے `--runtime-cache-size` بڑھائیں |
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | بند | درخواستیں وصول کرنے والے `eth-rpc` سرور کا URL (`http://`، `https://`، `ws://` یا `wss://`) |
+
+### پرانے ڈیٹا کی چھانٹی، ڈیٹابیس اور ہم آہنگی
+
+پہلی بار نوڈ چلانے پر ڈیٹابیس میں حالت محفوظ رکھنے کا طریقہ طے ہو جاتا ہے۔ دوبارہ شروع کر کے چھانٹی اور آرکائیو کے درمیان تبدیلی نہیں کر سکتے۔ صرف ان بلاکس کی تعداد بدل سکتے ہیں جن کی حالت محفوظ رہے گی۔ تعداد بڑھانے سے مٹایا ہوا ڈیٹا واپس نہیں آتا۔ طریقہ بدلنے سے پہلے `purge-chain` سے چین کا ڈیٹابیس مٹائیں۔
+
+| ترتیب | اختیارات کا مجموعہ | ہم آہنگی اور ڈسک کا استعمال |
+| --- | --- | --- |
+| عام چھانٹی والا مکمل نوڈ | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | ہر بلاک دوبارہ چلاتا ہے۔ حتمی قرار پانے والے آخری 256 بلاکس کی حالت اور مرکزی چین کے بلاکس کا مواد رکھتا ہے۔ ڈسک پر سب سے کم جگہ لیتا ہے |
+| تیز ہم آہنگی والا مکمل نوڈ | `--state-pruning 256`<br />`--sync fast` | پرانے بلاک چلانے کے بجائے حالیہ حالت مرکل ثبوتوں سمیت ڈاؤن لوڈ کر کے تیزی سے نیٹ ورک کی موجودہ بلندی تک پہنچتا ہے |
+| مکمل آرکائیو نوڈ | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | ایکسپلورر، پچھلے بلاکس پر EVM کالز اور میش برآمد کرنے کے لیے پہلے بلاک سے اب تک ہر حالت اور بلاک کا مواد رکھتا ہے۔ `fast` اور `fast-unsafe` کے ذریعے ہم آہنگی کی اجازت نہیں |
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | تمام بلاکس (`archive`)، مرکزی چین کے حتمی بلاکس (`archive-canonical`) یا آخری `<N>` حتمی بلاکس کی حالت رکھتا ہے |
+| `--blocks-pruning <MODE>` | `archive-canonical` | بلاک کا مواد اور حتمی ہونے کے ثبوت محفوظ رکھنے کا طریقہ (`archive`، `archive-canonical` یا `<N>`) |
+| `--sync <MODE>` | `full` | `full` ہر بلاک چلاتا ہے۔ `fast` چھانٹی والے نوڈ پر حالت ثبوتوں سمیت ڈاؤن لوڈ کرتا ہے اور `fast-unsafe` بغیر ثبوتوں کے۔ Numen میں وارپ فراہم کنندہ مقرر نہیں، اس لیے `warp` سے نوڈ شروع نہیں ہوتا |
+| `--database <DB>` | `rocksdb` | ڈیٹابیس انجن (`rocksdb`، `paritydb` یا `auto`)۔ آخری اختیار موجودہ ڈیٹابیس برقرار رکھتا ہے اور نئے کے لیے ParityDB استعمال کرتا ہے۔ `paritydb-experimental` اب `paritydb` کا پرانا نام ہے |
+| `--db-cache <MiB>` | `1024` | RocksDB کیشے کی میموری کی بالائی حد MiB میں |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | حالت کے ٹرائی کیشے کا حجم بائٹ میں۔ بند کرنے کے لیے `0` دیں |
+| `--warm-up-trie-cache [<MODE>]` | بند | نوڈ شروع ہوتے ہی ٹرائی کیشے بھرتا ہے۔ قدر نہ دیں تو `non-blocking` استعمال کرتا ہے۔ `non-blocking` یا `blocking` دے سکتے ہیں۔ عملی استعمال میں `blocking` سے گریز کریں |
+
+### JSON-RPC، عوامی رسائی اور کالز کی حد
+
+عام طور پر نوڈ صرف localhost کی پورٹ `9944` پر درخواستیں لیتا ہے اور انتظامی کالز کی اجازت دیتا ہے۔ عوامی رسائی، ریورس پراکسی یا انتظامیہ اور عام صارفین کے لیے الگ پورٹس ترتیب دینے کے لیے درج ذیل اختیارات استعمال کریں۔
+
+| ترتیب | اختیارات کا مجموعہ | نتیجہ |
+| --- | --- | --- |
+| محفوظ عوامی RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | تمام نیٹ ورک انٹرفیس پر درخواستیں لیتا ہے۔ کلیدوں اور انتظامیہ سے متعلق غیر محفوظ طریقے روکتا ہے اور کسی بھی ماخذ سے براؤزر کی درخواستیں قبول کرتا ہے |
+| پراکسی کے پیچھے IP کے لحاظ سے حد | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy یا Nginx کے ہیڈر سے IP لے کر فی منٹ کالز کی حد لاگو کرتا ہے۔ اندرونی انڈیکسر کے ذیلی نیٹ ورک اس حد سے مستثنیٰ ہیں |
+| الگ پورٹس | `--experimental-rpc-endpoint <KV>` بار بار دیں | ایک ہی پراسیس ایک پورٹ پر بغیر کسی پابندی کے مقامی RPC اور دوسری پر محدود تعداد میں محفوظ RPC کالز فراہم کرتا ہے |
+
+اس مثال میں ایک ہی پراسیس مقامی انتظامی پورٹ اور محدود کالز والی عوامی پورٹ کھولتا ہے۔ ہر پورٹ کی ترتیبات کو کامے سے الگ کریں۔ `listen-addr=<ip:port>` لازمی ہے۔ ضرورت کے مطابق یہ اختیارات بھی دے سکتے ہیں۔ `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`۔
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` فعال کرنے سے پہلے فائر وال میں نوڈ کی RPC پورٹ تک رسائی صرف مقامی ریورس پراکسی کو دیں۔ ورنہ براہ راست جڑنے والے کلائنٹس `X-Forwarded-For` یا `X-Real-IP` میں غلط معلومات دے کر کالز کی حد اور منظور شدہ IP کی جانچ سے بچ سکتے ہیں۔</Aside>
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP اور WebSocket پر JSON-RPC کی TCP پورٹ |
+| `--rpc-external` | بند | تمام انٹرفیس پر درخواستیں سنتا ہے اور لاگ میں سلامتی کا انتباہ لکھتا ہے |
+| `--unsafe-rpc-external` | بند | `--rpc-external` جیسا، مگر انتباہ کے بغیر |
+| `--rpc-methods <SET>` | `auto` | `auto` میں localhost پر تمام طریقے اور باہر سے صرف `safe` کے طریقے دستیاب ہیں۔ براہ راست `safe` یا `unsafe` بھی چن سکتے ہیں |
+| `--rpc-cors <ORIGINS>` | Localhost | `Origin` کی منظور شدہ قدریں۔ عام طور پر localhost اور `https://polkadot.js.org`، یا `--dev` کے ساتھ `all`۔ جانچ روکنے کے لیے `all` دیں |
+| `--rpc-max-connections <N>` | `100` | بیک وقت RPC کنکشنز کی زیادہ سے زیادہ تعداد |
+| `--rpc-max-request-size <MB>` | `15` | HTTP اور WS درخواست کا زیادہ سے زیادہ حجم MB میں |
+| `--rpc-max-response-size <MB>` | `15` | HTTP اور WS جواب کا زیادہ سے زیادہ حجم MB میں (`--eth-rpc` پر بھی لاگو) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | فی کنکشن فعال سبسکرپشنز کی حد |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | فی کنکشن قطار میں پیغامات کی وہ تعداد جس پر نئے پیغامات پڑھنا عارضی طور پر رک جاتا ہے |
+| `--rpc-disable-batch-requests` | بند | ایک ارے میں اکٹھی بھیجی گئی JSON-RPC درخواستیں مسترد کرتا ہے |
+| `--rpc-max-batch-request-len <N>` | کوئی حد نہیں | ایک JSON-RPC بیچ میں کالز کی حد |
+| `--rpc-rate-limit <N>` | بند | فی کنکشن فی منٹ کالز کی حد |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | خالی فہرست | کالز کی حد سے مستثنیٰ CIDR حدود |
+| `--rpc-rate-limit-trust-proxy-headers` | بند | کلائنٹ کا IP معلوم کرنے اور اجازت کی فہرست جانچنے کے لیے پراکسی کے بھیجے ہوئے ہیڈرز پر اعتماد کرتا ہے |
+| `--experimental-rpc-endpoint <KV>...` | بند | ایک پورٹ کے اختیارات کی جگہ متعدد اینڈ پوائنٹس مقرر کرتا ہے۔ اوپر دی گئی ترتیبات کے ساتھ ہر اینڈ پوائنٹ کے لیے اسے دہرائیں |
+
+### P2P نیٹ ورک اور دوسرے نوڈز سے رابطہ
+
+P2P نیٹ ورک عام طور پر `litep2p` اور پورٹ `30333` استعمال کرتا ہے۔ حفاظتی نوڈز سے جڑنے، NAT کے پیچھے سے رابطہ کرنے یا Bitswap پر ڈیٹا دینے کے لیے مندرجہ ذیل اختیارات ملا کر استعمال کریں۔
+
+| ترتیب | اختیارات کا مجموعہ | نتیجہ |
+| --- | --- | --- |
+| حفاظتی نوڈز یا نجی رابطے | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT سے دوسرے نوڈز کی تلاش بند کر کے صرف مخصوص نوڈز سے بلاک ہم آہنگ کرتا ہے۔ توثیق کنندگان اب بھی دوسرے توثیق کنندگان سے جڑ سکتے ہیں |
+| NAT کے پیچھے سے عوامی پتا نشر کرنا | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | مقامی پتے پر کنکشن قبول کرتا ہے اور دوسرے نوڈز کو جڑنے کے لیے بیرونی Multiaddr بتاتا ہے |
+| IPFS Bitswap پر لین دین کی فراہمی | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | انڈیکس شدہ لین دین Bitswap پر دستیاب کرتا ہے۔ طے شدہ ترتیب `--network-backend litep2p` لازمی ہے۔ `libp2p` کے ساتھ نوڈ شروع نہیں ہوتا |
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P کنکشن قبول کرنے کی TCP پورٹ |
+| `--listen-addr <ADDR>...` | توثیق کنندگان کے لیے براہ راست TCP، باقی کے لیے WS اور WebRTC | کنکشن وصول کرنے کے Multiaddr پتے۔ ایک سے زیادہ پتے دے سکتے ہیں۔ آخر میں موجود `/p2p/<PeerId>` یا `/certhash/<Hash>` کی جانچ مقامی نوڈ کی کلید سے ہوتی ہے |
+| `--public-addr <ADDR>...` | خالی فہرست | دوسرے نوڈز کو بتائے جانے والے بیرونی Multiaddr پتے۔ کئی بار دے سکتے ہیں |
+| `--bootnodes <ADDR>...` | چین کی تفصیلات میں دی گئی فہرست | ابتدائی رابطے کے لیے مزید نوڈز کے Multiaddr پتے |
+| `--reserved-nodes <ADDR>...` | خالی فہرست | ترجیحی نوڈز جن سے مستقل رابطہ رکھنا ہے |
+| `--reserved-only` | بند | صرف `--reserved-nodes` میں شامل نوڈز سے ہم آہنگی کرتا ہے اور خودکار تلاش بند کر دیتا ہے |
+| `--out-peers <N>` | `8` | باہر جانے والے کتنے کنکشن برقرار رکھنے ہیں |
+| `--in-peers <N>` | `32` | مکمل نوڈز سے آنے والے کنکشنز کی حد |
+| `--in-peers-light <N>` | `500` | لائٹ کلائنٹس سے آنے والے کنکشنز کی حد |
+| `--no-private-ip` | مین نیٹ اور ٹیسٹ نیٹ پر فعال | RFC1918 کے نجی IP پتوں سے رابطہ روکتا ہے۔ `--bootnodes` اور `--reserved-nodes` پر اثر نہیں پڑتا |
+| `--allow-private-ip` | `local` چین اور `--dev` کے ساتھ فعال | نجی IPv4 اور IPv6 پتوں سے جڑنے کی اجازت دیتا ہے |
+| `--no-mdns` | بند (`--dev` کے ساتھ خود فعال) | مقامی نیٹ ورک میں mDNS سے نوڈز کی تلاش بند کرتا ہے |
+| `--discover-local` | عوامی نیٹ ورک پر بند، `local` اور `--dev` کے ساتھ فعال | DHT کے ذریعے مقامی نیٹ ورک میں نجی پتوں والے نوڈز تلاش کرتا ہے |
+| `--force-enable-webrtc` | بند | `--validator` کے ساتھ بھی WebRTC کی UDP پورٹس کھلی رکھتا ہے۔ `litep2p` لازمی ہے اور اپنا `--listen-addr` نہیں دے سکتے |
+| `--network-backend <BACKEND>` | `litep2p` | P2P نظام۔ `litep2p` کم CPU استعمال کرتا ہے اور WebRTC اور IPFS کے ساتھ چلتا ہے۔ پرانا `libp2p` بھی منتخب کر سکتے ہیں |
+| `--max-parallel-downloads <N>` | `5` | انہی اعلان شدہ بلاکس کے لیے بیک وقت کتنے نوڈز کو درخواست بھیجی جا سکتی ہے |
+| `--max-blocks-per-request <N>` | `64` | ہم آہنگی کی ایک درخواست میں بلاکس کی حد۔ سست کنکشن پر وقت ختم ہو جائے تو یہ تعداد کم کریں |
+| `--kademlia-disjoint-query-paths` | بند | راستوں میں بدنیتی پر مبنی تبدیلی کا اثر کم کرنے کے لیے S/Kademlia میں تلاش کے الگ الگ راستے استعمال کرتا ہے |
+| `--kademlia-replication-factor <N>` | `20` | قریب ترین کتنے نوڈز پر DHT ریکارڈ کی نقل رکھنا ضروری ہے |
+| `--ipfs-server` | بند | IPFS سے جڑ کر انڈیکس شدہ لین دین Bitswap پر فراہم کرتا ہے (صرف `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | خالی فہرست | IPFS سے ابتدائی رابطے کے Multiaddr پتے |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | لائٹ کلائنٹ کی ہر رن ٹائم کال کے لیے وقت کی حد ملی سیکنڈ میں۔ `0` حد ختم کرتا ہے۔ وقت ختم ہو تو خالی ثبوت ملتا ہے |
+| `--light-request-call-workers <N>` | CPU کے نصف کور، زیادہ سے زیادہ `4` | لائٹ کلائنٹس کی کالز بیک وقت سنبھالنے والے ورکرز کی تعداد۔ ہر ورکر کو تقریباً 128 MiB RAM درکار ہے |
+
+### نوڈ کی نیٹ ورک کلید اور کلیدی ذخیرہ
+
+نوڈ شروع ہوتے وقت مقامی کلیدوں کے دو الگ مجموعے استعمال کرتا ہے۔ `--node-key*` کے اختیارات سے P2P کا `PeerId` طے ہوتا ہے۔ ترجیح پہلے `--node-key`، پھر `--node-key-file` اور آخر میں `<chain-dir>/network/secret_ed25519` کو ملتی ہے۔ ڈسک پر محفوظ توثیق کنندہ کی `grandpa` سیشن کلید کھولنے کے لیے `--keystore-path` اور پاس ورڈ کے تین اختیارات میں سے ایک دیں۔ عملی نیٹ ورک کے توثیق کنندہ پر `--unsafe-force-node-key-generation` فعال نہ چھوڑیں۔ ڈسک ماؤنٹ نہ ہو تو `PeerId` بغیر اطلاع کے بدل سکتا ہے۔
+
+اگر آپ توثیق کنندہ چلا رہے ہیں تو [توثیق کنندہ کا انتظام](/ur/validators/validator/) میں دی گئی ہدایات سے سیشن کی کلید رجسٹر کریں۔ **Seat** میں **GRANDPA vote** اور **state proofs** کے تحت دونوں ثبوت دیکھیں۔
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P شناخت کی کلید کا الگورتھم (`ed25519`) |
+| `--node-key <HEX>` | بند | نوڈ کی نجی Ed25519 کلید براہ راست کمانڈ لائن پر 64 ہیکس حروف کی صورت میں دیتا ہے۔ کلید چلتے ہوئے پراسیس کی فہرست میں نظر آتی ہے، اس لیے صرف ڈیولپمنٹ اور جانچ میں استعمال کریں۔ اسے `--node-key-file` پر ترجیح ملتی ہے |
+| `--node-key-file <FILE>` | چین کا نیٹ ورک فولڈر | P2P کی نجی کلید 32 بائٹ کی بائنری یا ہیکس متن والی فائل سے پڑھتا ہے۔ طے شدہ راستہ `<chain-dir>/network/secret_ed25519` ہے۔ فائل نہ ملے تو توثیق کنندگان کے علاوہ باقی نوڈز خود کلید بناتے ہیں |
+| `--unsafe-force-node-key-generation` | بند | توثیق کنندہ پر `--node-key-file` کی فائل نہ ملے تو آغاز روکنے کے بجائے نئی کلید بناتا ہے۔ اگلی بار نوڈ شروع کرنے سے پہلے یہ اختیار ہٹا دیں |
+| `--keystore-path <PATH>` | چین کا کلیدی ذخیرہ | توثیق کنندہ کی سیشن کلیدوں کا فولڈر (عام طور پر `<chain-dir>/keystore`) |
+| `--password <PWD>` | کوئی نہیں | ذخیرے میں کلید اخذ کرنے کا پاس ورڈ براہ راست کمانڈ لائن پر دیتا ہے |
+| `--password-filename <PATH>` | کوئی نہیں | ذخیرے میں کلید اخذ کرنے کا پاس ورڈ فائل سے پڑھتا ہے |
+| `--password-interactive` | بند | نوڈ شروع ہوتے وقت کلیدی ذخیرے کا پاس ورڈ مانگتا ہے |
+
+### لین دین کا پول، WASM کا نفاذ اور آف چین ورکرز
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | پول میں لین دین کی زیادہ سے زیادہ تعداد |
+| `--pool-kbytes <KB>` | `20480` | پول میں شامل تمام لین دین کے لیے میموری کی کل حد KB میں |
+| `--tx-ban-seconds <SEC>` | `1800` | نامعتبر لین دین کو کتنے سیکنڈ روکنا ہے |
+| `--pool-type <TYPE>` | `fork-aware` | پول کی قسم (`fork-aware` یا پرانی `single-state`) |
+| `--pool-best-blocks-only` | بند | `fork-aware` پول صرف بہترین بلاکس کے لیے اپ ڈیٹ کرتا ہے اور دوسری شاخوں کو نظر انداز کرتا ہے۔ صرف مسئلہ آنے پر استعمال کریں۔ شاخیں بننے پر رفتار کم ہوتی ہے اور `single-state` پر کوئی اثر نہیں ہوتا |
+| `--wasm-execution <METHOD>` | `compiled` | WASM چلانے کا طریقہ۔ `compiled` میں Wasmtime استعمال ہوتا ہے۔ دوسرا اختیار `interpreted-i-know-what-i-do` سست اور متروک ہے |
+| `--wasmtime-instantiation-strategy <STRAT>` | کاپی آن رائٹ کے ساتھ پول | Wasmtime کا طے شدہ طریقہ `pooling-copy-on-write` سب سے تیز ہے اور Linux پر ڈیٹا لکھتے وقت نقل بناتا ہے۔ دیگر طریقے `recreate-instance-copy-on-write`، `pooling` اور `recreate-instance` ہیں |
+| `--max-runtime-instances <N>` | `8` | کیشے میں موجود ہر رن ٹائم کے لیے پول میں WASM کے تیار انسٹینسز کی تعداد، زیادہ سے زیادہ `32` |
+| `--runtime-cache-size <N>` | `2` | میموری میں رکھے جانے والے رن ٹائم کے مختلف ورژنز کی تعداد۔ متعدد اپ گریڈز کی تاریخ رکھنے والے آرکائیو RPC نوڈ پر `4` دیں |
+| `--wasm-runtime-overrides <PATH>` | بند | مقامی WASM ماڈیولز کا فولڈر جو چین پر اسی `spec_version` والے رن ٹائم کی جگہ چلتے ہیں۔ صرف مقامی طور پر خرابی تلاش کرنے کے لیے استعمال کریں۔ عوامی نیٹ ورک کے اتفاق رائے میں شریک نوڈز پر کبھی استعمال نہ کریں |
+| `--offchain-worker <MODE>` | `when-authority` | آف چین ورکرز کب چلیں۔ `when-authority` میں یہ `--validator` کے ساتھ شروع ہوتے ہیں۔ دوسرے اختیارات `always` اور `never` ہیں |
+| `--enable-offchain-indexing <BOOL>` | `false` | بلاک درآمد کرتے وقت رن ٹائم کو مقامی آف چین اسٹوریج میں لکھنے کی اجازت دیتا ہے (`true` یا `false`) |
+
+### لاگ، ٹریسنگ، Prometheus اور ٹیلی میٹری
+
+| اختیار | طے شدہ قدر | کام |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | پورے نوڈ یا کسی خاص حصے کے لاگ کا فلٹر، مثلاً `-l error,pow=debug`۔ سطحیں `error`، `warn`، `info`، `debug` اور `trace` ہیں |
+| `--detailed-log-output` | بند | ہر سطر میں ماخذ، سطح اور تھریڈ کا نام شامل کرتا ہے۔ `info` سے زیادہ تفصیل پر خود فعال ہو جاتا ہے |
+| `--disable-log-color` | بند | لاگ سے رنگوں کے ANSI کوڈ ہٹاتا ہے |
+| `--enable-log-reloading` | بند | `system_addLogFilter` اور `system_resetLogFilter` RPC کے ذریعے چلتے ہوئے نوڈ پر فلٹر تبدیل کرنے دیتا ہے۔ اس سے درخواستیں نمٹانے کی رفتار خاصی کم ہو جاتی ہے |
+| `--tracing-targets <TARGETS>` | بند | کارکردگی کی جانچ کا فلٹر، جس کی شکل `<target>=<level>` ہے |
+| `--tracing-receiver <RECEIVER>` | `log` | کارکردگی کی جانچ کے نتائج بھیجنے کی منزل (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus کے پیمائشی ڈیٹا کی برآمد کے لیے TCP پورٹ |
+| `--prometheus-external` | بند | Prometheus کا پیمائشی ڈیٹا تمام انٹرفیس پر فراہم کرتا ہے (عام طور پر صرف localhost پر) |
+| `--no-prometheus` | بند | Prometheus کے پیمائشی ڈیٹا کا طے شدہ اینڈ پوائنٹ بند کرتا ہے |
+| `--no-telemetry` | بند | چین کی تفصیلات میں درج ٹیلی میٹری کے پتوں پر رپورٹ بھیجنا بند کرتا ہے |
+| `--telemetry-url <SPEC>` | چین کی تفصیلات میں دی گئی فہرست | ٹیلی میٹری کا پتا اور تفصیل کی سطح `0` سے `9` تک، مثلاً `'wss://example.com/submit 0'`۔ کئی بار دے سکتے ہیں |
+
+### SDK سے ملنے والے غیر مؤثر اختیارات اور دیکھ بھال کی کمانڈز
+
+یہ 8 اختیارات Polkadot SDK کے مشترکہ کمانڈ لائن انٹرفیس سے آتے ہیں۔ Numen میں ان کا کوئی اثر نہیں۔
+
+| اختیار | Numen میں اثر |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK نے مقامی مشینی کوڈ میں رن ٹائم چلانے کی سہولت ختم کر دی ہے۔ ہر بلاک WASM میں چلتا ہے۔ تمام 6 اختیارات صرف متروک ہونے کا انتباہ دیتے ہیں |
+| `--no-grandpa` | Numen اس اختیار کو نظر انداز کرتا ہے۔ نوڈ ہمیشہ GRANDPA میں ووٹر یا مبصر کا کام شروع کرتا ہے |
+| `--force-authoring` | مقررہ وقت کے خانوں پر مبنی اتفاق رائے کے لیے بنایا گیا تھا۔ Numen کی PoW مائننگ صرف بڑے پیمانے پر ہم آہنگی کے دوران رکتی ہے۔ نوڈ اس اختیار کے بغیر بھی آف لائن بلاک بناتا ہے |
+
+`key` کے علاوہ `numen` میں ڈیٹابیس کی دیکھ بھال، بلاکس کی درآمد و برآمد اور ہارڈویئر کی جانچ کے لیے 9 ذیلی کمانڈز ہیں۔ `export-chain-spec` کے سوا سبھی میں ڈیٹابیس منتخب اور ترتیب دینے کے لیے `--chain`، `--dev`، `--base-path`، `--database` اور `--db-cache` کے ساتھ لاگ کے اختیارات بھی دے سکتے ہیں۔ ہر کمانڈ کے مخصوص اختیارات اور مقررہ ترتیب میں دیے جانے والے آرگومنٹ نیچے ہیں۔
+
+| ذیلی کمانڈ | مخصوص آرگومنٹ اور اختیارات | کام |
+| --- | --- | --- |
+| `purge-chain` | `-y` | چین کے بلاکس کا ڈیٹابیس مٹاتی ہے۔ کلیدی ذخیرہ اور نیٹ ورک کی کلید برقرار رہتے ہیں۔ تصدیق کا مرحلہ چھوڑنے کے لیے `-y` شامل کریں۔ `--state-pruning` بدلنے سے پہلے مفید ہے |
+| `revert [NUM]` | `[NUM]` (عام طور پر `256`) | ڈیٹابیس کے تازہ ترین بلاک سے شروع کر کے وہ بلاک واپس لیتی ہے جو ابھی حتمی نہیں ہوئے |
+| `chain-info` | کوئی اضافی اختیار نہیں | چین کے ڈیٹابیس کے کالموں کے میٹا ڈیٹا کے اعداد و شمار دکھاتی ہے |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | ہیش یا بلندی کے مطابق مقامی ڈیٹابیس کا ایک بلاک دوبارہ چلا کر جانچتی ہے |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (عام طور پر stdout)<br />`--from <BLOCK>` (عام طور پر `1`)<br />`--to <BLOCK>` (عام طور پر بہترین بلاک)<br />`--binary` | منتخب حد کے بلاک JSON یا بائنری (`--binary`) میں برآمد کرتی ہے |
+| `import-blocks [INPUT]` | `[INPUT]` (عام طور پر stdin)<br />`--binary`<br />`--default-heap-pages <N>` | JSON یا بائنری (`--binary`) سے بلاک درآمد کر کے جانچتی ہے |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (عام طور پر بہترین بلاک) | کسی خاص بلاک پر چین کی حالت کو چین کی تفصیلات کی JSON فائل میں برآمد کرتی ہے |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | چین کی تفصیلات JSON میں برآمد کرتی ہے۔ `--raw` کے ساتھ ابتدائی حالت کی اصل اسٹوریج کلیدیں ملتی ہیں۔ `--output` نہ دیں تو stdout پر لکھتی ہے |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | کارکردگی کے ٹیسٹ۔ ریلیز کی بائنری میں `numen benchmark machine --chain mainnet-raw.json` چلا کر CPU، RAM اور ڈسک کا موازنہ حوالہ مشین سے کریں (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`)۔ `pallet` اور `storage` کے لیے `--features runtime-benchmarks` کے ساتھ سورس کوڈ سے بلڈ کریں |

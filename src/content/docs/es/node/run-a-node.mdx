@@ -16,7 +16,7 @@ Un nodo de Numen sincroniza la cadena, sirve RPC local y retransmite bloques a o
 | Mínimo | 1 núcleo | 1 GB | 5 GB |
 | Recomendado | 4 núcleos | 4 GB | 20 GB |
 
-Abre el puerto TCP 30333 en tu firewall para que otros pares puedan conectarse. Permite el tráfico UDP 123 entrante y saliente para que NTP mantenga el reloj del sistema sincronizado. El runtime rechaza bloques cuya marca de tiempo se desvíe más de 2 segundos de tu reloj, y un reloj desfasado dejará a tu nodo aislado en su propia bifurcación.
+Abre el puerto TCP 30333 en tu firewall para que otros pares puedan conectarse. Permite el tráfico UDP 123 entrante y saliente para que NTP mantenga el reloj del sistema sincronizado. Si el reloj se atrasa más de 2 segundos, tu nodo puede rechazar bloques de otros nodos. Si se adelanta más de 2 segundos, los demás pueden rechazar los bloques que produzcas. En ambos casos, tu nodo puede quedar aislado en una bifurcación.
 
 ## Descarga
 

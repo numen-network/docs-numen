@@ -1,0 +1,96 @@
+---
+title: "Akaunti ya sahihi nyingi"
+description: "Fungua akaunti ya sahihi nyingi katika pochi ya wavuti, anzisha mwito na unakili data yake. Ukiwa mmoja wa watiaji sahihi, hakiki data na utekeleze mwito."
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Akaunti ya sahihi nyingi inadhibitiwa kwa pamoja na funguo kadhaa. Kila mwito lazima uidhinishwe na angalau watu M kati ya watiaji sahihi N kabla ya kutekelezwa.
+
+## Kuunda kadi ya akaunti ya sahihi nyingi
+
+Kwanza, kwenye **Accounts**, bofya **Multisig** katika upau wa vidhibiti.
+
+<Steps>
+
+1. Fungua **Accounts** kwenye pochi na ubofye **Multisig** kwenye upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Bofya Multisig kwenye upau wa vidhibiti](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Kisha weka anwani za watiaji sahihi na idadi ya chini ya idhini.
+
+<Steps>
+
+1. Katika **Name**, weka jina la kadi, kwa mfano `Example Multisig`.
+2. Chini ya **Signatories**, chagua au ubandike anwani ya Numen ya kila mtiaji sahihi, moja kwa kila mstari. Bofya **Add signatory** kuongeza mistari. Weka anwani tofauti kuanzia 2 hadi 100.
+3. Weka idadi ya chini ya idhini zinazohitajika katika **Threshold**.
+4. Kagua anwani ya `nu…` ya akaunti ya sahihi nyingi iliyotengenezwa hapo chini kisha ubofye **Add** ili kuongeza kadi kwenye orodha ya akaunti.
+
+</Steps>
+
+![Jaza Name, Signatories na Threshold kisha ubofye Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Kuongeza kadi hakutumi muamala kwenye mnyororo. Kila mtiaji sahihi aweke watiaji sahihi walewale na idadi ileile ya chini ya idhini katika pochi yake ili aone akaunti hiyo hiyo. Tuma NUMN kwenye anwani ya pamoja kabla ya kuanzisha miito.
+
+## Kuanzisha mwito na kunakili data kwa ajili ya watiaji sahihi wengine
+
+Fuata hatua hizi ikiwa wewe ndiye mtiaji sahihi wa kwanza kuanzisha shughuli kwenye kadi ya sahihi nyingi.
+
+Anzisha shughuli kwenye kadi hiyo kama unavyofanya kwenye kadi ya kawaida, kwa mfano **Send**, **Vote** au **Tokens**. Ikiwa pochi yako ina funguo za watiaji sahihi kadhaa, chagua utakaoanza nao katika **Sign with**. Akaunti ya mwanzilishi hufunga amana inayorejeshwa ya NUMN 5 pamoja na NUMN 0.32 kwa kila idhini inayohitajika kufikia kiwango cha chini.
+
+Kisha fungua dirisha la idhini kwenye kadi ya sahihi nyingi ili kunakili data ya mwito.
+
+<Steps>
+
+1. Katika **Accounts**, bofya kitufe cha menyu `⋮` juu kulia mwa kadi ya sahihi nyingi.
+2. Bofya **Multisig approvals** chini ya **Account**.
+
+    ![Fungua menyu ya kadi ya sahihi nyingi kisha uchague Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Bofya **Copy the call data** kwenye kadi ya mwito unaosubiri idhini. Watumie watiaji sahihi wengine mfuatano huo wa heksadesimali `0x…`. Ukitaka kufuta mwito na kurejeshewa amana, bofya **Call it off** upande wa kushoto.
+
+    ![Bofya Copy the call data katika Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Kuhakiki data na kutekeleza mwito kama mtiaji sahihi mwenza
+
+Fuata hatua hizi ikiwa mwanachama mwingine ameanzisha mwito wa sahihi nyingi na kukutumia data ya `0x…` ili uidhinishe.
+
+Kwanza, fungua **Multisig approvals** kwenye kadi ya sahihi nyingi katika pochi yako.
+
+<Steps>
+
+1. Katika **Accounts**, bofya kitufe cha menyu `⋮` juu kulia mwa kadi ya sahihi nyingi.
+2. Bofya **Multisig approvals** chini ya **Account**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya sahihi nyingi kisha uchague Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Kisha bandika mfuatano wa `0x…` na usimbue vigezo vyake.
+
+<Steps>
+
+1. Bandika mfuatano wa `0x…` uliopokea kutoka kwa mwanzilishi katika **Call data**.
+2. Bofya **Read it**. Pochi huthibitisha ikiwa baiti hizo zinalingana na hashi ya mwito iliyopo kwenye mnyororo. Inaonyesha aina kamili ya mwito na vigezo vya mpokeaji ili uhakiki kila kitu kabla ya kusaini.
+
+</Steps>
+
+![Bandika data ya mwito ya heksadesimali kisha ubofye Read it ili kuisimbua na kuihakiki](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Mwishowe, chagua akaunti yako ya kusaini, weka nenosiri na usaini ili kutekeleza mwito.
+
+<Steps>
+
+1. Hakikisha akaunti yako ya kusaini ndiyo iliyochaguliwa katika **Signing as** karibu na sehemu ya chini.
+2. Kwa akaunti iliyohifadhiwa kwenye kivinjari, weka nenosiri lako katika **Account password** hapo chini.
+3. Bofya **Sign and run it** kwenye kadi iliyo juu ili kutoa idhini ya mwisho na kutekeleza mwito mara moja. Ikiwa bado zinahitajika idhini zaidi, kitufe kitasoma **Add my signature**. Baada ya shughuli kutekelezwa kwa salio la akaunti ya pamoja, amana hurudishwa kiotomatiki kwa mwanzilishi.
+
+</Steps>
+
+![Chagua akaunti katika Signing as, jaza Account password chini kisha ubofye Sign and run it juu](../../../../assets/screenshots/wallet-multisig-run.png)

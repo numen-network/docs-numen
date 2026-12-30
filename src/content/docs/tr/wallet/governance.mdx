@@ -35,7 +35,7 @@ Web cüzdanı yönetişim işlemlerini imzalamaya odaklanır ve ekrandaki istati
 3. **Conviction** alanında bir kilitleme çarpanı seçin (**Abstain** seçildiğinde gizlenir).
 4. **Amount** alanına oya bağlanacak NUMN tutarını girin (**MAX** oy kullanılabilir tüm bakiyenizi doldurur).
 5. **Account password** alanına parolanızı girin (uzantı hesapları işlemi uzantı içinde imzalar ve bu kutuyu göstermez).
-6. **Sign and send** düğmesine tıklayın. Mevcut bir oyu daha sonra geri çekmek için ilgili referandum kartındaki **Take back** düğmesine tıklayıp imzalayın.
+6. **Sign and send** düğmesine tıklayın. Oylama bitmeden oyunuzu geri çekmek için referandum kartında **Take back** düğmesine tıklayıp işlemi imzalayın. İşlem onaylanınca [Release vote locks](/tr/wallet/governance/#süresi-dolan-oy-kilitlerini-açma) ile kullanıma açılabilecek tutarı serbest bırakın.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Kabul edilen hazine harcamaları kendiliğinden ödenmez. Ödeme çağrısını 
 
 ### Süresi dolan oy kilitlerini açma
 
-Bir referandum sonuçlandığında veya bir oy devri sona erdiğinde ve kararlılık kilitleme günleri tamamlandığında, kilitli tutarı transfer edilebilir bakiyenize geri aktarın.
+Oyunuzu geri çektikten, referandum sonuçlandıktan veya oy devrini sonlandırdıktan sonra bekleme süresi olmayan ya da kilit süresi dolmuş tutarları serbest bırakmak için şu adımları izleyin.
 
 Önce hesap kartı menünüzden **Release vote locks** penceresini açın.
 
@@ -539,9 +539,9 @@ Her referandumun kabul edilmesi için onay dönemi boyunca hem **Approval** hem 
 
 ### Conviction ne anlama gelir
 
-**Conviction**, referandum sonrası kilitleme süresi karşılığında daha yüksek oy ağırlığı sağlar. Daha uzun kilitleme süreleri aynı NUMN bakiyesine **Approval** hesabında daha fazla ağırlık kazandırır.
+**Conviction** çarpanı arttıkça aynı miktardaki NUMN, **Approval** hesabında daha fazla ağırlık kazanır. Oy verdiğiniz taraf kazanırsa referandum sonrasındaki kilit süresi de uzar.
 
-| Seçenek | Oy ağırlığı | Referandum bittikten sonraki kilit süresi |
+| Seçenek | Oy ağırlığı | Oy verdiğiniz taraf kazanırsa kilit süresi |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Kilit yok |
 | `1x` | 1x | 7 gün |
@@ -554,8 +554,8 @@ Her referandumun kabul edilmesi için onay dönemi boyunca hem **Approval** hem 
 - Çarpanlar yalnızca **Approval** hesabındaki **Aye** ve **Nay** ağırlığını ölçeklendirir. **Support** her zaman ham NUMN anaparasını sayar ve **Abstain** seçeneğinde kararlılık seçici yoktur.
 - Oy verilen NUMN kendi hesabınızın içinde kalır ve halihazırda kilitli olan bakiyeler de (hak ediş bakiyeleri gibi) oy kullanabilir.
 - Tek bir hesaptan birden fazla referandumda oy kullanmak tutarları toplamak yerine yalnızca en büyük tekil oy tutarını kilitler.
-- Kilitleme günleri referandumun bittiği günden (veya `1x` ya da daha yüksek çarpanlı bir oyu **Take back** ile geri çektiğiniz andan) itibaren sayılır. Süre dolduğunda kilitli bakiyeyi tekrar transfer edilebilir duruma taşımak için bir kez [Süresi dolan oy kilitlerini açma](/tr/wallet/governance/#süresi-dolan-oy-kilitlerini-açma) adımlarını çalıştırın.
+- Oy verdiğiniz taraf kazanırsa ve çarpan `1x` veya üzerindeyse kilit süresi referandumun bitiminde başlar. Oylama sürerken **Take back** ile oyunuzu geri çekmeniz yeni bir kilit süresi başlatmaz. Oyunuzu geri çektikten veya süre dolduktan sonra [Release vote locks](/tr/wallet/governance/#süresi-dolan-oy-kilitlerini-açma) ile kilidi açılabilen tutarı serbest bırakın.
 
 ### Coinlerim ne kadar süre kilitli kalır
 
-Coinleriniz referandum devam ettiği sürece kilitli kalır. Referandum sona erdiğinde veya oyunuzu geri çektiğinizde, seçtiğiniz Conviction çarpanının belirlediği süre boyunca kilitli kalmaya devam eder.
+Oyunuz sayıldığı sürece oy için kullandığınız tutar kilitli kalır. Oy verdiğiniz taraf kaybederse, çekimser kalırsanız veya `0.1x` seçerseniz referandumdan sonra ek kilit süresi uygulanmaz. Diğer oylar veya oy devirleri bakiyenizin bir kısmını ya da tamamını kilitli tutabilir.

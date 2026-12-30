@@ -16,7 +16,7 @@ A Numen node syncs the chain, serves local RPC and relays blocks to peers with n
 | Minimum | 1 core | 1 GB | 5 GB |
 | Recommended | 4 cores | 4 GB | 20 GB |
 
-Open TCP 30333 on your firewall so peers can reach you. Allow inbound and outbound UDP 123 so NTP keeps your system clock accurate. The runtime rejects blocks whose timestamp drifts more than 2 seconds from your clock, and a drifted clock strands your node on its own fork.
+Open TCP port 30333 on your firewall so peers can reach you. Allow inbound and outbound traffic on UDP port 123 so NTP can keep your clock in sync. If your clock is more than 2 seconds slow, your node may reject blocks from other nodes. If it’s more than 2 seconds fast, other nodes may reject blocks you produce. Either way, your node can end up isolated on its own fork.
 
 ## Download
 

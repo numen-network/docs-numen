@@ -1,0 +1,96 @@
+---
+title: "Đa chữ ký"
+description: "Tạo tài khoản đa chữ ký, khởi tạo và sao chép dữ liệu lời gọi trong ví web. Nếu là người đồng ký, bạn có thể xác minh và thực thi lời gọi."
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Tài khoản đa chữ ký do nhiều khóa cùng kiểm soát. Mỗi lời gọi cần ít nhất M trong tổng số N người ký phê duyệt trước khi thực thi.
+
+## Tạo thẻ tài khoản đa chữ ký
+
+Trước tiên, trong **Accounts**, nhấn **Multisig** trên thanh công cụ.
+
+<Steps>
+
+1. Mở **Accounts** trong ví rồi nhấn **Multisig** trên thanh công cụ phía trên.
+
+</Steps>
+
+![Nhấn Multisig trên thanh công cụ](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Tiếp theo, nhập địa chỉ của những người ký và ngưỡng phê duyệt.
+
+<Steps>
+
+1. Nhập tên thẻ vào **Name**, chẳng hạn `Example Multisig`.
+2. Trong **Signatories**, chọn hoặc dán địa chỉ Numen của từng người ký, mỗi người một dòng. Nhấn **Add signatory** để thêm dòng. Cần từ 2 đến 100 địa chỉ khác nhau.
+3. Nhập số lượt phê duyệt tối thiểu vào **Threshold**.
+4. Kiểm tra địa chỉ đa chữ ký `nu…` được tạo ở cuối cửa sổ rồi nhấn **Add** để thêm thẻ vào danh sách tài khoản.
+
+</Steps>
+
+![Điền Name, Signatories và Threshold rồi nhấn Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Thêm thẻ không gửi giao dịch lên chuỗi. Để thấy cùng một tài khoản đa chữ ký, mỗi người ký cần nhập đúng cùng danh sách người ký và ngưỡng phê duyệt vào ví của mình. Hãy chuyển NUMN vào địa chỉ đa chữ ký trước khi khởi tạo lời gọi.
+
+## Khởi tạo lời gọi đa chữ ký và sao chép dữ liệu cho những người đồng ký
+
+Làm theo phần này nếu bạn là người ký đầu tiên khởi tạo thao tác từ thẻ đa chữ ký.
+
+Bắt đầu thao tác trên thẻ đa chữ ký giống như trên thẻ thông thường, chẳng hạn **Send**, **Vote** hoặc **Tokens**. Nếu ví có khóa của nhiều người ký, chọn khóa ký đầu tiên trong **Sign with**. Khi khởi tạo lời gọi, tài khoản người khởi tạo bị khóa khoản đặt cọc có thể hoàn lại gồm 5 NUMN cộng 0,32 NUMN cho mỗi lượt phê duyệt mà ngưỡng yêu cầu.
+
+Tiếp theo, mở hộp thoại phê duyệt trên thẻ đa chữ ký để sao chép dữ liệu lời gọi.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút trình đơn `⋮` ở góc trên bên phải thẻ đa chữ ký.
+2. Nhấn **Multisig approvals** trong mục **Account**.
+
+    ![Mở trình đơn trên thẻ đa chữ ký rồi chọn Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Nhấn **Copy the call data** trên thẻ của lời gọi đang chờ rồi gửi chuỗi thập lục phân `0x…` đó cho những người ký còn lại. Nếu muốn hủy lời gọi và nhận lại tiền cọc, nhấn **Call it off** ở bên trái.
+
+    ![Nhấn Copy the call data trong Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Xác minh dữ liệu và thực thi lời gọi với tư cách người đồng ký
+
+Làm theo phần này khi một thành viên khác đã khởi tạo lời gọi đa chữ ký và gửi cho bạn dữ liệu `0x…` để phê duyệt.
+
+Trước tiên, mở **Multisig approvals** trên thẻ đa chữ ký trong ví của bạn.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút trình đơn `⋮` ở góc trên bên phải thẻ đa chữ ký.
+2. Nhấn **Multisig approvals** trong mục **Account**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ đa chữ ký rồi chọn Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Tiếp theo, dán chuỗi `0x…` và giải mã các đối số.
+
+<Steps>
+
+1. Dán chuỗi `0x…` do người khởi tạo gửi vào **Call data**.
+2. Nhấn **Read it**. Ví kiểm tra xem các byte có khớp với mã băm của lời gọi trên chuỗi hay không, rồi hiển thị đầy đủ loại lời gọi và các đối số về người nhận để bạn kiểm tra trước khi ký.
+
+</Steps>
+
+![Dán dữ liệu lời gọi dạng thập lục phân rồi nhấn Read it để giải mã và xác minh](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Cuối cùng, chọn tài khoản ký của bạn, nhập mật khẩu và ký để thực thi.
+
+<Steps>
+
+1. Kiểm tra xem **Signing as** gần cuối hộp thoại đã chọn đúng tài khoản ký của bạn chưa.
+2. Với tài khoản lưu trong trình duyệt, nhập mật khẩu vào **Account password** bên dưới.
+3. Nhấn **Sign and run it** trên thẻ phía trên để phê duyệt lần cuối và thực thi ngay. Nếu vẫn cần thêm người phê duyệt, nút sẽ ghi **Add my signature**. Khi thao tác đã thực thi bằng số dư tài khoản đa chữ ký, tiền cọc tự động được trả lại cho người khởi tạo.
+
+</Steps>
+
+![Chọn tài khoản ở Signing as, nhập Account password bên dưới rồi nhấn Sign and run it ở trên](../../../../assets/screenshots/wallet-multisig-run.png)

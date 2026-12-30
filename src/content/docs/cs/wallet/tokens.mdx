@@ -1,0 +1,46 @@
+---
+title: "Tokeny"
+description: "Správa tokenů ve webové peněžence."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Tokeny ERC-20 v síti Numen se evidují na adresách EVM `0x`. Adresu `0x` má jak karta nativního účtu Numen `nu…`, tak karta připojené peněženky EVM. Z obou proto můžete tokeny odesílat i přijímat přímo ve webové peněžence.
+
+## Přidání a zobrazení tokenů ERC-20
+
+Nejprve na stránce **Accounts** klikněte dole na libovolné kartě účtu na **Tokens**.
+
+<Steps>
+
+1. Otevřete v peněžence **Accounts** a vpravo dole na kartě účtu klikněte na **Tokens**.
+
+</Steps>
+
+![Vpravo dole na kartě účtu klikněte na Tokens](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Potom vpravo nahoře v dialogu klikněte na **Manage tokens**.
+
+<Steps>
+
+1. V pravém horním rohu okna **Token balances** klikněte na **Manage tokens**.
+
+</Steps>
+
+![Vpravo nahoře v okně Token balances klikněte na Manage tokens](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Nakonec vložte adresu kontraktu a přidejte token.
+
+<Steps>
+
+1. Do pole **Contract address** vložte adresu kontraktu `0x`. Zkontrolujte symbol, název a počet desetinných míst, které peněženka načetla z řetězce.
+2. Klikněte na **Add**. Token se přesune do seznamu **Added tokens** níže, odkud ho později můžete odebrat.
+3. Klikněte na **Done**. Přidané tokeny se zobrazí na kartách všech účtů v aktuální síti.
+
+</Steps>
+
+![Vložte adresu kontraktu, klikněte na Add a potom na Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Kontrakt tokenu se stejným názvem a symbolem může nasadit kdokoli. Nejprve ověřte adresu kontraktu v [průzkumníku bloků](https://explorer.numen-network.org) a přidávejte jen kontrakty, kterým důvěřujete.</Aside>

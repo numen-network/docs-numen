@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.830
+Převod NUMN přes most mezi sítěmi Numen a Base se liší od běžného převodu.
+
+00:00:06.025 --> 00:00:10.692
+Nativní účet nu v síti Numen sám nepodepíše transakci mostu v EVM.
+
+00:00:11.000 --> 00:00:14.530
+Jeho adresa 0x platí jen v síti Numen a na Base k ní nemáte klíč.
+
+00:00:14.750 --> 00:00:19.642
+Jako prostředníka proto použijte peněženku pro EVM v prohlížeči, třeba MetaMask.
+
+00:00:19.850 --> 00:00:25.155
+Nejdřív pošlete NUMN z účtu nu do MetaMask a pak přes most na Base.
+
+00:00:25.375 --> 00:00:29.055
+Na Base můžete s NUMN obchodovat na Uniswapu.
+
+00:00:29.275 --> 00:00:32.368
+Při převodu zpět je můžete poslat přímo na účet nu.
+
+00:00:32.600 --> 00:00:38.230
+Na poplatky si v síti Numen nechte rezervu v NUMN a na Base trochu ETH na gas.
+
+00:00:39.367 --> 00:00:43.859
+Nejprve převeďte NUMN z účtu nu do MetaMask.
+
+00:00:44.079 --> 00:00:48.097
+Na liště prohlížeče otevřete MetaMask a zkopírujte svou adresu 0x.
+
+00:00:48.329 --> 00:00:53.935
+Stejná adresa 0x už funguje i v síti Numen. Zatím nemusíte přepínat síť.
+
+00:00:54.155 --> 00:00:57.809
+V Numen Wallet otevřete Accounts a u účtu nu klikněte na Send.
+
+00:00:58.029 --> 00:01:05.385
+Vložte adresu 0x z MetaMask. K částce přičtěte NUMN na poplatek za most a gas v síti Numen.
+
+00:01:05.605 --> 00:01:10.785
+Zadejte heslo, klikněte na Sign and send a počkejte na potvrzení v síti.
+
+00:01:11.833 --> 00:01:14.888
+Druhým krokem je převod z MetaMask přes most na Base.
+
+00:01:15.121 --> 00:01:20.313
+Nahoře klikněte na Bridge. Nechte From na Numen a To na Base a klikněte na Connect MetaMask.
+
+00:01:20.533 --> 00:01:25.038
+Povolte připojení v MetaMask. Nahoře se zobrazí zůstatek v síti Numen.
+
+00:01:25.271 --> 00:01:30.938
+Do pole Recipient on Base se automaticky vyplní vaše adresa 0x z MetaMask.
+
+00:01:31.158 --> 00:01:36.601
+Nikdy sem nezadávejte vkladovou adresu burzy ani adresu 0x odvozenou z účtu nu.
+
+00:01:36.808 --> 00:01:42.825
+Zadejte částku. Dole ověřte, kolik dostanete a kolik zaplatíte za most. Klikněte na Bridge to Base.
+
+00:01:43.058 --> 00:01:49.001
+V MetaMask schvalte přidání sítě Numen, udělte případná oprávnění a potvrďte transakci.
+
+00:01:50.000 --> 00:01:55.905
+Vpravo v Session transfers najdete převod i odkazy pro sledování v síti.
+
+00:01:56.125 --> 00:02:02.005
+Chcete-li tokeny vidět v MetaMask, klikněte na kartě Route na Add Base a potvrďte přidání sítě.
+
+00:02:02.312 --> 00:02:05.892
+Pak klikněte na Import Base NUMN a potvrďte volbou Add token.
+
+00:02:06.125 --> 00:02:14.680
+Asi za minutu GRANDPA převod na Numen definitivně potvrdí. Hyperlane pak na Base automaticky vydá NUMN ve formátu ERC-20.
+
+00:02:14.888 --> 00:02:21.605
+V MetaMask otevřete kartu Tokens a ve filtru sítí vyberte Base. Ověřte, že tokeny dorazily.
+
+00:02:21.812 --> 00:02:26.842
+Zůstatek převedených NUMN uvidíte vedle ETH na Base.
+
+00:02:27.062 --> 00:02:31.655
+Ve stejném filtru můžete kdykoli vybrat Numen a ověřit zůstatek nativních NUMN.
+
+00:02:32.655 --> 00:02:35.947
+S NUMN na Base můžete obchodovat na Uniswapu.
+
+00:02:36.205 --> 00:02:42.109
+V Numen Wallet z karty Route zkopírujte oficiální adresu kontraktu NUMN na Base.
+
+00:02:42.217 --> 00:02:43.897
+Vyhnete se tak falešnému tokenu.
+
+00:02:44.129 --> 00:02:49.785
+Otevřete app.uniswap.org, připojte MetaMask a ověřte, že jste na Base.
+
+00:02:49.992 --> 00:02:54.252
+Otevřete nabídku tokenů a vložte adresu kontraktu NUMN na Base.
+
+00:02:54.292 --> 00:02:58.247
+Vyberte NUMN a jako druhý token zvolte USDC nebo ETH.
+
+00:02:58.479 --> 00:03:02.922
+Šipkou uprostřed přepnete mezi prodejem a nákupem NUMN.
+
+00:03:03.129 --> 00:03:06.335
+Zadejte částku, zkontrolujte nabídku a klikněte na Review.
+
+00:03:06.617 --> 00:03:12.172
+Při první směně v MetaMask nejprve jednorázově povolíte použití tokenu a pak podepíšete směnu.
+
+00:03:12.392 --> 00:03:14.585
+Za obě operace zaplatíte gas v ETH na Base.
+
+00:03:14.805 --> 00:03:19.847
+Potvrďte směnu v MetaMask. USDC dorazí přímo do vaší peněženky na Base.
+
+00:03:20.933 --> 00:03:24.605
+Chcete-li vrátit NUMN na Numen, otevřete znovu kartu Bridge.
+
+00:03:24.645 --> 00:03:28.651
+Tlačítkem pro změnu směru nastavte From na Base a To na Numen.
+
+00:03:28.845 --> 00:03:32.851
+Klikněte na Recipient on Numen a ze seznamu vyberte svůj nativní účet nu.
+
+00:03:33.095 --> 00:03:37.088
+Pokud chcete nechat mince v MetaMask, ponechte vybraný účet MetaMask.
+
+00:03:37.333 --> 00:03:41.388
+Peněženka převede adresu nu automaticky na pozadí.
+
+00:03:41.608 --> 00:03:45.651
+Zadejte částku. Pokud MetaMask ještě není na Base, klikněte na Use Base.
+
+00:03:45.733 --> 00:03:49.263
+Pak klikněte na Bridge to Numen a potvrďte v MetaMask.
+
+00:03:49.495 --> 00:03:54.763
+Po definitivním potvrzení na Base se nativní NUMN uvolní přímo na váš účet nu.
+
+00:03:55.033 --> 00:03:57.775
+Nový zůstatek ověříte na stránce Accounts.
+
+00:03:58.733 --> 00:04:00.325
+Tím je převod tam i zpět hotový.
+
+00:04:00.545 --> 00:04:04.188
+Z účtu nu pošlete NUMN přes MetaMask na Base.
+
+00:04:04.283 --> 00:04:07.013
+V MetaMask vyberte ve filtru Base a ověřte zůstatek.
+
+00:04:07.058 --> 00:04:10.375
+Na Uniswapu použijte oficiální kontrakt z karty Route.
+
+00:04:10.545 --> 00:04:12.638
+Přes most pošlete NUMN zpět na účet nu.

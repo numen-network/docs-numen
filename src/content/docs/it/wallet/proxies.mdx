@@ -1,0 +1,71 @@
+---
+title: "Deleghe"
+description: "Concedi e usa deleghe on-chain nel wallet web."
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Una delega on-chain consente a un wallet offline di affidare a una chiave online di uso quotidiano il diritto di firmare solo le operazioni autorizzate. Ogni account principale può avere fino a 32 delegati.
+
+## Concedere una delega dall’account principale
+
+Per prima cosa, apri **Add proxy** dal menu della scheda dell’account principale.
+
+<Steps>
+
+1. In **Accounts** fai clic sul menu `⋮` in alto a destra nella scheda dell’account principale.
+2. Fai clic su **Add proxy** nella sezione **Delegate**.
+
+</Steps>
+
+![Apri il menu della scheda dell’account principale e fai clic su Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Poi scegli l’account online del delegato e le operazioni da autorizzare.
+
+<Steps>
+
+1. In **Proxy account** seleziona o incolla l’indirizzo Numen dell’account online del delegato.
+2. In **Allowed to do** scegli quali operazioni può eseguire il delegato.
+3. In **Account password** inserisci la password dell’account principale.
+4. Fai clic su **Sign and send**. Sull’account principale si blocca un deposito rimborsabile di 5,37 NUMN per la prima delega e 0,37 NUMN per ogni delega aggiuntiva. Per revocare una delega e recuperare il deposito, apri il menu `⋮` della scheda principale e scegli **Remove proxy**.
+
+</Steps>
+
+![Seleziona Proxy account e Allowed to do, inserisci la password dell’account principale e fai clic su Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Aggiungere e usare la scheda dell’account rappresentato nel wallet del delegato
+
+Una volta registrata la delega sulla blockchain, aggiungi la scheda dell’account rappresentato al wallet che contiene la chiave online del delegato.
+
+Per prima cosa, fai clic su **Proxied** nella barra degli strumenti.
+
+<Steps>
+
+1. Nel wallet con la chiave del delegato apri **Accounts** e fai clic su **Proxied** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Fai clic su Proxied nella barra degli strumenti](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Poi associa l’indirizzo dell’account principale alla chiave locale del delegato.
+
+<Steps>
+
+1. Inserisci un nome per la scheda in **Name**.
+2. Incolla l’indirizzo `nu…` dell’account principale in **Acting for**.
+3. In **Acting through** seleziona la chiave del delegato presente nel wallet.
+4. Fai clic su **Add**. Le operazioni avviate da questa scheda vengono firmate con la chiave del delegato ed eseguite sulla blockchain per conto dell’account principale. La rete rifiuta le chiamate che non rientrano nella delega.
+
+</Steps>
+
+![Compila Name, Acting for e Acting through, poi fai clic su Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Ambiti della delega
+
+| Ambito | Operazioni consentite |
+| --- | --- |
+| **Any, the whole account** | Tutte le chiamate, inclusi i trasferimenti e le chiamate agli smart contract |
+| **Everything but moving funds** | Identità on-chain, gestione del posto da validatore escluso il blocco di fondi in staking, governance e sblocco delle quote di vesting maturate. Sono esclusi i trasferimenti, le chiamate ai contratti e le nuove assegnazioni di vesting |
+| **Governance only** | Voto, delega del voto, referendum, spese della tesoreria e taglie |

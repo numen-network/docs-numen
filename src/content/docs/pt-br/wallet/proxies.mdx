@@ -1,0 +1,71 @@
+---
+title: "Procuradores"
+description: "Conceda e use permissões de representação na blockchain pela carteira web."
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Com um procurador registrado na blockchain, você pode manter a carteira principal offline e autorizar uma chave de uso diário, conectada à internet, a assinar operações específicas. Cada conta principal admite até 32 procuradores.
+
+## Autorizar um procurador pela conta principal
+
+Primeiro, abra **Add proxy** no menu do cartão da conta principal.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão da conta principal.
+2. Clique em **Add proxy** na seção **Delegate**.
+
+</Steps>
+
+![Abra o menu do cartão da conta principal e clique em Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Depois, escolha a conta online do procurador e defina as permissões.
+
+<Steps>
+
+1. Em **Proxy account**, selecione ou cole o endereço Numen da conta online do procurador.
+2. Em **Allowed to do**, escolha as operações que o procurador poderá executar.
+3. Digite a senha da conta principal em **Account password**.
+4. Clique em **Sign and send**. A conta principal bloqueia um depósito reembolsável de 5,37 NUMN para o primeiro procurador e mais 0,37 NUMN por procurador adicional. Para revogar a autorização e recuperar o depósito, abra o menu `⋮` do cartão principal e selecione **Remove proxy**.
+
+</Steps>
+
+![Escolha Proxy account e Allowed to do, digite a senha da conta principal e clique em Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Adicionar e usar o cartão da conta representada na carteira do procurador
+
+Depois que a autorização for registrada na blockchain, adicione o cartão da conta representada à carteira que contém a chave online do procurador.
+
+Primeiro, clique em **Proxied** na barra de ferramentas.
+
+<Steps>
+
+1. Na carteira com a chave do procurador, abra **Accounts** e clique em **Proxied** na barra de ferramentas superior.
+
+</Steps>
+
+![Clique em Proxied na barra de ferramentas](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Em seguida, associe o endereço da conta principal à chave local do procurador.
+
+<Steps>
+
+1. Em **Name**, dê um nome ao cartão.
+2. Cole o endereço `nu…` da conta principal em **Acting for**.
+3. Em **Acting through**, selecione a chave do procurador disponível nesta carteira.
+4. Clique em **Add**. A chave do procurador assina as operações iniciadas nesse cartão. A rede as executa em nome da conta principal e rejeita chamadas fora das permissões concedidas.
+
+</Steps>
+
+![Preencha Name, Acting for e Acting through e clique em Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Permissões do procurador
+
+| Permissão | Chamadas permitidas |
+| --- | --- |
+| **Any, the whole account** | Todas as chamadas, inclusive transferências e chamadas a contratos inteligentes |
+| **Everything but moving funds** | Identidade na blockchain, gestão da vaga de validador sem bloquear fundos em staking, governança e desbloqueio de parcelas já liberadas pelo cronograma. Bloqueia transferências, chamadas a contratos e novas concessões de vesting |
+| **Governance only** | Votação, delegação de votos, referendos, gastos da tesouraria e recompensas por tarefas |

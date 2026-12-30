@@ -1,0 +1,46 @@
+---
+title: "Tokens"
+description: "Gerencie tokens na carteira web."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Na Numen, os tokens ERC-20 ficam associados a endereços EVM `0x`. Tanto os cartões de contas nativas `nu…` da Numen quanto os de carteiras EVM conectadas têm um endereço `0x`. Por isso, você pode enviar e receber tokens pelos dois tipos de cartão na própria carteira web.
+
+## Adicionar e exibir tokens ERC-20
+
+Primeiro, na página **Accounts**, clique em **Tokens** na parte inferior de qualquer cartão de conta.
+
+<Steps>
+
+1. Abra **Accounts** na carteira e clique em **Tokens** no canto inferior direito do cartão de uma conta.
+
+</Steps>
+
+![Clique em Tokens no canto inferior direito do cartão da conta](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Em seguida, clique em **Manage tokens** no canto superior direito da janela.
+
+<Steps>
+
+1. No canto superior direito de **Token balances**, clique em **Manage tokens**.
+
+</Steps>
+
+![Clique em Manage tokens no canto superior direito de Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Por fim, cole o endereço do contrato e adicione o token.
+
+<Steps>
+
+1. Cole o endereço `0x` do contrato em **Contract address** e confira o símbolo, o nome e o número de casas decimais que a carteira lê da blockchain.
+2. Clique em **Add**. O token passa para a lista **Added tokens** logo abaixo, onde você poderá removê-lo depois.
+3. Clique em **Done**. Os tokens adicionados aparecem nos cartões de todas as contas da rede atual.
+
+</Steps>
+
+![Cole o endereço do contrato, clique em Add e depois em Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Qualquer pessoa pode implantar um contrato de token com o mesmo nome e símbolo. Verifique antes o endereço do contrato no [explorador](https://explorer.numen-network.org) e só adicione contratos de confiança.</Aside>

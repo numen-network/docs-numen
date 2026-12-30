@@ -1,0 +1,71 @@
+---
+title: "Wawakilishi"
+description: "Toa na utumie mamlaka ya uwakilishi kwenye mnyororo kupitia pochi ya wavuti."
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Uwakilishi kwenye mnyororo hukuwezesha kuweka pochi kuu nje ya mtandao na kuidhinisha ufunguo unaotumia kila siku mtandaoni kusaini shughuli ulizochagua. Akaunti kuu inaweza kuwa na wawakilishi wasiozidi 32.
+
+## Kutoa mamlaka ya uwakilishi kutoka akaunti kuu
+
+Kwanza, fungua **Add proxy** katika menyu ya kadi ya akaunti kuu.
+
+<Steps>
+
+1. Katika **Accounts**, bofya kitufe cha menyu `⋮` juu kulia mwa kadi ya akaunti kuu.
+2. Bofya **Add proxy** chini ya **Delegate**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti kuu kisha ubofye Add proxy](../../../../assets/screenshots/wallet-proxies-open.png)
+
+Kisha chagua akaunti ya mtandaoni ya mwakilishi na mipaka ya mamlaka yake.
+
+<Steps>
+
+1. Katika **Proxy account**, chagua au ubandike anwani ya Numen ya akaunti ya mtandaoni ya mwakilishi.
+2. Katika **Allowed to do**, chagua shughuli ambazo mwakilishi anaruhusiwa kufanya.
+3. Weka nenosiri la akaunti kuu katika **Account password**.
+4. Bofya **Sign and send**. Akaunti kuu itafunga amana inayorejeshwa ya NUMN 5.37 kwa mwakilishi wa kwanza na NUMN 0.37 kwa kila mwakilishi wa ziada. Ili kufuta mamlaka ya mwakilishi na kurejeshewa amana, fungua menyu `⋮` ya kadi kuu na uchague **Remove proxy**.
+
+</Steps>
+
+![Chagua Proxy account na Allowed to do, weka nenosiri la akaunti kuu kisha ubofye Sign and send](../../../../assets/screenshots/wallet-proxies.png)
+
+## Kuongeza na kutumia kadi ya akaunti inayowakilishwa kwenye pochi ya mwakilishi
+
+Mamlaka yakiishaandikwa kwenye mnyororo, ongeza kadi ya akaunti inayowakilishwa kwenye pochi yenye ufunguo wa mtandaoni wa mwakilishi.
+
+Kwanza, bofya **Proxied** kwenye upau wa vidhibiti.
+
+<Steps>
+
+1. Katika pochi yenye ufunguo wa mwakilishi, fungua **Accounts** kisha ubofye **Proxied** kwenye upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Bofya Proxied kwenye upau wa vidhibiti](../../../../assets/screenshots/wallet-proxied-open.png)
+
+Kisha unganisha anwani ya akaunti kuu na ufunguo wa mtandaoni uliopo kwenye pochi hii.
+
+<Steps>
+
+1. Weka jina la kadi katika **Name**.
+2. Bandika anwani ya `nu…` ya akaunti kuu katika **Acting for**.
+3. Katika **Acting through**, chagua ufunguo wa mtandaoni wa mwakilishi ulio kwenye pochi hii.
+4. Bofya **Add**. Shughuli unazoanzisha kwenye kadi hii zitasainiwa kwa ufunguo wa mwakilishi na kutekelezwa kwenye mnyororo kwa niaba ya akaunti kuu. Mnyororo utakataa miito iliyo nje ya mamlaka uliyotoa.
+
+</Steps>
+
+![Jaza Name, Acting for na Acting through kisha ubofye Add](../../../../assets/screenshots/wallet-proxied-add.png)
+
+## Mipaka ya mamlaka ya mwakilishi
+
+| Mamlaka | Miito inayoruhusiwa |
+| --- | --- |
+| **Any, the whole account** | Miito yote, ikiwemo uhamisho wa fedha na miito ya mikataba mahiri |
+| **Everything but moving funds** | Utambulisho kwenye mnyororo, usimamizi wa nafasi ya mthibitishaji isipokuwa kufunga dhamana, utawala na kufungua kiasi kilichofikia muda wa kutolewa. Hairuhusu uhamisho, miito ya mikataba wala kuanzisha ratiba mpya za kutoa fedha kwa awamu |
+| **Governance only** | Kupiga kura, kukabidhi haki ya kupiga kura, kura za maoni, matumizi ya hazina na zawadi za kukamilisha kazi |

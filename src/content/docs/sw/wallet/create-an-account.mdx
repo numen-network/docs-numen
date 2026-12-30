@@ -1,0 +1,179 @@
+---
+title: "Kufungua, kuingiza na kuhifadhi nakala za akaunti"
+description: "Jinsi ya kufungua akaunti ya ndani kwenye pochi ya wavuti ya Numen, kuunganisha kiendelezi, kuingiza akaunti kwa maneno ya urejeshaji au faili ya JSON, kuhifadhi nakala na kuunda akaunti ndogo."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Kufungua au kuingiza akaunti
+
+### Kufungua akaunti ya ndani
+
+Kwenye ukurasa wa **Accounts**, fungua dirisha la kuongeza akaunti.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya **Account** katika upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Kitufe cha Account kwenye upau wa juu](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Chagua **New account** kisha uweke jina na nenosiri.
+
+<Steps>
+
+1. Katika **Source**, chagua **New account**.
+2. Andika jina la akaunti katika **Name**.
+3. Weka nenosiri la kusimba akaunti katika **Password** kisha ulirudie katika **Repeat password**.
+4. Bofya **Create** ili kufungua ukurasa wa kuhifadhi maneno ya urejeshaji.
+
+</Steps>
+
+![Chagua New account, jaza Name na Password kisha ubofye Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Andika maneno ya urejeshaji bila kutumia mtandao, kisha uhifadhi akaunti.
+
+<Steps>
+
+1. Nakili maneno yote 12 ya Kiingereza yaliyo katika **Mnemonic seed** kwenye karatasi au kifaa kisichounganishwa na mtandao. Fuata kila mstari kutoka kushoto kwenda kulia, kuanzia juu hadi chini.
+2. Weka tiki kwenye **I have written the seed down somewhere safe**.
+3. Bofya **Done**. Kadi ya akaunti iliyosimbwa itaonekana kwenye **Accounts**.
+
+</Steps>
+
+![Hifadhi maneno nje ya mtandao, weka tiki kisha ubofye Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Ukipoteza nenosiri pamoja na maneno ya urejeshaji, utapoteza fedha zako kabisa.</Aside>
+
+### Kuingiza akaunti kutoka kwenye kiendelezi cha pochi cha kivinjari
+
+Pochi ya wavuti huingiza akaunti kutoka kwenye viendelezi vya `substrate` na `EIP-6963`. Ikiwa unataka tu kutia saini ujumbe, kupigia kura pendekezo la utawala au kutumia daraja, unaweza kuunganisha kiendelezi katika dirisha la shughuli husika bila kuongeza kadi kwenye **Accounts**.
+
+Kwenye ukurasa wa **Accounts**, fungua dirisha la kuongeza akaunti.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya **Account** katika upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Kitufe cha Account kwenye upau wa juu](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Chagua kiendelezi cha pochi yako na uruhusu ufikiaji.
+
+<Steps>
+
+1. Katika **Source**, acha **Browser extension** ikiwa imechaguliwa.
+2. Ikiwa umesakinisha viendelezi kadhaa vya pochi, chagua unachotaka katika **Extension**.
+3. Bofya **Connect** kisha uruhusu ufikiaji kwenye dirisha la kiendelezi linalojitokeza.
+
+</Steps>
+
+![Acha Browser extension ikiwa imechaguliwa, chagua kiendelezi kisha ubofye Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Kuongeza Numen kwenye MetaMask au pochi nyingine ya EVM
+
+Baada ya kuunganisha kiendelezi cha pochi ya EVM, unaweza kuongeza mtandao wa Numen kwa mibofyo miwili au kuandika taarifa za mtandao mwenyewe kwenye mipangilio ya pochi.
+
+<Steps>
+
+1. Kwenye **Accounts**, fungua menyu ya `⋮` kwenye kona ya juu kulia ya kadi ya pochi ya EVM uliyounganisha.
+2. Bofya **Add Numen to MetaMask** kisha uthibitishe kuongeza mtandao kwenye dirisha linalojitokeza. Jina la pochi kwenye kitufe hubadilika kulingana na pochi uliyounganisha.
+
+</Steps>
+
+![Fungua menyu ya kadi ya pochi ya EVM na ubofye Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Ili kuongeza mtandao mwenyewe, weka taarifa hizi kwenye mipangilio ya pochi ya EVM.
+
+| Kipengele | Mtandao mkuu | Mtandao wa majaribio |
+| --- | --- | --- |
+| Jina la mtandao | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Alama ya sarafu | `NUMN` | `tNUMN` |
+| Kivinjari cha bloku | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Kuingiza akaunti kwa maneno ya urejeshaji
+
+<Aside type="caution">Njia hii inafaa tu kwa akaunti za Numen (`nu…`). Maneno ya urejeshaji ya MetaMask au pochi nyingine za EVM hayawezi kufungua akaunti yako ya `0x` hapa. [Ingiza akaunti kupitia kiendelezi cha pochi cha kivinjari](/sw/wallet/create-an-account/#kuingiza-akaunti-kutoka-kwenye-kiendelezi-cha-pochi-cha-kivinjari).</Aside>
+
+Kwenye ukurasa wa **Accounts**, fungua dirisha la kuongeza akaunti.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya **Account** katika upau wa vidhibiti ulio juu.
+
+</Steps>
+
+![Kitufe cha Account kwenye upau wa juu](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Bandika maneno ya urejeshaji na uweke nenosiri la kusimba akaunti kwenye kifaa chako.
+
+<Steps>
+
+1. Katika **Source**, chagua **From seed**.
+2. Bandika maneno ya urejeshaji au thamani ya siri ya kuanzisha akaunti katika **Seed**. Unaweza kuongeza njia kama `//path` ukihitaji.
+3. Andika jina la akaunti katika **Name**.
+4. Weka nenosiri la kusimba akaunti kwenye kifaa hiki katika **Password** kisha ulirudie katika **Repeat password**.
+5. Bofya **Add** ili kuongeza kadi kwenye **Accounts**.
+
+</Steps>
+
+![Chagua From seed, bandika maneno ya urejeshaji, weka nenosiri na ubofye Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Kuhifadhi na kurejesha nakala za akaunti
+
+### Kupakua nakala iliyosimbwa ya akaunti ya ndani
+
+Huwezi kuhifadhi nakala za akaunti za viendelezi hapa. Zihifadhi kupitia kiendelezi chenyewe.
+
+<Steps>
+
+1. Kwenye **Accounts**, fungua menyu ya `⋮` kwenye kona ya juu kulia ya kadi ya akaunti iliyohifadhiwa kwenye kivinjari (`LOCAL`).
+2. Bofya **Create a backup file** na uweke nenosiri la akaunti ili kupakua faili ya `.json`. Hifadhi faili hiyo mahali tofauti na maneno ya urejeshaji.
+
+</Steps>
+
+![Fungua menyu ya akaunti ya ndani na ubofye Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Kurejesha akaunti kutoka kwenye faili ya nakala
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya **From JSON** katika upau wa vidhibiti. Chagua nakala ya `.json` uliyopakua kutoka kwenye pochi hii au polkadot-js kisha uweke nenosiri la faili ili kurejesha akaunti.
+
+</Steps>
+
+![Bofya From JSON katika upau wa vidhibiti ili kurejesha nakala](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Kuunda akaunti ndogo kutokana na akaunti kuu ya ndani
+
+Fungua dirisha la kuunda akaunti ndogo kupitia menyu ya kadi ya akaunti kuu.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya kitufe cha menyu ya `⋮` kwenye kona ya juu kulia ya kadi ya akaunti kuu ya ndani.
+2. Bofya **Derive an account**.
+
+</Steps>
+
+![Fungua menyu ya akaunti kuu na ubofye Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Weka njia ya kuunda akaunti ndogo pamoja na manenosiri.
+
+<Steps>
+
+1. Weka njia kama `//0` katika **Derivation path**.
+2. Andika jina la akaunti ndogo katika **Name**.
+3. Weka nenosiri la akaunti kuu katika **Password for**. Kisha weka nenosiri la akaunti ndogo mara mbili, katika **New account password** na **Repeat**.
+4. Bofya **Derive**.
+
+</Steps>
+
+![Jaza Derivation path, Name na manenosiri kisha ubofye Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Hifadhi nakala ya njia uliyotumia kuunda akaunti ndogo. Utahitaji njia hiyo ili kuirejesha baadaye.</Aside>

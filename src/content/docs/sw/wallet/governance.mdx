@@ -1,0 +1,561 @@
+---
+title: "Utawala na upigaji kura"
+description: "Elewa maana ya Aye, Nay, Abstain na vizidishi vya Conviction. Tumia pochi ya wavuti kupiga kura moja au nyingi, kukasimu kura, kuanzisha kura za maoni katika kila kundi, kuomba malipo ya hazina na kurejeshewa amana."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Pochi ya wavuti hukuwezesha kutia saini miamala ya utawala na kuona takwimu muhimu kwa ufupi. Kwa rekodi kamili za mnyororo na chati, fungua [kivinjari cha vitalu](https://explorer.numen-network.org/governance).
+
+<Aside type="tip">Unaweza kushiriki katika utawala bila kuingiza akaunti ya kiendelezi cha kivinjari kwenye **Accounts**. Fungua dirisha lolote la utawala na uchague kiendelezi chako katika **Voting as** au chini ya **Browser extensions** kwenye orodha. Bofya **Connect** ili utie saini kwenye kichupo hiki bila kuongeza kadi kwenye **Accounts**. Ili kuanzisha kura ya maoni bado unahitaji akaunti ya Substrate (`nu…`) kwenye pochi au kiendelezi, yenye utambulisho unaokidhi masharti ya mnyororo.</Aside>
+
+## Kupiga kura kwenye kura za maoni
+
+### Kupigia kura pendekezo moja
+
+Kwanza, fungua **Governance** na utafute kadi ya kura ya maoni unayotaka kushiriki.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji. Kichupo cha **Referenda** hufunguka kwanza. Kila kadi inaonyesha namba na kichwa cha kura ya maoni inayoendelea, kiasi kinachoombwa au amri inayopendekezwa pamoja na takwimu za sasa za **Approval** na **Support**.
+2. Bofya **Vote** chini kushoto kwenye kadi ya kura ya maoni.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa, kisha Vote chini kushoto kwenye kadi ya kura ya maoni](../../../../assets/screenshots/wallet-governance-board.png)
+
+Chagua akaunti, msimamo wako, kizidishi na kiasi.
+
+<Steps>
+
+1. Chagua akaunti ya kupigia kura katika **Voting as** au bofya **Connect** ili utie saini moja kwa moja kwa kiendelezi cha kivinjari ambacho bado hujaingiza kwenye pochi.
+2. Katika **VOTE**, chagua **Aye** kuunga mkono, **Nay** kupinga au **Abstain** kujizuia kuchagua upande.
+3. Chagua kizidishi kulingana na muda wa kufunga fedha katika **Conviction**. Sehemu hii haionekani ukichagua **Abstain**.
+4. Katika **Amount**, weka kiasi cha NUMN utakachotumia kupiga kura. **MAX** hujaza salio lote linalopatikana kwa kupiga kura.
+5. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+6. Bofya **Sign and send**. Ili kuondoa kura yako kabla ya upigaji kura kuisha, bofya **Take back** kwenye kadi ya kura ya maoni na utie saini. Ukipata uthibitisho kwamba kura imeondolewa, tumia [Release vote locks](/sw/wallet/governance/#kufungua-fedha-za-kura-baada-ya-muda-kuisha) kufungua kiasi kinachopatikana.
+
+</Steps>
+
+![Chagua akaunti katika Voting as, chagua Aye, Nay au Abstain, weka Conviction na Amount, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Kupigia kura mapendekezo kadhaa kwa pamoja
+
+Zikiendelea kura mbili au zaidi za maoni kwa wakati mmoja, **Batch vote** hukuwezesha kupiga kura kwenye mapendekezo kadhaa kwa saini moja. Unatumia kiasi kilekile cha NUMN kwa kila kura na mtandao hukifunga mara moja tu.
+
+Kwanza, fungua **Governance** na ubofye **Batch vote**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Batch vote** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Batch vote kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Chagua akaunti ya kupigia kura na msimamo wako kwenye kila mstari. Weka kizidishi kimoja na kiasi kimoja kwa kura zote.
+
+<Steps>
+
+1. Chagua akaunti ya kupigia kura katika **Voting as** au bofya **Connect** ili utie saini moja kwa moja kwa kiendelezi cha kivinjari ambacho bado hujaingiza kwenye pochi.
+2. Kwenye orodha iliyo kulia kwa kila pendekezo unalotaka kupigia kura, badilisha **Skip** kuwa **Aye**, **Nay** au **Abstain**. Hutapiga kura kwenye mistari utakayoacha kwenye **Skip**.
+3. Chini kushoto, chagua kizidishi katika **Conviction**. Kitatumika kwa kura zote za **Aye** na **Nay** katika kundi hili.
+4. Chini kulia, weka kiasi cha NUMN cha kutumia kwa kila pendekezo katika **Amount**.
+5. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+6. Bofya **Sign and send** ili utume kura zote pamoja.
+
+</Steps>
+
+![Chagua akaunti katika Voting as na msimamo kwa kila mstari, weka Conviction na Amount, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Kukasimu kura
+
+Ikiwa ungependa kushiriki katika kura za maoni bila kuchambua kila pendekezo mwenyewe, kasimu uwezo wako wa kupiga kura kwa akaunti nyingine. Kura zako zitafuata maamuzi ya akaunti hiyo.
+
+### Kumpa mwakilishi uwezo wa kupiga kura
+
+Kwanza, kwenye **Accounts**, fungua **Delegate votes** kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti yako.
+2. Chini ya **Delegate**, bofya **Delegate votes**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na ubofye Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Weka tiki kwenye makundi, chagua mwakilishi na utume ombi.
+
+<Steps>
+
+1. Katika **Tracks**, weka tiki kwenye makundi ya utawala unayotaka kukasimu. Kura za mwakilishi hazitaamua msimamo wako katika makundi usiyoweka tiki.
+2. Chagua au bandika anwani ya Numen ya mwakilishi wako katika **Delegate to**.
+3. Chagua kizidishi kulingana na muda wa kufunga fedha katika **Conviction**.
+4. Katika **Amount**, weka kiasi kinachowakilisha uwezo wa kupiga kura unaotaka kukasimu.
+5. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+6. Bofya **Sign and send**.
+
+</Steps>
+
+![Weka tiki katika Tracks, chagua mwakilishi katika Delegate to, weka Conviction na Amount, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Kurudisha mamlaka ya kupiga kura kwako
+
+Kwanza, fungua **Take a delegation back** kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti yako.
+2. Chini ya **Delegate**, bofya **Take a delegation back**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na ubofye Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Weka tiki kwenye makundi unayotaka kurudisha kwako na utie saini.
+
+<Steps>
+
+1. Katika **TRACKS**, weka tiki kwenye makundi unayotaka kuacha kukasimu.
+2. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+3. Bofya **Sign and send**. Salio litaendelea kufungwa kwa muda wa kizidishi ulichochagua ulipokasimu kura. Muda ukiisha, fuata [hatua za kufungua fedha za kura](/sw/wallet/governance/#kufungua-fedha-za-kura-baada-ya-muda-kuisha).
+
+</Steps>
+
+![Weka tiki kwenye makundi, jaza Account password na ubofye Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Kuanzisha kura ya maoni
+
+Ili kuanzisha kura za maoni zifuatazo, unahitaji akaunti ya Numen yenye [utambulisho unaokidhi masharti kwenye mnyororo](/sw/wallet/on-chain-identity/). Thibitisha utambulisho wako kabla ya kuanza.
+
+<Aside type="caution">Kuwasilisha pendekezo pekee **hakuanzishi hatua ya uamuzi**. Ndani ya siku 14, mtu lazima abofye **Place decision deposit** kwenye kadi ya kura ya maoni na aweke amana ya uamuzi. Vinginevyo muda wa pendekezo utaisha kiotomatiki.</Aside>
+
+### Kupendekeza matumizi ya hazina
+
+Omba malipo ya mara moja kutoka hazina au uyagawe kulingana na hatua za mradi.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Weka kichwa, eleza ombi kwa ufupi, jaza ratiba ya malipo na utume pendekezo kwenye mnyororo.
+
+<Steps>
+
+1. Acha **Track** kwenye chaguo lake la awali la **Spender**. Pochi huchagua `Small spender`, `Medium spender` au `Big spender` kiotomatiki kulingana na jumla unayoomba.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, eleza wigo wa kazi, hatua za utekelezaji na mchanganuo wa bajeti. Kuhifadhi maandishi kwenye mnyororo kunahitaji amana inayorejeshwa ya NUMN 5 pamoja na NUMN 0.01 kwa kila baiti.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Jaza **Address**, **Amount** na tarehe ya **Release** katika kila mstari wa malipo. Bofya **Add** kuongeza mistari ya hatua nyingine. Acha **Release** wazi ikiwa malipo yanaweza kuombwa mara tu uamuzi utakapoanza kutekelezwa. Weka tarehe za kalenda badala ya idadi ya siku baada ya kupitishwa. Upigaji kura unaweza kuchukua hadi siku 28, kwa hiyo acha muda wa ziada unapopanga hatua za baadaye.
+6. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+7. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Acha Track kwenye Spender, jaza Title na Description, chagua akaunti katika Voting as, jaza mistari ya malipo na ubofye Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi uliyoongeza katika **Referenda**, bofya **Place decision deposit** chini ya kadi na utie saini. Mtu yeyote anaweza kuweka amana hii.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kuomba maoni ya jamii na kurekodi uamuzi kwenye mnyororo
+
+Tumia **Wish for change** kupigia kura mpango wa maendeleo ya mtandao, msimamo wa jamii au kanuni ya utawala. Uamuzi wa umma huwekwa rasmi kwenye mnyororo bila kuhamisha fedha wala kubadilisha ruhusa. Kundi hili pia linafaa kwa maswali mengine ambayo matokeo yake yanapaswa kubaki kwenye mnyororo.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Wish for change**, andika hoja na uitume.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Wish for change**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Andika pendekezo lote katika **Description**. Kundi hili huweka kichwa na maelezo ndani ya ujumbe unaorekodiwa kwenye mnyororo. Hakiki maandishi kabla ya kuwasilisha kwa sababu huwezi kuyabadilisha baada ya kutia saini.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+6. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Wish for change, jaza Title na Description, chagua akaunti katika Voting as na ubofye Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza msajili mpya wa utambulisho
+
+Fuata hatua hizi kupendekeza msajili mpya wa kuthibitisha utambulisho kwenye mnyororo.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Identity admin** na utaje akaunti ya mgombea wa nafasi ya msajili.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Identity admin**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, eleza utaratibu wa mgombea wa kuthibitisha utambulisho, masharti ya huduma na viwango vya ada.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Acha **Change** kwenye **Add a registrar**.
+6. Katika **Account**, chagua au bandika anwani ya Numen `nu…` ya mgombea.
+7. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+8. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Identity admin na akaunti katika Voting as, acha Add a registrar, chagua Account na ubofye Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza kuondolewa kwa msajili wa utambulisho
+
+Unaweza kupendekeza kuondolewa kwa msajili asiye na shughuli au anayepuuza wajibu wake.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Identity admin** na umchague msajili wa kuondoa.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Identity admin**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, toa sababu za kumwondoa pamoja na ushahidi.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Bofya **Change** na uchague **Remove a registrar**.
+6. Bofya **Registrar** na uchague msajili wa kuondoa kwa kuangalia namba yake ya usajili na anwani.
+7. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+8. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Identity admin, akaunti katika Voting as na Remove a registrar, chagua msajili katika Registrar na ubofye Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza mtoaji mpya wa majina ya watumiaji
+
+Pendekeza kuipa akaunti mamlaka ya kutoa majina ya watumiaji kwenye mnyororo yenye kiambishi maalumu cha mwisho na kikomo cha idadi.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Identity admin** na ujaze anwani ya mtoaji, kiambishi cha mwisho na idadi ya majina yanayoruhusiwa.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Identity admin**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, eleza matumizi ya kiambishi na kanuni za kugawa majina.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Bofya **Change** na uchague **Add a username authority**.
+6. Katika **Account**, chagua au bandika anwani ya Numen `nu…` ya mtoaji.
+7. Katika **Suffix**, andika kiambishi cha mwisho kwa herufi ndogo na tarakimu pekee, bila nukta. Kikomo cha idadi ya herufi kinaonekana kulia.
+8. Katika **Allocation**, weka jumla ya majina ya watumiaji ambayo mtoaji huyu anaruhusiwa kutoa.
+9. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+10. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Identity admin na akaunti katika Voting as, jaza Account, Suffix na Allocation, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza kufuta mamlaka ya kutoa majina ya watumiaji
+
+Fuata hatua hizi kupendekeza akaunti ipokonywe ruhusa ya kutoa majina ya watumiaji.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Identity admin** na umchague mtoaji ambaye unataka ruhusa yake ifutwe.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Identity admin**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, eleza kwa nini ruhusa inapaswa kufutwa.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Bofya **Change** na uchague **Remove a username authority**.
+6. Bofya **Authority** na uchague kiambishi pamoja na anwani ya mtoaji ambaye unataka kumwondoa.
+7. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+8. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Identity admin, akaunti katika Voting as na Remove a username authority, chagua mtoaji katika Authority na ubofye Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza kufutwa kwa kura ya maoni inayoendelea
+
+Tumia **Referendum canceller** ikiwa kura ya maoni ina thamani iliyowekwa kimakosa, inarudia hoja nyingine au haihitajiki tena na unataka isimame bila kumwadhibu mpendekezaji. Hatua ya uamuzi wa kufuta huchukua siku 7. Pendekezo hili likipita, amana ya kuwasilisha na amana ya uamuzi za kura iliyofutwa zinaweza kurejeshwa.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Referendum canceller** na ubainishe kura ya maoni inayoendelea unayotaka kusimamisha.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Referendum canceller**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, eleza kwa nini kura hiyo ya maoni inapaswa kufutwa.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Bofya **Referendum** na uchague kura ya maoni ya kusimamisha kwa kuangalia namba na kichwa chake.
+6. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+7. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Referendum canceller, akaunti katika Voting as na kura husika katika Referendum, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya kura mpya ya maoni katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 1,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Kupendekeza kusimamishwa kwa kura ya maoni yenye nia mbaya na kutaifisha amana
+
+Tumia **Referendum killer** iwapo kura ya maoni inahusisha ulaghai, wizi wa taarifa kwa hadaa au ujumbe taka. Hoja ikipita, kura ya maoni inayolengwa husimama mara moja. Amana ya kuwasilisha na amana ya uamuzi ikiwa ililipwa hutaifishwa na kuhamishiwa hazina.
+
+Kwanza, fungua **Governance** na ubofye **Referendum**.
+
+<Steps>
+
+1. Bofya **Governance** kwenye upau wa juu wa urambazaji.
+2. Bofya **Referendum** kwenye upau wa zana.
+
+</Steps>
+
+![Bofya Governance juu ya ukurasa na Referendum kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chagua **Referendum killer** na ubainishe kura ya maoni inayoendelea unayotaka kusimamisha.
+
+<Steps>
+
+1. Bofya **Track** na uchague **Referendum killer**.
+2. Weka kichwa cha pendekezo kisichozidi herufi 120 katika **Title**.
+3. Katika **Description**, toa ushahidi wa matumizi mabaya.
+4. Katika **Voting as**, chagua akaunti ya mpendekezaji yenye utambulisho uliothibitishwa. Amana ya kuwasilisha pendekezo na ile ya maandishi zitafungwa kwenye akaunti hiyo.
+5. Bofya **Referendum** na uchague kura ya maoni ya kusimamisha kwa kuangalia namba na kichwa chake.
+6. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+7. Bofya **Sign and send**. Mtandao utafunga amana ya NUMN 5 kwa kuwasilisha pendekezo.
+
+</Steps>
+
+![Chagua Referendum killer, akaunti katika Voting as na kura yenye nia mbaya katika Referendum, kisha bofya Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Mwisho, weka amana ya uamuzi kupitia kadi ya kura mpya ya maoni ili hatua ya uamuzi iweze kuanza.
+
+<Steps>
+
+1. Tafuta kadi ya hoja mpya ya kusimamisha kura na kutaifisha amana katika **Referenda**. Ndani ya siku 14, bofya **Place decision deposit** na utie saini kufunga amana ya uamuzi ya NUMN 10,000 ili hatua ya uamuzi iweze kuanza.
+
+</Steps>
+
+![Bofya Place decision deposit chini ya kadi ya kura mpya ya maoni](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Kuomba malipo yaliyoidhinishwa kutoka hazina
+
+Malipo ya hazina hayatumwi kiotomatiki baada ya kuidhinishwa. Mtu yeyote anaweza kuanzisha malipo. Ikiwa hakuna anayeyaomba ndani ya siku 30 tangu yaanze kupatikana, muda wa kuyadai huisha.
+
+<Steps>
+
+1. Katika **Governance**, bofya kichupo cha **Approved spends**.
+2. Bofya **Pay out** chini kushoto kwenye kadi ya malipo yenye hali ya `READY` au bofya **Claim every ready spend** kwenye upau wa zana. Tia saini ili fedha zitumwe kwa mnufaika aliyetajwa katika kura ya maoni.
+
+</Steps>
+
+![Fungua Approved spends na ubofye Pay out au Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Kufungua fedha zilizofungwa kwa shughuli za utawala
+
+### Kufungua fedha za kura baada ya muda kuisha
+
+Baada ya kuondoa kura yako, kura ya maoni kukamilika au kusitisha uwakilishi, fuata hatua hizi ili kufungua fedha ambazo hazina muda wa kusubiri au ambazo muda wake umekwisha.
+
+Kwanza, fungua **Release vote locks** kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti yako.
+2. Chini ya **Account**, bofya **Release vote locks**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na ubofye Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Hakiki kiasi unachoweza kufungua na utie saini.
+
+<Steps>
+
+1. Katika **For**, hakiki au chagua akaunti ambayo unataka kufungua fedha zake za kura. Unaweza pia kufungua fedha za akaunti nyingine ikiwa muda wake umekwisha.
+2. Kagua kiasi kilichofungwa kwa kila kundi na jumla itakayorudi kwenye salio linaloweza kuhamishwa hapo chini.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Sign and send**.
+
+</Steps>
+
+![Hakiki akaunti katika For na jumla itakayofunguliwa, weka nenosiri na ubofye Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Kurejeshewa amana za kura za maoni
+
+<Steps>
+
+1. Katika **Governance**, bofya kichupo cha **Deposits to return**.
+2. Bofya **Return every deposit** kwenye upau wa zana ili kurejesha amana zote zinazostahili kwa wakati mmoja. Kwa amana moja, bofya **Return it** au **Clear it** kwenye kadi yake.
+
+</Steps>
+
+![Fungua Deposits to return na ubofye Return every deposit kwenye upau wa zana](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Amana ya uamuzi.** Hurejeshwa yote pendekezo likipita, likikataliwa, muda wake ukiisha au likifutwa. Hutaifishwa tu ikiwa kura imesimamishwa kupitia `Referendum killer`.
+- **Amana ya kuwasilisha ya NUMN 5.** Hurejeshwa pendekezo likipita au likifutwa. Hairejeshwi pendekezo likikataliwa, muda ukiisha bila amana ya uamuzi au kura ikisimamishwa kupitia `Referendum killer`.
+- **Amana za maandishi na data asili ya amri.** Kiasi ni NUMN 5 pamoja na NUMN 0.01 kwa kila baiti. Baada ya kura ya maoni kukamilika, futa data ili urejeshewe amana.
+
+## Maswali ya kawaida
+
+### Aye, Nay na Abstain zina maana gani?
+
+Ili pendekezo lipite, lazima litimize viwango vyote viwili muda wote wa uthibitishaji. **Approval** ni sehemu ya kura za kuunga mkono kati ya kura zote za kuunga mkono na kupinga baada ya kutumia vizidishi. **Support** hulinganisha jumla halisi ya NUMN za waliounga mkono na waliojizuia kuchagua upande na kiasi cha sarafu kilichotolewa ambacho bado kinatumika kwenye mtandao.
+
+| Chaguo | Athari kwa Approval | Athari kwa Support | Wakati wa kulitumia |
+| --- | --- | --- | --- |
+| **Aye** | Huongeza kura za kuunga mkono kwa kiasi kilichozidishwa kwa Conviction na kupandisha Approval | Huongeza kiasi halisi cha NUMN bila kizidishi | Unataka pendekezo lipite |
+| **Nay** | Huongeza kura za kupinga zenye uzito wa Conviction na kupunguza Approval | Haihesabiwi, hivyo kupinga hakusaidii pendekezo kufikia kiwango cha Support | Unapinga pendekezo |
+| **Abstain** | Haiongezi kura upande wowote, hivyo Approval haibadiliki | Huongeza kiasi halisi bila kizidishi wala muda wa ziada wa kufunga fedha baada ya matokeo | Unataka kusaidia kufikia kiwango cha Support bila kubadili Approval |
+
+### Conviction inafanya kazi vipi?
+
+Kadiri kizidishi cha **Conviction** kinavyoongezeka, ndivyo kiasi kilekile cha NUMN kinavyopata uzito mkubwa katika hesabu ya **Approval**. Upande wako ukishinda, fedha pia zitafungwa kwa muda mrefu zaidi baada ya kura ya maoni.
+
+| Chaguo | Uzito wa kura | Muda wa kufunga fedha baada ya upande wako kushinda |
+| --- | --- | --- |
+| `0.1x` | 0.1× | Hakuna muda wa ziada |
+| `1x` | 1× | Siku 7 |
+| `2x` | 2× | Siku 14 |
+| `3x` | 3× | Siku 28 |
+| `4x` | 4× | Siku 56 |
+| `5x` | 5× | Siku 112 |
+| `6x` | 6× | Siku 224 |
+
+- Kizidishi hubadili uzito wa **Aye** na **Nay** katika hesabu ya **Approval** pekee. Kwa **Support** kinachohesabiwa ni kiasi halisi cha NUMN. Chaguo la **Abstain** halina kizidishi.
+- NUMN unazotumia kupiga kura hubaki kwenye akaunti yako. Unaweza pia kutumia salio ambalo tayari limefungwa, kama fedha zinazofunguliwa hatua kwa hatua kwa ratiba.
+- Ukipiga kura kwenye mapendekezo kadhaa kwa akaunti moja, mtandao hufunga kiasi kikubwa zaidi cha kura moja tu. Kiasi cha kura hizo hakijumlishwi.
+- Upande wako ukishinda na kizidishi kikiwa `1x` au zaidi, muda wa kufunga fedha huanza kura ya maoni inapokamilika. Ukiondoa kura yako kwa **Take back** wakati upigaji kura unaendelea, hakuna muda mpya wa kufunga fedha unaoanza. Baada ya kuondoa kura au muda wa kufunga fedha kuisha, tumia [Release vote locks](/sw/wallet/governance/#kufungua-fedha-za-kura-baada-ya-muda-kuisha) kufungua kiasi kinachoweza kutolewa.
+
+### Sarafu zangu zitafungwa kwa muda gani?
+
+Fedha ulizotumia kupiga kura hubaki zimefungwa maadamu kura yako inahesabiwa. Upande wako ukishindwa, ukichagua kutofungamana na upande wowote au ukitumia `0.1x`, kura hiyo haiongezi muda wa kufunga fedha baada ya kura ya maoni. Kura nyingine au uwakilishi unaweza kuendelea kuzuia matumizi ya sehemu ya salio au salio lote.

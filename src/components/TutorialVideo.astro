@@ -1,4 +1,6 @@
 ---
+import config from 'virtual:starlight/user-config';
+
 interface Props {
 	src: string;
 	subtitleBase: string;
@@ -6,21 +8,7 @@ interface Props {
 	title?: string;
 }
 
-const LOCALES = [
-	{ locale: 'en', srclang: 'en', label: 'English' },
-	{ locale: 'zh-cn', srclang: 'zh-CN', label: '简体中文' },
-	{ locale: 'zh-tw', srclang: 'zh-TW', label: '繁體中文' },
-	{ locale: 'ja', srclang: 'ja', label: '日本語' },
-	{ locale: 'ko', srclang: 'ko', label: '한국어' },
-	{ locale: 'es', srclang: 'es', label: 'Español' },
-	{ locale: 'fr', srclang: 'fr', label: 'Français' },
-	{ locale: 'de', srclang: 'de', label: 'Deutsch' },
-	{ locale: 'ru', srclang: 'ru', label: 'Русский' },
-	{ locale: 'tr', srclang: 'tr', label: 'Türkçe' },
-	{ locale: 'pl', srclang: 'pl', label: 'Polski' },
-	{ locale: 'ar', srclang: 'ar', label: 'العربية' },
-	{ locale: 'id', srclang: 'id', label: 'Bahasa Indonesia' },
-] as const;
+const locales = Object.entries(config.locales ?? {});
 
 const CAPTION_HINTS: Record<string, string> = {
 	en: "Switch subtitle language or turn captions off from the player's captions menu (⋮ or CC).",
@@ -36,11 +24,22 @@ const CAPTION_HINTS: Record<string, string> = {
 	pl: 'Zmień język napisów lub je ukryj w menu napisów odtwarzacza (⋮ lub CC).',
 	ar: 'يمكنك تبديل لغة الترجمة أو إخفائها من قائمة الترجمة في المشغّل (⋮ أو CC).',
 	id: 'Ubah bahasa subtitle atau matikan teks dari menu subtitle pemutar (⋮ atau CC).',
+	bn: 'প্লেয়ারের সাবটাইটেল মেনু (⋮ বা CC) থেকে ভাষা বদলান বা সাবটাইটেল বন্ধ করুন।',
+	cs: 'V nabídce titulků přehrávače (⋮ nebo CC) můžete změnit jazyk titulků nebo je vypnout.',
+	hi: 'प्लेयर के सबटाइटल मेन्यू (⋮ या CC) से भाषा बदलें या सबटाइटल बंद करें।',
+	it: 'Nel menu dei sottotitoli del lettore (⋮ o CC) puoi cambiare lingua o disattivare i sottotitoli.',
+	mr: 'प्लेअरच्या सबटायटल मेनूमधून (⋮ किंवा CC) भाषा बदला किंवा सबटायटल बंद करा.',
+	'pt-br': 'No menu de legendas do player (⋮ ou CC), você pode mudar o idioma ou desativar as legendas.',
+	sw: 'Badilisha lugha ya manukuu au uyazime kwenye menyu ya manukuu ya kichezaji (⋮ au CC).',
+	ta: 'வீடியோவின் வசனப் பட்டியில் (⋮ அல்லது CC) மொழியை மாற்றலாம் அல்லது வசனங்களை முடக்கலாம்.',
+	te: 'ప్లేయర్‌లోని సబ్‌టైటిల్స్ మెనూ (⋮ లేదా CC) ద్వారా భాషను మార్చండి లేదా సబ్‌టైటిల్స్‌ను ఆఫ్ చేయండి.',
+	uk: 'У меню субтитрів програвача (⋮ або CC) можна змінити мову субтитрів або вимкнути їх.',
+	ur: 'پلیئر کے سب ٹائٹل مینو (⋮ یا CC) سے زبان بدلیں یا سب ٹائٹل بند کریں۔',
+	vi: 'Bạn có thể đổi ngôn ngữ hoặc tắt phụ đề trong trình đơn phụ đề của trình phát (⋮ hoặc CC).',
 };
 
 const { src, subtitleBase, poster, title } = Astro.props;
-const segment = Astro.url.pathname.split('/').filter(Boolean)[0]?.toLowerCase() ?? 'en';
-const activeLocale = LOCALES.some((item) => item.locale === segment) ? segment : 'en';
+const activeLocale = Astro.locals.starlightRoute.locale ?? 'en';
 const hint = CAPTION_HINTS[activeLocale] ?? CAPTION_HINTS.en;
 ---
 
@@ -54,13 +53,13 @@ const hint = CAPTION_HINTS[activeLocale] ?? CAPTION_HINTS.en;
 			playsinline
 			preload="metadata"
 		>
-			{LOCALES.map((track) => (
+			{locales.map(([locale, entry]) => (
 				<track
 					kind="subtitles"
-					src={`/subtitles/${subtitleBase}.${track.locale}.vtt`}
-					srclang={track.srclang}
-					label={track.label}
-					default={track.locale === activeLocale}
+					src={`/subtitles/${subtitleBase}.${locale}.vtt`}
+					srclang={entry!.lang ?? locale}
+					label={entry!.label}
+					default={locale === activeLocale}
 				/>
 			))}
 		</video>

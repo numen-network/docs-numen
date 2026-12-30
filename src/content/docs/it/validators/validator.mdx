@@ -1,0 +1,599 @@
+---
+title: "Gestire un validatore"
+description: "Configura un validatore Numen, registra la chiave GRANDPA, gestisci lo stake e controlla le attività di ogni sessione e i rimborsi."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Prima di iniziare
+
+| Voce | Requisiti |
+| --- | --- |
+| Server | 2 core CPU, 4 GB di RAM, 10 GB su SSD, connessione stabile a Internet, porta TCP 30333 aperta e traffico UDP consentito in entrambe le direzioni sulla porta 123 per NTP |
+| Sede | Scegli un data center in uno dei principali punti di interscambio, per esempio Francoforte, Amsterdam, Londra, Ashburn, New York, Los Angeles, Tokyo, Singapore o Hong Kong. Evita le connessioni domestiche e i piccoli centri periferici. Privilegia un provider cloud e un continente con pochi validatori attivi. |
+| Account | Un account Numen con [identità verificata on-chain](/it/wallet/on-chain-identity/) e giudizio `Reasonable` o `KnownGood` |
+
+## Tieni separate le due chiavi
+
+- **Chiave dell’account.** Usala sul tuo computer per firmare le transazioni. Non conservarla sul server del validatore.
+- **Chiave di sessione.** Il nodo usa la stessa chiave GRANDPA per votare e inviare le prove di stato. Genera una chiave nuova su ogni server. Se usi la stessa chiave su due nodi rischi una doppia firma.
+
+## Configurare e sincronizzare il nodo del validatore
+
+Scarica l’archivio per il tuo sistema operativo seguendo la [guida all’avvio di un nodo](/it/node/run-a-node/). Sul firewall apri la porta TCP 30333 a Internet. Lascia JSON-RPC in ascolto solo su `127.0.0.1` per impedire a chi si collega dall’esterno di chiamare i metodi di generazione delle chiavi.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Sul server, copia `numen` e `mainnet-raw.json` in `/numen`. Configura e avvia il servizio `systemd` come indicato di seguito. Sostituisci `<path>` con il percorso assoluto della cartella dei dati, per esempio `/numen/data`.
+
+<Steps>
+
+1. **Alla prima configurazione, genera una chiave di rete permanente per il nodo.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Crea il file `/etc/systemd/system/numen.service` e abilita l’opzione `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Avvia il servizio e segui il log.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Dopo aver estratto l’eseguibile `numen` e rimosso l’attributo di quarantena, copialo insieme a `mainnet-raw.json` in `/usr/local/numen`. Configura e carica il demone con `launchd` come indicato di seguito. Sostituisci `<path>` con il percorso assoluto della cartella dei dati, per esempio `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Alla prima configurazione, genera una chiave di rete permanente per il nodo.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Crea il file `/Library/LaunchDaemons/org.numen.node.plist` e abilita l’opzione `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Imposta i permessi del file, carica il demone e segui il log.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Apri PowerShell come amministratore, copia `numen.exe` e `mainnet-raw.json` in `C:\numen` e installa [NSSM](https://nssm.cc/) con `winget`. Apri una nuova finestra di PowerShell come amministratore perché `nssm` sia disponibile nel `PATH`. Registra e avvia il servizio come indicato di seguito. Sostituisci `<path>` con il percorso assoluto della cartella dei dati, per esempio `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Alla prima configurazione, genera una chiave di rete permanente per il nodo.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Registra il servizio `numen` con l’opzione `--validator` attiva.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Avvia il servizio e segui il log.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Prima di registrare le chiavi on-chain, controlla queste tre righe nel log del nodo.
+
+<Steps>
+
+1. Verifica che `Role` riporti `AUTHORITY`. Questo conferma che `--validator` è attivo.
+2. Verifica che sulla riga `Running JSON-RPC server` compaiano solo gli indirizzi locali `127.0.0.1:9944` e `[::1]:9944`.
+3. Aspetta che il nodo raggiunga l’ultimo blocco della rete e che lo stato passi da `Syncing` a `Idle`.
+
+</Steps>
+
+![Nel log controlla il ruolo AUTHORITY, gli indirizzi RPC locali e l’altezza dell’ultimo blocco in stato Idle](../../../../assets/screenshots/validator-node-logs.png)
+
+## I sei requisiti per entrare
+
+Quando chiedi di entrare, la rete verifica tutti e sei i requisiti insieme.
+
+1. L’account non ha un posto nel gruppo, richieste in sospeso o compiti ancora da svolgere.
+2. Il numero complessivo di validatori eletti e in attesa è inferiore al limite della rete.
+3. L’account ha una chiave GRANDPA registrata e ancora valida per la rete.
+4. Il tuo account o quello principale ha ricevuto un giudizio `Reasonable` o `KnownGood` e ha un contatto su X, Telegram o Discord.
+5. È trascorso il periodo di attesa dall’ultima uscita o esclusione.
+6. Il saldo trasferibile basta per il deposito in custodia. Lascia abbastanza fondi per le commissioni e il saldo minimo dell’account.
+
+## Registrare le chiavi di sessione ed entrare nel gruppo dei validatori
+
+Scegli **Wallet** o **Node.js** e segui i passaggi nell’ordine indicato.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Per prima cosa, in **Accounts** apri **Seat and session keys** dalla scheda dell’account del validatore.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e apri il menu `⋮` in alto a destra nella scheda dell’account del validatore.
+2. Nella sezione **Validator** fai clic su **Seat and session keys**.
+
+</Steps>
+
+![Apri il menu della scheda del validatore e scegli Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Passa a **Session keys**, genera le chiavi sul server e registrale on-chain.
+
+<Steps>
+
+1. Fai clic sulla scheda **Session keys** in alto a destra nella finestra.
+2. Genera le chiavi di sessione sul server del validatore seguendo le istruzioni per il suo sistema operativo. Più sotto trovi un esempio di risposta.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Copia il comando `curl` già compilato sotto **Run on the validator node** ed eseguilo sul server del validatore tramite SSH.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Copia il comando `curl` già compilato sotto **Run on the validator node** ed eseguilo nel Terminale sul server del validatore.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Copia la chiave pubblica `0x…` riportata sotto **Run on the validator node** nel comando seguente ed eseguilo in PowerShell sul server del validatore.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Genera le chiavi di sessione sul server del validatore e copia keys e proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Incolla la stringa esadecimale `"keys"` della risposta del server nel campo **Keys**.
+4. Incolla la stringa esadecimale `"proof"` della risposta del server nel campo **Proof**.
+5. Controlla che `grandpa` sotto **Pasted** coincida con il valore di `keys` di 32 byte restituito dal nodo.
+6. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+7. Fai clic su **Sign and send**. Quando la finestra si chiude, attendi la conferma **Session keys registered**. Riapri **Session keys** e controlla **Registered now**.
+
+</Steps>
+
+![Apri Session keys, genera le chiavi sul server, incolla Keys e Proof, inserisci la password e fai clic su Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Torna a **Seat and session keys** e seleziona **Seat**.
+
+<Steps>
+
+1. In **Stake amount** inserisci un importo almeno pari a **minimum stake**.
+2. Controlla tutte e sei le righe, da `membership` a `balance`. Risolvi eventuali errori prima di firmare.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Join the set**. Alla chiusura della finestra, attendi la conferma **Queued for the validator set**. Riapri **Seat** e verifica lo stato `queued` e l’importo in custodia alla voce **in escrow**.
+5. Tieni il nodo online. Di solito lo stato passa a `serving` dopo due cambi di sessione. Durante la sessione controlla **GRANDPA vote** e **state proofs**.
+
+</Steps>
+
+![Importo iniziale dello stake e sei verifiche per l’ammissione](../../../../assets/screenshots/validator-seat.png)
+
+![Voto, prove di stato, pesi della sessione in corso e numero di sessioni mancate](../../../../assets/screenshots/validator-seat-active.png)
+
+**Aumentare lo stake**
+
+<Steps>
+
+1. Se sei in coda, sei stato eletto o sei già in servizio, scegli **Add stake** nella scheda **Seat**.
+2. Inserisci il nuovo totale in **Target stake** oppure l’incremento in **Amount to add**. L’altro campo si aggiorna da solo. Per esempio, `200000 + 5000 = 205000 NUMN`. Solo la differenza va in custodia. Controlla **minimum addition** e **available**. Non puoi ritirare una parte dello stake. L’aumento deve valere almeno un’unità di peso e il nuovo totale deve raggiungere lo stake minimo.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Add stake**. Quando la finestra si chiude, attendi **Validator bond increased**. Riapri **Seat** e verifica il nuovo totale alla voce **in escrow**.
+
+</Steps>
+
+![Totale desiderato e importo da aggiungere](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Per prima cosa, trova la chiave pubblica dell’account in formato esadecimale e genera le chiavi di sessione sul server del validatore.
+
+<Steps>
+
+1. Esegui `key inspect` sul tuo computer e copia il valore `0x…` dalla riga `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Esegui numen key inspect e copia il valore esadecimale di Public key](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Inserisci la chiave pubblica `0x…` in `params` per la chiamata `author_rotateKeysWithOwner`. Dal server del validatore invia la richiesta a `http://localhost:9944`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Genera le chiavi di sessione sul server del validatore e copia keys e proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Copia le stringhe esadecimali `"keys"` e `"proof"` dalla risposta JSON. Ti serviranno nello script seguente.
+
+</Steps>
+
+Configura [Polkadot-API](/it/developers/polkadot-api/) **sul tuo computer**. Usa i metadati del runtime della stessa rete a cui è collegato il validatore.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Salva lo script come `validator.js`. Imposta `address` sull’indirizzo del validatore e copia `KEYS` e `PROOF` dalla stessa risposta. Esegui `node validator.js join` per versare il deposito iniziale al minimo previsto dalla rete. Usa un account sr25519 senza percorso di derivazione. Inserisci la frase di recupero solo quando lo script te la chiede sul tuo computer.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+Esegui `node validator.js status` per verificare lo stato finalizzato. Se lo stake è attivo, `node validator.js add 5000` aggiunge 5.000 NUMN. Sostituisci `5000` con l’incremento espresso in NUMN interi. Lo script lo converte in unità di base.
+
+</TabItem>
+
+</Tabs>
+
+## Tempi di attivazione e penalità per inattività
+
+- Cerca l’evento `ValidatorBonded` nell’[explorer](https://explorer.numen-network.org). Di norma, chi è in coda entra in servizio dopo due cambi di sessione. Il peso del voto (**voting weight**) e quello usato per calcolare le ricompense (**reward weight**) restano fissi per tutta la sessione.
+- Entro la fine della sessione verifica che il voto sia stato registrato se GRANDPA lo richiede e che siano state inviate entrambe le prove di stato senza contestazioni. A sessione in corso è normale vedere anche `1 of 2`. Se **missed sessions** aumenta, controlla la sincronizzazione e i log. Assenze ripetute possono costarti il posto. Una doppia firma o una prova di cui sia accertata la falsità possono farti perdere l’intero stake.
+
+## Trasferire il validatore su un altro server
+
+Mantieni l’account e lo stake. Lascia attivo il vecchio nodo. Non premere **Leave the set** e non copiare l’archivio delle chiavi.
+
+Segui [Configurare e sincronizzare il nodo del validatore](#configurare-e-sincronizzare-il-nodo-del-validatore) sul nuovo server. In [Registrazione delle chiavi di sessione](#registrare-le-chiavi-di-sessione-ed-entrare-nel-gruppo-dei-validatori), segui solo i primi due passaggi della scheda **Wallet**. Genera le chiavi solo sul nuovo server. Prima di firmare, verifica che la chiave pubblica sia cambiata. **Non devi ripetere lo staking.**
+
+<Steps>
+
+1. Controlla che **Registered now** mostri la chiave pubblica del nuovo nodo.
+2. Annota il numero del blocco in rosso. Mantieni entrambi i nodi online fino al passaggio.
+
+</Steps>
+
+![Controlla che Registered now mostri la chiave pubblica del nuovo nodo.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Annota la sessione corrente in [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. La prima riga mostra la sessione 15.520. Il passaggio avviene al blocco 931.320 della sessione 15.522.
+
+</Steps>
+
+![La prima riga mostra la sessione 15.520. Il passaggio avviene al blocco 931.320 della sessione 15.522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+A quel blocco, [verifica il voto del nuovo nodo](#tempi-di-attivazione-e-penalità-per-inattività). Apri **Seat** e cerca **GRANDPA vote** → `recorded this session`. Se appare `none recorded yet`, lascia attivo il vecchio nodo e controlla sincronizzazione, log e chiave registrata del nuovo nodo. Quando il nuovo nodo vota, segui [Arrestare il servizio in background](#arrestare-il-servizio-in-background) solo sul vecchio server.
+
+## Uscire dal gruppo dei validatori
+
+La richiesta di uscita fa partire il periodo di attesa per il rientro. Il tempo per lo svincolo dello stake decorre invece dalla fine dei tuoi compiti. Il rimborso può avvenire al primo cambio di sessione che coincide con la scadenza dello svincolo o la segue. La finalizzazione dei blocchi e la coda dei pagamenti possono ritardarlo. Controlla l’evento `BondRefunded` e il saldo. Se lo stake è pari a zero non c’è nulla da rimborsare.
+
+Una volta trascorso il periodo di attesa per il rientro, puoi riutilizzare lo stake in attesa di rimborso. Se copre già il minimo, inserisci `0` in **Amount to add**. Il rientro annulla il rimborso.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Per prima cosa, in **Accounts** apri **Seat and session keys** dalla scheda dell’account del validatore.
+
+<Steps>
+
+1. Nel wallet, vai su **Accounts** e apri il menu `⋮` in alto a destra nella scheda dell’account del validatore.
+2. Nella sezione **Validator** fai clic su **Seat and session keys**.
+
+</Steps>
+
+![Apri il menu della scheda del validatore e scegli Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. In **Seat** seleziona **Exit**. Controlla quando dovrebbero terminare i tuoi compiti (**estimated end**), quanto devi aspettare per rientrare (**rejoin cooldown**) e quando potresti ricevere il rimborso al più presto (**earliest refund**).
+2. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+3. Fai clic su **Leave the set**. Dopo la chiusura della finestra attendi la conferma **Leaving the validator set**.
+4. Riapri **Seat**. Se nello stato `exit requested` risultano ancora compiti da svolgere o se vedi `waiting for duties to end`, lascia il nodo online. In **refund**, la voce `eligible from block` indica la prima altezza di blocco utile per il rimborso. Lo stato `awaiting automatic payout` indica che il pagamento è in attesa.
+
+</Steps>
+
+![Tempi di uscita e prima data utile per il rimborso](../../../../assets/screenshots/validator-leave.png)
+
+**Compiti ancora in corso dopo la richiesta di uscita**
+
+![Compiti ancora in corso dopo la richiesta di uscita](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Diritto al rimborso dopo l’uscita dalla coda**
+
+![Diritto al rimborso dopo l’uscita dalla coda](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Nella cartella `numen-validator` esegui `node validator.js exit`. Ripeti `node validator.js status` finché `duties` non diventa `false`. Se lo stake è maggiore di zero, `unlock_block` indica la prima altezza di blocco utile per il rimborso.
+
+</TabItem>
+
+</Tabs>
+
+## Arrestare il servizio in background
+
+Se trasferisci il validatore, esegui i comandi solo sul vecchio server dopo il primo voto del nuovo nodo. Se esci dal gruppo, attendi la fine dei tuoi obblighi.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

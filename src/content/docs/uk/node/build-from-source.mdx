@@ -1,0 +1,253 @@
+---
+title: "Збирання з вихідного коду"
+description: "Скомпілюйте виконуваний файл numen за допомогою Rust у Linux, macOS чи Windows."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Збирання триває від 20 до 60 хвилин. Знадобиться 6 ГБ оперативної пам’яті та 12 ГБ вільного місця на диску.
+
+## Установлення залежностей для збирання
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+На комп’ютерах Mac із чипом Apple для роботи `protoc` потрібна Rosetta 2. Установіть її командою `softwareupdate --install-rosetta`. Саме збирання відбувається без емуляції.
+
+</TabItem>
+<TabItem label="Windows">
+
+Установіть [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) із набором компонентів Desktop development with C++. У PowerShell установіть Git, LLVM, `protoc` і Strawberry Perl за допомогою `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Відкрийте нове вікно PowerShell, щоб `git` і `protoc` стали доступні через `PATH`. Перед клонуванням вимкніть у Git перетворення кінців рядків CRLF і перевірку шляхів NTFS.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+Можна також скористатися WSL2 та інструкціями для Ubuntu або Debian.
+
+</TabItem>
+</Tabs>
+
+## Установлення Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Відкрийте нове вікно PowerShell, щоб `rustup` і `cargo` стали доступні через `PATH`. Потім додайте набір інструментів і цільову платформу `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+У виводі `rustup show` серед установлених цільових платформ має бути `wasm32v1-none`. Набір інструментів nightly не потрібен.
+
+## Збирання вузла
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Виконуваний файл буде в `target/release/numen`. Запустіть його так само, як [завантажену версію](/uk/node/run-a-node/#запуск).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Виконуваний файл буде в `target/release/numen`. Запустіть його так само, як [завантажену версію](/uk/node/run-a-node/#запуск).
+
+</TabItem>
+<TabItem label="Windows">
+
+Задайте змінні середовища для збирання й клонуйте репозиторій. У `polkadot-sdk` є каталог `aux`, назву якого зарезервовано у Windows. Під час першого завантаження пропустіть цей каталог із тестами, а потім починайте збирання.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Виконуваний файл буде в `target\release\numen.exe`. Запустіть його так само, як [завантажену версію](/uk/node/run-a-node/#запуск).
+
+</TabItem>
+</Tabs>
+
+## Відтворення виконуваного файла релізу
+
+Опубліковані файли збирають із профілем `production`, повною оптимізацією на етапі компонування (fat LTO) та одним блоком генерації коду. Також увімкнено функцію `metadata-hash`, яка вбудовує хеш метаданих середовища виконання у WASM для перевірки апаратним гаманцем. З порожнім кешем збирання триватиме значно довше за годину.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Виконуваний файл буде в `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Виконуваний файл буде в `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Виконайте команду в тому самому вікні PowerShell, у якому задали змінні середовища й завантажили залежності.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Виконуваний файл буде в `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Збирання eth-rpc
+
+Якщо вузол надаватиме доступ до Ethereum JSON-RPC, зберіть `eth-rpc` саме з того коміту Polkadot SDK, який зафіксовано в `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Виконуваний файл буде в `target/eth-rpc/bin/eth-rpc`. Запустіть його разом із `numen` за інструкцією [Запуск вузла](/uk/node/run-a-node/#налаштування-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Виконуваний файл буде в `target/eth-rpc/bin/eth-rpc`. Запустіть його разом із `numen` за інструкцією [Запуск вузла](/uk/node/run-a-node/#налаштування-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+У тому самому вікні PowerShell запустіть скрипт через Git Bash.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Виконуваний файл буде в `target\eth-rpc\bin\eth-rpc.exe`. Запустіть його разом із `numen` за інструкцією [Запуск вузла](/uk/node/run-a-node/#налаштування-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

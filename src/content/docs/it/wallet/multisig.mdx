@@ -1,0 +1,96 @@
+---
+title: "Multisig"
+description: "Crea un account multisig nel wallet web, avvia una chiamata e copiane i dati. Come cofirmatario puoi controllare i dati ed eseguire la chiamata."
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Un account multisig è controllato da più chiavi. Per eseguire una chiamata serve l’approvazione di almeno M degli N firmatari.
+
+## Creare la scheda di un account multisig
+
+Per prima cosa, in **Accounts** fai clic su **Multisig** nella barra degli strumenti.
+
+<Steps>
+
+1. Apri **Accounts** nel wallet e fai clic su **Multisig** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Fai clic su Multisig nella barra degli strumenti](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Poi inserisci gli indirizzi dei firmatari e la soglia di approvazione.
+
+<Steps>
+
+1. Inserisci un nome per la scheda in **Name**, ad esempio `Example Multisig`.
+2. In **Signatories** seleziona o incolla gli indirizzi Numen dei firmatari, uno per riga. Fai clic su **Add signatory** per aggiungere righe. Occorrono da 2 a 100 indirizzi distinti.
+3. In **Threshold** inserisci il numero minimo di approvazioni necessarie.
+4. Controlla in basso l’indirizzo `nu…` calcolato per l’account multisig e fai clic su **Add** per aggiungere la scheda alla panoramica degli account.
+
+</Steps>
+
+![Compila Name, Signatories e Threshold, poi fai clic su Add](../../../../assets/screenshots/wallet-multisig.png)
+
+L’aggiunta della scheda non invia transazioni alla blockchain. Per vedere lo stesso account multisig, ogni firmatario deve indicare nel proprio wallet gli stessi firmatari e la stessa soglia. Prima di avviare chiamate, inviate NUMN all’indirizzo multisig.
+
+## Avviare una chiamata multisig e copiarne i dati per gli altri firmatari
+
+Segui questa procedura se sei il primo firmatario e avvii l’operazione dalla scheda multisig.
+
+Avvia un’operazione dalla scheda multisig come faresti con una scheda normale, ad esempio **Send**, **Vote** o **Tokens**. Se il wallet contiene le chiavi di più firmatari, scegli in **Sign with** quale usare per la prima firma. Sul conto di chi avvia la chiamata si blocca un deposito rimborsabile di 5 NUMN più 0,32 NUMN per ogni approvazione richiesta dalla soglia.
+
+Apri ora la finestra delle approvazioni nella scheda multisig per copiare i dati della chiamata.
+
+<Steps>
+
+1. In **Accounts** fai clic sul menu `⋮` in alto a destra nella scheda multisig.
+2. Fai clic su **Multisig approvals** nella sezione **Account**.
+
+    ![Apri il menu della scheda multisig e scegli Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. Fai clic su **Copy the call data** nella scheda della chiamata in sospeso e invia la stringa esadecimale `0x…` agli altri firmatari. Se invece vuoi annullare la chiamata e recuperare il deposito, fai clic su **Call it off** a sinistra.
+
+    ![Fai clic su Copy the call data in Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Verificare i dati ed eseguire la chiamata come cofirmatario
+
+Segui questa procedura se un altro firmatario ha avviato una chiamata multisig e ti ha inviato i dati `0x…` da approvare.
+
+Per prima cosa, nel tuo wallet apri **Multisig approvals** nella scheda multisig.
+
+<Steps>
+
+1. In **Accounts** fai clic sul menu `⋮` in alto a destra nella scheda multisig.
+2. Fai clic su **Multisig approvals** nella sezione **Account**.
+
+</Steps>
+
+![Apri il menu della scheda multisig e scegli Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Poi incolla la stringa `0x…` e decodifica gli argomenti.
+
+<Steps>
+
+1. Incolla la stringa `0x…` ricevuta da chi ha avviato la chiamata in **Call data**.
+2. Fai clic su **Read it**. Il wallet controlla che i byte corrispondano all’hash della chiamata registrato sulla blockchain. Mostra il tipo completo di chiamata e i parametri del destinatario, così puoi verificare ogni dettaglio prima di firmare.
+
+</Steps>
+
+![Incolla i dati esadecimali della chiamata e fai clic su Read it per decodificarli e verificarli](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Infine scegli il tuo account di firma, inserisci la password e firma per eseguire la chiamata.
+
+<Steps>
+
+1. Controlla che in **Signing as**, verso il fondo della finestra, sia selezionato il tuo account di firma.
+2. Per gli account locali del browser inserisci la password nel campo **Account password** in basso.
+3. Fai clic su **Sign and run it** nella scheda più in alto per dare l’ultima approvazione ed eseguire subito la chiamata. Se servono altre approvazioni, il pulsante si chiama **Add my signature**. Una volta eseguita l’operazione con il saldo multisig, il deposito torna automaticamente a chi l’ha avviata.
+
+</Steps>
+
+![Seleziona l’account in Signing as e compila Account password in basso, poi fai clic su Sign and run it più in alto](../../../../assets/screenshots/wallet-multisig-run.png)

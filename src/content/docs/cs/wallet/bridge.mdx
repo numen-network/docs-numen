@@ -1,0 +1,99 @@
+---
+title: "Most"
+description: "Převádějte NUMN mezi sítěmi Numen a Base přes Hyperlane s EVM peněženkou v prohlížeči jako prostředníkem."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+<Aside type="note">Převod tokenů ERC-20 přes most zatím není podporován. Tato stránka slouží pouze k převodu nativních NUMN.</Aside>
+
+Na kartě **Bridge** v záhlaví peněženky můžete přes Hyperlane převádět NUMN oběma směry mezi sítěmi Numen a Base nebo Numen Testnet a Base Sepolia. Při převodu na Base se nativní NUMN v síti Numen uzamknou a na Base vzniknou tokeny NUMN ve formátu ERC-20 s 18 desetinnými místy. Při převodu zpět se tokeny na Base spálí a nativní NUMN se v síti Numen odemknou.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
+
+## Proč je k převodu potřeba EVM peněženka
+
+Nativní účet Numen `nu…` sám o sobě most používat nemůže. Mezi účtem `nu…` a sítí Base potřebujete jako prostředníka rozšíření EVM peněženky v prohlížeči, například MetaMask, Rabby nebo SubWallet. Peněženka používá v obou sítích stejnou adresu `0x`.
+
+<Aside type="caution">K adrese `0x` určené jen pro Numen, kterou zobrazíte volbou **View Numen-only 0x address** na kartě účtu `nu…`, neexistuje soukromý klíč EVM. V MetaMask s ní nepodepíšete převod přes most a na Base s ní nemůžete nakládat s prostředky. Nikdy ji nepoužívejte k odeslání přes most ani jako adresu příjemce na Base.</Aside>
+
+Než začnete, ověřte si trasu převodu a měnu pro úhradu poplatků.
+
+| Směr | Trasa převodu | Poplatek za most a gas |
+| --- | --- | --- |
+| Z Numen na Base | Účet `nu…` v síti Numen → vaše EVM peněženka `0x` v síti Numen → adresa `0x` na Base | Na adrese `0x` své EVM peněženky v síti Numen mějte navíc NUMN na poplatek za most a gas v síti Numen |
+| Z Base na Numen | Adresa `0x` na Base → účet `nu…` v síti Numen nebo vaše EVM peněženka `0x` v síti Numen | Na adrese `0x` své EVM peněženky na Base mějte trochu ETH na gas na Base a poplatek za most |
+
+Nejprve odemkněte rozšíření EVM peněženky. Chcete-li v **Accounts** vidět její zůstatek v síti Numen nebo z ní později poslat NUMN na účet `nu…`, nejdřív [připojte EVM peněženku k webové peněžence](/cs/wallet/create-an-account/#import-účtu-z-rozšíření-peněženky-v-prohlížeči).
+
+## Převod z Numen na Base
+
+### 1. Převeďte NUMN z účtu `nu…` do EVM peněženky
+
+Pokud už máte NUMN určené k převodu v EVM peněžence v síti Numen, tuto část přeskočte.
+
+<Steps>
+
+1. Otevřete v prohlížeči EVM peněženku, například MetaMask, a zkopírujte její adresu `0x`. Stejná adresa `0x` funguje i v síti Numen, takže zatím nemusíte v peněžence přepínat síť.
+2. Na stránce **Accounts** postupujte podle návodu [Odeslání NUMN na jednu adresu](/cs/wallet/transfer/#odeslání-numn-na-jednu-adresu). Z účtu `nu…` pošlete NUMN na zkopírovanou adresu `0x`. Připočtěte NUMN na poplatek za most a gas v síti Numen.
+3. Počkejte na potvrzení převodu. NUMN už máte v EVM peněžence v síti Numen a můžete je poslat přes most.
+
+</Steps>
+
+### 2. Převeďte NUMN z EVM peněženky přes most na Base
+
+<Steps>
+
+1. V horní liště klikněte na **Bridge**. V poli **From** ponechte **Numen** a v poli **To** ponechte **Base**. Není-li EVM peněženka připojená, klikněte na **Connect** vedle **Sender** nebo dole na **Connect MetaMask**. Tlačítko nese název vaší peněženky. Ve vyskakovacím okně připojení povolte. Máte-li více EVM peněženek, vyberte nejdřív jednu v poli **Signer**. Po připojení se nahoře zobrazí její zůstatek v síti Numen.
+2. Zkontrolujte **Recipient on Base**. Automaticky se vyplní adresa `0x` připojené EVM peněženky a při každé změně **Sender** se aktualizuje. Pro příjem do téže peněženky na Base ji ponechte, případně zadejte jinou adresu `0x` na Base, kterou sami ovládáte. Tlačítkem **Self** vpravo se kdykoli vrátíte k adrese aktuálního odesílatele.
+3. Do pole **Amount** zadejte částku. Dole zkontrolujte **You receive**, **Bridge fee** a **Total debited**. Volba **MAX** ponechá rezervu na poplatek za most. Pokud už je EVM peněženka v síti Numen, zohlední také odhadovaný gas. Na jiné síti si na gas musíte nechat trochu NUMN sami.
+4. Klikněte na **Bridge to Base**. Pokud EVM peněženka ještě není v síti Numen, v okně nejprve povolte přidání sítě Numen nebo přepnutí na ni. Potom potvrďte podpis transakce mostu.
+
+</Steps>
+
+![V záhlaví klikněte na Bridge, vyplňte Recipient on Base a Amount a klikněte na Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Do **Recipient on Base** nikdy nezadávejte vkladovou adresu burzy ani adresu `0x` odvozenou z účtu Numen `nu…`. Nativní klíče Numen nedokážou podepisovat na Base. Peněženka proto odvozené adresy blokuje, abyste neztratili přístup k prostředkům.</Aside>
+
+Po podpisu se převod objeví vpravo v **Session transfers**. Odkaz **Tx** otevře transakci v síti Numen, odkaz **Base** stránku se zůstatkem na Base. Jakmile GRANDPA definitivně potvrdí blok v síti Numen, přibližně za minutu, přenosová služba Hyperlane na Base automaticky vydá NUMN ve formátu ERC-20 s 18 desetinnými místy.
+
+Chcete-li v EVM peněžence vidět nový zůstatek, přidejte síť Base kliknutím na **Add Base** na kartě **Route** vpravo. Pak klikněte na **Import Base NUMN**, aby se token zobrazil.
+
+## Převod z Base zpět na Numen
+
+V EVM peněžence v prohlížeči mějte na stejné adrese `0x` na Base tokeny ERC-20 NUMN i trochu ETH na gas a poplatek za most.
+
+### 1. Převeďte NUMN z Base na účet v síti Numen
+
+<Steps>
+
+1. V horní liště klikněte na **Bridge**. Tlačítkem pro změnu směru (`⇄`) mezi poli **From** a **To** nastavte v poli **From** síť **Base** a v poli **To** síť **Numen**. Pokud není EVM peněženka připojená, nejprve ji připojte.
+2. Zkontrolujte **Recipient on Numen**. Automaticky se vybere připojená EVM peněženka a výběr se změní s každou změnou **Sender**. Chcete-li přijmout NUMN v této peněžence v síti Numen, volbu ponechte. Můžete také vybrat nativní účet `nu…` ze seznamu nebo vložit libovolnou adresu `nu…` či `0x`. Nativní adresa `nu…` se na pozadí převede na adresu `0x` v síti Numen. Nemusíte ji vyhledávat. Nikdy nezadávejte vkladovou adresu burzy.
+3. Do **Amount** zadejte částku pro převod zpět. Jakmile peněženku přepnete na Base, **MAX** vyplní celý zůstatek NUMN na Base.
+4. Pokud EVM peněženka ještě není na Base, klikněte dole na **Use Base** a povolte změnu sítě. Stránka načte váš zůstatek na Base i poplatek za most. Text tlačítka se změní na **Bridge to Numen**. Ověřte částky, klikněte na **Bridge to Numen** a v okně peněženky potvrďte podpis.
+
+</Steps>
+
+![Změňte směr z Base na Numen, vyberte Recipient on Numen, zadejte Amount a přepněte síť pro odeslání](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Po podpisu najdete převod vpravo v **Session transfers**. Po konečném potvrzení transakce na Base přenosová služba Hyperlane automaticky uvolní nativní NUMN na účet příjemce. Zůstatek ověříte přes odkaz **Numen** u převodu nebo na stránce **Accounts**.
+
+<Aside type="note">Pokud vyberete nebo vložíte dosud neaktivovaný účet `nu…`, před podpisem se pod **Recipient on Numen** zobrazí červené upozornění. NUMN přesto dorazí a na kartě účtu se červeně zobrazí **You have NUMN to claim**. Jakmile máte na účtu NUMN na gas, převeďte prostředky na účet podle návodu [Vyzvednutí NUMN odeslaných na odvozenou adresu 0x před aktivací](/cs/wallet/transfer/#vyzvednutí-numn-odeslaných-před-aktivací-na-odvozenou-adresu-0x).</Aside>
+
+### 2. Volitelný převod NUMN z EVM peněženky na účet `nu…`
+
+Pokud jste jako příjemce ponechali připojenou EVM peněženku, uvolněné NUMN jsou v ní v síti Numen. Můžete je tam ponechat nebo je ve dvou krocích převést na účet `nu…`.
+
+<Steps>
+
+1. Pokud EVM peněženka ještě není v **Accounts**, nejprve ji [připojte jako účet z rozšíření prohlížeče](/cs/wallet/create-an-account/#import-účtu-z-rozšíření-peněženky-v-prohlížeči).
+2. Podle návodu [Odeslání NUMN z účtu v rozšíření EVM peněženky](/cs/wallet/transfer/#odeslání-numn-z-účtu-v-rozšíření-evm) pošlete NUMN z karty EVM peněženky na svůj účet `nu…`.
+
+</Steps>

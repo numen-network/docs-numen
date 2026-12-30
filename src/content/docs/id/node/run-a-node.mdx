@@ -16,7 +16,7 @@ Node Numen menyinkronkan chain, melayani RPC lokal, dan meneruskan block ke peer
 | Minimum | 1 core | 1 GB | 5 GB |
 | Direkomendasikan | 4 cores | 4 GB | 20 GB |
 
-Buka TCP 30333 di firewall Anda agar peer dapat menjangkau Anda. Izinkan UDP 123 masuk dan keluar agar NTP menjaga jam sistem Anda akurat. Runtime menolak block yang timestamp-nya melenceng lebih dari 2 detik dari jam Anda, dan jam yang melenceng membuat node Anda terdampar di fork-nya sendiri.
+Buka port TCP 30333 di firewall agar node lain bisa terhubung. Izinkan lalu lintas UDP masuk dan keluar melalui port 123 agar NTP dapat menyinkronkan jam sistem. Jika jam sistem terlambat lebih dari 2 detik, node Anda bisa menolak blok dari node lain. Jika jam sistem maju lebih dari 2 detik, node lain bisa menolak blok yang Anda hasilkan. Dalam kedua kasus ini, node Anda bisa terisolasi di cabang rantai tersendiri.
 
 ## Unduh
 

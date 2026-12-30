@@ -1,0 +1,216 @@
+---
+title: "Identita v blockchainu"
+description: "Ověřte identitu automaticky nebo ručně, odstraňte ji a získejte zpět zálohu nebo spravujte podúčty, které vaši identitu sdílejí."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Identita v blockchainu propojuje účet Numen s veřejným jménem a ověřeným uživatelským jménem na sociální síti. K vyhlášení referenda nebo vstupu do sady validátorů potřebujete hodnocení `Reasonable` nebo `KnownGood` od registrátora a ověřený profil na Telegramu, Discordu nebo X.
+
+## Automatické ověření identity pomocí bota
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě účtu okno pro nastavení identity.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu Numen.
+2. V části **Identity** klikněte na **Set an on chain identity**. Pokud už účet identitu má, uvidíte místo toho **Edit the on chain identity**.
+
+</Steps>
+
+![Na kartě účtu otevřete nabídku a vyberte Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Potom zadejte veřejné jméno, přihlaste se k sociální síti a odešlete údaje k zápisu do blockchainu.
+
+<Steps>
+
+1. Vpravo nahoře ponechte **Automatic** a do **Display name** zadejte veřejné jméno, například `Example`. Volitelně můžete doplnit **Avatar** (odkaz na obrázek začínající `https://`) a **Bio**.
+2. Pokud máte účet uložený v prohlížeči, **nejprve** vyplňte dole pole **Account password**. Jakmile v dalším kroku kliknete na tlačítko pro ověření, peněženka heslem ihned podepíše žádost o přihlášení. U účtů z rozšíření se pole nezobrazuje.
+3. Klikněte na **Verify with Telegram** nebo **Verify with Discord** a v novém okně se přihlaste. Okno se samo zavře a na řádku služby se zobrazí ověřené uživatelské jméno a odpočet 60 minut.
+4. Zkontrolujte tři položky vyúčtování, tedy **Sign fee**, **Judgement** a vratnou zálohu **Reserve**. Před koncem odpočtu klikněte na **Sign and send**.
+
+</Steps>
+
+![Vyplňte Display name a Account password, teprve potom ověřte Telegram a klikněte na Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Během několika bloků zapíše automatický registrátor do blockchainu hodnocení `Reasonable`. Vedle jména účtu se objeví zelená tečka.
+
+<Aside type="caution">Změnou kteréhokoli údaje o identitě se dosavadní hodnocení zruší a ověření budete muset zopakovat. Pokud změníte jen jméno, obrázek nebo popis a ověřené uživatelské jméno na Telegramu či Discordu ponecháte, za přihlášení k tomuto profilu znovu neplatíte 10 NUMN.</Aside>
+
+## Žádost o ruční ověření
+
+Bot ověřuje jen Telegram a Discord a další kontaktní údaje nepřijímá. Ruční ověření použijte, pokud chcete ověřit profil na **X** nebo spolu se žádostí zapsat do blockchainu i web, e-mail, GitHub či Matrix.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě účtu okno pro nastavení identity.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu Numen.
+2. V části **Identity** klikněte na **Set an on chain identity**. Pokud už účet identitu má, uvidíte místo toho **Edit the on chain identity**.
+
+</Steps>
+
+![Na kartě účtu otevřete nabídku a vyberte Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Přepněte na **Manual**, vyplňte profil, ponechte zaškrtnutou žádost o ověření a odešlete údaje.
+
+<Steps>
+
+1. Vpravo nahoře v okně klikněte na kartu **Manual**.
+2. Do **Display name** zadejte veřejné jméno. Je povinné a může mít nejvýše 32 bajtů. Ostatní údaje vyplňte podle potřeby. Pro vyhlášení referenda nebo získání místa validátora vyplňte alespoň jedno z polí **X**, **Telegram** a **Discord**.
+3. V části **Checking** vyberte v poli **Registrar** registrátora pro ruční ověření. Ponechte zaškrtnuté **Ask this registrar to check it in the same signature**, aby zápis identity i platba za ověření proběhly v jedné transakci. Pokud v síti zatím nikdo ruční ověření nenabízí, formulář vás na to upozorní. Můžete použít výše popsaného bota.
+4. Dole do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje.
+5. Vlevo dole zkontrolujte odhad poplatku a vratnou zálohu za identitu. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Přepněte na Manual, vyplňte Display name a uživatelská jména, nechte ověření zaškrtnuté a klikněte na Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Po zařazení transakce do bloku se okno zavře a vedle jména účtu se objeví ikona čekající žádosti. Podle pokynů registrátora mimo blockchain doložte, že vám uvedené profily patří. Jakmile registrátor zapíše hodnocení `Reasonable` nebo `KnownGood`, ikonu nahradí zelená tečka. Před vydáním hodnocení můžete žádost zrušit a získat zpět zadržený poplatek. Otevřete nabídku `⋮` na kartě účtu, klikněte na **Withdraw the request** a pak na **Withdraw it**.
+
+## Zápis identity bez ověření
+
+Chcete-li v peněžence a ve vyhledávači bloků jen zobrazit jméno nebo popis, můžete identitu uložit bez žádosti o ověření. Vyhnete se poplatku za ověření a zablokuje se jen vratná záloha za identitu.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě účtu okno pro nastavení identity.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu Numen.
+2. V části **Identity** klikněte na **Set an on chain identity**. Pokud už účet identitu má, uvidíte místo toho **Edit the on chain identity**.
+
+</Steps>
+
+![Na kartě účtu otevřete nabídku a vyberte Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Přepněte na **Manual**, vyplňte veřejný profil, zrušte zaškrtnutí žádosti o ověření a odešlete údaje.
+
+<Steps>
+
+1. Vpravo nahoře v okně klikněte na kartu **Manual**.
+2. Do **Display name** zadejte veřejné jméno. Je povinné a může mít nejvýše 32 bajtů. Podle potřeby přidejte obrázek, popis nebo kontaktní údaje.
+3. V části **Checking** zrušte zaškrtnutí **Ask this registrar to check it in the same signature**. Zobrazí se poznámka `No request goes on chain`. Do blockchainu se zapíše pouze identita. Pokud v síti není registrátor pro ruční ověření, políčko se nezobrazuje.
+4. Dole do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje.
+5. Vlevo dole zkontrolujte odhad poplatku a vratnou zálohu za identitu. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Přepněte na Manual, vyplňte Display name, zrušte zaškrtnutí ověření a klikněte na Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Po zařazení transakce do bloku se okno zavře. Na kartě i ve vyhledávači bloků se u jména objeví šedá ikona neověřené identity. S ní nemůžete vyhlašovat referenda ani vstoupit do sady validátorů. O ruční ověření můžete později požádat bez úpravy údajů. V nabídce `⋮` na kartě účtu klikněte na **Ask a registrar**. Pro ověření botem klikněte na **Edit the on chain identity**, přepněte zpět na **Automatic** a přihlaste se.
+
+## Odstranění identity a vrácení zálohy
+
+Pokud už identitu v blockchainu nepotřebujete, můžete ji odstranit a vrátit si zálohu uvedenou u **Reserve** do převoditelného zůstatku.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě účtu okno pro odstranění identity.
+
+<Steps>
+
+1. V peněžence přejděte na **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu Numen.
+2. V části **Identity** klikněte na **Clear on chain identity**.
+
+</Steps>
+
+![Otevřete nabídku na kartě účtu a klikněte na Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Potom podepište potvrzení o odstranění záznamu a uvolnění zálohy.
+
+<Steps>
+
+1. Dole do pole **Account password** zadejte heslo. U účtů z rozšíření se pole nezobrazuje.
+2. Vpravo dole klikněte na červené tlačítko **Clear it**. Po zařazení transakce do bloku se okno zavře a celá záloha za identitu se vrátí do převoditelného zůstatku.
+
+</Steps>
+
+![Zadejte Account password a klikněte na Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Přidání podúčtů se společnou identitou
+
+K ověřenému hlavnímu účtu můžete připojit další adresy jako podúčty. Každý převezme ověření hlavního účtu. Kvůli ochraně před spamem se za každý podúčet na hlavním účtu zablokuje záloha. Podúčet může propojení odmítnout i bez souhlasu hlavního účtu a záloha pak připadne jemu.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě ověřeného hlavního účtu **Sub accounts**.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na nabídku `⋮` vpravo nahoře na kartě ověřeného hlavního účtu.
+2. V části **Identity** klikněte na **Sub accounts**.
+
+</Steps>
+
+![Na kartě hlavního účtu otevřete nabídku a klikněte na Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Přidejte podúčty do seznamu a odešlete změny k zápisu do blockchainu.
+
+<Steps>
+
+1. Do pole **Add an account** vyberte nebo vložte adresu podúčtu ve formátu Numen `nu…` nebo EVM `0x`.
+2. Do **Called** zadejte příponu pro název podúčtu, například `Payouts`. Přípona může mít nejvýše 32 bajtů.
+3. Kliknutím na **Add** zařaďte podúčet do seznamu nahoře. Na **Add** je nutné kliknout před podpisem. Postup můžete zopakovat a přidat tak víc podúčtů najednou.
+4. Dole do pole **Account password** zadejte heslo hlavního účtu. U účtů z rozšíření se pole nezobrazuje.
+5. Vlevo dole zkontrolujte odhad poplatku a součet záloh za podúčty. Klikněte na **Sign and send**.
+
+</Steps>
+
+![Vyplňte adresu a příponu podúčtu, přidejte ho do seznamu přes Add a klikněte na Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Po zařazení transakce do bloku se okno zavře. Na kartě podúčtu uvidíte `MainName/Suffix` a zelenou značku ověření převzatou z hlavního účtu.
+
+## Zrušení propojení podúčtu
+
+Když propojení zruší hlavní účet, dostane celou zálohu zpět. Pokud propojení odmítne podúčet, hlavní účet o zálohu přijde a získá ji podúčet.
+
+### Odebrání podúčtu z hlavního účtu a vrácení zálohy
+
+Jako vlastník hlavního účtu tímto postupem odpojíte podúčet a získáte zpět zálohu.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě hlavního účtu **Sub accounts**.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na nabídku `⋮` vpravo nahoře na kartě hlavního účtu.
+2. V části **Identity** klikněte na **Sub accounts**.
+
+</Steps>
+
+![Na kartě hlavního účtu otevřete nabídku a klikněte na Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Odeberte podúčet ze seznamu a odešlete změnu k zápisu do blockchainu.
+
+<Steps>
+
+1. V seznamu nahoře vyhledejte podúčet a kliknutím na ikonu koše napravo ho odeberte.
+2. Dole do pole **Account password** zadejte heslo hlavního účtu. U účtů z rozšíření se pole nezobrazuje.
+3. Klikněte na **Sign and send**. Po zařazení transakce do bloku se okno zavře. U podúčtu zmizí název hlavního účtu a celá záloha se vrátí do převoditelného zůstatku hlavního účtu.
+
+</Steps>
+
+![Na řádku podúčtu klikněte na koš, zadejte heslo a klikněte na Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Odmítnutí nadřazené identity z podúčtu
+
+Tímto postupem odpojíte svůj účet bez podpisu hlavního účtu, například pokud ho někdo připojil jako podúčet bez vašeho souhlasu.
+
+Nejprve na stránce **Accounts** otevřete z nabídky na kartě podúčtu okno pro odmítnutí propojení.
+
+<Steps>
+
+1. Na stránce **Accounts** otevřete nabídku `⋮` vpravo nahoře na kartě podúčtu.
+2. V části **Identity** klikněte na **Reject the parent identity**.
+
+</Steps>
+
+![Otevřete nabídku na kartě podúčtu a klikněte na Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Potvrďte podpisem odmítnutí propojení a převzetí zálohy hlavního účtu.
+
+<Steps>
+
+1. Dole do pole **Account password** zadejte heslo podúčtu. U účtů z rozšíření se pole nezobrazuje.
+2. Vpravo dole klikněte na červené tlačítko **Reject it**. Po zařazení transakce do bloku se okno zavře a z karty podúčtu zmizí označení hlavního účtu. Záloha zablokovaná na hlavním účtu přejde jako sankce přímo na podúčet.
+
+</Steps>
+
+![Zadejte heslo podúčtu a klikněte na Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

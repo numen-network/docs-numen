@@ -35,7 +35,7 @@ Segundo, elige tu cuenta de votación, el sentido del voto, el multiplicador de 
 3. Elige un multiplicador de bloqueo en **Conviction** (oculto cuando se selecciona **Abstain**).
 4. Introduce cuántos NUMN respaldarán el voto en **Amount** (**MAX** completa todo tu saldo disponible para votar).
 5. Introduce tu contraseña en **Account password** (las cuentas de extensión firman en la extensión y omiten este campo).
-6. Haz clic en **Sign and send**. Para retirar un voto más adelante, haz clic en **Take back** en la tarjeta de ese referéndum y firma.
+6. Haz clic en **Sign and send**. Para retirar tu voto antes del cierre, haz clic en **Take back** en la tarjeta del referéndum y firma. Una vez confirmado el retiro, usa [Release vote locks](/es/wallet/governance/#desbloquear-votos-vencidos) para liberar el saldo disponible.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Los gastos de tesorería aprobados no se pagan solos. Cualquiera puede enviar la
 
 ### Desbloquear votos vencidos
 
-Una vez que un referéndum finaliza o termina una delegación y se cumplen los días de bloqueo por convicción, libera el importe bloqueado de vuelta a tu saldo transferible.
+Después de retirar un voto, al terminar un referéndum o al revocar una delegación, sigue estos pasos para liberar los fondos sin plazo de espera o cuyo plazo ya venció.
 
 Primero, abre **Release vote locks** desde el menú de la tarjeta de tu cuenta.
 
@@ -539,9 +539,9 @@ Todo referéndum debe superar tanto el umbral de **Approval** como el de **Suppo
 
 ### Qué significa Conviction
 
-**Conviction** intercambia tiempo de bloqueo posterior al referéndum por un mayor peso de voto. Los bloqueos más largos otorgan al mismo saldo de NUMN más peso en **Approval**.
+Cuanto mayor sea el multiplicador de **Conviction**, más pesará la misma cantidad de NUMN en el cálculo de **Approval**. Si gana tu opción, el bloqueo tras el referéndum también durará más.
 
-| Opción | Peso de voto | Bloqueo tras finalizar el referéndum |
+| Opción | Peso de voto | Bloqueo posterior si gana tu opción |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Sin bloqueo |
 | `1x` | 1x | 7 días |
@@ -554,8 +554,8 @@ Todo referéndum debe superar tanto el umbral de **Approval** como el de **Suppo
 - Los multiplicadores escalan el peso de **Aye** y **Nay** únicamente en **Approval**. **Support** siempre contabiliza el capital bruto en NUMN, y **Abstain** no tiene selector de convicción.
 - Los NUMN utilizados para votar permanecen en tu propia cuenta, y los saldos que ya están bloqueados (como los saldos en adquisición lineal) también pueden votar.
 - Votar en varios referéndums desde una misma cuenta solo bloquea el importe del voto individual más grande en lugar de sumarlos.
-- Los días de bloqueo cuentan desde el día en que termina un referéndum (o desde el momento en que retiras un voto `1x` o superior mediante **Take back**). Una vez vencido el plazo, ejecuta [Desbloquear votos vencidos](/es/wallet/governance/#desbloquear-votos-vencidos) una vez para devolver el saldo bloqueado al saldo transferible.
+- Si gana tu opción y elegiste `1x` o más, el plazo de bloqueo empieza al terminar el referéndum. Si retiras tu voto con **Take back** mientras la votación sigue abierta, no se inicia otro plazo. Tras retirar el voto o al vencer el plazo, usa [Release vote locks](/es/wallet/governance/#desbloquear-votos-vencidos) para liberar el saldo disponible.
 
 ### Cuánto tiempo permanecen bloqueadas mis monedas
 
-Tus monedas permanecen bloqueadas mientras el referéndum esté en curso. Una vez que el referéndum termina o retiras tu voto, siguen bloqueadas durante el plazo establecido por el multiplicador de Conviction que hayas elegido.
+El importe queda bloqueado mientras tu voto cuente. Si pierde tu opción, te abstienes o eliges `0.1x`, el voto no añade ningún plazo de bloqueo al terminar el referéndum. Otros votos o delegaciones pueden mantener bloqueado todo el saldo o parte de él.

@@ -1,0 +1,71 @@
+---
+title: "Vesting linear"
+description: "Crie um cronograma de vesting linear na carteira web e desbloqueie as parcelas vencidas para você ou para uma conta sem saldo para pagar a taxa."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+No vesting linear, uma parcela dos NUMN bloqueados vence a cada bloco. Você não pode gastar as moedas antes do prazo. Mesmo após o vencimento, as parcelas continuam bloqueadas na blockchain até que alguém envie uma transação de desbloqueio.
+
+## Criar um cronograma de vesting linear
+
+Envie moedas para outra pessoa com liberação gradual ao longo do tempo. Se quiser bloquear seu próprio saldo por um período, crie o cronograma para seu endereço.
+
+<Aside type="caution">Depois do registro na blockchain, você não pode cancelar a concessão nem recuperar as moedas enviadas. Confira todos os campos antes de enviar.</Aside>
+
+Primeiro, abra **Vesting** no cartão da conta de origem.
+
+<Steps>
+
+1. Em **Accounts**, localize o cartão da conta que enviará os fundos e clique no menu `⋮` no canto superior direito.
+2. Clique em **Vesting** no menu.
+
+</Steps>
+
+![Abra o menu do cartão da conta de origem e escolha Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Em seguida, abra **Grant** e informe o destinatário e o prazo de liberação em dias.
+
+<Steps>
+
+1. Clique na aba **Grant** no canto superior direito da janela.
+2. Em **To**, selecione ou cole o endereço Numen `nu…` ou EVM `0x` do destinatário. Se escolher seu próprio endereço, você bloqueará seu saldo.
+3. Em **Amount**, informe o valor total, de no mínimo 1 NUMN. Cada destinatário pode ter até 28 cronogramas ativos ao mesmo tempo.
+4. Em **Unlocks over**, informe em quantos dias o valor total deve ser liberado.
+5. Em **Starts at block**, digite o número do bloco inicial, passado ou futuro. Deixe o campo em branco para começar assim que a transação entrar em um bloco.
+6. No resumo, confira o valor liberado por dia e o bloco final.
+7. Digite a senha em **Account password** e clique em **Sign and send**.
+
+</Steps>
+
+![Abra Grant, informe o destinatário, o valor e o prazo em dias e envie](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Desbloquear parcelas vencidas
+
+Você pode desbloquear suas parcelas ou as de outra pessoa. O desbloqueio exige uma transação na blockchain e tem uma taxa. Se o beneficiário não tiver NUMN transferíveis, envie uma pequena quantia em NUMN para o gas ou faça o desbloqueio por ele a partir de uma conta com saldo.
+
+Primeiro, abra **Vesting** no cartão da conta que pagará a taxa. Para desbloquear suas parcelas, use seu próprio cartão.
+
+<Steps>
+
+1. Abra **Accounts** na carteira e clique no menu `⋮` no canto superior direito do cartão da conta que pagará a taxa. Se o desbloqueio for para você, use seu cartão.
+2. Clique em **Vesting** no menu.
+
+</Steps>
+
+![Abra o menu do cartão de quem paga a taxa ou do beneficiário e escolha Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Em seguida, confira o valor disponível para desbloqueio e envie a transação.
+
+<Steps>
+
+1. Mantenha **Unlock** selecionado no canto superior direito. Clique em **For** e selecione ou cole o endereço `nu…` do beneficiário. Por padrão, a carteira usa a conta do cartão atual.
+2. Confira se o valor em **Unlockable** é maior que zero.
+3. Para contas locais do navegador, digite a senha em **Account password**. Nas contas de extensão esse campo não aparece.
+4. Clique em **Sign and send**. Assim que a transação entrar em um bloco, o valor indicado em **Unlockable** passará diretamente para o saldo transferível do beneficiário.
+
+</Steps>
+
+![Selecione o beneficiário em For, confira Unlockable e assine](../../../../assets/screenshots/wallet-vesting-other.png)

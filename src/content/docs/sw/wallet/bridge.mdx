@@ -1,0 +1,99 @@
+---
+title: "Daraja la mitandao"
+description: "Hamisha NUMN kati ya Numen na Base kupitia Hyperlane ukitumia pochi ya EVM kwenye kivinjari kama kiunganishi."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+<Aside type="note">Daraja hili halitumii tokeni za ERC-20 kwa sasa. Ukurasa huu ni wa kuhamisha NUMN asilia pekee.</Aside>
+
+Kichupo cha **Bridge** juu ya pochi kinatumia Hyperlane kuhamisha NUMN kwenda na kurudi kati ya Numen na Base au kati ya Numen Testnet na Base Sepolia. Unapotuma kwenda Base, daraja hufunga NUMN asilia kwenye Numen na kuunda NUMN za ERC-20 zenye nafasi 18 za desimali kwenye Base. Unapozirudisha, daraja huchoma tokeni hizo kwenye Base na kufungua NUMN asilia kwenye Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
+
+## Kwa nini unahitaji pochi ya EVM
+
+Akaunti asilia ya Numen ya `nu…` haiwezi kutumia daraja peke yake. Unahitaji kiendelezi cha pochi ya EVM kwenye kivinjari, kama MetaMask, Rabby au SubWallet, ili kuunganisha akaunti yako ya `nu…` na Base. Pochi ya EVM hutumia anwani ileile ya `0x` kwenye Numen na Base.
+
+<Aside type="caution">Anwani ya `0x` inayoonyeshwa ukibofya **View Numen-only 0x address** kwenye kadi ya akaunti ya `nu…` ni ya Numen pekee. Haina ufunguo binafsi wa EVM. Huwezi kuitumia kusaini miamala ya daraja kwenye MetaMask wala kudhibiti mali kwenye Base. Usiitumie kamwe kutuma kupitia daraja au kupokea kwenye Base.</Aside>
+
+Kabla ya kuanza, angalia njia ya fedha na tokeni utakazotumia kulipa ada.
+
+| Mwelekeo | Njia ya fedha | Tokeni za kulipa ada ya daraja na gesi |
+| --- | --- | --- |
+| Numen kwenda Base | Akaunti ya Numen `nu…` → pochi yako ya EVM `0x` kwenye Numen → anwani ya `0x` kwenye Base | Weka NUMN za ziada kwenye anwani yako ya EVM `0x` kwenye Numen kwa ada ya daraja na gesi ya Numen |
+| Base kwenda Numen | Anwani ya `0x` kwenye Base → akaunti ya Numen `nu…` au pochi yako ya EVM `0x` kwenye Numen | Weka ETH kidogo kwenye anwani yako ya EVM `0x` kwenye Base kwa gesi ya Base na ada ya daraja |
+
+Fungua kufuli la kiendelezi cha pochi ya EVM. Ikiwa unataka kuona salio lake la Numen katika **Accounts** au baadaye kutuma NUMN kutoka humo kwenda kwenye akaunti ya `nu…`, [unganisha pochi ya EVM na pochi ya wavuti](/sw/wallet/create-an-account/#kuingiza-akaunti-kutoka-kwenye-kiendelezi-cha-pochi-cha-kivinjari) kwanza.
+
+## Kutuma kutoka Numen kwenda Base
+
+### 1. Kuhamisha NUMN kutoka akaunti ya `nu…` hadi pochi ya EVM
+
+Ruka sehemu hii ikiwa NUMN unazotaka kuhamisha tayari ziko kwenye pochi yako ya EVM kwenye Numen.
+
+<Steps>
+
+1. Fungua pochi yako ya EVM kwenye kivinjari, kwa mfano MetaMask, kisha nakili anwani yake ya `0x`. Anwani hiyohiyo ya `0x` inafanya kazi kwenye Numen, kwa hivyo huhitaji kubadili mtandao kwenye pochi kwa sasa.
+2. Katika **Accounts**, fuata hatua za [kutuma NUMN kwa anwani moja](/sw/wallet/transfer/#kutuma-numn-kwa-anwani-moja) ili kutuma NUMN kutoka akaunti yako ya `nu…` kwenda kwenye anwani hiyo ya `0x`. Ongeza NUMN za kulipia ada ya daraja na gesi ya Numen.
+3. Subiri muamala uthibitishwe. Sasa NUMN ziko kwenye pochi yako ya EVM kwenye Numen na unaweza kuzituma kupitia daraja.
+
+</Steps>
+
+### 2. Kutuma kutoka pochi ya EVM kwenda Base kupitia daraja
+
+<Steps>
+
+1. Bofya **Bridge** kwenye upau wa juu. Acha **From** iwe **Numen** na **To** iwe **Base**. Ikiwa pochi yako ya EVM haijaunganishwa, bofya **Connect** karibu na **Sender** au kitufe cha **Connect MetaMask** kilicho chini, ambacho huonyesha jina la pochi yako. Idhinisha ombi katika dirisha litakalofunguka. Ikiwa umesakinisha pochi mbili au zaidi za EVM, chagua utakayotumia katika **Signer** kwanza. Ukishaunganisha pochi, salio lake kwenye Numen litaonekana juu.
+2. Hakiki **Recipient on Base**. Anwani ya `0x` ya pochi ya EVM uliyounganisha hujazwa kiotomatiki na husasishwa kila unapobadili **Sender**. Iache hivyo ili upokee kwenye pochi hiyo kwenye Base au uweke anwani nyingine ya `0x` ya Base unayoidhibiti mwenyewe. Bofya **Self** upande wa kulia wakati wowote ili kurudia anwani ya mtumaji wa sasa.
+3. Weka kiasi katika **Amount** kisha hakiki **You receive**, **Bridge fee** na **Total debited** hapo chini. **MAX** hutenga ada ya daraja. Pochi yako ya EVM ikiwa tayari kwenye Numen, hutenga pia makadirio ya gharama ya gesi. Ikiwa bado iko kwenye mtandao mwingine, acha NUMN chache za kulipia gesi mwenyewe.
+4. Bofya **Bridge to Base**. Ikiwa pochi yako ya EVM bado haiko kwenye Numen, idhinisha ombi la kuongeza au kubadili hadi Numen katika dirisha litakalofunguka. Kisha thibitisha sahihi ya muamala wa daraja.
+
+</Steps>
+
+![Bofya Bridge juu, jaza Recipient on Base na Amount, kisha bofya Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Usiweke anwani ya kuweka fedha kwenye soko la kubadilisha tokeni katika **Recipient on Base** wala anwani ya `0x` inayotokana na akaunti ya Numen ya `nu…`. Funguo asilia za Numen haziwezi kusaini kwenye Base. Pochi huzuia anwani hizo ili fedha zako zisikwame.</Aside>
+
+Ukishasaini, muamala utaonekana katika **Session transfers** kulia. Kiungo cha **Tx** hufungua muamala wa Numen na cha **Base** hufungua ukurasa wa salio kwenye Base. GRANDPA ikithibitisha kitalu cha Numen kuwa cha mwisho baada ya takribani dakika moja, huduma ya Hyperlane ya kupitisha ujumbe huunda NUMN za ERC-20 zenye nafasi 18 za desimali kwenye Base kiotomatiki.
+
+Ili uone salio jipya kwenye pochi yako ya EVM, bofya **Add Base** kwenye kadi ya **Route** kulia ili kuongeza mtandao wa Base. Kisha bofya **Import Base NUMN** ili kuonyesha tokeni.
+
+## Kurudisha NUMN kutoka Base kwenda Numen
+
+Weka NUMN za ERC-20 za Base na ETH kidogo za Base kwenye anwani moja ya `0x` katika pochi yako ya EVM kwenye kivinjari. ETH hizo zitalipia gesi ya Base na ada ya daraja.
+
+### 1. Kutuma kutoka Base kwenda kwenye akaunti ya Numen
+
+<Steps>
+
+1. Bofya **Bridge** kwenye upau wa juu, kisha bofya kitufe cha kubadili mwelekeo (`⇄`) kati ya **From** na **To** ili **From** iwe **Base** na **To** iwe **Numen**. Unganisha pochi yako ya EVM kwanza ikiwa bado hujaifanya hivyo.
+2. Hakiki **Recipient on Numen**. Pochi ya EVM uliyounganisha huchaguliwa kiotomatiki na chaguo husasishwa kila unapobadili **Sender**. Iache hivyo ili kupokea kwenye pochi yako ya EVM kwenye Numen. Unaweza pia kufungua orodha uchague akaunti asilia ya `nu…` kwenye pochi au ubandike anwani ya `nu…` au `0x`. Pochi hubadili anwani asilia ya `nu…` kuwa anwani yake ya `0x` ya Numen kiotomatiki, kwa hivyo huhitaji kuitafuta. Usiweke kamwe anwani ya kuweka fedha kwenye soko la kubadilisha tokeni.
+3. Weka kiasi cha kurudisha katika **Amount**. Pochi ikiwa kwenye Base, **MAX** hujaza salio lote la NUMN ulilo nalo kwenye Base.
+4. Ikiwa pochi ya EVM bado haiko kwenye Base, bofya **Use Base** chini na uidhinishe mabadiliko ya mtandao. Ukurasa utaonyesha salio lako kwenye Base na ada ya daraja. Kitufe kitabadilika kuwa **Bridge to Numen**. Hakiki gharama, bofya **Bridge to Numen** kisha thibitisha sahihi katika dirisha la pochi.
+
+</Steps>
+
+![Badili mwelekeo uwe kutoka Base kwenda Numen, chagua Recipient on Numen, jaza Amount kisha badili mtandao ili kutuma](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Ukishasaini, muamala utaonekana katika **Session transfers** kulia. Muamala wa Base ukipata uthibitisho wa mwisho, huduma ya Hyperlane itafungua NUMN asilia kiotomatiki kwa ajili ya akaunti ya mpokeaji. Bofya kiungo cha **Numen** kwenye muamala huo au ufungue **Accounts** ili kuona salio.
+
+<Aside type="note">Ukichagua au kubandika anwani ya akaunti ya `nu…` ambayo haijawashwa, onyo jekundu litaonekana chini ya **Recipient on Numen** kabla ya kusaini. NUMN zitafika na utaona taarifa nyekundu ya **You have NUMN to claim** kwenye kadi ya akaunti hiyo. Akaunti ikishakuwa na NUMN za kulipia gesi, fuata hatua za [kudai NUMN zilizotumwa kwa anwani ya 0x inayotokana na akaunti kabla ya kuiwasha](/sw/wallet/transfer/#kudai-numn-zilizotumwa-kwa-anwani-ya-0x-inayotokana-na-akaunti-kabla-ya-kuiwasha) ili kuhamishia fedha hizo kwenye akaunti.</Aside>
+
+### 2. Kuhamisha NUMN kutoka pochi ya EVM kwenda akaunti yako ya `nu…` ukipenda
+
+Ikiwa uliacha pochi ya EVM uliyounganisha iwe mpokeaji, NUMN zilizofunguliwa ziko kwenye pochi hiyo kwenye Numen. Unaweza kuziacha hapo au kuzihamishia katika akaunti ya `nu…` kwa hatua mbili.
+
+<Steps>
+
+1. Ikiwa pochi yako ya EVM haionekani katika **Accounts**, [iunganishe kama akaunti ya kiendelezi cha kivinjari](/sw/wallet/create-an-account/#kuingiza-akaunti-kutoka-kwenye-kiendelezi-cha-pochi-cha-kivinjari) kwanza.
+2. Fuata hatua za [kutuma NUMN kutoka akaunti ya kiendelezi cha EVM](/sw/wallet/transfer/#kutuma-numn-kutoka-akaunti-ya-kiendelezi-cha-evm) ili kutuma NUMN kutoka kwenye kadi ya pochi yako ya EVM kwenda akaunti yako ya `nu…`.
+
+</Steps>

@@ -1,0 +1,733 @@
+---
+title: "Spuštění uzlu"
+description: "Spusťte uzel z předkompilovaného balíčku, synchronizujte řetězec Numen a připojte eth-rpc. Oba programy můžete spouštět jako služby na pozadí."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Uzel Numen synchronizuje řetězec, vyřizuje místní požadavky RPC a předává bloky dalším uzlům. Nepotřebujete účet, registraci ani vklad.
+
+## Požadavky
+
+| Konfigurace | Procesor | RAM | Disk |
+| --- | --- | --- | --- |
+| Minimální | 1 jádro | 1 GB | 5 GB |
+| Doporučená | 4 jádra | 4 GB | 20 GB |
+
+Ve firewallu otevřete port TCP 30333 pro připojení ostatních uzlů. Povolte příchozí i odchozí provoz UDP na portu 123, aby mohl protokol NTP synchronizovat systémové hodiny. Pokud se systémové hodiny zpožďují o více než 2 sekundy, může váš uzel odmítat bloky od ostatních uzlů. Pokud se o více než 2 sekundy předcházejí, mohou naopak ostatní uzly odmítat bloky, které vytvoříte. V obou případech může váš uzel zůstat sám na oddělené větvi řetězce.
+
+## Stažení
+
+Na [stránce s vydáními](https://github.com/numen-network/numen/releases) stáhněte archiv pro Linux `x86_64`, macOS `arm64` nebo Windows `x86_64`. Pro ostatní platformy [sestavte uzel ze zdrojového kódu](/cs/node/build-from-source/). Každý archiv obsahuje spustitelný soubor uzlu, `eth-rpc` a `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Rozbalte archiv a odstraňte atribut karantény, který nastavil prohlížeč. Gatekeeper pak povolí spuštění nepodepsaných programů.
+
+</TabItem>
+<TabItem label="Windows">
+
+Nejprve nainstalujte [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) a pak rozbalte archiv.
+
+</TabItem>
+</Tabs>
+
+## Spuštění
+
+Server RPC ve výchozím nastavení naslouchá na `ws://127.0.0.1:9944`. Vlastní adresář pro data zvolíte pomocí `--base-path <dir>`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Spusťte synchronizaci s hlavní sítí ve výchozím nastavení. Uzel ukládá data řetězce do `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Pokud potřebujete úplnou historii stavu pro [prohlížeč bloků](https://github.com/numen-network/explorer) nebo dotazy EVM na starší bloky, přidejte `--state-pruning archive`.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Pro synchronizaci s testovací sítí stáhněte do stejného adresáře [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) a soubor předejte parametru `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Spusťte synchronizaci s hlavní sítí ve výchozím nastavení. Uzel ukládá data řetězce do `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Pokud potřebujete úplnou historii stavu pro [prohlížeč bloků](https://github.com/numen-network/explorer) nebo dotazy EVM na starší bloky, přidejte `--state-pruning archive`.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Pro synchronizaci s testovací sítí stáhněte do stejného adresáře [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) a soubor předejte parametru `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Spusťte synchronizaci s hlavní sítí ve výchozím nastavení. Uzel ukládá data řetězce do `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Pokud potřebujete úplnou historii stavu pro [prohlížeč bloků](https://github.com/numen-network/explorer) nebo dotazy EVM na starší bloky, přidejte `--state-pruning archive`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Pro synchronizaci s testovací sítí stáhněte do stejného adresáře [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) a soubor předejte parametru `--chain`.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Zpřístupnění rozhraní Ethereum JSON-RPC
+
+Pro metody `eth_*`, `net_*` a `web3_*` použijte s uzlem `eth-rpc` ze stejného archivu. V jednom terminálu spusťte uzel s parametry `--state-pruning archive` a `--eth-rpc`. Ve druhém spusťte `eth-rpc` a zadejte mu port WebSocketu uzlu.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Pro přístup k celé historii bloků nastavte v nástrojích pro Ethereum adresu `http://127.0.0.1:9944`. Adresa `http://127.0.0.1:8545` vede přímo na `eth-rpc`. Uzel a `eth-rpc` vždy aktualizujte společně ze stejného vydání.
+
+## Spouštění na pozadí
+
+Zaregistrujte uzel a `eth-rpc` jako služby. Spustí se při startu systému a po pádu se automaticky obnoví.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Zkopírujte `numen`, `eth-rpc` a `mainnet-raw.json` do `/numen`. Následující konfiguraci uložte do `/etc/systemd/system/numen.service`. Pokud nepotřebujete Ethereum RPC, vynechte `--state-pruning archive` a `--eth-rpc`.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Pokud poskytujete Ethereum RPC, uložte také soubor `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Povolte služby a zkontrolujte protokoly.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Zkopírujte `numen`, `eth-rpc` a `mainnet-raw.json` do `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Uložte soubor `/Library/LaunchDaemons/org.numen.node.plist`. Pokud nepotřebujete Ethereum RPC, vynechte řádky s `--state-pruning`, `archive`, `--eth-rpc` a `http://127.0.0.1:8545`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Pokud poskytujete Ethereum RPC, uložte také soubor `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Nastavte oprávnění souborů plist, načtěte služby a sledujte záznamy v protokolech.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Spusťte PowerShell jako správce. Zkopírujte `numen.exe`, `eth-rpc.exe` a `mainnet-raw.json` do `C:\numen` a pomocí `winget` nainstalujte [NSSM](https://nssm.cc/).
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Otevřete nové okno PowerShellu jako správce, aby byl příkaz `nssm` dostupný přes `PATH`. Zaregistrujte službu `numen`. Pokud nepotřebujete Ethereum RPC, vynechte řádky s `--state-pruning archive` a `--eth-rpc`.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Pokud poskytujete Ethereum RPC, zaregistrujte také `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Spusťte služby a sledujte protokol uzlu. Pro kontrolu `eth-rpc` zadejte místo něj `C:\numen\eth-rpc.log`.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+V protokolech ověřte následující čtyři body.
+
+<Steps>
+
+1. Ověřte, že `numen` spustil server JSON-RPC na `127.0.0.1:9944`.
+2. Při importu bloků sledujte na řádcích `Syncing`, jak se `best` blíží k `target`.
+3. Počkejte, až se u aktuální výšky řetězce objeví `Idle`. Uzel je teď plně synchronizovaný.
+4. Pokud používáte `eth-rpc`, v protokolu `eth-rpc` ověřte, že server JSON-RPC naslouchá na `127.0.0.1:8545`.
+
+</Steps>
+
+![Protokol ukazuje port uzlu 9944, postup synchronizace, stav Idle po jejím dokončení a port 8545 služby eth-rpc](../../../../assets/screenshots/node-sync-logs.png)
+
+## Aktualizace programů
+
+Zastavte služby, nainstalujte spustitelné soubory z nového vydání a služby znovu spusťte. Uzel použije stávající data řetězce.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Bezpečné zpřístupnění RPC veřejnosti
+
+Výchozí místní port RPC nikdy nevystavujte přímo internetu. Bez omezení metod jsou přes něj dostupné i správcovské funkce. Pro externí klienty použijte `--rpc-external --rpc-methods safe --rpc-cors all`. Přidejte `--rpc-rate-limit <calls-per-min>` a `--rpc-max-connections <n>` pro omezení počtu volání a připojení. Spojení TLS (`wss://`) ukončujte na serveru Caddy nebo Nginx před uzlem.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Volby příkazového řádku
+
+Všechny volby pro spuštění a dílčí příkazy `numen` najdete v následujících 11 skupinách. U voleb, které se doplňují nebo vylučují, jsou nejprve uvedeny běžné kombinace.
+
+### Specifikace řetězce, role a cesty k datům
+
+Pro připojení k veřejné síti zadejte cestu k souboru JSON (`mainnet-raw.json` nebo `testnet-raw.json`) jako hodnotu `--chain`. S vestavěnými názvy `mainnet` a `testnet` sestaví program nový počáteční blok. Uzel pak zůstane na prázdném soukromém řetězci bez protějšků.
+
+`--dev` spustí místní síť s jediným uzlem. Zapne `--chain dev`, `--alice` (odpovídá `--name Alice --validator` s klíči relace Alice v úložišti), `--rpc-cors all`, `--tmp` (pokud nezadáte `--base-path`), `--no-mdns`, `--discover-local` a `--allow-private-ip`.
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--chain <SPEC>` | Povinné kromě režimu `--dev` | Cesta k souboru JSON se specifikací řetězce nebo vývojová předvolba (`dev`, `local`, `integration`). Pro veřejné sítě vždy zadejte `mainnet-raw.json` nebo `testnet-raw.json`. Vestavěné názvy `mainnet` a `testnet` nepoužívejte |
+| `--dev` | Vypnuto | Spustí místní vývojový řetězec s jediným uzlem |
+| `-d, --base-path <PATH>` | Systémový adresář pro data aplikací | Zvolí kořenový adresář databáze řetězce, síťového klíče a úložiště klíčů |
+| `--tmp` | Vypnuto (zapne se s `--dev` bez `--base-path`) | Vytvoří náhodně pojmenovaný dočasný adresář. Při ukončení smaže databázi, síťový klíč i úložiště klíčů |
+| `--name <NAME>` | Náhodný název | Název uzlu viditelný ostatním uzlům a v telemetrii, nejvýše 64 znaků |
+| `--validator` | Vypnuto | Spustí uzel v roli `AUTHORITY` pro hlasování GRANDPA a odesílání důkazů o stavu. Pro P2P standardně použije přímé TCP a zapne úlohy mimo řetězec |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Vypnuto | Zkratky pro vývojové validátory. Odpovídají `--name <Role> --validator` s předem uloženými klíči relace daného testovacího účtu |
+| `-h, --help` | Žádná | Vypíše stručnou (`-h`) nebo úplnou (`--help`) nápovědu a skončí |
+| `-V, --version` | Žádná | Vypíše verzi programu a skončí |
+
+### Vytvoření peněženky a správa klíčů z příkazového řádku
+
+Pomocí `numen key` můžete bez spuštění uzlu vytvářet účty offline, prověřovat adresy, ukládat klíče relace a spravovat klíče identity P2P. Výchozí předpona SS58 je `14240`, takže `generate` rovnou vypíše použitelnou adresu `nu…`. I na serveru bez grafického rozhraní tak vytvoříte adresu pro výplatu odměn do parametru `--miner`. Až budete chtít poslat prostředky, importujte 12 slov do webové peněženky podle návodu [Vytvoření účtu](/cs/wallet/create-an-account/).
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` a `key inspect` vypisují tajné údaje do terminálu. Na disk nic neukládají ani při zadání `--keystore-path`. Než okno zavřete, zazálohujte si obnovovací frázi offline. V obou příkazech přidá `--password` k odvození podle BIP39 heslo (`seed///password`), a tím změní výslednou adresu `nu…`. Pokud jste heslo nastavili, při importu přes **From seed** ve webové peněžence připojte `///password` hned za 12 slov. Bez hesla se otevře jiná, prázdná adresa.</Aside>
+
+| Dílčí příkaz | Účel |
+| --- | --- |
+| `key generate` | Offline vytvoří náhodný účet a vypíše obnovovací frázi, seed v šestnáctkové soustavě, veřejný klíč a adresu `nu…` |
+| `key inspect [URI]` | Odvodí veřejný klíč a adresu `nu…` z obnovovací fráze (volitelně s `//hard`, `/soft` nebo `///password`), hexadecimálního seedu, adresy `nu…`, veřejného klíče nebo cesty k souboru. Při vynechání `[URI]` si vstup vyžádá |
+| `key insert` | Uloží soukromý klíč pod zvoleným typem klíče relace do úložiště uzlu na disku. Jako jediný dílčí příkaz `key` do něj zapisuje |
+| `key generate-node-key` | Vytvoří síťový klíč `ed25519` pro P2P, který určuje `PeerId` uzlu. Nejde o účet peněženky a nelze na něm držet prostředky |
+| `key inspect-node-key` | Načte síťový klíč P2P a vypíše jeho `PeerId` |
+
+Následují volby dílčích příkazů `numen key`. K určení adresáře řetězce přijímá `key insert` také `--chain`, `--dev` a `--base-path`. Podporuje i volby pro protokolování.
+
+| Volba | Dílčí příkazy | Výchozí hodnota | Účel |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Počet slov obnovovací fráze (12, 15, 18, 21 nebo 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Podpisové schéma, povinné pro `insert`. Zvolte `sr25519`, `ed25519` nebo `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Formát výstupu (`text` nebo `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Změní předponu adresy SS58. U `inspect-node-key` je volba zastaralá a nemá účinek |
+| `--public` | `inspect` | Vypnuto | Považuje `[URI]` za hexadecimální veřejný klíč `0x…` místo obnovovací fráze nebo seedu |
+| `--expect-public <KEY>` | `inspect` | Vypnuto | Ověří, že samotná fráze bez odvozovacích cest odpovídá veřejnému klíči nebo adrese. Nelze kombinovat s `--public` |
+| `--key-type <TYPE>` | `insert` | Povinné | Čtyřznaková značka v úložišti. Pro klíč relace GRANDPA v runtime 10400 použijte `gran` |
+| `--suri <SURI>` | `insert` | Dotaz v terminálu | Obnovovací fráze, hexadecimální seed nebo cesta k souboru pro import |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Žádná | Heslo z argumentu, souboru nebo výzvy v terminálu. Vstupuje do odvození, takže mění klíč i adresu |
+| `--keystore-path <PATH>` | `insert` | Úložiště klíčů řetězce | Adresář úložiště pro `insert` (standardně `<chain-dir>/keystore`). Příkazy `generate` a `inspect` tuto volbu ignorují |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Standardní vstup a výstup | Cesta k souboru klíče P2P. Bez souboru a základního adresáře se při generování vypíše soukromý klíč na stdout a `PeerId` na stderr. Kontrola čte ze stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Vypnuto | Čte nebo zapisuje klíč P2P jako 32 nezpracovaných bajtů. Výchozím formátem je hexadecimální text |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Vypnuto | Spolu s `--chain <SPEC>` zapíše klíč do podadresáře `network` daného datového adresáře. Existující klíč nepřepíše |
+
+### Kombinace voleb pro těžbu
+
+`--miner` a `--node-miner` řídí přípravu šablon bloků, RPC pro externí těžbu a vlákna pro skenování na CPU uvnitř uzlu. Pokud zadáte `--node-miner` bez `--miner`, spuštění skončí chybou.
+
+| Režim | Kombinace | Chování uzlu |
+| --- | --- | --- |
+| Běžná synchronizace | Ani jedna volba | Pouze synchronizuje a předává bloky. Nevytváří šablony bloků ani nezpřístupňuje RPC `mining_*` |
+| Externí těžař nebo pool | `--miner <SS58>` | Vyplácí odměny na adresu `nu…` a zpřístupňuje `mining_getTask`, `mining_subscribeTask` a `mining_submitSeal` pro `numen-miner`. Počet místních skenovacích vláken je `0` |
+| Vestavěná těžba na všech jádrech | `--miner <SS58> --node-miner` | Skenuje na všech logických jádrech CPU (stejně jako `--node-miner 0`). RPC `mining_*` zůstávají dostupné |
+| Vestavěná těžba s omezením CPU | `--miner <SS58> --node-miner <N>` | Spustí `<N>` místních vláken pro skenování. RPC `mining_*` zůstávají dostupné |
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--miner <SS58>` | Vypnuto | Nastaví adresu SS58 `nu…` pro odměny za bloky a zpřístupní JSON-RPC pro externí těžbu |
+| `--node-miner [<THREADS>]` | Vypnuto | Vyžaduje `--miner`. Spustí PoScan v procesu uzlu na všech jádrech (bez hodnoty nebo s `0`) nebo na `<THREADS>` jádrech |
+
+### Předávání volání Ethereum RPC
+
+`--eth-rpc` zpřístupní metody `eth_*`, `net_*`, `web3_*` a `eth_subscribe` přímo na portu JSON-RPC uzlu (standardně `9944`). V archivním režimu lze přes stejný port dotazovat i nejstarší bloky.
+
+| Režim | Kombinace | Rozsah dotazů |
+| --- | --- | --- |
+| Nedávné bloky a bloky nového runtime | `--eth-rpc http://127.0.0.1:8545` | Předává všechna volání Ethereum službě `eth-rpc`. Bloky před přechodem na `pallet-revive` nejsou dostupné |
+| Od počátečního po nejnovější blok | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | Uzel indexuje bloky Frontier před přechodem a sám odpovídá na dotazy k nim. Novější bloky a odběry předává službě `eth-rpc`. Vyšší `--runtime-cache-size` omezí opakované načítání verzí runtime při dotazech na různá období |
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Vypnuto | URL nadřazeného serveru `eth-rpc` (`http://`, `https://`, `ws://` nebo `wss://`) |
+
+### Promazávání, databáze a synchronizace
+
+Režim uchovávání stavu se do databáze zapíše při prvním spuštění. Restartem nelze přepínat mezi archivem a promazáváním. Změnit můžete jen číselný limit počtu uchovaných bloků. Jeho zvýšení smazaná data neobnoví. Před změnou režimu smažte databázi příkazem `purge-chain`.
+
+| Profil | Kombinace | Synchronizace a využití disku |
+| --- | --- | --- |
+| Výchozí plný uzel s promazáváním | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Znovu provede každý blok. Uchovává stav posledních 256 finalizovaných bloků a těla bloků hlavní větve. Zabírá nejméně místa |
+| Plný uzel s rychlou synchronizací | `--state-pruning 256`<br />`--sync fast` | Přeskočí provádění starších bloků a stáhne nedávný stav s Merkleovými důkazy, aby rychle dohnal síť |
+| Úplný archivní uzel | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Uchovává všechny stavy a těla bloků od počátku řetězce pro prohlížeče bloků, historická volání EVM a export 3D sítí. Nepovoluje synchronizaci `fast` ani `fast-unsafe` |
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Uchovává stav všech bloků (`archive`), finalizovaných bloků hlavní větve (`archive-canonical`) nebo posledních `<N>` finalizovaných bloků |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Uchovávání těl bloků a důkazů o finalizaci (`archive`, `archive-canonical` nebo `<N>`) |
+| `--sync <MODE>` | `full` | `full` provádí bloky, `fast` stahuje stav s důkazy na uzlech s promazáváním a `fast-unsafe` je vynechá. Numen nemá poskytovatele pro warp, takže s `warp` se uzel nespustí |
+| `--database <DB>` | `rocksdb` | Databázový systém (`rocksdb`, `paritydb` nebo `auto`). Poslední možnost zachová stávající databázi a nové zakládá v ParityDB. `paritydb-experimental` je zastaralý název pro `paritydb` |
+| `--db-cache <MiB>` | `1024` | Maximální velikost mezipaměti RocksDB v MiB |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Velikost mezipaměti prefixového stromu stavu v bajtech. Hodnota `0` ji vypne |
+| `--warm-up-trie-cache [<MODE>]` | Vypnuto | Po spuštění přednačte mezipaměť stromu. Samotná volba použije `non-blocking`. Můžete zadat `non-blocking` nebo `blocking`. V produkci se `blocking` vyhněte |
+
+### JSON-RPC, veřejný přístup a omezení počtu volání
+
+Uzel standardně naslouchá jen na portu `9944` na localhostu a umožňuje správcovská volání. Následující kombinace využijete pro veřejný přístup, reverzní proxy nebo oddělení správcovského a veřejného portu.
+
+| Nastavení | Kombinace | Výsledek |
+| --- | --- | --- |
+| Bezpečné veřejné RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Naslouchá na všech rozhraních, blokuje nebezpečné metody pro správu klíčů a uzlu a přijímá požadavky z prohlížečů bez ohledu na původ |
+| Limit podle IP za proxy | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Z hlaviček proxy Caddy nebo Nginx určí IP klienta a omezí počet volání za minutu. Pro interní podsítě indexerů platí výjimka |
+| Oddělené porty | Zadejte `--experimental-rpc-endpoint <KV>` opakovaně | Jeden proces nabízí na jednom portu neomezené místní RPC a na druhém bezpečné metody s omezeným počtem volání |
+
+Příklad spustí v jednom procesu místní port pro správu a veřejný port s omezením počtu volání. Pro každý port oddělte položky čárkou. Povinná je `listen-addr=<ip:port>`. Volitelné klíče jsou `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Než zapnete `--rpc-rate-limit-trust-proxy-headers`, omezte ve firewallu přístup k portu RPC uzlu pouze na místní reverzní proxy. Jinak mohou přímo připojení klienti podvrhnout `X-Forwarded-For` nebo `X-Real-IP` a obejít omezení počtu volání i kontrolu povolených IP adres.</Aside>
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Port TCP pro JSON-RPC přes HTTP a WebSocket |
+| `--rpc-external` | Vypnuto | Naslouchá na všech rozhraních a zaznamená bezpečnostní upozornění |
+| `--unsafe-rpc-external` | Vypnuto | Stejné jako `--rpc-external`, bez upozornění |
+| `--rpc-methods <SET>` | `auto` | V režimu `auto` povolí na localhostu všechny metody a zvenčí jen sadu `safe`. Můžete také zvolit `safe` nebo `unsafe` |
+| `--rpc-cors <ORIGINS>` | Localhost | Povolené hodnoty `Origin`. Výchozí jsou localhost a `https://polkadot.js.org`, případně `all` v režimu `--dev`. Hodnota `all` vypne kontrolu |
+| `--rpc-max-connections <N>` | `100` | Nejvyšší počet souběžných připojení RPC |
+| `--rpc-max-request-size <MB>` | `15` | Maximální velikost požadavku HTTP nebo WS v MB |
+| `--rpc-max-response-size <MB>` | `15` | Maximální velikost odpovědi HTTP nebo WS v MB (platí i pro `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Nejvyšší počet aktivních odběrů na spojení |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Počet zpráv ve frontě na jedno spojení, po jehož dosažení se čtení pozastaví |
+| `--rpc-disable-batch-requests` | Vypnuto | Odmítá dávky požadavků JSON-RPC v podobě polí |
+| `--rpc-max-batch-request-len <N>` | Bez omezení | Nejvyšší počet volání v jedné dávce JSON-RPC |
+| `--rpc-rate-limit <N>` | Vypnuto | Nejvyšší počet volání za minutu na spojení |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Prázdný seznam | Rozsahy CIDR bez omezení počtu volání |
+| `--rpc-rate-limit-trust-proxy-headers` | Vypnuto | Důvěřuje hlavičkám proxy při určování IP klienta a kontrole seznamu povolených adres |
+| `--experimental-rpc-endpoint <KV>...` | Vypnuto | Nahrazuje volby pro jediný port. Opakováním nastavíte více koncových bodů pomocí výše uvedených klíčů |
+
+### Síť P2P a propojení uzlů
+
+Síť P2P standardně používá `litep2p` na portu `30333`. Následující volby kombinujte pro spojení přes ochranné uzly, průchod přes NAT nebo poskytování dat přes Bitswap.
+
+| Nastavení | Kombinace | Výsledek |
+| --- | --- | --- |
+| Ochranné uzly nebo soukromá propojení | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Vypne vyhledávání uzlů přes DHT a synchronizuje bloky jen s vyhrazenými uzly. Validátoři se nadále mohou spojovat s jinými validátory |
+| Zveřejnění adresy za NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Naslouchá na místní adrese a ostatním uzlům oznamuje vnější adresu Multiaddr pro připojení |
+| Poskytování transakcí přes IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Poskytuje indexované transakce přes Bitswap. Vyžaduje výchozí nastavení `--network-backend litep2p`. S `libp2p` spuštění selže |
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Port TCP pro příchozí spojení P2P |
+| `--listen-addr <ADDR>...` | Přímé TCP pro validátory, jinak WS a WebRTC | Adresy Multiaddr pro naslouchání. Volbu lze opakovat. Přípony `/p2p/<PeerId>` a `/certhash/<Hash>` se ověřují vůči klíči místního uzlu |
+| `--public-addr <ADDR>...` | Prázdný seznam | Vnější adresy Multiaddr oznamované ostatním uzlům. Volbu lze opakovat |
+| `--bootnodes <ADDR>...` | Seznam ve specifikaci řetězce | Další adresy Multiaddr pro první připojení k síti |
+| `--reserved-nodes <ADDR>...` | Prázdný seznam | Upřednostňované uzly, se kterými se má udržovat trvalé spojení |
+| `--reserved-only` | Vypnuto | Synchronizuje pouze s uzly v `--reserved-nodes` a vypne automatické vyhledávání protějšků |
+| `--out-peers <N>` | `8` | Počet udržovaných odchozích spojení |
+| `--in-peers <N>` | `32` | Nejvyšší počet příchozích spojení z plných uzlů |
+| `--in-peers-light <N>` | `500` | Nejvyšší počet příchozích spojení z lehkých klientů |
+| `--no-private-ip` | Zapnuto v hlavní a testovací síti | Blokuje spojení na soukromé IP adresy podle RFC1918. Netýká se `--bootnodes` ani `--reserved-nodes` |
+| `--allow-private-ip` | Zapnuto pro řetězce `local` a režim `--dev` | Povolí připojení k soukromým adresám IPv4 a IPv6 |
+| `--no-mdns` | Vypnuto (automaticky se zapne s `--dev`) | Vypne vyhledávání uzlů přes mDNS v místní síti |
+| `--discover-local` | Vypnuto ve veřejných sítích, zapnuto s `local` a `--dev` | Vyhledává soukromé uzly v místní síti pomocí DHT |
+| `--force-enable-webrtc` | Vypnuto | Zachová naslouchání WebRTC přes UDP i s `--validator`. Vyžaduje `litep2p` bez vlastní hodnoty `--listen-addr` |
+| `--network-backend <BACKEND>` | `litep2p` | Síťová vrstva P2P. `litep2p` méně zatěžuje CPU a podporuje WebRTC i IPFS. Další možností je starší `libp2p` |
+| `--max-parallel-downloads <N>` | `5` | Nejvyšší počet uzlů dotazovaných souběžně na stejné ohlášené bloky |
+| `--max-blocks-per-request <N>` | `64` | Nejvyšší počet bloků na jeden požadavek synchronizace. Pokud na pomalém spojení vyprší časový limit, hodnotu snižte |
+| `--kademlia-disjoint-query-paths` | Vypnuto | Používá oddělené vyhledávací cesty S/Kademlia pro vyšší odolnost proti manipulaci se směrováním |
+| `--kademlia-replication-factor <N>` | `20` | Počet nejbližších uzlů, na které se musí zkopírovat záznam DHT |
+| `--ipfs-server` | Vypnuto | Připojí se k IPFS a poskytuje indexované transakce prostřednictvím Bitswap (jen `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Prázdný seznam | Adresy Multiaddr pro první připojení k IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Časový limit v ms na jedno volání runtime lehkým klientem. `0` limit vypne. Po vypršení se vrátí prázdný důkaz |
+| `--light-request-call-workers <N>` | Polovina jader CPU, nejvýše `4` | Počet souběžných úloh pro volání lehkých klientů. Každá spotřebuje přibližně 128 MiB RAM |
+
+### Síťový klíč uzlu a úložiště klíčů
+
+Při spuštění se používají dvě oddělené sady místních klíčů. Volby `--node-key*` určují `PeerId` v síti P2P. `--node-key` má přednost před `--node-key-file` a ten před `<chain-dir>/network/secret_ed25519`. Pomocí `--keystore-path` a jedné ze tří voleb pro heslo odemknete na disku klíč relace `grandpa` validátora. V produkci nenechávejte na validátoru zapnutou volbu `--unsafe-force-node-key-generation`. Pokud se svazek nepřipojí, mohl by se bez upozornění změnit `PeerId` uzlu.
+
+Pokud provozujete validátor, zaregistrujte klíč relace podle návodu [Správa validátora](/cs/validators/validator/). Na kartě **Seat** zkontrolujte **GRANDPA vote** a oba důkazy v části **state proofs**.
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Algoritmus klíče identity P2P (`ed25519`) |
+| `--node-key <HEX>` | Vypnuto | Předá soukromý klíč uzlu Ed25519 přímo na příkazovém řádku jako 64 hexadecimálních znaků. Je vidět v seznamu procesů, proto volbu používejte jen při vývoji a testování. Má přednost před `--node-key-file` |
+| `--node-key-file <FILE>` | Síťový adresář řetězce | Načte soukromý klíč P2P ze souboru s 32 bajty nebo hexadecimálním textem (standardně `<chain-dir>/network/secret_ed25519`). Pokud chybí, uzly bez role validátora ho vytvoří automaticky |
+| `--unsafe-force-node-key-generation` | Vypnuto | Pokud na validátoru chybí soubor `--node-key-file`, vygeneruje nový klíč místo přerušení startu. Před dalším spuštěním volbu odeberte |
+| `--keystore-path <PATH>` | Úložiště klíčů řetězce | Vlastní adresář klíčů relace validátora (standardně `<chain-dir>/keystore`) |
+| `--password <PWD>` | Žádná | Předá heslo pro odvozování klíčů v úložišti přímo na příkazovém řádku |
+| `--password-filename <PATH>` | Žádná | Načte heslo pro odvozování klíčů v úložišti ze souboru |
+| `--password-interactive` | Vypnuto | Při spuštění si vyžádá heslo k úložišti klíčů |
+
+### Fronta transakcí, provádění WASM a úlohy mimo řetězec
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Nejvyšší počet transakcí ve frontě |
+| `--pool-kbytes <KB>` | `20480` | Celkový limit paměti pro transakce ve frontě v KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Doba blokování neplatných transakcí v sekundách |
+| `--pool-type <TYPE>` | `fork-aware` | Implementace fronty (`fork-aware` nebo starší `single-state`) |
+| `--pool-best-blocks-only` | Vypnuto | Aktualizuje frontu `fork-aware` jen pro nejlepší bloky a ignoruje vedlejší větve. Jde o nouzovou volbu, která při větvení zpomaluje zpracování. Na `single-state` nemá vliv |
+| `--wasm-execution <METHOD>` | `compiled` | Způsob provádění WASM. `compiled` používá Wasmtime, `interpreted-i-know-what-i-do` je pomalá a zastaralá volba |
+| `--wasmtime-instantiation-strategy <STRAT>` | Fond instancí s kopírováním při zápisu | Výchozí strategie Wasmtime `pooling-copy-on-write` je nejrychlejší a na Linuxu používá kopírování při zápisu. Další možnosti jsou `recreate-instance-copy-on-write`, `pooling` a `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Počet instancí WASM ve fondu pro každý runtime v mezipaměti, nejvýše `32` |
+| `--runtime-cache-size <N>` | `2` | Počet verzí runtime v paměti. Na archivních uzlech RPC s historií přes několik aktualizací nastavte `4` |
+| `--wasm-runtime-overrides <PATH>` | Vypnuto | Adresář místních modulů WASM nahrazujících runtime na řetězci se shodnou hodnotou `spec_version`. Pouze pro místní ladění. Nikdy nepoužívejte na uzlech zapojených do konsenzu veřejné sítě |
+| `--offchain-worker <MODE>` | `when-authority` | Spouštění úloh mimo řetězec. Režim `when-authority` je zapne při `--validator`. Další možnosti jsou `always` a `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | Umožní runtime zapisovat při importu bloků do místního úložiště mimo řetězec (`true` nebo `false`) |
+
+### Protokoly, trasování, Prometheus a telemetrie
+
+| Volba | Výchozí hodnota | Účel |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Filtr protokolů pro celý uzel nebo jednotlivé komponenty, například `-l error,pow=debug`. Úrovně jsou `error`, `warn`, `info`, `debug` a `trace` |
+| `--detailed-log-output` | Vypnuto | Ke každému řádku přidá zdroj, úroveň a název vlákna. Zapíná se automaticky při podrobnějším výpisu než `info` |
+| `--disable-log-color` | Vypnuto | Odstraní z výstupu barevné kódy ANSI |
+| `--enable-log-reloading` | Vypnuto | Umožní za běhu měnit filtry přes RPC `system_addLogFilter` a `system_resetLogFilter`. Výrazně sníží propustnost |
+| `--tracing-targets <TARGETS>` | Vypnuto | Filtr profilování ve formátu `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Kam se ukládá výstup profilování (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Port TCP pro export metrik Prometheus |
+| `--prometheus-external` | Vypnuto | Zpřístupní metriky Prometheus na všech rozhraních (standardně jen localhost) |
+| `--no-prometheus` | Vypnuto | Vypne výchozí koncový bod metrik Prometheus |
+| `--no-telemetry` | Vypnuto | Vypne odesílání telemetrie na adresy uvedené ve specifikaci řetězce |
+| `--telemetry-url <SPEC>` | Seznam ve specifikaci řetězce | Vlastní adresa telemetrie a úroveň podrobnosti od `0` do `9`, například `'wss://example.com/submit 0'`. Volbu lze opakovat |
+
+### Převzaté volby bez účinku a příkazy údržby
+
+Následujících 8 voleb pochází ze společného rozhraní příkazového řádku Polkadot SDK. V Numenu nemají žádný účinek.
+
+| Volba | Chování v Numenu |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK odstranilo nativní provádění runtime. Každý blok se provádí ve WASM. Všech 6 voleb jen vypíše upozornění na zastaralou volbu |
+| `--no-grandpa` | Numen tuto volbu nezpracovává. Uzel vždy spustí hlasování nebo pozorování GRANDPA |
+| `--force-authoring` | Volba pro konsenzus s časovými sloty. Těžba PoW v Numenu se pozastavuje jen při rozsáhlé synchronizaci. I bez této volby lze vytvářet bloky offline |
+
+Kromě `key` nabízí `numen` dalších 9 příkazů pro údržbu databáze, import a export bloků a kontrolu hardwaru. Všechny kromě `export-chain-spec` přijímají pro výběr a nastavení databáze `--chain`, `--dev`, `--base-path`, `--database` a `--db-cache` i volby pro protokolování. Tabulka uvádí jejich vlastní volby a poziční argumenty.
+
+| Dílčí příkaz | Vlastní argumenty a volby | Účel |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Smaže databázi bloků řetězce a zachová úložiště klíčů i síťový klíč. Volbou `-y` přeskočíte potvrzení. Hodí se před změnou `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (standardně `256`) | Odstraní dosud nefinalizované bloky od konce databáze |
+| `chain-info` | Bez dalších voleb | Vypíše statistiky metadat sloupců databáze řetězce |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Podle hashe nebo výšky znovu provede a ověří blok z místní databáze |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (standardně stdout)<br />`--from <BLOCK>` (standardně `1`)<br />`--to <BLOCK>` (standardně nejlepší blok)<br />`--binary` | Exportuje rozsah bloků do JSON nebo binárního formátu (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (standardně stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Importuje a ověří bloky ve formátu JSON nebo v binárním formátu (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (standardně nejlepší blok) | Exportuje stav u daného bloku jako specifikaci řetězce v JSON |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Exportuje specifikaci řetězce v JSON. S `--raw` vypíše nezpracované klíče úložiště počátečního stavu. Bez `--output` zapisuje na stdout |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Testy výkonu. V distribuované verzi spusťte `numen benchmark machine --chain mainnet-raw.json` pro srovnání CPU, RAM a disku s referenčním strojem (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Pro `pallet` a `storage` je nutné sestavení ze zdrojového kódu s `--features runtime-benchmarks` |

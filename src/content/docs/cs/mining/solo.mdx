@@ -1,0 +1,50 @@
+---
+title: "Samostatná těžba"
+description: "Těžte NUMN na vlastním zařízení a v protokolu si ověřte synchronizaci i odměny za bloky."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Připravte si adresu pro výplatu
+
+[Vytvořte si účet Numen ve webové peněžence](/cs/wallet/create-an-account/) a tlačítkem **Copy** na kartě zkopírujte adresu `nu…`. Můžete si také [vygenerovat účet offline z příkazové řádky uzlu](/cs/node/run-a-node/#vytvoření-peněženky-a-správa-klíčů-z-příkazového-řádku). Frázi o 12 slovech uchovávejte offline na osobním zařízení. Parametru `--miner` předejte jen veřejnou adresu `nu…`.
+
+## Spusťte uzel
+
+Uzel rozděluje těžební úlohy, vytváří bloky a připisuje odměny. Pokud těžíte v poolu, uzel provozuje pool a tuto část můžete přeskočit.
+
+[Stáhněte a rozbalte archiv s vydanou verzí](/cs/node/run-a-node/#stažení) nebo [sestavte uzel ze zdrojového kódu](/cs/node/build-from-source/). Pak spusťte `numen` s parametrem `--miner`. K těžbě stačí veřejná adresa `nu…` pro výplatu odměn. Na těžebním zařízení nikdy neukládejte tajný klíč ani obnovovací frázi.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Odměny za bloky chodí na adresu určenou parametrem `--miner` na uzlu. Těžební program nemůže platby přesměrovat. Nikdy proto zařízení nepřipojujte k uzlu, kterému nedůvěřujete. Těžili byste pro někoho jiného.</Aside>
+
+| Parametr | Účel |
+| --- | --- |
+| `--miner <SS58>` | Nastaví adresu pro výplatu a zapne místní [RPC pro těžbu](/cs/developers/mining-rpc/) |
+| `--node-miner` | Spustí vestavěné skenování na všech jádrech procesoru |
+| `--node-miner <threads>` | Omezí vestavěnou těžbu na procesoru na zadaný počet vláken |
+
+`--node-miner` slouží jen k testování. Pro skutečnou těžbu má příliš nízký výkon.
+
+## Spusťte těžební program
+
+Parametry pro spuštění najdete v příručce svého programu. Můžete si také [prohlédnout programy podporující Numen](/cs/start/resources/#vybrané-těžební-programy).
+
+## Zkontrolujte protokol
+
+Po spuštění ověřte ve výstupu terminálu následující tři věci.
+
+<Steps>
+
+1. Při startu zkontrolujte, že se u `Miner` zobrazuje vaše adresa `nu…` pro výplatu.
+2. Počkejte na dokončení synchronizace bloků. Jakmile uzel dožene špičku řetězce, přestane se vypisovat `Syncing` a objeví se řádky `Idle`. Bloky vytěžené před dokončením synchronizace se do řetězce nezařadí a nedostanete za ně odměnu.
+3. Pokaždé, když zařízení najde platný blok, objeví se v protokolu `Successfully mined block` a poté `Imported #<height>`. Odměna se připíše přímo na vaši výplatní adresu.
+
+</Steps>
+
+![Výplatní adresa, stav Idle po synchronizaci a řádky o vytěženém bloku v protokolu](../../../../assets/screenshots/mining-node-logs.png)

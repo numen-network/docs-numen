@@ -1,0 +1,253 @@
+---
+title: "Biên dịch từ mã nguồn"
+description: "Dùng Rust để biên dịch tệp thực thi numen trên Linux, macOS hoặc Windows."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Quá trình biên dịch mất từ 20 đến 60 phút, cần 6 GB RAM và 12 GB dung lượng đĩa.
+
+## Cài các gói phụ thuộc để biên dịch
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Trên máy Mac dùng chip Apple, công cụ `protoc` cần Rosetta 2. Cài Rosetta 2 bằng lệnh `softwareupdate --install-rosetta`. Bản thân quá trình biên dịch vẫn chạy trực tiếp trên kiến trúc chip Apple.
+
+</TabItem>
+<TabItem label="Windows">
+
+Cài [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) và chọn nhóm công cụ Desktop development with C++. Trong PowerShell, dùng `winget` để cài Git, LLVM, `protoc` và Strawberry Perl.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Mở cửa sổ PowerShell mới để dùng được `git` và `protoc` qua `PATH`. Trước khi sao chép kho mã, hãy tắt tính năng chuyển đổi ký tự cuối dòng CRLF và kiểm tra đường dẫn NTFS trong Git.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+Bạn cũng có thể dùng WSL2 và làm theo các bước dành cho Ubuntu hoặc Debian.
+
+</TabItem>
+</Tabs>
+
+## Cài Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Mở cửa sổ PowerShell mới để dùng được `rustup` và `cargo` qua `PATH`. Sau đó thêm bộ công cụ và nền tảng đích `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+Kết quả của `rustup show` phải liệt kê `wasm32v1-none` trong số các nền tảng đích đã cài. Bạn không cần bộ công cụ nightly.
+
+## Biên dịch nút
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Tệp thực thi nằm tại `target/release/numen`. Chạy tệp này như khi dùng [bản tải về](/vi/node/run-a-node/#khởi-chạy).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Tệp thực thi nằm tại `target/release/numen`. Chạy tệp này như khi dùng [bản tải về](/vi/node/run-a-node/#khởi-chạy).
+
+</TabItem>
+<TabItem label="Windows">
+
+Đặt các biến môi trường để biên dịch rồi sao chép kho mã. Trong `polkadot-sdk` có thư mục `aux` trùng với tên dành riêng của Windows. Khi tải mã lần đầu, hãy bỏ qua đường dẫn kiểm thử đó trước khi biên dịch.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Tệp thực thi nằm tại `target\release\numen.exe`. Chạy tệp này như khi dùng [bản tải về](/vi/node/run-a-node/#khởi-chạy).
+
+</TabItem>
+</Tabs>
+
+## Biên dịch lại theo cấu hình của bản phát hành
+
+Các tệp thực thi đã phát hành dùng cấu hình `production` với fat LTO, một đơn vị sinh mã và tính năng `metadata-hash`. Tính năng này nhúng mã băm của siêu dữ liệu runtime vào WASM để ví phần cứng xác minh. Khi bộ nhớ đệm trống, quá trình biên dịch có thể kéo dài hơn một giờ khá nhiều.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Tệp thực thi nằm tại `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Tệp thực thi nằm tại `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Chạy lệnh này trong đúng cửa sổ PowerShell bạn đã dùng để đặt biến môi trường và tải các gói phụ thuộc ở trên.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Tệp thực thi nằm tại `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Biên dịch eth-rpc
+
+Nếu nút của bạn sẽ cung cấp Ethereum JSON-RPC, hãy biên dịch `eth-rpc` từ đúng commit của Polkadot SDK đã được cố định trong `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Tệp thực thi nằm tại `target/eth-rpc/bin/eth-rpc`. Chạy cùng `numen` theo hướng dẫn [Chạy một nút](/vi/node/run-a-node/#cung-cấp-json-rpc-của-ethereum).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Tệp thực thi nằm tại `target/eth-rpc/bin/eth-rpc`. Chạy cùng `numen` theo hướng dẫn [Chạy một nút](/vi/node/run-a-node/#cung-cấp-json-rpc-của-ethereum).
+
+</TabItem>
+<TabItem label="Windows">
+
+Trong cùng cửa sổ PowerShell, chạy tập lệnh qua Git Bash.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Tệp thực thi nằm tại `target\eth-rpc\bin\eth-rpc.exe`. Chạy cùng `numen` theo hướng dẫn [Chạy một nút](/vi/node/run-a-node/#cung-cấp-json-rpc-của-ethereum).
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,599 @@
+---
+title: "Керування валідатором"
+description: "Запустіть валідатор Numen, зареєструйте ключ GRANDPA, керуйте заставою, перевіряйте виконання обов’язків у кожній сесії та відстежуйте повернення коштів."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Перш ніж почати
+
+| Що потрібно | Вимоги |
+| --- | --- |
+| Сервер | 2 ядра процесора, 4 ГБ оперативної пам’яті, 10 ГБ на SSD, стабільне підключення до інтернету, відкритий порт TCP 30333 і двосторонній трафік через порт UDP 123 для NTP |
+| Розташування | Виберіть дата-центр у великому вузлі обміну трафіком, наприклад у Франкфурті, Амстердамі, Лондоні, Ешберні, Нью-Йорку, Лос-Анджелесі, Токіо, Сінгапурі чи Гонконзі. Не використовуйте домашній інтернет або невеликий периферійний майданчик. Віддайте перевагу хмарному провайдеру й континенту з меншою кількістю активних валідаторів. |
+| Обліковий запис | Обліковий запис Numen із [підтвердженою в блокчейні ідентичністю](/uk/wallet/on-chain-identity/) й оцінкою `Reasonable` або `KnownGood` |
+
+## Зберігайте ключі окремо
+
+- **Ключ облікового запису** використовуйте для підписання транзакцій на власному комп’ютері. Не зберігайте його на сервері валідатора.
+- **Ключ сесії** потрібен вузлу для голосування в GRANDPA й надсилання доказів стану. Для обох дій вузол використовує один ключ. На кожному сервері створюйте новий ключ. Спільний ключ на двох вузлах створює ризик подвійного підпису.
+
+## Налаштування та синхронізація вузла валідатора
+
+Завантажте архів для своєї платформи за [інструкцією із запуску вузла](/uk/node/run-a-node/). У брандмауері відкрийте порт TCP 30333 для підключень з інтернету. Для JSON-RPC залиште лише локальну адресу `127.0.0.1`, щоб сторонні не могли викликати методи створення ключів.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+На сервері скопіюйте `numen` і `mainnet-raw.json` до каталогу `/numen`. Налаштуйте й запустіть службу `systemd` за вказівками нижче. Замість `<path>` укажіть абсолютний шлях до каталогу даних, наприклад `/numen/data`.
+
+<Steps>
+
+1. **Під час першого налаштування створіть постійний мережевий ключ вузла.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **Створіть файл `/etc/systemd/system/numen.service` і ввімкніть у ньому параметр `--validator`.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **Запустіть службу й відкрийте її журнал для перегляду нових записів.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+Розпакуйте виконуваний файл `numen` і зніміть із нього атрибут карантину. Скопіюйте його разом із `mainnet-raw.json` до `/usr/local/numen`. За вказівками нижче налаштуйте й завантажте фонову службу через `launchd`. Замість `<path>` укажіть абсолютний шлях до каталогу даних, наприклад `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **Під час першого налаштування створіть постійний мережевий ключ вузла.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **Створіть файл `/Library/LaunchDaemons/org.numen.node.plist` і ввімкніть у ньому параметр `--validator`.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **Установіть права доступу до файлу, завантажте службу й відкрийте її журнал.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+Відкрийте PowerShell від імені адміністратора, скопіюйте `numen.exe` та `mainnet-raw.json` до `C:\numen` й установіть [NSSM](https://nssm.cc/) за допомогою `winget`. Відкрийте нове вікно PowerShell від імені адміністратора, щоб команда `nssm` стала доступною через `PATH`. Зареєструйте й запустіть службу за вказівками нижче. Замість `<path>` укажіть абсолютний шлях до каталогу даних, наприклад `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **Під час першого налаштування створіть постійний мережевий ключ вузла.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **Зареєструйте службу `numen` з параметром `--validator`.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **Запустіть службу й відкрийте її журнал для перегляду нових записів.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+Перш ніж реєструвати ключі в блокчейні, перевірте три рядки в журналі вузла.
+
+<Steps>
+
+1. Для `Role` має бути вказано `AUTHORITY`. Це означає, що параметр `--validator` увімкнено.
+2. Переконайтеся, що в рядку `Running JSON-RPC server` є лише локальні адреси `127.0.0.1:9944` та `[::1]:9944`.
+3. Дочекайтеся, поки вузол наздожене мережу й на висоті останнього блока стан `Syncing` зміниться на `Idle`.
+
+</Steps>
+
+![Перевірте в журналі роль AUTHORITY, локальні адреси RPC та висоту блока в стані Idle](../../../../assets/screenshots/validator-node-logs.png)
+
+## Шість умов приєднання
+
+Коли ви подаєте заявку, мережа одночасно перевіряє всі шість умов.
+
+1. Обліковий запис не має місця в наборі валідаторів, заявок на розгляді чи невиконаних обов’язків.
+2. Загальна кількість обраних валідаторів і тих, хто стоїть у черзі, менша за ліміт мережі.
+3. Для облікового запису зареєстровано ключ GRANDPA, який мережа досі приймає.
+4. Ваш обліковий запис або його основний обліковий запис має оцінку `Reasonable` чи `KnownGood` та контактні дані в X, Telegram або Discord.
+5. Період очікування після виходу з набору або виключення минув.
+6. Доступних для переказу коштів вистачає для внесення застави на рахунок зберігання. Залиште достатньо коштів для комісій і мінімального балансу.
+
+## Реєстрація ключів сесії та приєднання до набору валідаторів
+
+Виберіть нижче **Wallet** або **Node.js** і виконайте всі кроки по черзі.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Спершу на сторінці **Accounts** відкрийте **Seat and session keys** на картці облікового запису валідатора.
+
+<Steps>
+
+1. У гаманці перейдіть на вкладку **Accounts** і натисніть кнопку меню `⋮` у правому верхньому куті картки валідатора.
+2. У розділі **Validator** натисніть **Seat and session keys**.
+
+</Steps>
+
+![Відкрийте меню на картці валідатора й виберіть Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+Далі перейдіть на вкладку **Session keys**, створіть ключі на сервері й зареєструйте їх у блокчейні.
+
+<Steps>
+
+1. У правому верхньому куті вікна натисніть вкладку **Session keys**.
+2. Створіть ключі сесії на сервері валідатора за вказівками для його операційної системи. Нижче наведено приклад відповіді.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   Скопіюйте готову команду `curl` із розділу **Run on the validator node** і виконайте її на сервері валідатора через SSH.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   Скопіюйте готову команду `curl` із розділу **Run on the validator node** і виконайте її в Терміналі на сервері валідатора.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   Скопіюйте відкритий ключ `0x…` із розділу **Run on the validator node**, вставте його в наведену нижче команду й виконайте її в PowerShell на сервері валідатора.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Створіть ключі сесії на сервері валідатора й скопіюйте keys і proof](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. Вставте шістнадцятковий рядок `"keys"` із відповіді сервера в поле **Keys**.
+4. Вставте шістнадцятковий рядок `"proof"` із відповіді сервера в поле **Proof**.
+5. Перевірте, чи збігається `grandpa` у розділі **Pasted** із 32-байтовим значенням `keys`, яке повернув вузол.
+6. Введіть пароль у полі **Account password**. Для рахунків із розширень цього поля немає, бо ви підписуєте транзакцію в розширенні.
+7. Натисніть **Sign and send**. Коли вікно закриється, дочекайтеся повідомлення **Session keys registered**. Знову відкрийте **Session keys** і перевірте значення **Registered now**.
+
+</Steps>
+
+![На вкладці Session keys створіть ключі на сервері, заповніть Keys і Proof, введіть пароль і натисніть Sign and send](../../../../assets/screenshots/validator-modal.png)
+
+Поверніться до **Seat and session keys** й виберіть **Seat**.
+
+<Steps>
+
+1. У полі **Stake amount** зазначте суму не меншу за **minimum stake**.
+2. Перевірте всі шість рядків від `membership` до `balance`. Усуньте помилки до підписання.
+3. Введіть пароль у полі **Account password**. Для рахунків із розширень цього поля немає, бо ви підписуєте транзакцію в розширенні.
+4. Натисніть **Join the set**. Коли вікно закриється, дочекайтеся повідомлення **Queued for the validator set**. Знову відкрийте **Seat**, перевірте статус `queued` і суму застави в рядку **in escrow**.
+5. Залиште вузол онлайн. Зазвичай після двох змін сесії з’являється статус `serving`. Протягом сесії перевіряйте **GRANDPA vote** і **state proofs**.
+
+</Steps>
+
+![Розмір початкової застави та шість перевірок для приєднання](../../../../assets/screenshots/validator-seat.png)
+
+![Голос, докази стану, ваги в поточній сесії та кількість пропущених сесій](../../../../assets/screenshots/validator-seat-active.png)
+
+**Збільшення застави**
+
+<Steps>
+
+1. Якщо ви стоїте в черзі, вас уже обрано або ви виконуєте обов’язки, на вкладці **Seat** виберіть **Add stake**.
+2. Введіть нову загальну суму в **Target stake** або суму поповнення в **Amount to add**. Друге поле оновиться автоматично. Наприклад, `200000 + 5000 = 205000 NUMN`. На рахунок зберігання надійде лише різниця. Перевірте **minimum addition** і **available**. Частково вивести заставу не можна. Додайте щонайменше суму, що відповідає одній одиниці ваги. Нова загальна сума має сягати мінімальної застави.
+3. Введіть пароль у полі **Account password**. Для рахунків із розширень цього поля немає, бо ви підписуєте транзакцію в розширенні.
+4. Натисніть **Add stake**. Коли вікно закриється, дочекайтеся повідомлення **Validator bond increased**. Знову відкрийте **Seat** і перевірте нову загальну суму в рядку **in escrow**.
+
+</Steps>
+
+![Бажана сума застави й сума поповнення](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+Спершу знайдіть відкритий ключ облікового запису в шістнадцятковому форматі та створіть ключі сесії на сервері валідатора.
+
+<Steps>
+
+1. На власному комп’ютері виконайте `key inspect` і скопіюйте значення `0x…` з рядка `Public key (hex)`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Виконайте numen key inspect і скопіюйте шістнадцяткове значення Public key](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. Вставте відкритий ключ `0x…` у `params` виклику `author_rotateKeysWithOwner`. На сервері валідатора надішліть запит до `http://localhost:9944`.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![Створіть ключі сесії на сервері валідатора й скопіюйте keys і proof](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. Скопіюйте шістнадцяткові рядки `"keys"` і `"proof"` з однієї відповіді JSON для скрипту нижче.
+
+</Steps>
+
+Налаштуйте [Polkadot-API](/uk/developers/polkadot-api/) **на власному комп’ютері**. Використовуйте метадані середовища виконання тієї самої мережі, у якій працює валідатор.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+Збережіть скрипт у файлі `validator.js`. Запишіть у `address` адресу валідатора й скопіюйте `KEYS` та `PROOF` з однієї відповіді. Виконайте `node validator.js join`, щоб внести мінімальну початкову заставу, яку вимагає мережа. Використовуйте обліковий запис sr25519 без шляху деривації. Фразу відновлення вводьте лише у відповідь на запит скрипту на власному комп’ютері.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+Виконайте `node validator.js status`, щоб перевірити фіналізований стан. Якщо застава активна, команда `node validator.js add 5000` додасть 5 000 NUMN. Замість `5000` укажіть суму поповнення в цілих NUMN. Скрипт переведе її в базові одиниці.
+
+</TabItem>
+
+</Tabs>
+
+## Строки активації та штрафи за простій
+
+- В [оглядачі блоків](https://explorer.numen-network.org) знайдіть подію `ValidatorBonded`. Зазвичай валідатор із черги починає виконувати обов’язки після двох змін сесії. Вага голосу (**voting weight**) і вага для нарахування винагород (**reward weight**) залишаються незмінними протягом сесії.
+- До кінця сесії перевірте, чи зараховано голос, якщо його вимагає GRANDPA, і чи подано обидва докази стану без оскаржень. У середині сесії значення `1 of 2` може бути нормальним. Якщо **missed sessions** зростає, перевірте синхронізацію та журнали. За повторні пропуски можна втратити місце в наборі. Подвійний підпис або доведена підробка доказу можуть призвести до втрати всієї застави.
+
+## Перенесення валідатора на інший сервер
+
+Збережіть обліковий запис і заставу. Залиште старий вузол увімкненим. Не натискайте **Leave the set** і не копіюйте сховище ключів.
+
+На новому сервері виконайте кроки з розділу «[Налаштування та синхронізація вузла валідатора](#налаштування-та-синхронізація-вузла-валідатора)». У розділі «[Реєстрація ключів сесії](#реєстрація-ключів-сесії-та-приєднання-до-набору-валідаторів)» виконайте лише перші два кроки на вкладці **Wallet**. Створіть ключі лише на новому сервері. Перед підписанням переконайтеся, що відкритий ключ змінився. **Повторно вносити заставу не потрібно.**
+
+<Steps>
+
+1. Перевірте, чи в полі **Registered now** вказано відкритий ключ нового вузла.
+2. Запишіть номер блоку з червоного повідомлення. До перемикання обидва вузли мають працювати.
+
+</Steps>
+
+![Перевірте, чи в полі Registered now вказано відкритий ключ нового вузла.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. Запишіть номер поточної сесії на сторінці [Sessions](https://explorer.numen-network.org/validators?tab=sessions).
+2. У першому рядку вказано сесію 15 520. Ключ зміниться на блоці 931 320 у сесії 15 522.
+
+</Steps>
+
+![У першому рядку вказано сесію 15 520. Ключ зміниться на блоці 931 320 у сесії 15 522.](../../../../assets/screenshots/validator-move-sessions.png)
+
+На цій висоті [перевірте голос нового вузла](#строки-активації-та-штрафи-за-простій). Відкрийте **Seat** і перевірте наявність **GRANDPA vote** → `recorded this session`. Якщо бачите `none recorded yet`, не вимикайте старий вузол. Перевірте синхронізацію, журнали й зареєстрований ключ нового вузла. Після першого голосу нового вузла виконайте кроки з розділу «[Зупинка фонової служби](#зупинка-фонової-служби)» лише на старому сервері.
+
+## Вихід із набору валідаторів
+
+Після запиту на вихід починається відлік часу до повторного вступу. Строк розблокування застави починається після завершення обов’язків. Кошти можуть повернутися щонайраніше на початку першої сесії, яка почнеться в момент завершення цього строку або пізніше. Фіналізація блоків і черга виплат можуть затримати переказ. Перевірте подію `BondRefunded` та баланс. Якщо застава нульова, повертати нічого.
+
+Коли мине час очікування для повторного вступу, можна використати заставу, яка ще чекає на повернення. Якщо її достатньо для мінімального внеску, введіть `0` у поле **Amount to add**. Повторний вступ скасовує повернення.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+Спершу на сторінці **Accounts** відкрийте **Seat and session keys** на картці облікового запису валідатора.
+
+<Steps>
+
+1. У гаманці перейдіть на вкладку **Accounts** і натисніть кнопку меню `⋮` у правому верхньому куті картки валідатора.
+2. У розділі **Validator** натисніть **Seat and session keys**.
+
+</Steps>
+
+![Відкрийте меню на картці валідатора й виберіть Seat and session keys](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. На вкладці **Seat** виберіть **Exit**. Перевірте очікуваний час завершення обов’язків (**estimated end**), строк очікування для повторного вступу (**rejoin cooldown**) та найраніший час повернення коштів (**earliest refund**).
+2. Введіть пароль у полі **Account password**. Для рахунків із розширень цього поля немає, бо ви підписуєте транзакцію в розширенні.
+3. Натисніть **Leave the set**. Коли вікно закриється, дочекайтеся повідомлення **Leaving the validator set**.
+4. Знову відкрийте **Seat**. Залиште вузол онлайн, якщо за статусу `exit requested` ще є обов’язки або відображається `waiting for duties to end`. У рядку **refund** значення `eligible from block` указує найранішу висоту блока для повернення коштів. Статус `awaiting automatic payout` означає, що виплата ще в черзі.
+
+</Steps>
+
+![Строк виходу й найраніший час повернення застави](../../../../assets/screenshots/validator-leave.png)
+
+**Незавершені обов’язки після запиту на вихід**
+
+![Незавершені обов’язки після запиту на вихід](../../../../assets/screenshots/validator-leave-pending.png)
+
+**Право на повернення застави після виходу з черги**
+
+![Право на повернення застави після виходу з черги](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+У каталозі `numen-validator` виконайте `node validator.js exit`. Повторюйте `node validator.js status`, доки `duties` не набуде значення `false`. Якщо є що повертати, `unlock_block` указує найранішу висоту блока для виплати.
+
+</TabItem>
+
+</Tabs>
+
+## Зупинка фонової служби
+
+Під час перенесення виконайте команди лише на старому сервері після першого голосу нового вузла. У разі виходу зі складу валідаторів дочекайтеся завершення своїх обов’язків.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

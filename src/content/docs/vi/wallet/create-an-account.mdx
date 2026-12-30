@@ -1,0 +1,179 @@
+---
+title: "Tạo, nhập và sao lưu tài khoản"
+description: "Cách tạo tài khoản cục bộ trong ví web Numen, kết nối tiện ích trình duyệt, nhập tài khoản bằng cụm từ khôi phục hoặc bản sao lưu JSON, xuất bản sao lưu và tạo tài khoản con."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Tạo hoặc nhập tài khoản
+
+### Tạo tài khoản cục bộ
+
+Mở hộp thoại thêm tài khoản trên trang **Accounts**.
+
+<Steps>
+
+1. Trên trang **Accounts**, nhấn **Account** ở thanh công cụ phía trên.
+
+</Steps>
+
+![Nút Account trên thanh công cụ phía trên](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Chọn **New account**, đặt tên và mật khẩu.
+
+<Steps>
+
+1. Trong mục **Source**, chọn **New account**.
+2. Nhập tên tài khoản vào ô **Name**.
+3. Đặt mật khẩu mã hóa trong ô **Password** và nhập lại vào ô **Repeat password**.
+4. Nhấn **Create** để chuyển sang màn hình sao lưu cụm từ khôi phục.
+
+</Steps>
+
+![Chọn New account, điền Name và Password rồi nhấn Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Ghi lại cụm từ khôi phục ở nơi ngoại tuyến rồi lưu tài khoản.
+
+<Steps>
+
+1. Chép 12 từ tiếng Anh trong **Mnemonic seed** ra giấy hoặc lưu trên thiết bị ngoại tuyến. Đọc từng hàng từ trái sang phải, từ trên xuống dưới.
+2. Đánh dấu ô **I have written the seed down somewhere safe**.
+3. Nhấn **Done**. Thẻ tài khoản đã mã hóa sẽ xuất hiện trên trang **Accounts**.
+
+</Steps>
+
+![Lưu cụm từ khôi phục ngoại tuyến, đánh dấu ô xác nhận rồi nhấn Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Nếu mất cả mật khẩu lẫn cụm từ khôi phục, bạn sẽ mất tiền trong tài khoản vĩnh viễn.</Aside>
+
+### Nhập tài khoản từ tiện ích ví trên trình duyệt
+
+Ví web hỗ trợ nhập tài khoản từ các tiện ích ví `substrate` và `EIP-6963`. Nếu chỉ cần ký thông điệp, biểu quyết quản trị hoặc chuyển tiền qua cầu nối, bạn có thể kết nối tiện ích ngay trong hộp thoại tương ứng mà không cần thêm thẻ vào **Accounts**.
+
+Mở hộp thoại thêm tài khoản trên trang **Accounts**.
+
+<Steps>
+
+1. Trên trang **Accounts**, nhấn **Account** ở thanh công cụ phía trên.
+
+</Steps>
+
+![Nút Account trên thanh công cụ phía trên](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Chọn tiện ích ví và cho phép truy cập.
+
+<Steps>
+
+1. Trong **Source**, giữ nguyên lựa chọn **Browser extension**.
+2. Nếu đã cài nhiều tiện ích ví, chọn tiện ích muốn dùng trong **Extension**.
+3. Nhấn **Connect** và cho phép truy cập trong cửa sổ của tiện ích.
+
+</Steps>
+
+![Giữ nguyên Browser extension, chọn tiện ích ví rồi nhấn Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Thêm mạng Numen vào MetaMask hoặc ví EVM khác
+
+Sau khi kết nối tiện ích ví EVM, bạn có thể thêm mạng Numen bằng hai lần nhấn hoặc tự nhập thông số mạng trong phần cài đặt của ví.
+
+<Steps>
+
+1. Trên trang **Accounts**, mở trình đơn `⋮` ở góc trên bên phải thẻ ví EVM đã kết nối.
+2. Nhấn **Add Numen to MetaMask** rồi xác nhận thêm mạng trong cửa sổ hiện ra. Tên trên nút thay đổi theo ví đang kết nối.
+
+</Steps>
+
+![Mở trình đơn của thẻ ví EVM và nhấn Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Để thêm mạng theo cách thủ công, nhập các giá trị sau trong phần cài đặt ví EVM.
+
+| Trường | Mạng chính | Mạng thử nghiệm |
+| --- | --- | --- |
+| Tên mạng | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Ký hiệu tiền tệ | `NUMN` | `tNUMN` |
+| Trình khám phá khối | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Nhập tài khoản bằng cụm từ khôi phục
+
+<Aside type="caution">Cách này chỉ dùng cho tài khoản Numen (`nu…`). Cụm từ khôi phục của MetaMask hay ví EVM khác không mở được tài khoản `0x` tại đây. Hãy [nhập tài khoản từ tiện ích ví trên trình duyệt](/vi/wallet/create-an-account/#nhập-tài-khoản-từ-tiện-ích-ví-trên-trình-duyệt).</Aside>
+
+Mở hộp thoại thêm tài khoản trên trang **Accounts**.
+
+<Steps>
+
+1. Trên trang **Accounts**, nhấn **Account** ở thanh công cụ phía trên.
+
+</Steps>
+
+![Nút Account trên thanh công cụ phía trên](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Dán cụm từ khôi phục và đặt mật khẩu mã hóa cục bộ.
+
+<Steps>
+
+1. Trong **Source**, chọn **From seed**.
+2. Dán cụm từ khôi phục hoặc giá trị seed bí mật vào ô **Seed**. Bạn có thể thêm đường dẫn `//path` nếu cần.
+3. Nhập tên tài khoản vào ô **Name**.
+4. Đặt mật khẩu mã hóa cục bộ trong ô **Password** rồi nhập lại vào ô **Repeat password**.
+5. Nhấn **Add** để thêm thẻ vào trang **Accounts**.
+
+</Steps>
+
+![Chọn From seed, dán cụm từ, đặt mật khẩu rồi nhấn Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Sao lưu và khôi phục tài khoản
+
+### Xuất bản sao lưu đã mã hóa của tài khoản cục bộ
+
+Bạn không thể sao lưu tài khoản của tiện ích tại đây. Hãy tạo bản sao lưu ngay trong tiện ích đó.
+
+<Steps>
+
+1. Trên trang **Accounts**, mở trình đơn `⋮` ở góc trên bên phải thẻ tài khoản lưu trong trình duyệt (`LOCAL`).
+2. Nhấn **Create a backup file**, nhập mật khẩu tài khoản để tải tệp `.json`. Cất tệp riêng biệt với cụm từ khôi phục.
+
+</Steps>
+
+![Mở trình đơn tài khoản cục bộ và nhấn Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Khôi phục tài khoản từ tệp sao lưu
+
+<Steps>
+
+1. Trên trang **Accounts**, nhấn **From JSON** trên thanh công cụ. Chọn tệp sao lưu `.json` đã xuất từ ví này hoặc polkadot-js rồi nhập mật khẩu của tệp để khôi phục tài khoản.
+
+</Steps>
+
+![Nhấn From JSON trên thanh công cụ để khôi phục từ bản sao lưu](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Tạo tài khoản con từ tài khoản chính cục bộ
+
+Mở hộp thoại tạo tài khoản con từ trình đơn của thẻ tài khoản chính.
+
+<Steps>
+
+1. Trên trang **Accounts**, nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản chính cục bộ.
+2. Nhấn **Derive an account**.
+
+</Steps>
+
+![Mở trình đơn tài khoản chính rồi nhấn Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Nhập đường dẫn dẫn xuất và các mật khẩu.
+
+<Steps>
+
+1. Nhập đường dẫn, chẳng hạn `//0`, vào ô **Derivation path**.
+2. Nhập tên tài khoản con vào ô **Name**.
+3. Nhập mật khẩu tài khoản chính vào **Password for**. Sau đó nhập mật khẩu tài khoản con vào cả hai ô **New account password** và **Repeat**.
+4. Nhấn **Derive**.
+
+</Steps>
+
+![Điền Derivation path, Name và các mật khẩu rồi nhấn Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Lưu lại đường dẫn dẫn xuất. Bạn cần đường dẫn này để khôi phục tài khoản con sau này.</Aside>

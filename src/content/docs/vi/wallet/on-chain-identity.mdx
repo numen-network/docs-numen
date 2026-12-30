@@ -1,0 +1,216 @@
+---
+title: "Danh tính trên chuỗi"
+description: "Xác minh danh tính tự động hoặc thủ công, xóa danh tính để nhận lại tiền đặt cọc và quản lý các tài khoản phụ dùng chung danh tính."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Danh tính trên chuỗi gắn tên hiển thị công khai và tên người dùng mạng xã hội đã xác minh với tài khoản Numen của bạn. Để mở cuộc trưng cầu ý kiến hoặc tham gia nhóm trình xác thực, bạn cần được đơn vị xác minh đánh giá là `Reasonable` hoặc `KnownGood` và có ít nhất một tài khoản Telegram, Discord hoặc X đã xác minh.
+
+## Xác minh danh tính tự động bằng bot
+
+Trước tiên, vào **Accounts** và mở cửa sổ danh tính từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản Numen.
+2. Trong mục **Identity**, nhấn **Set an on chain identity**. Nếu đã có hồ sơ, bạn sẽ thấy **Edit the on chain identity**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản rồi chọn Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Tiếp theo, nhập tên hiển thị, đăng nhập mạng xã hội rồi gửi thông tin lên chuỗi.
+
+<Steps>
+
+1. Giữ chế độ **Automatic** ở góc trên bên phải và nhập tên công khai vào **Display name**, chẳng hạn `Example`. Bạn có thể thêm **Avatar** (đường dẫn ảnh bắt đầu bằng `https://`) và **Bio**.
+2. Nếu tài khoản được lưu trong trình duyệt, hãy nhập mật khẩu vào **Account password** ở cuối cửa sổ **trước khi nhấn nút xác minh**. Ngay khi bạn nhấn nút ở bước sau, ví dùng mật khẩu để ký yêu cầu đăng nhập. Tài khoản tiện ích không có ô này.
+3. Nhấn **Verify with Telegram** hoặc **Verify with Discord** rồi đăng nhập trong cửa sổ bật lên. Cửa sổ sẽ tự đóng. Trên dòng tương ứng, bạn sẽ thấy tên người dùng đã xác minh và đồng hồ đếm ngược 60 phút.
+4. Kiểm tra ba khoản gồm phí ký **Sign fee**, phí đánh giá **Judgement** và tiền đặt cọc được hoàn lại **Reserve**. Nhấn **Sign and send** trước khi hết giờ.
+
+</Steps>
+
+![Điền Display name và Account password trước khi xác minh Telegram, sau đó nhấn Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Sau vài khối, dịch vụ tự động ghi kết quả `Reasonable` lên chuỗi. Một chấm xanh lục xuất hiện bên cạnh tên tài khoản.
+
+<Aside type="caution">Nếu sau này bạn sửa bất kỳ trường nào, kết quả đánh giá hiện tại trên chuỗi sẽ bị xóa và bạn phải xác minh lại. Nếu chỉ đổi tên hiển thị, ảnh đại diện hoặc tiểu sử và giữ nguyên tên người dùng Telegram hoặc Discord đã xác minh, bạn không phải trả thêm phí đăng nhập 10 NUMN cho tên người dùng đó.</Aside>
+
+## Yêu cầu xác minh thủ công
+
+Bot chỉ xác minh Telegram và Discord và không nhận thêm thông tin liên hệ. Chọn xác minh thủ công nếu bạn muốn xác minh tên người dùng trên **X** hoặc đăng trang web, email, GitHub hay Matrix lên chuỗi cùng lúc gửi yêu cầu.
+
+Trước tiên, vào **Accounts** và mở cửa sổ danh tính từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản Numen.
+2. Trong mục **Identity**, nhấn **Set an on chain identity**. Nếu đã có hồ sơ, bạn sẽ thấy **Edit the on chain identity**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản rồi chọn Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Chuyển sang **Manual**, điền hồ sơ, giữ nguyên dấu chọn yêu cầu xác minh rồi gửi thông tin lên chuỗi.
+
+<Steps>
+
+1. Nhấn thẻ **Manual** ở góc trên bên phải cửa sổ.
+2. Nhập tên công khai vào **Display name**. Đây là trường bắt buộc, tối đa 32 byte. Điền các trường khác nếu muốn. Để mở cuộc trưng cầu ý kiến hoặc làm trình xác thực, hãy điền ít nhất một trong ba trường **X**, **Telegram** hoặc **Discord**.
+3. Trong phần **Checking**, chọn đơn vị xác minh thủ công ở **Registrar**. Giữ dấu chọn ở **Ask this registrar to check it in the same signature** để đăng ký danh tính và trả phí xác minh trong cùng một giao dịch. Nếu mạng chưa có đơn vị nhận yêu cầu thủ công, biểu mẫu sẽ thông báo. Khi đó, bạn có thể dùng bot ở phần trên.
+4. Nhập mật khẩu vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+5. Kiểm tra phí ước tính và tiền đặt cọc danh tính có thể nhận lại ở góc dưới bên trái, sau đó nhấn **Sign and send**.
+
+</Steps>
+
+![Chọn Manual, nhập Display name và tên người dùng mạng xã hội, giữ dấu chọn xác minh rồi nhấn Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Khi giao dịch được đưa vào khối, cửa sổ đóng lại và biểu tượng chờ xuất hiện cạnh tên tài khoản. Làm theo hướng dẫn của đơn vị xác minh để chứng minh quyền sở hữu các tài khoản mạng xã hội bên ngoài chuỗi. Khi đơn vị này ghi `Reasonable` hoặc `KnownGood` lên chuỗi, biểu tượng chuyển thành chấm xanh lục. Để hủy yêu cầu và lấy lại khoản phí đang được giữ trước khi có kết quả, mở trình đơn `⋮` trên thẻ tài khoản, nhấn **Withdraw the request** rồi nhấn **Withdraw it**.
+
+## Đăng ký danh tính không qua xác minh
+
+Nếu chỉ muốn hiển thị tên hoặc tiểu sử trong ví và trình khám phá khối, bạn có thể lưu danh tính mà không gửi yêu cầu xác minh. Bạn không mất phí xác minh. Chỉ khoản đặt cọc danh tính được hoàn lại mới bị khóa.
+
+Trước tiên, vào **Accounts** và mở cửa sổ danh tính từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản Numen.
+2. Trong mục **Identity**, nhấn **Set an on chain identity**. Nếu đã có hồ sơ, bạn sẽ thấy **Edit the on chain identity**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản rồi chọn Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Chuyển sang **Manual**, điền hồ sơ công khai, bỏ dấu chọn yêu cầu xác minh rồi gửi thông tin lên chuỗi.
+
+<Steps>
+
+1. Nhấn thẻ **Manual** ở góc trên bên phải cửa sổ.
+2. Nhập tên công khai vào **Display name**. Trường này bắt buộc và chỉ nhận tối đa 32 byte. Bạn có thể thêm ảnh đại diện, tiểu sử và thông tin liên hệ.
+3. Trong phần **Checking**, bỏ chọn **Ask this registrar to check it in the same signature**. Khi dòng ghi chú đổi thành `No request goes on chain`, chỉ danh tính được ghi lên chuỗi. Nếu mạng chưa có đơn vị xác minh thủ công, ô chọn này không xuất hiện.
+4. Nhập mật khẩu vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+5. Kiểm tra phí ước tính và tiền đặt cọc danh tính có thể nhận lại ở góc dưới bên trái, sau đó nhấn **Sign and send**.
+
+</Steps>
+
+![Chọn Manual, nhập Display name, bỏ chọn yêu cầu xác minh rồi nhấn Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Khi giao dịch được đưa vào khối, cửa sổ đóng lại. Tên của bạn xuất hiện trên thẻ tài khoản và trình khám phá khối cùng biểu tượng màu xám cho biết chưa xác minh. Bạn chưa thể mở cuộc trưng cầu ý kiến hay tham gia nhóm trình xác thực. Để yêu cầu xác minh thủ công sau này mà không cần sửa hồ sơ, mở trình đơn `⋮` trên thẻ rồi nhấn **Ask a registrar**. Nếu muốn dùng bot, nhấn **Edit the on chain identity**, chuyển lại sang **Automatic** rồi đăng nhập.
+
+## Xóa danh tính trên chuỗi và nhận lại tiền đặt cọc
+
+Khi không cần danh tính trên chuỗi nữa, bạn có thể xóa hồ sơ để chuyển khoản đặt cọc bị khóa ở **Reserve** về số dư có thể chuyển.
+
+Trước tiên, vào **Accounts** và mở cửa sổ xóa danh tính từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản Numen.
+2. Trong mục **Identity**, nhấn **Clear on chain identity**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản và nhấn Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Ký xác nhận để xóa hồ sơ và mở khóa tiền đặt cọc.
+
+<Steps>
+
+1. Nhập mật khẩu vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+2. Nhấn nút **Clear it** màu đỏ ở góc dưới bên phải. Khi giao dịch được đưa vào khối, cửa sổ đóng lại và toàn bộ tiền đặt cọc danh tính trở về số dư có thể chuyển.
+
+</Steps>
+
+![Nhập Account password rồi nhấn Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Thêm tài khoản phụ dùng chung danh tính
+
+Tài khoản chính đã xác minh có thể liên kết các địa chỉ phụ với tên của mình. Mỗi tài khoản phụ được hưởng kết quả xác minh của tài khoản chính. Để hạn chế liên kết rác, mạng khóa một khoản đặt cọc trên tài khoản chính cho mỗi tài khoản phụ. Tài khoản phụ có thể tự từ chối liên kết và nhận khoản đặt cọc đó.
+
+Trước tiên, vào **Accounts** và mở **Sub accounts** từ trình đơn trên thẻ tài khoản chính đã xác minh.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản chính đã xác minh.
+2. Trong mục **Identity**, nhấn **Sub accounts**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản chính rồi nhấn Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Thêm từng tài khoản phụ vào danh sách rồi gửi thay đổi lên chuỗi.
+
+<Steps>
+
+1. Trong **Add an account**, chọn hoặc dán địa chỉ Numen `nu…` hoặc địa chỉ EVM `0x` của tài khoản phụ.
+2. Nhập hậu tố cho tên tài khoản phụ vào **Called**, chẳng hạn `Payouts`. Hậu tố dài tối đa 32 byte.
+3. Nhấn **Add** để đưa tài khoản phụ vào danh sách phía trên. Bạn phải nhấn **Add** trước khi ký. Có thể lặp lại bước này để thêm nhiều tài khoản phụ cùng lúc.
+4. Nhập mật khẩu tài khoản chính vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+5. Kiểm tra phí ước tính và tổng tiền đặt cọc cho các tài khoản phụ ở góc dưới bên trái, sau đó nhấn **Sign and send**.
+
+</Steps>
+
+![Điền địa chỉ và hậu tố, nhấn Add để đưa tài khoản phụ vào danh sách rồi nhấn Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Khi giao dịch được đưa vào khối, cửa sổ đóng lại. Thẻ tài khoản phụ hiển thị `MainName/Suffix` cùng dấu xác minh màu xanh lục kế thừa từ tài khoản chính.
+
+## Gỡ liên kết danh tính của tài khoản phụ
+
+Nếu tài khoản chính gỡ liên kết, tài khoản chính nhận lại toàn bộ tiền đặt cọc. Nếu tài khoản phụ từ chối liên kết, tài khoản chính mất khoản đặt cọc và số tiền đó được chuyển cho tài khoản phụ.
+
+### Gỡ tài khoản phụ từ tài khoản chính và nhận lại tiền đặt cọc
+
+Là chủ tài khoản chính, bạn có thể làm theo các bước sau để gỡ liên kết và lấy lại khoản đặt cọc cho tài khoản phụ.
+
+Trước tiên, vào **Accounts** và mở **Sub accounts** từ trình đơn trên thẻ tài khoản chính.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản chính.
+2. Trong mục **Identity**, nhấn **Sub accounts**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản chính rồi nhấn Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Xóa tài khoản phụ khỏi danh sách rồi gửi thay đổi lên chuỗi.
+
+<Steps>
+
+1. Tìm tài khoản phụ trong danh sách phía trên và nhấn biểu tượng thùng rác bên phải để xóa khỏi danh sách.
+2. Nhập mật khẩu tài khoản chính vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+3. Nhấn **Sign and send**. Khi giao dịch được đưa vào khối, cửa sổ đóng lại. Tài khoản phụ không còn mang tên tài khoản chính. Toàn bộ tiền đặt cọc trở về số dư có thể chuyển của tài khoản chính.
+
+</Steps>
+
+![Nhấn thùng rác trên dòng tài khoản phụ, nhập mật khẩu rồi nhấn Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Từ chối danh tính của tài khoản chính từ tài khoản phụ
+
+Nếu ai đó liên kết tài khoản của bạn làm tài khoản phụ khi chưa được phép, hoặc bạn muốn tự gỡ liên kết mà không cần chữ ký của tài khoản chính, hãy làm theo các bước sau.
+
+Trước tiên, vào **Accounts** và mở cửa sổ từ chối liên kết từ trình đơn trên thẻ tài khoản phụ.
+
+<Steps>
+
+1. Trong **Accounts**, nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản phụ.
+2. Trong mục **Identity**, nhấn **Reject the parent identity**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản phụ rồi nhấn Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Ký xác nhận để từ chối liên kết và nhận tiền đặt cọc của tài khoản chính.
+
+<Steps>
+
+1. Nhập mật khẩu tài khoản phụ vào **Account password** ở cuối cửa sổ. Tài khoản tiện ích không có ô này.
+2. Nhấn nút **Reject it** màu đỏ ở góc dưới bên phải. Khi giao dịch được đưa vào khối, cửa sổ đóng lại và tên tài khoản chính biến mất khỏi thẻ tài khoản phụ. Tài khoản chính bị phạt mất khoản đặt cọc. Số tiền này được chuyển thẳng cho tài khoản phụ.
+
+</Steps>
+
+![Nhập mật khẩu tài khoản phụ rồi nhấn Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

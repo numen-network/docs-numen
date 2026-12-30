@@ -1,0 +1,179 @@
+---
+title: "Criação, importação e backup de contas"
+description: "Como criar uma conta local na carteira web da Numen, conectar uma extensão, importar uma conta com uma frase de recuperação ou um backup JSON, exportar backups e derivar subcontas."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Criar ou importar uma conta
+
+### Criar uma conta local
+
+Abra a janela de inclusão de contas na página **Accounts**.
+
+<Steps>
+
+1. Em **Accounts**, clique em **Account** na barra de ferramentas superior.
+
+</Steps>
+
+![Botão Account na barra de ferramentas superior](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Escolha **New account** e defina um nome e uma senha.
+
+<Steps>
+
+1. Em **Source**, selecione **New account**.
+2. Digite um nome para a conta em **Name**.
+3. Defina uma senha de criptografia em **Password** e confirme em **Repeat password**.
+4. Clique em **Create** para ir à tela de backup da frase de recuperação.
+
+</Steps>
+
+![Selecione New account, preencha Name e Password e clique em Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Anote a frase de recuperação offline e salve a conta.
+
+<Steps>
+
+1. Copie as 12 palavras em inglês de **Mnemonic seed** para um papel ou dispositivo offline. Leia cada linha da esquerda para a direita, de cima para baixo.
+2. Marque **I have written the seed down somewhere safe**.
+3. Clique em **Done**. O cartão da conta criptografada aparecerá em **Accounts**.
+
+</Steps>
+
+![Guarde a frase offline, marque a caixa e clique em Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Se perder a senha e a frase de recuperação, você perderá o acesso aos seus fundos para sempre.</Aside>
+
+### Importar uma conta da extensão de carteira do navegador
+
+A carteira web importa contas de extensões `substrate` e `EIP-6963`. Para assinar mensagens, votar em propostas de governança ou usar a ponte, você pode conectar a extensão na própria janela da operação, sem adicionar um cartão a **Accounts**.
+
+Abra a janela de inclusão de contas na página **Accounts**.
+
+<Steps>
+
+1. Em **Accounts**, clique em **Account** na barra de ferramentas superior.
+
+</Steps>
+
+![Botão Account na barra de ferramentas superior](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Selecione a extensão e autorize o acesso.
+
+<Steps>
+
+1. Em **Source**, mantenha **Browser extension** selecionado.
+2. Se houver mais de uma extensão de carteira instalada, escolha a que vai usar em **Extension**.
+3. Clique em **Connect** e autorize o acesso na janela da extensão.
+
+</Steps>
+
+![Mantenha Browser extension selecionado, escolha a extensão e clique em Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Adicionar a Numen à MetaMask ou a outra carteira EVM
+
+Depois de conectar a extensão da carteira EVM, adicione a rede Numen com dois cliques ou informe os dados da rede nas configurações da carteira.
+
+<Steps>
+
+1. Em **Accounts**, abra o menu `⋮` no canto superior direito do cartão da carteira EVM conectada.
+2. Clique em **Add Numen to MetaMask** e confirme a inclusão da rede na janela que se abrir. O botão leva o nome da carteira conectada.
+
+</Steps>
+
+![Abra o menu da carteira EVM e clique em Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Para adicionar a rede manualmente, insira os valores abaixo nas configurações da carteira EVM.
+
+| Campo | Rede principal | Rede de testes |
+| --- | --- | --- |
+| Nome da rede | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Símbolo da moeda | `NUMN` | `tNUMN` |
+| Explorador de blocos | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Importar uma conta com a frase de recuperação
+
+<Aside type="caution">Esta opção só funciona para contas Numen (`nu…`). A frase da MetaMask ou de outra carteira EVM não dá acesso à conta `0x` aqui. [Importe a conta pela extensão da carteira](/pt-br/wallet/create-an-account/#importar-uma-conta-da-extensão-de-carteira-do-navegador).</Aside>
+
+Abra a janela de inclusão de contas na página **Accounts**.
+
+<Steps>
+
+1. Em **Accounts**, clique em **Account** na barra de ferramentas superior.
+
+</Steps>
+
+![Botão Account na barra de ferramentas superior](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Cole a frase de recuperação e defina a senha de criptografia local.
+
+<Steps>
+
+1. Em **Source**, selecione **From seed**.
+2. Cole a frase de recuperação ou a semente secreta em **Seed**. Se precisar, acrescente o caminho `//path`.
+3. Digite um nome para a conta em **Name**.
+4. Defina a senha de criptografia local em **Password** e confirme em **Repeat password**.
+5. Clique em **Add** para adicionar o cartão a **Accounts**.
+
+</Steps>
+
+![Selecione From seed, cole a frase, defina uma senha e clique em Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Fazer backup e restaurar contas
+
+### Exportar um backup criptografado de uma conta local
+
+Não é possível fazer backup de contas de extensões aqui. Use a própria extensão para isso.
+
+<Steps>
+
+1. Em **Accounts**, abra o menu `⋮` no canto superior direito do cartão de uma conta salva no navegador (`LOCAL`).
+2. Clique em **Create a backup file** e digite a senha da conta para baixar o arquivo `.json`. Guarde o arquivo separado da frase de recuperação.
+
+</Steps>
+
+![Abra o menu da conta local e clique em Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Restaurar uma conta com um arquivo de backup
+
+<Steps>
+
+1. Em **Accounts**, clique em **From JSON** na barra de ferramentas. Selecione um backup `.json` exportado desta carteira ou do polkadot-js e digite a senha do arquivo para restaurar a conta.
+
+</Steps>
+
+![Clique em From JSON na barra de ferramentas para restaurar um backup](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Derivar uma subconta de uma conta principal local
+
+Abra a janela de derivação pelo menu da conta principal.
+
+<Steps>
+
+1. Em **Accounts**, abra o menu `⋮` no canto superior direito do cartão da conta principal local.
+2. Clique em **Derive an account**.
+
+</Steps>
+
+![Abra o menu da conta principal e clique em Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Preencha o caminho de derivação e as senhas.
+
+<Steps>
+
+1. Em **Derivation path**, digite um caminho como `//0`.
+2. Em **Name**, digite um nome para a subconta.
+3. Digite a senha da conta principal em **Password for**. Depois, digite a senha da subconta em **New account password** e confirme em **Repeat**.
+4. Clique em **Derive**.
+
+</Steps>
+
+![Preencha Derivation path, Name e as senhas e clique em Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Guarde uma cópia do caminho de derivação. Você vai precisar dele para restaurar a subconta.</Aside>

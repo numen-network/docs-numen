@@ -1,0 +1,561 @@
+---
+title: "Quản trị và biểu quyết"
+description: "Tìm hiểu Aye, Nay, Abstain và hệ số Conviction. Dùng ví web để bỏ phiếu riêng lẻ hoặc hàng loạt, ủy quyền, mở cuộc trưng cầu ý kiến theo từng nhóm, yêu cầu chi ngân quỹ và nhận lại tiền đặt cọc."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ví web chủ yếu dùng để ký các giao dịch quản trị nên chỉ hiển thị số liệu tóm tắt. Để xem đầy đủ dữ liệu trên chuỗi và biểu đồ, hãy mở [trình khám phá khối](https://explorer.numen-network.org/governance).
+
+<Aside type="tip">Bạn có thể tham gia quản trị mà không cần nhập tài khoản từ tiện ích trình duyệt vào **Accounts**. Mở một hộp thoại quản trị bất kỳ, chọn tiện ích trong **Voting as** hoặc tìm trong mục **Browser extensions** của danh sách thả xuống. Nhấn **Connect** để ký trong thẻ trình duyệt hiện tại mà không cần thêm thẻ tài khoản vào **Accounts**. Để mở cuộc trưng cầu ý kiến, bạn vẫn cần tài khoản Substrate (`nu…`) trong ví hoặc tiện ích có danh tính trên chuỗi đạt yêu cầu.</Aside>
+
+## Bỏ phiếu trong các cuộc trưng cầu ý kiến
+
+### Bỏ phiếu cho một đề xuất
+
+Trước tiên, mở **Governance** và tìm thẻ của cuộc trưng cầu bạn muốn tham gia.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên. Trong thẻ mặc định **Referenda**, mỗi cuộc trưng cầu đang diễn ra có một thẻ riêng. Trên thẻ có mã số, tiêu đề, khoản chi hoặc lệnh được đề xuất cùng hai chỉ số cập nhật liên tục là **Approval** và **Support**.
+2. Nhấn **Vote** ở góc dưới bên trái thẻ của cuộc trưng cầu.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Vote ở góc dưới bên trái thẻ của cuộc trưng cầu](../../../../assets/screenshots/wallet-governance-board.png)
+
+Chọn tài khoản bỏ phiếu, phương án, hệ số và số tiền.
+
+<Steps>
+
+1. Chọn tài khoản bỏ phiếu trong **Voting as** hoặc nhấn **Connect** để ký trực tiếp bằng tiện ích trình duyệt chưa nhập vào ví.
+2. Trong mục **VOTE**, chọn **Aye** để tán thành, **Nay** để phản đối hoặc **Abstain** để bỏ phiếu trắng.
+3. Chọn hệ số theo thời gian khóa trong **Conviction**. Trường này ẩn đi nếu bạn chọn **Abstain**.
+4. Nhập số NUMN dùng để biểu quyết vào **Amount**. Nhấn **MAX** để dùng toàn bộ số dư có thể bỏ phiếu.
+5. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+6. Nhấn **Sign and send**. Để rút phiếu trước khi kết thúc bỏ phiếu, nhấn **Take back** trên thẻ của cuộc trưng cầu rồi ký. Khi giao dịch rút phiếu được xác nhận, dùng [Release vote locks](/vi/wallet/governance/#mở-khóa-tiền-biểu-quyết-đã-hết-hạn) để mở khóa số tiền đủ điều kiện.
+
+</Steps>
+
+![Chọn tài khoản ở Voting as, chọn Aye, Nay hoặc Abstain, đặt Conviction và Amount rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-vote.png)
+
+### Bỏ phiếu hàng loạt
+
+Khi có ít nhất hai cuộc trưng cầu diễn ra cùng lúc, **Batch vote** cho phép bạn bỏ phiếu cho nhiều đề xuất bằng một chữ ký. Các phiếu dùng chung một lượng NUMN và số tiền này chỉ bị khóa một lần.
+
+Trước tiên, mở **Governance** và nhấn **Batch vote**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Batch vote** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Batch vote trên thanh công cụ](../../../../assets/screenshots/wallet-governance-batch-open.png)
+
+Chọn tài khoản bỏ phiếu, chọn phương án trên từng dòng rồi đặt hệ số và số tiền chung.
+
+<Steps>
+
+1. Chọn tài khoản bỏ phiếu trong **Voting as** hoặc nhấn **Connect** để ký trực tiếp bằng tiện ích trình duyệt chưa nhập vào ví.
+2. Với mỗi đề xuất muốn bỏ phiếu, mở danh sách bên phải và đổi **Skip** thành **Aye**, **Nay** hoặc **Abstain**. Ví sẽ không gửi phiếu cho những dòng còn để **Skip**.
+3. Ở góc dưới bên trái, chọn hệ số trong **Conviction**. Hệ số này áp dụng cho mọi phiếu **Aye** và **Nay** trong đợt này.
+4. Ở góc dưới bên phải, nhập số NUMN dùng cho từng đề xuất vào **Amount**.
+5. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+6. Nhấn **Sign and send** để gửi tất cả phiếu cùng lúc.
+
+</Steps>
+
+![Chọn tài khoản ở Voting as, chọn phương án trên từng dòng, đặt Conviction và Amount rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-batch-vote.png)
+
+## Ủy quyền biểu quyết
+
+Nếu muốn tham gia trưng cầu ý kiến mà không tự xem xét từng đề xuất, bạn có thể ủy quyền biểu quyết cho tài khoản khác. Phiếu của bạn sẽ theo lựa chọn của tài khoản đó.
+
+### Giao quyền biểu quyết cho tài khoản khác
+
+Trước tiên, vào **Accounts** rồi mở **Delegate votes** từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản.
+2. Trong mục **Delegate**, nhấn **Delegate votes**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản rồi nhấn Delegate votes](../../../../assets/screenshots/wallet-governance-delegate-open.png)
+
+Đánh dấu các nhóm đề xuất, chọn người đại diện và gửi yêu cầu ủy quyền.
+
+<Steps>
+
+1. Trong **Tracks**, đánh dấu những nhóm muốn ủy quyền. Với các nhóm không đánh dấu, phiếu của bạn không phụ thuộc vào người đại diện.
+2. Trong **Delegate to**, chọn hoặc dán địa chỉ Numen của người đại diện.
+3. Chọn hệ số theo thời gian khóa trong **Conviction**.
+4. Nhập số tiền dùng để ủy quyền biểu quyết vào **Amount**.
+5. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+6. Nhấn **Sign and send**.
+
+</Steps>
+
+![Đánh dấu nhóm trong Tracks, chọn người đại diện ở Delegate to, đặt Conviction và Amount rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-delegate.png)
+
+### Thu hồi ủy quyền
+
+Trước tiên, mở **Take a delegation back** từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản.
+2. Trong mục **Delegate**, nhấn **Take a delegation back**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản rồi nhấn Take a delegation back](../../../../assets/screenshots/wallet-undelegate-open.png)
+
+Đánh dấu những nhóm muốn thu hồi quyền biểu quyết rồi ký.
+
+<Steps>
+
+1. Trong **TRACKS**, đánh dấu các nhóm bạn muốn ngừng ủy quyền.
+2. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+3. Nhấn **Sign and send**. Số dư tiếp tục bị khóa theo thời hạn của hệ số đã chọn khi ủy quyền. Khi hết hạn, làm theo [hướng dẫn mở khóa tiền biểu quyết](/vi/wallet/governance/#mở-khóa-tiền-biểu-quyết-đã-hết-hạn).
+
+</Steps>
+
+![Đánh dấu nhóm đề xuất, nhập Account password rồi nhấn Sign and send](../../../../assets/screenshots/wallet-undelegate.png)
+
+## Mở cuộc trưng cầu ý kiến
+
+Chỉ tài khoản Numen có [danh tính trên chuỗi đạt yêu cầu](/vi/wallet/on-chain-identity/) mới mở được các cuộc trưng cầu dưới đây. Hãy xác minh danh tính trước khi bắt đầu.
+
+<Aside type="caution">Gửi đề xuất **chưa đủ để bắt đầu giai đoạn quyết định**. Trong vòng 14 ngày, phải có người nhấn **Place decision deposit** trên thẻ của cuộc trưng cầu và nộp tiền đặt cọc. Nếu không, đề xuất tự hết hạn.</Aside>
+
+### Đề xuất chi ngân quỹ
+
+Bạn có thể yêu cầu ngân quỹ thanh toán một lần hoặc chia thành nhiều đợt theo các mốc công việc.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Nhập tiêu đề, tóm tắt lý do đề xuất, lập lịch thanh toán rồi gửi lên chuỗi.
+
+<Steps>
+
+1. Giữ **Track** ở lựa chọn mặc định **Spender**. Ví tự chọn `Small spender`, `Medium spender` hoặc `Big spender` dựa trên tổng số tiền yêu cầu.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, nêu phạm vi công việc, các mốc và ngân sách từng khoản. Để lưu văn bản trên chuỗi, bạn cần đặt cọc 5 NUMN cộng 0,01 NUMN mỗi byte. Khoản này có thể nhận lại.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Trên mỗi dòng thanh toán, điền **Address**, **Amount** và ngày **Release**. Nhấn **Add** để thêm các đợt khác. Để trống **Release** nếu muốn có thể yêu cầu thanh toán ngay khi đề xuất có hiệu lực. Ngày thanh toán là ngày cụ thể trên lịch, không tính theo số ngày kể từ khi được duyệt. Giai đoạn biểu quyết có thể kéo dài tới 28 ngày, nên hãy chừa thời gian dự phòng cho các mốc sau.
+6. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+7. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Giữ Track ở Spender, điền Title và Description, chọn tài khoản trong Voting as, điền các dòng thanh toán rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ vừa tạo trong **Referenda**, nhấn **Place decision deposit** ở cuối thẻ rồi ký. Bất kỳ ai cũng có thể nộp khoản này.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Trưng cầu ý kiến cộng đồng trên chuỗi
+
+Dùng **Wish for change** để đưa lộ trình phát triển mạng, quan điểm chung của cộng đồng hoặc quy tắc quản trị ra biểu quyết công khai. Kết quả được ghi nhận chính thức trên chuỗi. Cuộc biểu quyết không chuyển tiền hay thay đổi quyền hạn. Nhóm này cũng phù hợp với các cuộc thăm dò khác cần lưu kết quả trên chuỗi.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Wish for change**, soạn nội dung kiến nghị rồi gửi.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Wish for change**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Viết toàn văn đề xuất trong **Description**. Cả tiêu đề và nội dung sẽ được ghi trong một lệnh lưu ghi chú trên chuỗi. Đọc lại trước khi gửi vì sau khi ký bạn không thể sửa.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+6. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Wish for change, điền Title và Description, chọn tài khoản trong Voting as rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-wish.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất bổ sung đơn vị xác minh danh tính
+
+Làm theo phần này để đề cử một đơn vị mới xác minh danh tính trên chuỗi.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Identity admin** và chỉ định tài khoản của đơn vị được đề cử.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Identity admin**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, mô tả quy trình xác minh, điều khoản dịch vụ và biểu phí của đơn vị được đề cử.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Giữ **Change** ở lựa chọn **Add a registrar**.
+6. Trong **Account**, chọn hoặc dán địa chỉ Numen `nu…` của đơn vị được đề cử.
+7. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+8. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Identity admin và tài khoản trong Voting as, giữ Add a registrar, chọn Account rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-registrar.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất loại bỏ đơn vị xác minh danh tính
+
+Bạn có thể đề xuất loại bỏ một đơn vị đã ngừng hoạt động hoặc không làm tròn trách nhiệm.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Identity admin** và chọn đơn vị cần loại bỏ.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Identity admin**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, nêu lý do và cung cấp bằng chứng cho đề xuất loại bỏ.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhấn **Change** rồi chọn **Remove a registrar**.
+6. Nhấn **Registrar** và chọn đúng số thứ tự cùng địa chỉ của đơn vị cần loại bỏ.
+7. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+8. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Identity admin, tài khoản trong Voting as và Remove a registrar, chọn đơn vị trong Registrar rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-registrar.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất cấp quyền phát hành tên người dùng
+
+Bạn có thể đề xuất cho phép một tài khoản cấp tên người dùng trên chuỗi với hậu tố và hạn mức xác định.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Identity admin** rồi nhập địa chỉ tài khoản cấp tên, hậu tố và hạn mức.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Identity admin**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, giải thích mục đích của hậu tố và quy tắc cấp tên.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhấn **Change** rồi chọn **Add a username authority**.
+6. Trong **Account**, chọn hoặc dán địa chỉ Numen `nu…` của tài khoản cấp tên.
+7. Trong **Suffix**, nhập hậu tố chỉ gồm chữ cái thường và chữ số, không có dấu chấm. Giới hạn ký tự hiển thị bên phải.
+8. Trong **Allocation**, nhập tổng số tên người dùng mà tài khoản này được phép cấp.
+9. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+10. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Identity admin và tài khoản trong Voting as, điền Account, Suffix và Allocation rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-add-authority.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất thu hồi quyền phát hành tên người dùng
+
+Dùng thủ tục này để đề xuất thu hồi quyền cấp tên người dùng của một tài khoản.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Identity admin** và chọn tài khoản muốn thu hồi quyền.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Identity admin**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, nêu lý do thu hồi quyền.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhấn **Change** rồi chọn **Remove a username authority**.
+6. Nhấn **Authority** và chọn hậu tố cùng địa chỉ của tài khoản cần thu hồi quyền.
+7. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+8. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Identity admin, tài khoản trong Voting as và Remove a username authority, chọn tài khoản trong Authority rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-remove-authority.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất hủy một cuộc trưng cầu đang diễn ra
+
+Dùng **Referendum canceller** khi một cuộc trưng cầu có tham số sai, trùng đề xuất khác hoặc không còn cần thiết và bạn muốn dừng mà không phạt người đề xuất. Giai đoạn quyết định của đề xuất hủy kéo dài 7 ngày. Nếu được thông qua, cả tiền đặt cọc gửi đề xuất lẫn tiền đặt cọc cho giai đoạn quyết định của cuộc trưng cầu bị hủy đều có thể được hoàn lại.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Referendum canceller** rồi chọn cuộc trưng cầu đang diễn ra mà bạn muốn dừng.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Referendum canceller**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trong **Description**, giải thích vì sao cần hủy cuộc trưng cầu đó.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhấn **Referendum**, dựa vào mã số và tiêu đề để chọn cuộc trưng cầu cần dừng.
+6. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+7. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Referendum canceller, tài khoản trong Voting as và cuộc trưng cầu cần hủy trong Referendum rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-cancel.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Tìm thẻ của cuộc trưng cầu mới trong **Referenda**. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 1.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+### Đề xuất chấm dứt và tịch thu tiền đặt cọc của một cuộc trưng cầu độc hại
+
+Dùng **Referendum killer** khi phát hiện hành vi gian lận, lừa đảo lấy thông tin hoặc phát tán nội dung rác. Khi đề xuất được thông qua, cuộc trưng cầu bị báo cáo sẽ dừng ngay. Tiền đặt cọc gửi đề xuất và khoản đặt cọc cho giai đoạn quyết định nếu đã nộp đều bị tịch thu vào ngân quỹ.
+
+Trước tiên, mở **Governance** và nhấn **Referendum**.
+
+<Steps>
+
+1. Nhấn **Governance** trên thanh điều hướng phía trên.
+2. Nhấn **Referendum** trên thanh công cụ.
+
+</Steps>
+
+![Nhấn Governance trên đầu trang rồi nhấn Referendum trên thanh công cụ](../../../../assets/screenshots/wallet-governance-propose-open.png)
+
+Chuyển sang **Referendum killer** rồi chọn cuộc trưng cầu đang diễn ra mà bạn muốn dừng.
+
+<Steps>
+
+1. Nhấn **Track** rồi chọn **Referendum killer**.
+2. Nhập tiêu đề đề xuất dài tối đa 120 ký tự vào **Title**.
+3. Trình bày bằng chứng lạm dụng trong **Description**.
+4. Trong **Voting as**, chọn tài khoản đề xuất đã xác minh danh tính. Các khoản đặt cọc để gửi đề xuất và lưu văn bản sẽ bị khóa trên tài khoản này.
+5. Nhấn **Referendum**, dựa vào mã số và tiêu đề để chọn cuộc trưng cầu cần dừng.
+6. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+7. Nhấn **Sign and send**. Mạng sẽ khóa 5 NUMN làm tiền đặt cọc gửi đề xuất.
+
+</Steps>
+
+![Chọn Referendum killer, tài khoản trong Voting as và cuộc trưng cầu độc hại trong Referendum rồi nhấn Sign and send](../../../../assets/screenshots/wallet-governance-propose-kill.png)
+
+Cuối cùng, trên thẻ của cuộc trưng cầu mới, nộp tiền đặt cọc để có thể bắt đầu giai đoạn quyết định.
+
+<Steps>
+
+1. Trong **Referenda**, tìm thẻ đề xuất chấm dứt cuộc trưng cầu độc hại vừa tạo. Trong vòng 14 ngày, nhấn **Place decision deposit** rồi ký để khóa 10.000 NUMN tiền đặt cọc cho giai đoạn quyết định.
+
+</Steps>
+
+![Nhấn Place decision deposit ở cuối thẻ của cuộc trưng cầu mới](../../../../assets/screenshots/wallet-governance-deposit.png)
+
+## Yêu cầu thanh toán khoản chi ngân quỹ đã được duyệt
+
+Khoản chi đã duyệt không được thanh toán tự động. Bất kỳ ai cũng có thể gửi yêu cầu thanh toán. Nếu không ai gửi yêu cầu trong 30 ngày kể từ khi có thể nhận tiền, khoản chi sẽ hết hạn.
+
+<Steps>
+
+1. Trong **Governance**, nhấn thẻ **Approved spends**.
+2. Nhấn **Pay out** ở góc dưới bên trái thẻ khoản chi có trạng thái `READY` hoặc nhấn **Claim every ready spend** trên thanh công cụ. Ký để chuyển tiền cho người thụ hưởng ghi trong đề xuất.
+
+</Steps>
+
+![Mở Approved spends rồi nhấn Pay out hoặc Claim every ready spend](../../../../assets/screenshots/wallet-governance-spend.png)
+
+## Mở khóa tiền dùng cho quản trị
+
+### Mở khóa tiền biểu quyết đã hết hạn
+
+Sau khi rút phiếu, khi cuộc trưng cầu kết thúc hoặc khi bạn ngừng ủy quyền, hãy làm theo các bước sau để mở khóa khoản tiền không cần chờ hoặc đã hết thời hạn khóa.
+
+Trước tiên, mở **Release vote locks** từ trình đơn trên thẻ tài khoản.
+
+<Steps>
+
+1. Trong ví, vào **Accounts** và nhấn nút `⋮` ở góc trên bên phải thẻ tài khoản.
+2. Trong mục **Account**, nhấn **Release vote locks**.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản và nhấn Release vote locks](../../../../assets/screenshots/wallet-unlock-votes-open.png)
+
+Kiểm tra số tiền có thể mở khóa rồi ký.
+
+<Steps>
+
+1. Trong **For**, xác nhận hoặc chọn tài khoản cần mở khóa tiền biểu quyết. Bạn cũng có thể mở khóa khoản đã hết hạn cho tài khoản khác.
+2. Xem số tiền bị khóa theo từng nhóm và tổng số tiền sẽ trở về số dư có thể chuyển ở bên dưới.
+3. Nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không hiện vì bạn ký ngay trong tiện ích.
+4. Nhấn **Sign and send**.
+
+</Steps>
+
+![Xác nhận tài khoản trong For, xem tổng số tiền mở khóa, nhập mật khẩu rồi nhấn Sign and send](../../../../assets/screenshots/wallet-unlock-votes.png)
+
+### Nhận lại tiền đặt cọc của cuộc trưng cầu
+
+<Steps>
+
+1. Trong **Governance**, nhấn thẻ **Deposits to return**.
+2. Nhấn **Return every deposit** trên thanh công cụ để hoàn trả tất cả khoản đủ điều kiện cùng lúc. Để xử lý riêng một khoản, nhấn **Return it** hoặc **Clear it** trên thẻ tương ứng.
+
+</Steps>
+
+![Mở Deposits to return và nhấn Return every deposit trên thanh công cụ](../../../../assets/screenshots/wallet-governance-refund.png)
+
+- **Tiền đặt cọc cho giai đoạn quyết định.** Được hoàn toàn bộ khi đề xuất được thông qua, bị bác, hết hạn hoặc bị hủy. Chỉ bị tịch thu khi cuộc trưng cầu bị chấm dứt qua `Referendum killer`.
+- **Tiền đặt cọc gửi đề xuất là 5 NUMN.** Được hoàn nếu đề xuất được thông qua hoặc bị hủy. Không được hoàn nếu đề xuất bị bác, hết hạn vì chưa có tiền đặt cọc cho giai đoạn quyết định hoặc bị chấm dứt qua `Referendum killer`.
+- **Tiền đặt cọc lưu văn bản và dữ liệu gốc của lệnh gọi.** Mức đặt cọc là 5 NUMN cộng 0,01 NUMN mỗi byte. Sau khi cuộc trưng cầu kết thúc, xóa dữ liệu để nhận lại tiền.
+
+## Câu hỏi thường gặp
+
+### Aye, Nay và Abstain có nghĩa gì?
+
+Muốn được thông qua, đề xuất phải đạt cả hai ngưỡng trong suốt thời gian xác nhận. **Approval** là tỷ lệ phiếu tán thành trong tổng số phiếu tán thành và phản đối sau khi tính trọng số Conviction. **Support** là tỷ lệ giữa số NUMN thực dùng để tán thành hoặc bỏ phiếu trắng và lượng phát hành đang hoạt động của mạng.
+
+| Lựa chọn | Tác động đến Approval | Tác động đến Support | Khi nào nên chọn |
+| --- | --- | --- | --- |
+| **Aye** | Cộng số phiếu tán thành bằng số tiền nhân với Conviction, làm tăng Approval | Cộng số NUMN thực dùng, không nhân hệ số | Bạn tán thành đề xuất |
+| **Nay** | Cộng phiếu phản đối theo trọng số Conviction, làm giảm Approval | Không tính vào Support, nên phiếu phản đối không giúp đề xuất đạt ngưỡng này | Bạn phản đối đề xuất |
+| **Abstain** | Không cộng vào bên nào, giữ nguyên Approval | Cộng số NUMN thực dùng, không nhân hệ số và không khóa thêm sau khi có kết quả | Bạn muốn giúp đạt ngưỡng Support mà không làm thay đổi Approval |
+
+### Conviction dùng để làm gì?
+
+Hệ số **Conviction** càng cao thì cùng một lượng NUMN càng có trọng số lớn khi tính **Approval**. Nếu bên bạn chọn thắng, tiền cũng bị khóa lâu hơn sau cuộc trưng cầu.
+
+| Lựa chọn | Trọng số phiếu | Thời gian khóa sau khi kết thúc nếu bên bạn chọn thắng |
+| --- | --- | --- |
+| `0.1x` | 0,1× | Không khóa thêm |
+| `1x` | 1× | 7 ngày |
+| `2x` | 2× | 14 ngày |
+| `3x` | 3× | 28 ngày |
+| `4x` | 4× | 56 ngày |
+| `5x` | 5× | 112 ngày |
+| `6x` | 6× | 224 ngày |
+
+- Hệ số chỉ thay đổi trọng số của **Aye** và **Nay** khi tính **Approval**. Với **Support**, mạng luôn dùng số NUMN thực tế. Khi chọn **Abstain**, bạn không chọn hệ số.
+- NUMN dùng để bỏ phiếu vẫn nằm trong tài khoản của bạn. Bạn có thể dùng cả số dư đã khóa, chẳng hạn số tiền đang được mở khóa dần theo lịch.
+- Khi một tài khoản bỏ phiếu trong nhiều cuộc trưng cầu, mạng chỉ khóa số tiền lớn nhất của một phiếu. Các khoản không cộng dồn.
+- Nếu bên bạn chọn thắng và hệ số từ `1x` trở lên, thời hạn khóa tính từ khi cuộc trưng cầu kết thúc. Rút phiếu bằng **Take back** khi cuộc bỏ phiếu còn diễn ra không làm phát sinh thời hạn khóa mới. Sau khi rút phiếu hoặc khi hết hạn khóa, dùng [Release vote locks](/vi/wallet/governance/#mở-khóa-tiền-biểu-quyết-đã-hết-hạn) để mở khóa số tiền đủ điều kiện.
+
+### NUMN của tôi bị khóa bao lâu?
+
+Tiền bị khóa chừng nào phiếu của bạn còn được tính. Nếu bên bạn chọn thua, bạn bỏ phiếu trắng hoặc bạn chọn `0.1x`, phiếu đó không làm phát sinh thêm thời gian khóa sau cuộc trưng cầu. Các phiếu hoặc ủy quyền khác vẫn có thể khiến một phần hoặc toàn bộ số dư bị khóa.

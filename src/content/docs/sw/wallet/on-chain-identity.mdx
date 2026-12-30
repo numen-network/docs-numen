@@ -1,0 +1,216 @@
+---
+title: "Utambulisho kwenye mnyororo"
+description: "Thibitisha utambulisho wako kwa boti au kupitia msajili, ufute ili urejeshewe amana au usimamie akaunti ndogo zinazoutumia."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Utambulisho kwenye mnyororo huunganisha akaunti yako ya Numen na jina la kuonyesha hadharani pamoja na jina la mtumiaji lililothibitishwa kwenye mtandao wa kijamii. Ili kuanzisha kura ya maoni au kujiunga na kundi la wathibitishaji, unahitaji tathmini ya `Reasonable` au `KnownGood` kutoka kwa msajili na akaunti iliyothibitishwa kwenye Telegram, Discord au X.
+
+## Kuthibitisha utambulisho kwa boti
+
+Kwanza, kwenye **Accounts**, fungua dirisha la utambulisho kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya Numen.
+2. Chini ya **Identity**, bofya **Set an on chain identity**. Ikiwa tayari akaunti ina utambulisho, utaona **Edit the on chain identity**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na uchague Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Kisha weka jina la kuonyesha, ingia kwenye akaunti yako ya mtandao wa kijamii na utume taarifa kwenye mnyororo.
+
+<Steps>
+
+1. Acha chaguo la **Automatic** juu kulia na uweke jina la kuonyesha hadharani kwenye **Display name**, kwa mfano `Example`. Ukipenda, jaza **Avatar** kwa kiungo cha picha kinachoanza na `https://` na uweke maelezo mafupi kwenye **Bio**.
+2. Ikiwa akaunti imehifadhiwa kwenye kivinjari, **anza kwa kuweka nenosiri** katika **Account password** chini ya dirisha. Unapobofya kitufe cha uthibitishaji katika hatua inayofuata, pochi hutumia nenosiri hilo mara moja kutia saini ombi la kuingia. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+3. Bofya **Verify with Telegram** au **Verify with Discord** na uingie kwenye akaunti yako katika dirisha linalofunguka. Dirisha litajifunga lenyewe. Mstari wa huduma hiyo utaonyesha jina la mtumiaji lililothibitishwa na muda uliobaki kuanzia dakika 60.
+4. Kagua ada ya kutia saini (**Sign fee**), ada ya tathmini (**Judgement**) na amana inayorejeshwa (**Reserve**). Bofya **Sign and send** kabla ya muda kuisha.
+
+</Steps>
+
+![Jaza Display name na Account password kabla ya kuthibitisha Telegram, kisha bofya Sign and send](../../../../assets/screenshots/wallet-identity.png)
+
+Baada ya vitalu vichache, msajili wa kiotomatiki huandika tathmini ya `Reasonable` kwenye mnyororo. Nukta ya kijani huonekana karibu na jina la akaunti yako.
+
+<Aside type="caution">Ukibadilisha taarifa yoyote ya utambulisho baadaye, tathmini iliyopo kwenye mnyororo hufutwa na lazima uthibitishe utambulisho tena. Ukibadilisha tu jina la kuonyesha, picha au maelezo bila kubadilisha jina la mtumiaji lililothibitishwa kwenye Telegram au Discord, hutalipa tena ada ya kuingia ya NUMN 10 kwa akaunti hiyo.</Aside>
+
+## Kuomba msajili athibitishe utambulisho
+
+Boti hukagua Telegram na Discord pekee na haikubali taarifa nyingine za mawasiliano. Tumia njia hii ili kuthibitisha jina lako la mtumiaji kwenye **X** au kuweka tovuti, barua pepe, GitHub au Matrix kwenye mnyororo pamoja na ombi kwa msajili.
+
+Kwanza, kwenye **Accounts**, fungua dirisha la utambulisho kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya Numen.
+2. Chini ya **Identity**, bofya **Set an on chain identity**. Ikiwa tayari akaunti ina utambulisho, utaona **Edit the on chain identity**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na uchague Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Chagua **Manual**, jaza wasifu, acha kisanduku cha kuomba uthibitishaji kikiwa na tiki na utume taarifa kwenye mnyororo.
+
+<Steps>
+
+1. Bofya kichupo cha **Manual** katika kona ya juu kulia ya dirisha.
+2. Weka jina la kuonyesha hadharani kwenye **Display name**. Ni lazima ulijaze na lisizidi baiti 32. Jaza sehemu nyingine ukitaka. Ili kuanzisha kura ya maoni au kuwa mthibitishaji, jaza angalau sehemu moja kati ya **X**, **Telegram** na **Discord**.
+3. Katika sehemu ya **Checking**, chagua msajili anayepokea maombi ya moja kwa moja kwenye **Registrar**. Acha tiki kwenye **Ask this registrar to check it in the same signature** ili kusajili utambulisho na kulipa ada katika muamala mmoja. Ikiwa hakuna msajili anayepokea maombi hayo kwenye mtandao, fomu itakujulisha. Unaweza kutumia boti iliyoelezwa hapo juu.
+4. Weka nenosiri kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+5. Kagua makadirio ya ada na amana ya utambulisho inayorejeshwa chini kushoto, kisha bofya **Sign and send**.
+
+</Steps>
+
+![Chagua Manual, jaza Display name na majina ya mitandao ya kijamii, acha tiki ya uthibitishaji na ubofye Sign and send](../../../../assets/screenshots/wallet-identity-manual.png)
+
+Muamala ukiingia kwenye kitalu, dirisha hufungwa na ishara ya kusubiri huonekana karibu na jina la akaunti yako. Fuata maagizo ya msajili nje ya mnyororo ili kuonyesha kuwa akaunti ulizoorodhesha ni zako. Msajili akiandika `Reasonable` au `KnownGood` kwenye mnyororo, ishara hiyo hubadilika kuwa nukta ya kijani. Ili kughairi ombi na kurejeshewa ada iliyoshikiliwa kabla ya tathmini, fungua menyu `⋮` ya kadi, bofya **Withdraw the request** kisha **Withdraw it**.
+
+## Kuweka utambulisho bila kuuthibitisha
+
+Ikiwa unataka tu jina au maelezo yako yaonekane kwenye pochi na kivinjari cha vitalu, hifadhi utambulisho bila kumwomba msajili aukague. Hutalipa ada ya uthibitishaji. Amana ya utambulisho inayorejeshwa ndiyo itakayofungwa.
+
+Kwanza, kwenye **Accounts**, fungua dirisha la utambulisho kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya Numen.
+2. Chini ya **Identity**, bofya **Set an on chain identity**. Ikiwa tayari akaunti ina utambulisho, utaona **Edit the on chain identity**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na uchague Set an on chain identity](../../../../assets/screenshots/wallet-identity-open.png)
+
+Chagua **Manual**, jaza wasifu wako wa umma, ondoa tiki ya kuomba uthibitishaji na utume taarifa kwenye mnyororo.
+
+<Steps>
+
+1. Bofya kichupo cha **Manual** katika kona ya juu kulia ya dirisha.
+2. Weka jina la kuonyesha hadharani kwenye **Display name**. Ni lazima ulijaze na lisizidi baiti 32. Ukipenda, ongeza picha, maelezo mafupi au taarifa za mawasiliano.
+3. Katika **Checking**, ondoa tiki kwenye **Ask this registrar to check it in the same signature**. Ujumbe utabadilika kuwa `No request goes on chain`. Utambulisho pekee ndio utaandikwa kwenye mnyororo. Kisanduku hiki hakionekani ikiwa mtandao bado hauna msajili anayepokea maombi ya moja kwa moja.
+4. Weka nenosiri kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+5. Kagua makadirio ya ada na amana ya utambulisho inayorejeshwa chini kushoto, kisha bofya **Sign and send**.
+
+</Steps>
+
+![Chagua Manual, jaza Display name, ondoa tiki ya uthibitishaji na ubofye Sign and send](../../../../assets/screenshots/wallet-identity-unverified.png)
+
+Muamala ukiingia kwenye kitalu, dirisha hufungwa. Jina lako huonekana kwenye kadi na kivinjari cha vitalu pamoja na alama ya kijivu ya utambulisho ambao haujathibitishwa. Huwezi kuanzisha kura ya maoni wala kujiunga na kundi la wathibitishaji kwa utambulisho huo. Ili kuomba uthibitishaji baadaye bila kubadili taarifa, fungua menyu `⋮` ya kadi na ubofye **Ask a registrar**. Ili kutumia boti, bofya **Edit the on chain identity**, rudi kwenye **Automatic** na uingie kwenye akaunti yako ya mtandao wa kijamii.
+
+## Kufuta utambulisho na kurejeshewa amana
+
+Ikiwa huhitaji tena utambulisho kwenye mnyororo, unaweza kuufuta ili amana iliyofungwa chini ya **Reserve** irudi kwenye salio unaloweza kuhamisha.
+
+Kwanza, kwenye **Accounts**, fungua dirisha la kufuta utambulisho kupitia menyu ya kadi ya akaunti yako.
+
+<Steps>
+
+1. Kwenye pochi, fungua **Accounts** na ubofye menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ya Numen.
+2. Chini ya **Identity**, bofya **Clear on chain identity**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti na ubofye Clear on chain identity](../../../../assets/screenshots/wallet-identity-clear-open.png)
+
+Kisha tia saini ili uthibitishe kufuta taarifa na kufungua amana yako.
+
+<Steps>
+
+1. Weka nenosiri kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+2. Bofya kitufe chekundu cha **Clear it** chini kulia. Muamala ukiingia kwenye kitalu, dirisha hufungwa na amana yote ya utambulisho hurudi kwenye salio unaloweza kuhamisha.
+
+</Steps>
+
+![Jaza Account password na ubofye Clear it](../../../../assets/screenshots/wallet-identity-clear.png)
+
+## Kuongeza akaunti ndogo zinazotumia utambulisho wako
+
+Akaunti kuu iliyothibitishwa inaweza kuunganisha anwani za akaunti ndogo na jina lake. Kila akaunti ndogo hurithi uthibitishaji wa msajili. Ili kuzuia matumizi mabaya, mtandao hufunga amana kwenye akaunti kuu kwa kila akaunti ndogo. Akaunti ndogo inaweza kukataa uhusiano huo yenyewe na kuchukua amana hiyo.
+
+Kwanza, kwenye **Accounts**, fungua **Sub accounts** kupitia menyu ya kadi ya akaunti kuu iliyothibitishwa.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti kuu iliyothibitishwa.
+2. Chini ya **Identity**, bofya **Sub accounts**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti kuu na ubofye Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Ongeza kila akaunti ndogo kwenye orodha, kisha tuma mabadiliko kwenye mnyororo.
+
+<Steps>
+
+1. Katika **Add an account**, chagua au bandika anwani ya Numen `nu…` au ya EVM `0x` ya akaunti ndogo.
+2. Katika **Called**, andika kiambishi cha mwisho cha jina la akaunti ndogo, kwa mfano `Payouts`. Kisizidi baiti 32.
+3. Bofya **Add** ili akaunti ndogo iingie kwenye orodha ya juu. Lazima ubofye **Add** kabla ya kutia saini. Unaweza kurudia hatua hii ili kuongeza akaunti kadhaa kwa muamala mmoja.
+4. Weka nenosiri la akaunti kuu kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+5. Kagua makadirio ya ada na jumla ya amana za akaunti ndogo chini kushoto, kisha bofya **Sign and send**.
+
+</Steps>
+
+![Weka anwani na kiambishi, bofya Add kuiweka akaunti kwenye orodha, kisha bofya Sign and send](../../../../assets/screenshots/wallet-identity-subs.png)
+
+Muamala ukiingia kwenye kitalu, dirisha hufungwa. Kadi ya akaunti ndogo huonyesha `MainName/Suffix` na alama ya kijani ya uthibitishaji iliyorithiwa kutoka kwa akaunti kuu.
+
+## Kutenganisha akaunti ndogo na akaunti kuu
+
+Akaunti kuu ikiondoa akaunti ndogo, akaunti kuu hurejeshewa amana yote. Akaunti ndogo ikikataa uhusiano huo, akaunti kuu hupoteza amana na akaunti ndogo huipokea.
+
+### Kuondoa akaunti ndogo kupitia akaunti kuu na kurejeshewa amana
+
+Kama mmiliki wa akaunti kuu, fuata hatua hizi ili utenganishe akaunti ndogo na urejeshewe amana yake.
+
+Kwanza, kwenye **Accounts**, fungua **Sub accounts** kupitia menyu ya kadi ya akaunti kuu.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti kuu.
+2. Chini ya **Identity**, bofya **Sub accounts**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti kuu na ubofye Sub accounts](../../../../assets/screenshots/wallet-identity-subs-open.png)
+
+Ondoa akaunti ndogo kwenye orodha na utume mabadiliko kwenye mnyororo.
+
+<Steps>
+
+1. Tafuta akaunti ndogo kwenye orodha ya juu na ubofye alama ya pipa la taka upande wake wa kulia ili kuiondoa.
+2. Weka nenosiri la akaunti kuu kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+3. Bofya **Sign and send**. Muamala ukiingia kwenye kitalu, dirisha hufungwa na jina la akaunti kuu huondoka kwenye akaunti ndogo. Amana yote hurudi kwenye salio la akaunti kuu linaloweza kuhamishwa.
+
+</Steps>
+
+![Bofya pipa la taka kwenye mstari wa akaunti ndogo, weka nenosiri na ubofye Sign and send](../../../../assets/screenshots/wallet-identity-subs-remove.png)
+
+### Kukataa utambulisho wa akaunti kuu kupitia akaunti ndogo
+
+Ikiwa mtu ameunganisha akaunti yako kama akaunti ndogo bila ruhusa yako, au unataka kukata uhusiano huo bila saini ya akaunti kuu, fuata hatua hizi.
+
+Kwanza, kwenye **Accounts**, fungua dirisha la kukataa uhusiano kupitia menyu ya kadi ya akaunti ndogo.
+
+<Steps>
+
+1. Kwenye **Accounts**, bofya menyu `⋮` katika kona ya juu kulia ya kadi ya akaunti ndogo.
+2. Chini ya **Identity**, bofya **Reject the parent identity**.
+
+</Steps>
+
+![Fungua menyu ya kadi ya akaunti ndogo na ubofye Reject the parent identity](../../../../assets/screenshots/wallet-identity-quit-sub-open.png)
+
+Tia saini ili kukataa uhusiano na kupokea amana ya akaunti kuu.
+
+<Steps>
+
+1. Weka nenosiri la akaunti ndogo kwenye **Account password** chini ya dirisha. Kisanduku hiki hakionekani kwa akaunti za viendelezi.
+2. Bofya kitufe chekundu cha **Reject it** chini kulia. Muamala ukiingia kwenye kitalu, dirisha hufungwa na alama ya akaunti kuu huondoka kwenye kadi ya akaunti ndogo. Kama adhabu, amana iliyofungwa kwenye akaunti kuu huhamishwa moja kwa moja kwenda kwenye akaunti ndogo.
+
+</Steps>
+
+![Weka nenosiri la akaunti ndogo na ubofye Reject it](../../../../assets/screenshots/wallet-identity-quit-sub.png)

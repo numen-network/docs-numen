@@ -1,0 +1,50 @@
+---
+title: "Đào độc lập"
+description: "Tự đào NUMN trên máy của bạn và kiểm tra đồng bộ cùng phần thưởng khối trong nhật ký."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Chuẩn bị địa chỉ nhận thưởng
+
+[Tạo tài khoản Numen trong ví web](/vi/wallet/create-an-account/) rồi nhấn **Copy** trên thẻ tài khoản để sao chép địa chỉ `nu…`. Bạn cũng có thể [tạo tài khoản ngoại tuyến bằng dòng lệnh của nút](/vi/node/run-a-node/#tạo-ví-và-quản-lý-khóa-bằng-dòng-lệnh). Lưu cụm từ khôi phục gồm 12 từ ở chế độ ngoại tuyến trên thiết bị cá nhân. Chỉ truyền địa chỉ công khai `nu…` cho `--miner`.
+
+## Khởi động nút
+
+Nút phân phối tác vụ đào, tạo khối và ghi có phần thưởng. Nếu bạn đào theo nhóm thì nhóm đã vận hành nút, bạn có thể bỏ qua phần này.
+
+[Tải và giải nén gói phát hành](/vi/node/run-a-node/#tải-xuống) hoặc [biên dịch nút từ mã nguồn](/vi/node/build-from-source/) rồi chạy `numen` với tùy chọn `--miner`. Để đào, bạn chỉ cần địa chỉ công khai `nu…` dùng để nhận thưởng. Không bao giờ lưu khóa bí mật hoặc cụm từ khôi phục trên máy đào.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Phần thưởng khối luôn chuyển đến địa chỉ đặt bằng `--miner` trên nút. Phần mềm đào không thể đổi nơi nhận. Đừng bao giờ kết nối máy đào với nút không đáng tin cậy, nếu không bạn sẽ đào cho người khác.</Aside>
+
+| Tùy chọn | Chức năng |
+| --- | --- |
+| `--miner <SS58>` | Đặt địa chỉ nhận thưởng và bật [RPC đào](/vi/developers/mining-rpc/) cục bộ |
+| `--node-miner` | Chạy vòng quét tích hợp trên tất cả các lõi CPU |
+| `--node-miner <threads>` | Giới hạn số luồng đào bằng CPU của nút ở mức đã chỉ định |
+
+`--node-miner` chỉ dùng để thử nghiệm. Tốc độ băm quá thấp để đào thực tế.
+
+## Khởi động phần mềm đào
+
+Xem các tùy chọn khởi động trong tài liệu phần mềm hoặc [xem danh sách phần mềm đào hỗ trợ Numen](/vi/start/resources/#một-số-phần-mềm-đào).
+
+## Kiểm tra nhật ký
+
+Sau khi khởi động, kiểm tra ba điểm sau trong cửa sổ dòng lệnh.
+
+<Steps>
+
+1. Khi nút khởi động, kiểm tra xem dòng `Miner` có hiện đúng địa chỉ `nu…` nhận thưởng của bạn không.
+2. Chờ đồng bộ khối hoàn tất. Khi nút bắt kịp khối mới nhất, các dòng `Syncing` sẽ ngừng xuất hiện và thay bằng `Idle`. Khối đào được trước khi đồng bộ xong là khối mồ côi và không có thưởng.
+3. Mỗi khi máy đào tìm thấy khối hợp lệ, nhật ký hiện `Successfully mined block` rồi đến `Imported #<height>`. Phần thưởng chuyển thẳng đến địa chỉ nhận thưởng của bạn.
+
+</Steps>
+
+![Địa chỉ nhận thưởng, trạng thái Idle sau khi đồng bộ và các dòng nhật ký khi đào được khối](../../../../assets/screenshots/mining-node-logs.png)

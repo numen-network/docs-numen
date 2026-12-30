@@ -1,0 +1,71 @@
+---
+title: "Postupné uvolňování NUMN"
+description: "Ve webové peněžence nastavte lineární uvolňování NUMN nebo odemkněte dostupnou část sobě či příjemci, který nemá prostředky na poplatek."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Při lineárním uvolňování se s každým blokem zvyšuje částka NUMN, kterou lze odemknout. Zbytek nemůžete utratit předčasně. I částka, na kterou už máte nárok, zůstane na řetězci uzamčená, dokud někdo neodešle transakci k odemknutí.
+
+## Nastavení lineárního uvolňování
+
+Pošlete někomu mince s rozvrhem, podle kterého se budou postupně uvolňovat. Pokud chcete časově uzamknout vlastní zůstatek, zadejte jako příjemce svou adresu.
+
+<Aside type="caution">Po zápisu do řetězce už rozvrh nelze zrušit ani si mince vzít zpět. Před odesláním pečlivě zkontrolujte všechna pole.</Aside>
+
+Nejprve na kartě odesílatele otevřete **Vesting**.
+
+<Steps>
+
+1. Na stránce **Accounts** najděte kartu účtu, ze kterého budete peníze posílat. Vpravo nahoře na kartě klikněte na nabídku `⋮`.
+2. V nabídce klikněte na **Vesting**.
+
+</Steps>
+
+![Otevřete nabídku na kartě odesílatele a vyberte Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Potom přejděte na **Grant** a zadejte příjemce a délku uvolňování ve dnech.
+
+<Steps>
+
+1. Vpravo nahoře v dialogu klikněte na kartu **Grant**.
+2. V poli **To** vyberte nebo vložte adresu příjemce ve formátu Numen `nu…` nebo EVM `0x`. Výběrem vlastní adresy uzamknete svůj zůstatek.
+3. Do pole **Amount** zadejte celkovou částku. Minimum je 1 NUMN. Příjemce může mít současně nejvýš 28 aktivních rozvrhů.
+4. Do pole **Unlocks over** zadejte počet dní, během kterých se částka uvolní.
+5. Do pole **Starts at block** zadejte číslo počátečního bloku. Může být v minulosti i v budoucnosti. Necháte-li pole prázdné, uvolňování začne zařazením transakce do bloku.
+6. V přehledu zkontrolujte denní částku a číslo posledního bloku rozvrhu.
+7. Do pole **Account password** zadejte heslo a klikněte na **Sign and send**.
+
+</Steps>
+
+![Na kartě Grant zadejte příjemce, částku a počet dní a odešlete transakci](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Odemknutí dostupné částky
+
+Částku, na kterou už vznikl nárok, můžete odemknout sobě i jiné osobě. Za odemykací transakci na řetězci se platí poplatek. Pokud příjemce nemá žádné převoditelné NUMN, pošlete mu trochu NUMN na poplatek nebo za něj částku odemkněte z karty účtu s dostatečným zůstatkem.
+
+Na kartě účtu, který zaplatí poplatek, otevřete **Vesting**. Pokud odemykáte pro sebe, použijte vlastní kartu.
+
+<Steps>
+
+1. V peněžence otevřete **Accounts** a klikněte na nabídku `⋮` vpravo nahoře na kartě účtu, který zaplatí poplatek. Při odemykání pro sebe použijte svou kartu.
+2. V nabídce klikněte na **Vesting**.
+
+</Steps>
+
+![Otevřete nabídku na kartě plátce poplatku nebo příjemce a vyberte Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Potom zkontrolujte částku k odemknutí a odešlete transakci.
+
+<Steps>
+
+1. Vpravo nahoře ponechte zvolenou možnost **Unlock**. Klikněte na **For** a vyberte nebo vložte adresu `nu…` účtu, pro který chcete prostředky odemknout. Výchozí je účet aktuální karty.
+2. Zkontrolujte, že částka v poli **Unlockable** je větší než nula.
+3. U místního účtu v prohlížeči zadejte heslo do pole **Account password**. U účtů z rozšíření se toto pole nezobrazuje.
+4. Klikněte na **Sign and send**. Po zařazení transakce do bloku se částka uvedená v **Unlockable** ihned přičte k převoditelnému zůstatku příjemce.
+
+</Steps>
+
+![V poli For vyberte příjemce, zkontrolujte Unlockable a podepište transakci](../../../../assets/screenshots/wallet-vesting-other.png)

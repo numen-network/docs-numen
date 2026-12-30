@@ -1,0 +1,733 @@
+---
+title: "नोड चालवणे"
+description: "तयार बायनरी वापरून Numen चेन सिंक करा, eth-rpc जोडा आणि दोन्ही प्रोग्राम पार्श्वभूमीत सेवा म्हणून चालवा."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen नोड चेन सिंक करतो, स्थानिक RPC विनंत्यांना उत्तर देतो आणि इतर नोडना ब्लॉक पाठवतो. यासाठी खाते उघडण्याची, नोंदणी करण्याची किंवा टोकन स्टेक करण्याची गरज नाही.
+
+## आवश्यक साधने
+
+| संरचना | CPU | RAM | डिस्क |
+| --- | --- | --- | --- |
+| किमान | १ कोर | १ GB | ५ GB |
+| शिफारस केलेली | ४ कोर | ४ GB | २० GB |
+
+इतर नोडना जोडता यावे म्हणून फायरवॉलमध्ये TCP पोर्ट 30333 उघडा. NTP द्वारे संगणकाची वेळ अचूक ठेवण्यासाठी UDP पोर्ट 123 वर दोन्ही दिशांनी वाहतुकीला परवानगी द्या. संगणकाचे घड्याळ २ सेकंदांपेक्षा जास्त मागे असल्यास तुमचा नोड इतर नोडचे ब्लॉक नाकारू शकतो. घड्याळ २ सेकंदांपेक्षा जास्त पुढे असल्यास इतर नोड तुम्ही तयार केलेले ब्लॉक नाकारू शकतात. दोन्ही परिस्थितीत तुमचा नोड चेनच्या वेगळ्या शाखेवर एकटा पडू शकतो.
+
+## डाउनलोड
+
+[रिलीज पृष्ठावरून](https://github.com/numen-network/numen/releases) Linux `x86_64`, macOS `arm64` किंवा Windows `x86_64` साठीचे पॅकेज डाउनलोड करा. इतर प्लॅटफॉर्मसाठी [सोर्स कोडवरून बिल्ड करा](/mr/node/build-from-source/). प्रत्येक पॅकेजमध्ये नोडची बायनरी, `eth-rpc` आणि `mainnet-raw.json` असतात.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+पॅकेजमधील फाइल्स बाहेर काढा आणि ब्राउझरने लावलेला क्वारंटाइन गुणधर्म काढा. त्यामुळे Gatekeeper डिजिटल स्वाक्षरी नसलेल्या बायनरी चालवू देईल.
+
+</TabItem>
+<TabItem label="Windows">
+
+प्रथम [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) इन्स्टॉल करा. मग पॅकेजमधील फाइल्स बाहेर काढा.
+
+</TabItem>
+</Tabs>
+
+## नोड सुरू करा
+
+डीफॉल्टनुसार RPC सर्व्हर `ws://127.0.0.1:9944` वर विनंत्या स्वीकारतो. डेटा वेगळ्या फोल्डरमध्ये ठेवण्यासाठी `--base-path <dir>` वापरा.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+डीफॉल्ट सेटिंग्ज वापरून मेननेट सिंक करायला सुरुवात करा. नोड चेनचा डेटा `~/.local/share/numen/` मध्ये साठवतो.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[ब्लॉक एक्सप्लोररसाठी](https://github.com/numen-network/explorer) किंवा जुन्या ब्लॉकवरील EVM क्वेरींसाठी चेनच्या स्थितीचा संपूर्ण इतिहास हवा असल्यास `--state-pruning archive` जोडा.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+टेस्टनेट सिंक करण्यासाठी [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) त्याच फोल्डरमध्ये डाउनलोड करा आणि फाइलचा मार्ग `--chain` ला द्या.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+डीफॉल्ट सेटिंग्ज वापरून मेननेट सिंक करायला सुरुवात करा. नोड चेनचा डेटा `~/Library/Application Support/numen/` मध्ये साठवतो.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[ब्लॉक एक्सप्लोररसाठी](https://github.com/numen-network/explorer) किंवा जुन्या ब्लॉकवरील EVM क्वेरींसाठी चेनच्या स्थितीचा संपूर्ण इतिहास हवा असल्यास `--state-pruning archive` जोडा.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+टेस्टनेट सिंक करण्यासाठी [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) त्याच फोल्डरमध्ये डाउनलोड करा आणि फाइलचा मार्ग `--chain` ला द्या.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+डीफॉल्ट सेटिंग्ज वापरून मेननेट सिंक करायला सुरुवात करा. नोड चेनचा डेटा `%LOCALAPPDATA%\numen.exe\data\` मध्ये साठवतो.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[ब्लॉक एक्सप्लोररसाठी](https://github.com/numen-network/explorer) किंवा जुन्या ब्लॉकवरील EVM क्वेरींसाठी चेनच्या स्थितीचा संपूर्ण इतिहास हवा असल्यास `--state-pruning archive` जोडा.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+टेस्टनेट सिंक करण्यासाठी [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) त्याच फोल्डरमध्ये डाउनलोड करा आणि फाइलचा मार्ग `--chain` ला द्या.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC सुरू करा
+
+`eth_*`, `net_*` आणि `web3_*` या पद्धती उपलब्ध करण्यासाठी नोडसोबत त्याच पॅकेजमधील `eth-rpc` वापरा. एका टर्मिनलमध्ये `--state-pruning archive` आणि `--eth-rpc` देऊन नोड सुरू करा. दुसऱ्या टर्मिनलमध्ये `eth-rpc` चालवून ते नोडच्या WebSocket पोर्टला जोडा.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+सर्व ब्लॉकचा इतिहास पाहण्यासाठी Ethereum साधनांमध्ये `http://127.0.0.1:9944` हा पत्ता द्या. थेट `eth-rpc` शी जोडण्यासाठी `http://127.0.0.1:8545` वापरा. नोड आणि `eth-rpc` नेहमी एकाच रिलीजमधून एकत्र अपडेट करा.
+
+## पार्श्वभूमीत सेवा चालवणे
+
+नोड आणि `eth-rpc` यांची सेवा म्हणून नोंदणी करा. त्यामुळे संगणक सुरू होताच दोन्ही प्रोग्राम चालू होतील आणि अचानक बंद पडल्यास आपोआप पुन्हा सुरू होतील.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`, `eth-rpc` आणि `mainnet-raw.json` या फाइल्स `/numen` मध्ये ठेवा. पुढील संरचना `/etc/systemd/system/numen.service` मध्ये जतन करा. Ethereum RPC ची गरज नसल्यास `--state-pruning archive` आणि `--eth-rpc` वगळा.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ethereum RPC चालवणार असल्यास `/etc/systemd/system/numen-eth-rpc.service` ही फाइलही जतन करा.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+सेवा चालू करा आणि लॉग तपासा.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`, `eth-rpc` आणि `mainnet-raw.json` या फाइल्स `/usr/local/numen` मध्ये कॉपी करा.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` जतन करा. Ethereum RPC ची गरज नसल्यास `--state-pruning`, `archive`, `--eth-rpc` आणि `http://127.0.0.1:8545` असलेल्या ओळी वगळा.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ethereum RPC चालवणार असल्यास `/Library/LaunchDaemons/org.numen.eth-rpc.plist` ही फाइलही जतन करा.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist फाइल्सच्या परवानग्या ठरवा, सेवा लोड करा आणि लॉग पाहत राहा.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+प्रशासक म्हणून PowerShell उघडा. `numen.exe`, `eth-rpc.exe` आणि `mainnet-raw.json` या फाइल्स `C:\numen` मध्ये कॉपी करा आणि `winget` वापरून [NSSM](https://nssm.cc/) इन्स्टॉल करा.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+प्रशासक म्हणून PowerShell ची नवीन विंडो उघडा. त्यामुळे `nssm` ही कमांड `PATH` मध्ये सापडेल. `numen` सेवेची नोंदणी करा. Ethereum RPC ची गरज नसल्यास `--state-pruning archive` आणि `--eth-rpc` असलेल्या ओळी वगळा.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ethereum RPC चालवणार असल्यास `numen-eth-rpc` सेवेचीही नोंदणी करा.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+सेवा सुरू करा आणि नोडचा लॉग पाहा. `eth-rpc` चा लॉग पाहण्यासाठी त्याऐवजी `C:\numen\eth-rpc.log` हा मार्ग द्या.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+लॉगमध्ये पुढील चार गोष्टी तपासा.
+
+<Steps>
+
+1. `numen` ने `127.0.0.1:9944` वर JSON-RPC सर्व्हर सुरू केला आहे याची खात्री करा.
+2. ब्लॉक इम्पोर्ट होत असताना `Syncing` असलेल्या ओळींमध्ये `best` चे मूल्य `target` च्या जवळ जात आहे का ते पाहा.
+3. नेटवर्कवरील सर्वात अलीकडच्या ब्लॉकच्या उंचीवर `Idle` दिसेपर्यंत थांबा. आता नोड पूर्णपणे सिंक झाला आहे.
+4. `eth-rpc` वापरत असल्यास `eth-rpc` च्या लॉगमध्ये JSON-RPC सर्व्हर `127.0.0.1:8545` वर सुरू झाला आहे का ते तपासा.
+
+</Steps>
+
+![लॉगमध्ये नोडचा पोर्ट 9944, Syncing ची प्रगती, सिंक पूर्ण झाल्यावर Idle स्थिती आणि eth-rpc चा पोर्ट 8545](../../../../assets/screenshots/node-sync-logs.png)
+
+## बायनरी अपडेट करणे
+
+सेवा थांबवा, जुन्या बायनरींच्या जागी नवीन पॅकेजमधील बायनरी ठेवा आणि सेवा पुन्हा सुरू करा. चेनचा आधीचा डेटा तसाच राहील.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## RPC सुरक्षितपणे सार्वजनिक करणे
+
+localhost चा डीफॉल्ट RPC पोर्ट थेट इंटरनेटवर कधीही उघडू नका. मर्यादा घातल्या नसतील तर त्याच पोर्टवरून प्रशासकीय कामेही करता येतात. बाहेरील क्लायंटसाठी `--rpc-external --rpc-methods safe --rpc-cors all` वापरा. कॉल आणि जोडण्यांची संख्या मर्यादित करण्यासाठी `--rpc-rate-limit <calls-per-min>` आणि `--rpc-max-connections <n>` जोडा. नोडच्या पुढे Caddy किंवा Nginx ठेवून TLS जोडणी (`wss://`) तिथेच समाप्त करा.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## कमांड लाइनचे पर्याय
+
+`numen` सुरू करण्याचे सर्व पर्याय आणि उपकमांड खाली ११ गटांत दिल्या आहेत. जे पर्याय एकत्र द्यावे लागतात किंवा एकत्र देता येत नाहीत, त्यांचे नेहमीचे संच त्या गटाच्या सुरुवातीला दिले आहेत.
+
+### चेनचे तपशील, नोडची भूमिका आणि डेटाचे मार्ग
+
+सार्वजनिक नेटवर्कला जोडण्यासाठी JSON फाइलचा (`mainnet-raw.json` किंवा `testnet-raw.json`) मार्ग `--chain` ला द्या. अंगभूत नावे `mainnet` किंवा `testnet` दिल्यास प्रोग्राम नवीन जेनेसिस ब्लॉक बनवतो. नोड रिकाम्या खासगी चेनवर राहतो आणि त्याला इतर नोड सापडत नाहीत.
+
+`--dev` स्थानिक संगणकावर एकाच नोडची चेन सुरू करतो. यात `--chain dev`, `--alice` (कीस्टोअरमध्ये Alice च्या सत्राच्या कळा ठेवून `--name Alice --validator`), `--rpc-cors all`, `--tmp` (जर `--base-path` दिलेला नसेल), `--no-mdns`, `--discover-local` आणि `--allow-private-ip` आपोआप लागू होतात.
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--chain <SPEC>` | `--dev` वगळता इतर वेळी आवश्यक | चेनच्या JSON फाइलचा मार्ग किंवा विकासासाठी अंगभूत संच (`dev`, `local`, `integration`). सार्वजनिक नेटवर्कसाठी नेहमी `mainnet-raw.json` किंवा `testnet-raw.json` द्या. अंगभूत नावे `mainnet` आणि `testnet` वापरू नका |
+| `--dev` | बंद | स्थानिक संगणकावर विकासासाठी एका नोडची चेन सुरू करतो |
+| `-d, --base-path <PATH>` | ऑपरेटिंग सिस्टमचा डेटा फोल्डर | चेनचा डेटाबेस, नेटवर्कची कळ आणि कीस्टोअर यांचा मुख्य फोल्डर ठरवतो |
+| `--tmp` | बंद (`--dev` दिल्यास आणि `--base-path` न दिल्यास आपोआप चालू) | यादृच्छिक नावाचा तात्पुरता फोल्डर वापरतो. प्रोग्राम बंद करताना डेटाबेस, नेटवर्कची कळ आणि कीस्टोअर हटवतो |
+| `--name <NAME>` | आपोआप निवडलेले नाव | इतर नोडना आणि टेलिमेट्रीमध्ये दिसणारे नोडचे नाव, जास्तीत जास्त ६४ अक्षरे |
+| `--validator` | बंद | GRANDPA मध्ये मतदान करण्यासाठी आणि चेनच्या स्थितीचे पुरावे पाठवण्यासाठी नोड `AUTHORITY` म्हणून सुरू करतो. P2P साठी डीफॉल्टनुसार थेट TCP वापरतो आणि ऑफचेन वर्कर सुरू करतो |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | बंद | चाचणीसाठी व्हॅलिडेटर सुरू करण्याचे शॉर्टकट. चाचणी खात्याच्या सत्राच्या कळा कीस्टोअरमध्ये आधीच ठेवून `--name <Role> --validator` चालवण्यासारखेच काम करतात |
+| `-h, --help` | नाही | थोडक्यात (`-h`) किंवा संपूर्ण (`--help`) मदत दाखवून प्रोग्राम बंद करतो |
+| `-V, --version` | नाही | बायनरीची आवृत्ती दाखवून प्रोग्राम बंद करतो |
+
+### कमांड लाइनवरून वॉलेट तयार करणे आणि कळा सांभाळणे
+
+`numen key` वापरून नोड सुरू न करताही तुम्ही ऑफलाइन खाते तयार करू शकता, पत्ते तपासू शकता, सत्राच्या कळा कीस्टोअरमध्ये ठेवू शकता आणि P2P ओळखीच्या कळा सांभाळू शकता. डीफॉल्ट SS58 उपसर्ग `14240` असल्यामुळे `generate` थेट वापरता येणारा `nu…` पत्ता देतो. ग्राफिकल इंटरफेस नसलेल्या सर्व्हरवर अशा प्रकारे `--miner` साठी बक्षीस मिळवण्याचा पत्ता तयार करा. नंतर पैसे पाठवायचे असतील तेव्हा [खाते तयार करण्याच्या सूचनांनुसार](/mr/wallet/create-an-account/) ते १२ शब्द वेब वॉलेटमध्ये इम्पोर्ट करा.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` आणि `key inspect` गोपनीय माहिती टर्मिनलमध्ये दाखवतात. `--keystore-path` दिला तरी ते डिस्कवर काहीही लिहीत नाहीत. विंडो बंद करण्यापूर्वी रिकव्हरी वाक्यांशाची प्रत ऑफलाइन जपून ठेवा. दोन्ही कमांडमध्ये `--password` दिल्यास BIP39 नुसार कळ तयार करताना अतिरिक्त पासफ्रेज (`seed///password`) वापरला जातो. त्यामुळे मिळणारा `nu…` पत्ता बदलतो. पासफ्रेज ठरवला असेल तर वेब वॉलेटमध्ये **From seed** वापरून इम्पोर्ट करताना १२ शब्दांनंतर लगेच `///password` जोडा. तो वगळल्यास वेगळा, रिकामा पत्ता उघडेल.</Aside>
+
+| उपकमांड | उपयोग |
+| --- | --- |
+| `key generate` | ऑफलाइन यादृच्छिक खाते तयार करून रिकव्हरी वाक्यांश, हेक्स स्वरूपातील सीड, सार्वजनिक कळ आणि `nu…` पत्ता दाखवते |
+| `key inspect [URI]` | रिकव्हरी वाक्यांश (हवे असल्यास `//hard`, `/soft` किंवा `///password` सह), हेक्स सीड, `nu…` पत्ता, सार्वजनिक कळ किंवा फाइलचा मार्ग यांवरून सार्वजनिक कळ आणि `nu…` पत्ता काढते. `[URI]` न दिल्यास इनपुट विचारते |
+| `key insert` | नोडच्या डिस्कवरील कीस्टोअरमध्ये सत्राच्या कळीच्या प्रकारानुसार खासगी कळ ठेवते. `key` ची ही एकमेव उपकमांड कीस्टोअरमध्ये लिहिते |
+| `key generate-node-key` | नोडचा `PeerId` ठरवणारी `ed25519` प्रकारची P2P नेटवर्क कळ तयार करते. हे वॉलेट खाते नाही आणि त्यात निधी नसतो |
+| `key inspect-node-key` | P2P नेटवर्कची कळ वाचून तिचा `PeerId` दाखवते |
+
+`numen key` च्या उपकमांडचे पर्याय खाली दिले आहेत. चेनचा फोल्डर शोधण्यासाठी `key insert` सोबत `--chain`, `--dev` आणि `--base-path` हे पर्यायही वापरता येतात. लॉगचे पर्यायही उपलब्ध आहेत.
+
+| पर्याय | उपकमांड | डीफॉल्ट | उपयोग |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | रिकव्हरी वाक्यांशातील शब्दांची संख्या (१२, १५, १८, २१ किंवा २४) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | स्वाक्षरीची पद्धत, `insert` साठी आवश्यक. `sr25519`, `ed25519` किंवा `ecdsa` निवडा |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | आउटपुटचे स्वरूप (`text` किंवा `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | पत्त्याचा SS58 उपसर्ग बदलतो. `inspect-node-key` साठी हा पर्याय कालबाह्य असून त्याचा काहीही परिणाम होत नाही |
+| `--public` | `inspect` | बंद | `[URI]` हा रिकव्हरी वाक्यांश किंवा सीड न मानता `0x…` स्वरूपातील हेक्स सार्वजनिक कळ मानतो |
+| `--expect-public <KEY>` | `inspect` | बंद | कळ तयार करण्याचा मार्ग न जोडता केवळ रिकव्हरी वाक्यांश दिलेल्या सार्वजनिक कळीशी किंवा पत्त्याशी जुळतो का ते तपासतो. `--public` सोबत वापरता येत नाही |
+| `--key-type <TYPE>` | `insert` | आवश्यक | कीस्टोअरमधील चार अक्षरांचा टॅग. रनटाइम 10400 मध्ये GRANDPA सत्राच्या कळीसाठी `gran` वापरा |
+| `--suri <SURI>` | `insert` | टर्मिनलमध्ये विचारले जाते | इम्पोर्ट करण्यासाठी रिकव्हरी वाक्यांश, हेक्स सीड किंवा फाइलचा मार्ग |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | नाही | कमांड लाइन, फाइल किंवा टर्मिनलमधील प्रश्नाद्वारे पासफ्रेज घेतो. तो कळ तयार करताना वापरला जात असल्यामुळे कळ आणि पत्ता दोन्ही बदलतात |
+| `--keystore-path <PATH>` | `insert` | चेनचे कीस्टोअर | `insert` साठी कीस्टोअरचा फोल्डर. डीफॉल्ट मार्ग `<chain-dir>/keystore` आहे. `generate` आणि `inspect` हा पर्याय दुर्लक्षित करतात |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | प्रमाणित इनपुट व आउटपुट | P2P कळीच्या फाइलचा मार्ग. फाइल किंवा मुख्य फोल्डर न दिल्यास कळ तयार करणारी कमांड खासगी कळ stdout वर आणि `PeerId` stderr वर लिहिते. तपासणीची कमांड stdin वरून वाचते |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | बंद | P2P कळ थेट ३२ बाइटच्या बायनरी स्वरूपात वाचतो किंवा लिहितो. डीफॉल्ट स्वरूप हेक्स मजकूर आहे |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | बंद | `--chain <SPEC>` सोबत वापरल्यास नोडची कळ डेटा फोल्डरच्या `network` उपफोल्डरमध्ये लिहितो. आधीची कळ बदलत नाही |
+
+### मायनिंगचे पर्याय एकत्र वापरणे
+
+`--miner` आणि `--node-miner` यांद्वारे ब्लॉकचे साचे तयार करणे, बाहेरील मायनरसाठी RPC आणि नोडच्या CPU स्कॅन थ्रेडची संख्या नियंत्रित होते. `--node-miner` दिला पण `--miner` दिला नाही तर नोड त्रुटी दाखवून थांबतो.
+
+| प्रकार | पर्यायांचा संच | नोडचे काम |
+| --- | --- | --- |
+| साधे सिंक | दोन्हीपैकी कोणताही नाही | फक्त ब्लॉक सिंक करून पुढे पाठवतो. ब्लॉकचे साचे तयार करत नाही आणि `mining_*` RPC उघडत नाही |
+| बाहेरील मायनर किंवा पूल | `--miner <SS58>` | बक्षिसे `nu…` पत्त्यावर पाठवतो आणि `numen-miner` साठी `mining_getTask`, `mining_subscribeTask` व `mining_submitSeal` उपलब्ध करतो. स्थानिक स्कॅन थ्रेडची संख्या `0` असते |
+| नोडमध्ये पूर्ण CPU वापरून मायनिंग | `--miner <SS58> --node-miner` | सर्व लॉजिकल कोरवर स्कॅन चालवतो (`--node-miner 0` प्रमाणे). `mining_*` देखील उपलब्ध राहतात |
+| नोडमध्ये मर्यादित CPU वापरून मायनिंग | `--miner <SS58> --node-miner <N>` | स्थानिक पातळीवर `<N>` स्कॅन थ्रेड चालवतो आणि `mining_*` उपलब्ध ठेवतो |
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--miner <SS58>` | बंद | ब्लॉकच्या बक्षिसासाठी `nu…` हा SS58 पत्ता ठरवतो आणि बाहेरील मायनरसाठी JSON-RPC उघडतो |
+| `--node-miner [<THREADS>]` | बंद | `--miner` आवश्यक आहे. नोडच्या प्रक्रियेत सर्व कोरवर (मूल्य न दिल्यास किंवा `0` दिल्यास) किंवा `<THREADS>` कोरवर PoScan चालवतो |
+
+### Ethereum RPC कॉल पुढे पाठवणे
+
+`--eth-rpc` दिल्यास नोडच्या JSON-RPC पोर्टवरच (डीफॉल्ट `9944`) `eth_*`, `net_*`, `web3_*` आणि `eth_subscribe` उपलब्ध होतात. अर्काइव्ह मोडमध्ये त्याच पोर्टवरून सुरुवातीचे ब्लॉकही पाहता येतात.
+
+| प्रकार | पर्यायांचा संच | उपलब्ध इतिहास |
+| --- | --- | --- |
+| अलीकडचे आणि नवीन रनटाइमचे ब्लॉक | `--eth-rpc http://127.0.0.1:8545` | सर्व Ethereum कॉल `eth-rpc` कडे पाठवतो. `pallet-revive` वर जाण्यापूर्वीचे ब्लॉक उपलब्ध नसतात |
+| जेनेसिसपासून सर्वात अलीकडच्या ब्लॉकपर्यंत | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | बदलापूर्वीचे Frontier ब्लॉक नोड स्वतः इंडेक्स करतो आणि त्यांबद्दलच्या क्वेरींना उत्तर देतो. नंतरचे ब्लॉक व सदस्यता `eth-rpc` कडे पाठवतो. वेगवेगळ्या काळातील क्वेरींसाठी रनटाइम वारंवार लोड होऊ नये म्हणून `--runtime-cache-size` वाढवा |
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | बंद | विनंत्या स्वीकारणाऱ्या `eth-rpc` सर्व्हरचा URL (`http://`, `https://`, `ws://` किंवा `wss://`) |
+
+### डेटा छाटणी, डेटाबेस आणि सिंक
+
+पहिल्यांदा नोड सुरू केल्यावर स्थिती साठवण्याचा मोड डेटाबेसमध्ये निश्चित होतो. नोड पुन्हा सुरू करून छाटणीवरून अर्काइव्हवर किंवा उलट बदल करता येत नाही. फक्त किती ब्लॉकची स्थिती ठेवायची तो आकडा बदलता येतो. आकडा वाढवून हटवलेला डेटा परत मिळत नाही. मोड बदलण्यापूर्वी `purge-chain` वापरून चेनचा डेटाबेस हटवा.
+
+| संरचना | पर्यायांचा संच | सिंक आणि डिस्कचा वापर |
+| --- | --- | --- |
+| डीफॉल्ट छाटणीसह पूर्ण नोड | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | प्रत्येक ब्लॉक पुन्हा चालवतो. शेवटच्या २५६ अंतिम झालेल्या ब्लॉकची स्थिती आणि मुख्य चेनवरील ब्लॉकची सामग्री ठेवतो. सर्वात कमी जागा लागते |
+| जलद सिंक करणारा पूर्ण नोड | `--state-pruning 256`<br />`--sync fast` | जुने ब्लॉक न चालवता अलीकडची स्थिती मर्कल पुराव्यांसह डाउनलोड करून लवकर नेटवर्कच्या उंचीपर्यंत पोहोचतो |
+| संपूर्ण इतिहास ठेवणारा नोड | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | एक्सप्लोरर, जुन्या ब्लॉकवरील EVM कॉल आणि मेश एक्सपोर्टसाठी जेनेसिसपासून सर्व स्थिती आणि ब्लॉकची सामग्री ठेवतो. `fast` आणि `fast-unsafe` वापरून सिंक करता येत नाही |
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | सर्व ब्लॉकची (`archive`), मुख्य चेनवरील अंतिम झालेल्या ब्लॉकची (`archive-canonical`) किंवा शेवटच्या `<N>` अंतिम झालेल्या ब्लॉकची स्थिती ठेवतो |
+| `--blocks-pruning <MODE>` | `archive-canonical` | ब्लॉकची सामग्री आणि अंतिमतेचे पुरावे ठेवण्याचा मोड (`archive`, `archive-canonical` किंवा `<N>`) |
+| `--sync <MODE>` | `full` | `full` प्रत्येक ब्लॉक चालवतो. `fast` छाटणी करणाऱ्या नोडवर पुराव्यांसह स्थिती डाउनलोड करतो, तर `fast-unsafe` पुराव्यांशिवाय. Numen मध्ये वॉर्प पुरवठादार सेट केलेला नसल्यामुळे `warp` दिल्यास नोड सुरू होत नाही |
+| `--database <DB>` | `rocksdb` | स्टोरेज इंजिन (`rocksdb`, `paritydb` किंवा `auto`). शेवटचा पर्याय विद्यमान डेटाबेस ठेवतो आणि नवीन डेटाबेससाठी ParityDB वापरतो. `paritydb-experimental` हे `paritydb` चे कालबाह्य नाव आहे |
+| `--db-cache <MiB>` | `1024` | RocksDB कॅशेची कमाल मेमरी MiB मध्ये |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | स्थितीच्या ट्राय कॅशेचा आकार बाइटमध्ये. बंद करण्यासाठी `0` द्या |
+| `--warm-up-trie-cache [<MODE>]` | बंद | नोड सुरू झाल्यावर ट्रायची कॅशे आधीच भरतो. मूल्य न दिल्यास `non-blocking` वापरतो. `non-blocking` किंवा `blocking` देता येते. प्रत्यक्ष सेवेत `blocking` टाळा |
+
+### JSON-RPC, सार्वजनिक प्रवेश आणि कॉलची मर्यादा
+
+डीफॉल्टनुसार नोड फक्त localhost च्या `9944` पोर्टवर विनंत्या घेतो आणि प्रशासकीय कॉलना परवानगी देतो. सार्वजनिक RPC, रिव्हर्स प्रॉक्सी किंवा प्रशासन व सार्वजनिक वापरासाठी वेगवेगळे पोर्ट हवे असल्यास पुढील पर्याय वापरा.
+
+| संरचना | पर्यायांचा संच | परिणाम |
+| --- | --- | --- |
+| सुरक्षित सार्वजनिक RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | सर्व नेटवर्क इंटरफेसवर विनंत्या घेतो, कळा व प्रशासनाशी संबंधित असुरक्षित पद्धती रोखतो आणि कोणत्याही स्रोताकडून ब्राउझरच्या विनंत्या स्वीकारतो |
+| प्रॉक्सीमागे IP नुसार मर्यादा | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy किंवा Nginx च्या हेडरमधील IP वरून दर मिनिटाच्या कॉलची मर्यादा लागू करतो. अंतर्गत इंडेक्सरच्या सबनेटना सूट देतो |
+| स्वतंत्र पोर्ट | `--experimental-rpc-endpoint <KV>` एकापेक्षा जास्त वेळा द्या | एकाच प्रक्रियेत एका पोर्टवर निर्बंध नसलेला स्थानिक RPC आणि दुसऱ्यावर कॉलची मर्यादा असलेला सुरक्षित RPC चालतो |
+
+पुढील उदाहरणात एकाच प्रक्रियेत प्रशासनासाठी स्थानिक पोर्ट आणि मर्यादित कॉलसाठी सार्वजनिक पोर्ट उघडतो. प्रत्येक पोर्टच्या सेटिंग्ज स्वल्पविरामाने वेगळ्या करा. `listen-addr=<ip:port>` देणे आवश्यक आहे. पुढील पर्याय ऐच्छिक आहेत. `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` सुरू करण्यापूर्वी फायरवॉलमध्ये नोडच्या RPC पोर्टवर फक्त स्थानिक रिव्हर्स प्रॉक्सीला प्रवेश द्या. अन्यथा थेट जोडलेले क्लायंट `X-Forwarded-For` किंवा `X-Real-IP` मध्ये खोटी माहिती देऊन कॉलची मर्यादा आणि परवानगी असलेल्या IP ची तपासणी टाळू शकतात.</Aside>
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP आणि WebSocket वर JSON-RPC साठी TCP पोर्ट |
+| `--rpc-external` | बंद | सर्व इंटरफेसवर विनंत्या स्वीकारतो आणि लॉगमध्ये सुरक्षेचा इशारा नोंदवतो |
+| `--unsafe-rpc-external` | बंद | `--rpc-external` प्रमाणेच काम करतो, पण इशारा देत नाही |
+| `--rpc-methods <SET>` | `auto` | `auto` मोडमध्ये localhost वर सर्व पद्धती आणि बाहेरून फक्त `safe` मधील पद्धती उपलब्ध असतात. थेट `safe` किंवा `unsafe` देखील निवडता येते |
+| `--rpc-cors <ORIGINS>` | Localhost | `Origin` साठी मान्य मूल्यांची यादी. डीफॉल्टनुसार localhost व `https://polkadot.js.org` किंवा `--dev` दिल्यास `all`. तपासणी वगळण्यासाठी `all` वापरा |
+| `--rpc-max-connections <N>` | `100` | एकाच वेळी उघड्या RPC जोडण्यांची कमाल संख्या |
+| `--rpc-max-request-size <MB>` | `15` | HTTP व WS विनंतीचा कमाल आकार MB मध्ये |
+| `--rpc-max-response-size <MB>` | `15` | HTTP व WS उत्तराचा कमाल आकार MB मध्ये (`--eth-rpc` लाही लागू) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | प्रत्येक जोडणीवरील सक्रिय सदस्यतांची मर्यादा |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | प्रत्येक जोडणीवर रांगेत किती संदेश जमा झाल्यावर नवीन संदेश वाचणे तात्पुरते थांबेल |
+| `--rpc-disable-batch-requests` | बंद | अ‍ॅरेमध्ये एकत्र पाठवलेल्या JSON-RPC विनंत्या नाकारतो |
+| `--rpc-max-batch-request-len <N>` | मर्यादा नाही | एका JSON-RPC बॅचमधील कॉलची मर्यादा |
+| `--rpc-rate-limit <N>` | बंद | प्रत्येक जोडणीवर दर मिनिटाला कॉलची मर्यादा |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | रिकामी यादी | कॉलच्या मर्यादेतून सूट असलेल्या CIDR श्रेणी |
+| `--rpc-rate-limit-trust-proxy-headers` | बंद | क्लायंटचा IP शोधताना आणि परवानगीची यादी तपासताना प्रॉक्सीने पाठवलेल्या हेडरवर विश्वास ठेवतो |
+| `--experimental-rpc-endpoint <KV>...` | बंद | एका पोर्टच्या पर्यायांऐवजी अनेक एंडपॉइंट सेट करतो. वरील पर्याय वापरून प्रत्येक एंडपॉइंटसाठी ही नोंद पुन्हा द्या |
+
+### P2P नेटवर्क आणि इतर नोडशी जोडणी
+
+डीफॉल्टनुसार P2P नेटवर्क `litep2p` आणि पोर्ट `30333` वापरते. सेंट्री नोडशी जोडण्यासाठी, NAT मागून संपर्क साधण्यासाठी किंवा Bitswap वर डेटा देण्यासाठी पुढील पर्याय एकत्र वापरा.
+
+| संरचना | पर्यायांचा संच | परिणाम |
+| --- | --- | --- |
+| सेंट्री नोड किंवा खासगी जोडणी | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT द्वारे नोड शोधणे बंद करून फक्त राखीव नोडशी ब्लॉक सिंक करतो. व्हॅलिडेटर तरीही इतर व्हॅलिडेटरशी जोडले जाऊ शकतात |
+| NAT मागून सार्वजनिक पत्ता जाहीर करणे | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | स्थानिक पत्त्यावर जोडण्या स्वीकारतो आणि इतर नोडना जोडण्यासाठी बाहेरील Multiaddr कळवतो |
+| IPFS Bitswap वर व्यवहार देणे | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | इंडेक्स केलेले व्यवहार Bitswap वर उपलब्ध करतो. डीफॉल्ट सेटिंग `--network-backend litep2p` आवश्यक आहे. `libp2p` वापरल्यास नोड सुरू होत नाही |
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P जोडण्या स्वीकारण्यासाठी TCP पोर्ट |
+| `--listen-addr <ADDR>...` | व्हॅलिडेटरसाठी थेट TCP, इतरांसाठी WS आणि WebRTC | जोडण्या स्वीकारण्याचे Multiaddr पत्ते. हा पर्याय पुन्हा देता येतो. `/p2p/<PeerId>` किंवा `/certhash/<Hash>` या प्रत्ययांची स्थानिक नोडच्या कळीशी पडताळणी होते |
+| `--public-addr <ADDR>...` | रिकामी यादी | इतर नोडना कळवायचे बाहेरील Multiaddr पत्ते. एकापेक्षा जास्त पत्ते देता येतात |
+| `--bootnodes <ADDR>...` | चेनच्या तपशिलांतील यादी | सुरुवातीच्या जोडणीसाठी अतिरिक्त नोडचे Multiaddr पत्ते |
+| `--reserved-nodes <ADDR>...` | रिकामी यादी | कायम जोडणी ठेवण्यासाठी प्राधान्य द्यायचे नोड |
+| `--reserved-only` | बंद | फक्त `--reserved-nodes` मधील नोडशी सिंक करतो आणि आपोआप नवीन नोड शोधणे बंद करतो |
+| `--out-peers <N>` | `8` | कायम ठेवायच्या बाहेर जाणाऱ्या जोडण्यांची संख्या |
+| `--in-peers <N>` | `32` | पूर्ण नोडकडून येणाऱ्या जोडण्यांची मर्यादा |
+| `--in-peers-light <N>` | `500` | लाइट क्लायंटकडून येणाऱ्या जोडण्यांची मर्यादा |
+| `--no-private-ip` | मेननेट व टेस्टनेटवर चालू | RFC1918 मधील खासगी IP शी जोडणी रोखतो. `--bootnodes` किंवा `--reserved-nodes` वर परिणाम होत नाही |
+| `--allow-private-ip` | `local` चेनवर आणि `--dev` सोबत चालू | खासगी IPv4 आणि IPv6 पत्त्यांशी जोडणी करण्यास परवानगी देतो |
+| `--no-mdns` | बंद (`--dev` सोबत आपोआप चालू) | LAN वर mDNS वापरून नोड शोधणे बंद करतो |
+| `--discover-local` | सार्वजनिक नेटवर्कवर बंद, `local` व `--dev` सोबत चालू | DHT वापरून LAN वरील खासगी नोड शोधतो |
+| `--force-enable-webrtc` | बंद | `--validator` सोबतही WebRTC चे UDP पोर्ट उघडे ठेवतो. `litep2p` आवश्यक आहे आणि स्वतःचा `--listen-addr` देता येत नाही |
+| `--network-backend <BACKEND>` | `litep2p` | P2P स्टॅक. `litep2p` कमी CPU वापरतो आणि WebRTC व IPFS ला समर्थन देतो. जुना `libp2p` देखील निवडता येतो |
+| `--max-parallel-downloads <N>` | `5` | एकाच संचातील जाहीर केलेल्या ब्लॉकसाठी एकाच वेळी किती नोडना विचारता येईल |
+| `--max-blocks-per-request <N>` | `64` | एका सिंक विनंतीमागे ब्लॉकची कमाल संख्या. संथ जोडणीमुळे वेळ संपत असल्यास ही संख्या कमी करा |
+| `--kademlia-disjoint-query-paths` | बंद | राउटिंगमधील फेरफारांना तोंड देण्यासाठी S/Kademlia मध्ये एकमेकांना न छेदणारे शोधमार्ग वापरतो |
+| `--kademlia-replication-factor <N>` | `20` | सर्वात जवळच्या किती नोडवर DHT नोंदीची प्रत ठेवावी लागेल |
+| `--ipfs-server` | बंद | IPFS मध्ये सामील होऊन Bitswap वर इंडेक्स केलेले व्यवहार उपलब्ध करतो (फक्त `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | रिकामी यादी | IPFS शी सुरुवातीच्या जोडणीसाठी Multiaddr पत्ते |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | लाइट क्लायंटच्या प्रत्येक रनटाइम कॉलची वेळमर्यादा मिलिसेकंदांत. `0` दिल्यास मर्यादा काढली जाते. वेळ संपल्यावर रिकामा पुरावा मिळतो |
+| `--light-request-call-workers <N>` | CPU चे निम्मे कोर, जास्तीत जास्त `4` | लाइट क्लायंटचे कॉल हाताळणाऱ्या समांतर वर्करची संख्या. प्रत्येकाला सुमारे १२८ MiB RAM लागते |
+
+### नोडची नेटवर्क कळ आणि कीस्टोअर
+
+नोड सुरू होताना स्थानिक कळांचे दोन स्वतंत्र संच वापरतो. `--node-key*` हे पर्याय P2P मधील `PeerId` ठरवतात. प्रथम `--node-key`, त्यानंतर `--node-key-file` आणि शेवटी `<chain-dir>/network/secret_ed25519` यांना प्राधान्य मिळते. डिस्कवरील व्हॅलिडेटरच्या सत्राची `grandpa` कळ अनलॉक करण्यासाठी `--keystore-path` आणि पासवर्डच्या तीन पर्यायांपैकी एक द्या. प्रत्यक्ष सेवेत असलेल्या व्हॅलिडेटरवर `--unsafe-force-node-key-generation` चालू ठेवू नका. डिस्क माउंट न झाल्यास `PeerId` सूचना न देता बदलू शकतो.
+
+व्हॅलिडेटर चालवत असल्यास [व्हॅलिडेटरचे व्यवस्थापन](/mr/validators/validator/) या सूचनांनुसार सत्राची कळ नोंदवा. **Seat** मध्ये **GRANDPA vote** आणि **state proofs** अंतर्गत दोन्ही पुरावे तपासा.
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P ओळख कळीचा अल्गोरिदम (`ed25519`) |
+| `--node-key <HEX>` | बंद | नोडची खासगी Ed25519 कळ कमांड लाइनवर थेट ६४ हेक्स अक्षरांत देतो. ती प्रक्रियांच्या यादीत दिसते. फक्त विकास आणि चाचणीसाठी वापरा. या पर्यायाला `--node-key-file` पेक्षा जास्त प्राधान्य आहे |
+| `--node-key-file <FILE>` | चेनचा नेटवर्क फोल्डर | ३२ बाइटच्या बायनरी किंवा हेक्स मजकूर असलेल्या फाइलमधून P2P ची खासगी कळ वाचतो. डीफॉल्ट मार्ग `<chain-dir>/network/secret_ed25519` आहे. फाइल नसल्यास व्हॅलिडेटर वगळता इतर नोड कळ आपोआप तयार करतात |
+| `--unsafe-force-node-key-generation` | बंद | व्हॅलिडेटरवर `--node-key-file` मधील फाइल नसल्यास नोड थांबवण्याऐवजी नवीन कळ तयार करतो. पुढील वेळी नोड सुरू करण्यापूर्वी हा पर्याय काढा |
+| `--keystore-path <PATH>` | चेनचे कीस्टोअर | व्हॅलिडेटरच्या सत्राच्या कळांचा फोल्डर (डीफॉल्ट `<chain-dir>/keystore`) |
+| `--password <PWD>` | नाही | कीस्टोअरमधील कळ तयार करण्याचा पासवर्ड थेट कमांड लाइनवर देतो |
+| `--password-filename <PATH>` | नाही | कीस्टोअरमधील कळ तयार करण्याचा पासवर्ड फाइलमधून वाचतो |
+| `--password-interactive` | बंद | नोड सुरू करताना कीस्टोअरचा पासवर्ड विचारतो |
+
+### व्यवहारांचा पूल, WASM एक्झिक्युटर आणि ऑफचेन वर्कर
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | पूलमधील व्यवहारांची कमाल संख्या |
+| `--pool-kbytes <KB>` | `20480` | पूलमधील सर्व व्यवहारांसाठी एकूण मेमरीची मर्यादा KB मध्ये |
+| `--tx-ban-seconds <SEC>` | `1800` | अवैध व्यवहार किती सेकंद रोखायचे |
+| `--pool-type <TYPE>` | `fork-aware` | पूलचा प्रकार (`fork-aware` किंवा जुना `single-state`) |
+| `--pool-best-blocks-only` | बंद | फक्त सर्वोत्तम ब्लॉकसाठी `fork-aware` पूल अपडेट करतो आणि बाजूच्या शाखांकडे दुर्लक्ष करतो. केवळ अडचण आल्यास वापरा. चेनला फाटे फुटल्यास हा पर्याय संथ आहे. `single-state` वर परिणाम होत नाही |
+| `--wasm-execution <METHOD>` | `compiled` | WASM चालवण्याची पद्धत. `compiled` साठी Wasmtime वापरले जाते. `interpreted-i-know-what-i-do` हा पर्याय कालबाह्य आणि संथ आहे |
+| `--wasmtime-instantiation-strategy <STRAT>` | कॉपी-ऑन-राइटसह पूल | Wasmtime ची डीफॉल्ट पद्धत `pooling-copy-on-write` सर्वात वेगवान आहे आणि Linux वर कॉपी-ऑन-राइट वापरते. इतर पद्धती `recreate-instance-copy-on-write`, `pooling` आणि `recreate-instance` आहेत |
+| `--max-runtime-instances <N>` | `8` | कॅशेमधील प्रत्येक रनटाइमसाठी पूलमध्ये WASM इन्स्टन्सची संख्या, जास्तीत जास्त `32` |
+| `--runtime-cache-size <N>` | `2` | मेमरीत ठेवायच्या रनटाइमच्या वेगवेगळ्या आवृत्त्यांची संख्या. अनेक अपग्रेडचा इतिहास ठेवणाऱ्या अर्काइव्ह RPC नोडवर `4` द्या |
+| `--wasm-runtime-overrides <PATH>` | बंद | चेनवरील समान `spec_version` असलेल्या रनटाइमऐवजी चालवायच्या स्थानिक WASM मॉड्यूलचा फोल्डर. फक्त स्थानिक डीबगिंगसाठी वापरा. सार्वजनिक नेटवर्कच्या सहमती प्रक्रियेत भाग घेणाऱ्या नोडवर कधीही वापरू नका |
+| `--offchain-worker <MODE>` | `when-authority` | ऑफचेन वर्कर कधी चालवायचे ते ठरवतो. `when-authority` मोडमध्ये `--validator` दिल्यावर ते सुरू होतात. इतर पर्याय `always` आणि `never` आहेत |
+| `--enable-offchain-indexing <BOOL>` | `false` | ब्लॉक इम्पोर्ट करताना रनटाइमला स्थानिक ऑफचेन स्टोरेजमध्ये लिहू देतो (`true` किंवा `false`) |
+
+### लॉग, ट्रेसिंग, Prometheus आणि टेलिमेट्री
+
+| पर्याय | डीफॉल्ट | उपयोग |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | संपूर्ण नोडसाठी किंवा स्वतंत्र घटकासाठी लॉग फिल्टर, उदा. `-l error,pow=debug`. पातळ्या `error`, `warn`, `info`, `debug` आणि `trace` आहेत |
+| `--detailed-log-output` | बंद | प्रत्येक ओळीत स्रोत, पातळी आणि थ्रेडचे नाव जोडतो. `info` पेक्षा अधिक तपशील असल्यास आपोआप चालू होतो |
+| `--disable-log-color` | बंद | लॉगमधील रंगांचे ANSI कोड काढतो |
+| `--enable-log-reloading` | बंद | `system_addLogFilter` आणि `system_resetLogFilter` RPC वापरून नोड चालू असताना फिल्टर बदलू देतो. यामुळे प्रक्रिया करण्याचा वेग बराच कमी होतो |
+| `--tracing-targets <TARGETS>` | बंद | प्रोफाइलिंगसाठी `<target>=<level>` स्वरूपातील फिल्टर |
+| `--tracing-receiver <RECEIVER>` | `log` | प्रोफाइलिंगचे निकाल कुठे पाठवायचे (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus मेट्रिक्स एक्सपोर्टरचा TCP पोर्ट |
+| `--prometheus-external` | बंद | सर्व इंटरफेसवर Prometheus एक्सपोर्टर उपलब्ध करतो (डीफॉल्टनुसार फक्त localhost) |
+| `--no-prometheus` | बंद | Prometheus मेट्रिक्सचा डीफॉल्ट एंडपॉइंट बंद करतो |
+| `--no-telemetry` | बंद | चेनच्या तपशिलांत दिलेल्या टेलिमेट्री एंडपॉइंटना अहवाल पाठवणे बंद करतो |
+| `--telemetry-url <SPEC>` | चेनच्या तपशिलांतील यादी | टेलिमेट्री एंडपॉइंट आणि तपशिलाची पातळी `0` ते `9`, उदा. `'wss://example.com/submit 0'`. एकापेक्षा जास्त वेळा देता येते |
+
+### SDK मधून आलेले निष्क्रिय पर्याय आणि देखभालीच्या उपकमांड
+
+खालील ८ पर्याय Polkadot SDK च्या सामायिक कमांड लाइन इंटरफेसमधून आले आहेत. Numen मध्ये त्यांचा काहीही परिणाम होत नाही.
+
+| पर्याय | Numen मधील परिणाम |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK मधून नेटिव्ह रनटाइम चालवण्याची सुविधा काढली आहे. प्रत्येक ब्लॉक WASM मध्ये चालतो. सर्व ६ पर्याय फक्त कालबाह्य झाल्याचा इशारा देतात |
+| `--no-grandpa` | Numen हा पर्याय दुर्लक्षित करतो. नोड नेहमी GRANDPA मध्ये मतदार किंवा निरीक्षक म्हणून काम सुरू करतो |
+| `--force-authoring` | ठरावीक वेळेच्या स्लॉटवर आधारित सहमतीसाठी तयार केलेला पर्याय. Numen चे PoW मायनिंग फक्त मोठ्या सिंकदरम्यान थांबते. या पर्यायाशिवायही नोड ऑफलाइन ब्लॉक तयार करतो |
+
+`key` व्यतिरिक्त `numen` मध्ये डेटाबेसची देखभाल, ब्लॉक इम्पोर्ट व एक्सपोर्ट आणि हार्डवेअर तपासणीसाठी ९ उपकमांड आहेत. `export-chain-spec` वगळता सर्व उपकमांडमध्ये डेटाबेस निवडण्यासाठी व त्याची संरचना ठरवण्यासाठी `--chain`, `--dev`, `--base-path`, `--database` आणि `--db-cache` तसेच लॉगचे पर्याय देता येतात. खाली प्रत्येक उपकमांडचे खास पर्याय व ठरावीक क्रमाने द्यायचे आर्ग्युमेंट दिले आहेत.
+
+| उपकमांड | विशिष्ट आर्ग्युमेंट व पर्याय | उपयोग |
+| --- | --- | --- |
+| `purge-chain` | `-y` | चेनचा ब्लॉक डेटाबेस हटवते. कीस्टोअर आणि नेटवर्कची कळ तशीच ठेवते. पुष्टीचा टप्पा वगळण्यासाठी `-y` द्या. `--state-pruning` बदलण्यापूर्वी उपयुक्त |
+| `revert [NUM]` | `[NUM]` (डीफॉल्ट `256`) | डेटाबेसमधील सर्वात अलीकडच्या ब्लॉकपासून सुरुवात करून अंतिम न झालेले ब्लॉक मागे घेते |
+| `chain-info` | अतिरिक्त पर्याय नाहीत | चेनच्या डेटाबेसमधील स्तंभांच्या मेटाडेटाची आकडेवारी दाखवते |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | हॅश किंवा उंचीवरून स्थानिक डेटाबेसमधील एक ब्लॉक पुन्हा चालवते आणि पडताळते |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (डीफॉल्ट stdout)<br />`--from <BLOCK>` (डीफॉल्ट `1`)<br />`--to <BLOCK>` (डीफॉल्ट सर्वोत्तम ब्लॉक)<br />`--binary` | निवडलेल्या श्रेणीतील ब्लॉक JSON किंवा बायनरी (`--binary`) स्वरूपात एक्सपोर्ट करते |
+| `import-blocks [INPUT]` | `[INPUT]` (डीफॉल्ट stdin)<br />`--binary`<br />`--default-heap-pages <N>` | JSON किंवा बायनरी (`--binary`) मधून ब्लॉक इम्पोर्ट करून पडताळते |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (डीफॉल्ट सर्वोत्तम ब्लॉक) | विशिष्ट ब्लॉकवरील स्थिती चेनच्या JSON तपशिलांच्या स्वरूपात एक्सपोर्ट करते |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | चेनचे तपशील JSON स्वरूपात एक्सपोर्ट करते. `--raw` दिल्यास जेनेसिस स्टोरेजच्या मूळ कळा मिळतात. `--output` न दिल्यास stdout वर लिहिते |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | कार्यक्षमता मोजण्याची साधने. रिलीज बायनरीमध्ये `numen benchmark machine --chain mainnet-raw.json` चालवून CPU, RAM आणि डिस्कची संदर्भ संगणकाशी तुलना करा (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). `pallet` आणि `storage` साठी `--features runtime-benchmarks` वापरून सोर्स कोडवरून बिल्ड करा |

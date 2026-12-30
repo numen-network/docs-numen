@@ -1,0 +1,50 @@
+---
+title: "Mining in solitaria"
+description: "Estrai NUMN in autonomia con la tua macchina e verifica nei log la sincronizzazione e le ricompense dei blocchi."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Prepara un indirizzo per le ricompense
+
+[Crea un account Numen nel wallet web](/it/wallet/create-an-account/) e fai clic su **Copy** nella scheda per copiare l’indirizzo `nu…`. In alternativa, [genera un account offline dalla riga di comando del nodo](/it/node/run-a-node/#creare-un-wallet-e-gestire-le-chiavi-dal-terminale). Conserva la frase di recupero di 12 parole offline su un dispositivo personale. Passa solo l’indirizzo pubblico `nu…` a `--miner`.
+
+## Avvia il nodo
+
+Il nodo distribuisce il lavoro ai miner, produce i blocchi e accredita le ricompense. Se ti colleghi a un pool di mining, è il pool a gestire il nodo. Puoi saltare questa sezione.
+
+[Scarica ed estrai l’archivio di una versione rilasciata](/it/node/run-a-node/#download) o [compila il nodo dai sorgenti](/it/node/build-from-source/), poi avvia `numen` con `--miner`. Per il mining basta l’indirizzo pubblico `nu…` a cui ricevere le ricompense. Non salvare mai la chiave segreta o la frase di recupero su una macchina da mining.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Le ricompense vanno all’indirizzo impostato sul nodo con `--miner`. Il programma di mining non può dirottarle. Non collegare mai la macchina a un nodo di cui non ti fidi o finirai per fare mining per qualcun altro.</Aside>
+
+| Opzione | Funzione |
+| --- | --- |
+| `--miner <SS58>` | Imposta l’indirizzo per le ricompense e attiva l’[RPC di mining](/it/developers/mining-rpc/) locale |
+| `--node-miner` | Avvia la scansione continua integrata su tutti i core della CPU |
+| `--node-miner <threads>` | Limita il mining integrato su CPU al numero di thread indicato |
+
+Usa `--node-miner` solo per i test. L’hashrate è troppo basso per il mining in produzione.
+
+## Avvia il miner
+
+Consulta il manuale del miner per le opzioni di avvio o [sfoglia l’elenco dei miner compatibili con Numen](/it/start/resources/#alcuni-software-di-mining).
+
+## Controlla i log
+
+Dopo l’avvio verifica questi tre punti nell’output del terminale.
+
+<Steps>
+
+1. All’avvio controlla che la voce `Miner` riporti il tuo indirizzo `nu…` per le ricompense.
+2. Attendi la fine della sincronizzazione dei blocchi. Quando il nodo raggiunge la punta della blockchain, le righe `Syncing` lasciano il posto a `Idle`. I blocchi estratti prima di quel momento rimangono orfani e non danno diritto ad alcuna ricompensa.
+3. Ogni volta che la macchina trova un blocco valido, nel log compare `Successfully mined block` seguito da `Imported #<height>`. La ricompensa viene accreditata direttamente sul tuo indirizzo.
+
+</Steps>
+
+![Indirizzo per le ricompense, stato Idle dopo la sincronizzazione e righe del log relative al blocco estratto](../../../../assets/screenshots/mining-node-logs.png)

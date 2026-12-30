@@ -1,0 +1,71 @@
+---
+title: "Phân bổ tuyến tính"
+description: "Dùng ví web để lập lịch phân bổ tuyến tính và mở khóa phần đã đến hạn cho chính bạn hoặc cho tài khoản không có tiền trả phí."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Lịch phân bổ tuyến tính khóa NUMN rồi cho phép mở khóa từng phần theo mỗi khối. Bạn không thể chi tiêu trước hạn. Ngay cả khi đã đến hạn, số tiền đó vẫn bị khóa trên chuỗi cho đến khi có người gửi giao dịch mở khóa.
+
+## Lập lịch phân bổ tuyến tính
+
+Bạn có thể gửi tiền cho người khác theo lịch để họ mở khóa dần theo thời gian. Muốn khóa số dư của mình trong một khoảng thời gian, hãy lập lịch cho chính địa chỉ của bạn.
+
+<Aside type="caution">Khi khoản phân bổ đã được ghi lên chuỗi, bạn không thể hủy hay thu hồi tiền. Kiểm tra kỹ từng trường trước khi gửi.</Aside>
+
+Trước tiên, mở **Vesting** trên thẻ tài khoản gửi.
+
+<Steps>
+
+1. Trong **Accounts**, tìm thẻ tài khoản gửi tiền rồi nhấn nút trình đơn `⋮` ở góc trên bên phải.
+2. Nhấn **Vesting** trong trình đơn.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản gửi và chọn Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Tiếp theo, chuyển sang **Grant** và nhập người nhận cùng số ngày phân bổ.
+
+<Steps>
+
+1. Nhấn thẻ **Grant** ở góc trên bên phải hộp thoại.
+2. Trong **To**, chọn hoặc dán địa chỉ Numen `nu…` hoặc EVM `0x` của người nhận. Chọn địa chỉ của bạn sẽ khóa số dư của chính bạn.
+3. Nhập tổng số tiền vào **Amount**, tối thiểu 1 NUMN. Mỗi người nhận có thể có tối đa 28 lịch đang hoạt động.
+4. Nhập số ngày để phân bổ hết khoản tiền vào **Unlocks over**.
+5. Trong **Starts at block**, nhập số khối bắt đầu, có thể là khối trong quá khứ hoặc tương lai. Để trống nếu muốn bắt đầu ngay khi giao dịch được ghi lên chuỗi.
+6. Kiểm tra số tiền phân bổ mỗi ngày và khối kết thúc trên thẻ tóm tắt.
+7. Nhập mật khẩu vào **Account password** rồi nhấn **Sign and send**.
+
+</Steps>
+
+![Chuyển sang Grant, điền người nhận, số tiền và số ngày phân bổ rồi gửi](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Mở khóa phần đã đến hạn
+
+Bạn có thể mở khóa phần đã đến hạn cho mình hoặc cho người khác. Thao tác này gửi một giao dịch lên chuỗi và tốn phí. Nếu tài khoản nhận phân bổ không có NUMN khả dụng để chuyển, hãy gửi cho họ một ít NUMN trả phí gas hoặc dùng một tài khoản có tiền để mở khóa giúp họ.
+
+Trước tiên, mở **Vesting** trên thẻ tài khoản trả phí. Nếu mở khóa cho mình, hãy dùng thẻ của bạn.
+
+<Steps>
+
+1. Mở **Accounts** trong ví rồi nhấn nút trình đơn `⋮` ở góc trên bên phải thẻ tài khoản trả phí. Dùng thẻ của bạn nếu mở khóa cho mình.
+2. Nhấn **Vesting** trong trình đơn.
+
+</Steps>
+
+![Mở trình đơn trên thẻ tài khoản trả phí hoặc tài khoản nhận phân bổ rồi chọn Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Tiếp theo, kiểm tra số tiền có thể mở khóa rồi gửi giao dịch.
+
+<Steps>
+
+1. Giữ tùy chọn **Unlock** ở góc trên bên phải. Nhấn **For** rồi chọn hoặc dán địa chỉ `nu…` của tài khoản nhận phân bổ cần mở khóa. Mặc định là tài khoản trên thẻ hiện tại.
+2. Kiểm tra xem số tiền đã đến hạn trong **Unlockable** có lớn hơn 0 không.
+3. Với tài khoản lưu trong trình duyệt, nhập mật khẩu vào **Account password**. Với tài khoản tiện ích, ô này không xuất hiện.
+4. Nhấn **Sign and send**. Ngay khi giao dịch được đưa vào khối, số tiền trong **Unlockable** sẽ được cộng thẳng vào số dư có thể chuyển của tài khoản nhận phân bổ.
+
+</Steps>
+
+![Chọn tài khoản nhận phân bổ trong For, kiểm tra Unlockable rồi ký](../../../../assets/screenshots/wallet-vesting-other.png)

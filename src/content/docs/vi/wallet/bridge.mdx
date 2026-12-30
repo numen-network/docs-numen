@@ -1,0 +1,99 @@
+---
+title: "Cầu nối"
+description: "Chuyển NUMN giữa Numen và Base qua Hyperlane, dùng ví EVM trên trình duyệt làm trung gian."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import TutorialVideo from '../../../../components/TutorialVideo.astro';
+
+<Aside type="note">Cầu nối này chưa hỗ trợ chuyển token ERC-20. Trang này chỉ dùng để chuyển NUMN gốc.</Aside>
+
+Thẻ **Bridge** ở đầu ví dùng Hyperlane để chuyển NUMN hai chiều giữa Numen và Base hoặc giữa Numen Testnet và Base Sepolia. Khi chuyển sang Base, cầu nối khóa NUMN gốc trên Numen và phát hành NUMN chuẩn ERC-20 với 18 chữ số thập phân trên Base. Khi chuyển về, cầu nối đốt token trên Base và mở khóa NUMN gốc trên Numen.
+
+<TutorialVideo
+  src="https://media.numen-network.org/numen-bridge-tutorial-en-nosub.mp4"
+  poster="/videos/numen-bridge-tutorial-poster.webp"
+  subtitleBase="numen-bridge-tutorial"
+/>
+
+## Vì sao cần ví EVM làm trung gian
+
+Tài khoản `nu…` gốc của Numen không thể tự chuyển tiền qua cầu nối. Bạn cần một tiện ích ví EVM trên trình duyệt như MetaMask, Rabby hoặc SubWallet làm trung gian giữa tài khoản `nu…` và Base. Ví EVM dùng cùng một địa chỉ `0x` trên cả Numen và Base.
+
+<Aside type="caution">Địa chỉ `0x` chỉ dùng cho Numen, hiển thị trong mục **View Numen-only 0x address** trên thẻ tài khoản `nu…`, không có khóa riêng EVM. Bạn không thể dùng địa chỉ này để ký giao dịch cầu nối trong MetaMask hay kiểm soát tài sản trên Base. Tuyệt đối không dùng địa chỉ này để chuyển đi hoặc nhận tiền trên Base.</Aside>
+
+Kiểm tra đường đi của tiền và loại token dùng để trả phí gas trước khi bắt đầu.
+
+| Chiều chuyển | Đường đi của tiền | Token trả phí cầu nối và gas |
+| --- | --- | --- |
+| Numen sang Base | Tài khoản `nu…` trên Numen → ví EVM `0x` trên Numen → địa chỉ `0x` trên Base | Để thêm NUMN ở địa chỉ EVM `0x` trên Numen để trả phí cầu nối và phí gas của Numen |
+| Base về Numen | Địa chỉ `0x` trên Base → tài khoản `nu…` trên Numen hoặc ví EVM `0x` trên Numen | Để một ít ETH ở địa chỉ EVM `0x` trên Base để trả phí gas của Base và phí cầu nối |
+
+Mở khóa tiện ích ví EVM trước khi bắt đầu. Nếu muốn xem số dư Numen của ví trong **Accounts** hoặc sau này chuyển NUMN từ ví đó sang tài khoản `nu…`, trước hết hãy [kết nối ví EVM với ví web](/vi/wallet/create-an-account/#nhập-tài-khoản-từ-tiện-ích-ví-trên-trình-duyệt).
+
+## Chuyển từ Numen sang Base
+
+### 1. Chuyển NUMN từ tài khoản `nu…` sang ví EVM
+
+Bỏ qua phần này nếu số NUMN cần chuyển đã nằm trong ví EVM trên mạng Numen.
+
+<Steps>
+
+1. Mở ví EVM trên trình duyệt, chẳng hạn MetaMask, và sao chép địa chỉ `0x`. Địa chỉ `0x` này cũng dùng được trên Numen nên bạn chưa cần đổi mạng trong ví.
+2. Trong **Accounts**, làm theo hướng dẫn [gửi NUMN đến một địa chỉ](/vi/wallet/transfer/#gửi-numn-đến-một-địa-chỉ) để chuyển NUMN từ tài khoản `nu…` đến địa chỉ `0x` vừa sao chép. Nhớ gửi thêm NUMN để trả phí cầu nối và phí gas trên Numen.
+3. Chờ mạng xác nhận. Lúc này NUMN đã nằm trong ví EVM trên Numen và có thể chuyển qua cầu nối.
+
+</Steps>
+
+### 2. Chuyển từ ví EVM sang Base qua cầu nối
+
+<Steps>
+
+1. Nhấn **Bridge** trên thanh điều hướng phía trên. Giữ **From** là **Numen** và **To** là **Base**. Nếu chưa kết nối ví EVM, nhấn **Connect** cạnh **Sender** hoặc nút **Connect MetaMask** ở dưới cùng. Tên nút thay đổi theo ví. Chấp thuận trong cửa sổ bật lên. Nếu đã cài từ hai ví EVM trở lên, hãy chọn ví muốn dùng trong **Signer** trước khi kết nối. Khi kết nối xong, số dư Numen của ví hiện ở đầu trang.
+2. Kiểm tra **Recipient on Base**. Ô này tự điền địa chỉ `0x` của ví EVM đang kết nối và cập nhật mỗi khi bạn đổi **Sender**. Giữ nguyên để nhận trên Base bằng chính ví đó hoặc nhập địa chỉ `0x` khác trên Base do bạn tự quản lý. Nhấn **Self** bên phải để trở về địa chỉ của người gửi hiện tại.
+3. Nhập số lượng vào **Amount**, rồi kiểm tra **You receive**, **Bridge fee** và **Total debited** bên dưới. **MAX** dành lại phí cầu nối. Nếu ví EVM đã ở mạng Numen, ví còn dành lại phí gas ước tính. Nếu ví vẫn ở mạng khác, bạn phải tự để lại một ít NUMN để trả phí gas.
+4. Nhấn **Bridge to Base**. Nếu ví EVM chưa ở mạng Numen, chấp thuận thêm hoặc chuyển sang Numen trong cửa sổ bật lên rồi xác nhận ký giao dịch qua cầu nối.
+
+</Steps>
+
+![Nhấn Bridge ở đầu trang, điền Recipient on Base và Amount rồi nhấn Bridge to Base](../../../../assets/screenshots/wallet-bridge.png)
+
+<Aside type="danger">Không bao giờ nhập địa chỉ nạp tiền của sàn vào **Recipient on Base**. Cũng không nhập địa chỉ `0x` suy ra từ tài khoản Numen `nu…`. Khóa gốc của Numen không ký được giao dịch trên Base nên ví chặn các địa chỉ này để tiền không bị kẹt.</Aside>
+
+Sau khi ký, giao dịch xuất hiện trong **Session transfers** bên phải với hai liên kết. **Tx** mở giao dịch trên Numen, còn **Base** mở trang số dư trên Base. Khi GRANDPA xác nhận khối Numen là cuối cùng sau khoảng một phút, bộ chuyển tiếp Hyperlane tự động phát hành NUMN chuẩn ERC-20 với 18 chữ số thập phân trên Base.
+
+Để xem số dư mới trong ví EVM, nhấn **Add Base** trên thẻ **Route** bên phải để thêm mạng Base rồi nhấn **Import Base NUMN** để hiển thị token.
+
+## Chuyển từ Base về Numen
+
+Giữ NUMN chuẩn ERC-20 và một ít ETH trên Base tại cùng một địa chỉ `0x` trong ví EVM trên trình duyệt. ETH dùng để trả phí gas trên Base và phí cầu nối.
+
+### 1. Chuyển từ Base về tài khoản Numen
+
+<Steps>
+
+1. Nhấn **Bridge** trên thanh điều hướng phía trên, rồi nhấn nút đảo chiều (`⇄`) giữa **From** và **To** để **From** là **Base** và **To** là **Numen**. Nếu chưa kết nối ví EVM, hãy kết nối trước.
+2. Kiểm tra **Recipient on Numen**. Ví EVM đang kết nối được chọn tự động và thay đổi theo **Sender**. Giữ nguyên để nhận vào ví EVM trên Numen. Bạn cũng có thể mở danh sách để chọn tài khoản `nu…` gốc trong ví hoặc dán địa chỉ `nu…` hay `0x`. Ví tự chuyển địa chỉ `nu…` gốc sang địa chỉ `0x` trên Numen nên bạn không cần tra cứu. Không bao giờ nhập địa chỉ nạp tiền của sàn.
+3. Nhập số lượng cần chuyển về trong **Amount**. Khi ví đang ở mạng Base, **MAX** điền toàn bộ số dư NUMN trên Base.
+4. Nếu ví EVM chưa ở mạng Base, nhấn **Use Base** ở cuối trang và đồng ý đổi mạng. Trang sẽ tải số dư trên Base và phí cầu nối. Khi nút đổi thành **Bridge to Numen**, kiểm tra báo giá, nhấn **Bridge to Numen** và xác nhận ký trong cửa sổ ví.
+
+</Steps>
+
+![Đảo chiều từ Base về Numen, chọn Recipient on Numen, nhập Amount và đổi mạng để gửi](../../../../assets/screenshots/wallet-bridge-reverse.png)
+
+Sau khi ký, giao dịch hiện trong **Session transfers** bên phải. Khi giao dịch trên Base được xác nhận cuối cùng, bộ chuyển tiếp Hyperlane tự động mở khóa NUMN gốc cho tài khoản nhận. Nhấn liên kết **Numen** trong giao dịch hoặc mở **Accounts** để kiểm tra số dư.
+
+<Aside type="note">Nếu bạn chọn hoặc dán địa chỉ của tài khoản `nu…` chưa kích hoạt, cảnh báo màu đỏ sẽ hiện dưới **Recipient on Numen** trước khi ký. Tiền vẫn đến và thẻ tài khoản sẽ hiện thông báo đỏ **You have NUMN to claim**. Khi tài khoản đã có NUMN để trả phí gas, hãy làm theo hướng dẫn [nhận NUMN đã gửi đến địa chỉ 0x dẫn xuất trước khi kích hoạt](/vi/wallet/transfer/#nhận-numn-đã-gửi-đến-địa-chỉ-0x-dẫn-xuất-trước-khi-kích-hoạt) để chuyển tiền vào tài khoản.</Aside>
+
+### 2. Chuyển NUMN từ ví EVM sang tài khoản `nu…` nếu muốn
+
+Nếu đã giữ ví EVM đang kết nối làm bên nhận, NUMN được mở khóa sẽ nằm trong ví EVM trên Numen. Bạn có thể để nguyên hoặc chuyển sang tài khoản `nu…` theo hai bước sau.
+
+<Steps>
+
+1. Nếu ví EVM chưa có trong **Accounts**, trước hết hãy [kết nối ví dưới dạng tài khoản của tiện ích trình duyệt](/vi/wallet/create-an-account/#nhập-tài-khoản-từ-tiện-ích-ví-trên-trình-duyệt).
+2. Làm theo hướng dẫn [gửi NUMN từ tài khoản của tiện ích ví EVM](/vi/wallet/transfer/#gửi-numn-từ-tài-khoản-của-tiện-ích-ví-evm) để gửi NUMN từ thẻ ví EVM đến tài khoản `nu…`.
+
+</Steps>

@@ -16,7 +16,7 @@ Bir Numen düğümü herhangi bir hesap, stake veya kayıt gerektirmeden zinciri
 | Minimum | 1 çekirdek | 1 GB | 5 GB |
 | Önerilen | 4 çekirdek | 4 GB | 20 GB |
 
-Eşlerin size ulaşabilmesi için güvenlik duvarınızda TCP 30333 portunu açın. NTP servisinin sistem saatinizi doğru tutabilmesi için gelen ve giden UDP 123 trafiğine izin verin. Çalışma zamanı, zaman damgası sistem saatinizden 2 saniyeden fazla sapan blokları reddeder ve saati kaymış bir düğüm kendi çatalında yalnız kalır.
+Eşlerin size ulaşabilmesi için güvenlik duvarınızda TCP 30333 portunu açın. NTP servisinin sistem saatinizi doğru tutabilmesi için gelen ve giden UDP 123 trafiğine izin verin. Sistem saati 2 saniyeden fazla geri kalırsa düğümünüz diğer düğümlerin bloklarını reddedebilir. Saat 2 saniyeden fazla ileri giderse diğer düğümler ürettiğiniz blokları reddedebilir. Her iki durumda da düğümünüz zincirin ayrı bir dalında yalnız kalabilir.
 
 ## Arşivi indirme
 

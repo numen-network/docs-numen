@@ -35,7 +35,7 @@ Second, choose your voting account, vote direction, conviction multiplier and am
 3. Pick a lockup multiplier in **Conviction** (hidden when **Abstain** is selected).
 4. Enter how much NUMN to put behind the vote in **Amount** (**MAX** fills your full votable balance).
 5. Enter your password in **Account password** (extension accounts sign in the extension and omit this box).
-6. Click **Sign and send**. To pull back an existing vote later, click **Take back** on that referendum card and sign.
+6. Click **Sign and send**. To withdraw your vote before voting closes, click **Take back** on the referendum card and sign. Once the withdrawal is confirmed, use [Release vote locks](/en/wallet/governance/#unlock-expired-vote-locks) to free the available amount.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Passed treasury spends don't pay out on their own. Anyone can submit the payout 
 
 ### Unlock expired vote locks
 
-Once a referendum settles or a delegation ends and its conviction lockup days finish, release the locked amount back into your transferable balance.
+You can release funds after you withdraw a vote, a referendum closes or a delegation ends. If a lock period applies, wait for it to expire first.
 
 First, open **Release vote locks** from your account card menu.
 
@@ -539,9 +539,9 @@ Every referendum has to clear both **Approval** and **Support** thresholds throu
 
 ### What does Conviction mean
 
-**Conviction** trades post-referendum lockup time for heavier voting weight. Longer lockups give the same NUMN balance more weight toward **Approval**.
+A higher **Conviction** gives the same amount of NUMN more weight in **Approval**. It also extends the lock after the referendum if your side wins.
 
-| Option | Vote weight | Lock after referendum ends |
+| Option | Vote weight | Lock after a win |
 | --- | --- | --- |
 | `0.1x` | 0.1x | No lock |
 | `1x` | 1x | 7 days |
@@ -554,8 +554,8 @@ Every referendum has to clear both **Approval** and **Support** thresholds throu
 - Multipliers scale **Aye** and **Nay** weight in **Approval** only. **Support** always counts raw NUMN principal, and **Abstain** has no conviction selector.
 - Voted NUMN stays inside your own account, and already-locked balances (such as vesting balances) can vote too.
 - Voting across several referenda from one account locks only the largest single vote rather than summing them.
-- Lockup days count from the day a referendum ends (or from the moment you withdraw a `1x` or higher vote via **Take back**). Once expired, run [Unlock expired vote locks](/en/wallet/governance/#unlock-expired-vote-locks) once to move the locked balance back to transferable.
+- If your side wins at `1x` or higher, the lock period starts when the referendum ends. Using **Take back** while voting is open adds no lock period. After withdrawing your vote or once the lock expires, use [Release vote locks](/en/wallet/governance/#unlock-expired-vote-locks) to free the eligible balance.
 
 ### How long are my coins locked
 
-Your coins stay locked for as long as the referendum is running. Once the referendum ends or you pull your vote back, they stay locked for the duration set by your chosen Conviction multiplier.
+The amount you vote with stays locked while your vote counts. Losing votes, abstentions and `0.1x` votes carry no extra lock after the referendum. Other votes or delegations may still lock some or all of that balance.

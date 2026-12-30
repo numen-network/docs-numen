@@ -1,0 +1,273 @@
+---
+title: "Uhamisho"
+description: "Pokea na utume mali kwenye mtandao wa Numen kwa kutumia pochi ya wavuti."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">Ukurasa huu unaeleza uhamisho ndani ya mtandao wa Numen. Kuhamisha kati ya mitandao, angalia [Daraja la mitandao](/sw/wallet/bridge/). Hakiki kwa makini mtandao wa mpokeaji kabla ya kutuma. Ukikosea, unaweza kupoteza sarafu zako kabisa.</Aside>
+
+## Kupokea NUMN
+
+### Kupokea NUMN kwenye anwani ya `nu…`
+
+Tumia anwani yako ya `nu…` kupokea NUMN kutoka kwenye pochi nyingine ya wavuti ya Numen, kwa mchimbaji, kwenye huduma ya tokeni za majaribio au kwenye soko linalotumia mtandao asilia wa Numen.
+
+Kwanza, bofya **Receive** kwenye kadi ya akaunti itakayopokea fedha.
+
+<Steps>
+
+1. Fungua **Accounts** kwenye pochi, tafuta kadi ya akaunti ya kupokea fedha kisha ubofye **Receive** chini ya kadi.
+
+</Steps>
+
+![Bofya Receive chini ya kadi ya akaunti ya kupokea fedha](../../../../assets/screenshots/wallet-receive-open.png)
+
+Kisha nakili anwani iliyo katika **Numen address**.
+
+<Steps>
+
+1. Bofya **Copy** chini ya **Numen address** na umpe mtumaji anwani hiyo ya `nu…`. Unaweza pia kumwomba achanganue msimbo wa QR.
+2. Bofya **Done** kufunga dirisha. Muamala ukiingizwa kwenye kitalu, kiasi ulichopokea huonekana moja kwa moja katika salio la kadi yako.
+
+</Steps>
+
+![Bofya Copy chini ya Numen address kisha ubofye Done](../../../../assets/screenshots/wallet-receive-numn.png)
+
+### Kupokea NUMN kutoka pochi ya EVM kwenye anwani ya `0x`
+
+Tumia anwani ya `0x` ya akaunti yako inayotumika kwenye Numen pekee ikiwa mtumaji anatumia MetaMask au pochi nyingine ya EVM kwenye Numen inayokubali anwani za `0x` tu. Kwa kadi ya kiendelezi cha EVM kilichounganishwa, bofya **Receive** na unakili **EVM address** moja kwa moja.
+
+Kwanza, fungua sehemu ya kuonyesha anwani ya `0x` ya Numen pekee kwenye kadi ya kupokea fedha.
+
+<Steps>
+
+1. Katika **Accounts**, tafuta kadi ya kupokea fedha na ubofye **View Numen-only 0x address** chini ya anwani yake ya `nu…`. Unaweza pia kubofya **Receive** na kuchagua **Receive from MetaMask or an EVM app**.
+
+</Steps>
+
+![Bofya View Numen-only 0x address kwenye kadi ya akaunti yako ya Numen](../../../../assets/screenshots/wallet-receive-evm-open.png)
+
+Kisha hakikisha kuwa mtumaji anatuma kutoka mtandao wa Numen.
+
+<Steps>
+
+1. Katika **Check sender's network**, bofya **Numen network**. Anwani hii ya `0x` inayotokana na akaunti yako inafanya kazi kwenye Numen pekee. Haiwezi kupokea fedha kutoka Ethereum, Base, minyororo mingine au masoko ya kubadilisha sarafu.
+
+</Steps>
+
+![Chagua Numen network katika Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Mwishowe, nakili anwani ya `0x` ya Numen pekee.
+
+<Steps>
+
+1. Bofya **Copy** chini ya **0x address** na umpe mtumaji anwani hiyo ya `0x`. Ukiona **Not activated**, akaunti haipo kwenye mnyororo bado. Ili kuiwasha kiotomatiki, tuma kwanza kiasi chochote cha NUMN kwenye anwani yake ya `nu…`. Ikiwa mtu alituma NUMN kwenye anwani hiyo ya `0x` kabla ya akaunti kuwashwa, kadi itaonyesha taarifa nyekundu ya **You have NUMN to claim**. Fuata hatua zilizo hapa chini za [kudai NUMN zilizotumwa kwa anwani ya 0x kabla ya kuwasha akaunti](/sw/wallet/transfer/#kudai-numn-zilizotumwa-kwa-anwani-ya-0x-inayotokana-na-akaunti-kabla-ya-kuiwasha).
+2. Bofya **Done** kufunga dirisha.
+
+</Steps>
+
+![Bofya Copy chini ya 0x address kisha ubofye Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+### Kudai NUMN zilizotumwa kwa anwani ya `0x` inayotokana na akaunti kabla ya kuiwasha
+
+Ikiwa mtu alituma NUMN asilia kwenye anwani ya `0x` inayotokana na akaunti mpya kabla ya akaunti hiyo ya `nu…` kuwepo kwenye mnyororo, kadi itaonyesha **You have NUMN to claim** kwa rangi nyekundu.
+
+<Aside type="note">Ikiwa akaunti ya `nu…` haina NUMN zinazoweza kuhamishwa, tuma kwanza NUMN chache moja kwa moja kwenye anwani yake ya `nu…` ili kulipia ada ya kudai fedha.</Aside>
+
+Kwanza, bofya **Claim** karibu na taarifa nyekundu kwenye kadi ya akaunti yako.
+
+<Steps>
+
+1. Katika **Accounts**, tafuta kadi ya Numen yenye taarifa nyekundu kisha ubofye **Claim** kulia.
+
+</Steps>
+
+![Bofya Claim karibu na taarifa nyekundu kwenye kadi ya akaunti ya Numen](../../../../assets/screenshots/evm-claim-open.png)
+
+Kisha hakiki kiasi na usaini ili kudai fedha.
+
+<Steps>
+
+1. Kwenye kadi ya muhtasari, hakiki anwani inayotokana na akaunti yako (**EVM address**), akaunti inayoshikilia fedha (**held at**) na kiasi (**amount**).
+2. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+3. Bofya **Sign and claim**. Muamala ukiingizwa kwenye kitalu, fedha huingia kwenye salio lako linaloweza kuhamishwa. Wakati huohuo uhusiano wa akaunti na anwani ya `0x` huanza kufanya kazi.
+
+</Steps>
+
+![Kagua muhtasari wa dai, jaza Account password kisha ubofye Sign and claim](../../../../assets/screenshots/evm-claim-funds.png)
+
+## Kutuma NUMN
+
+### Kutuma NUMN kwa anwani moja
+
+Kwanza, katika **Accounts**, bofya **Send** kwenye kadi ya akaunti inayotuma fedha.
+
+<Steps>
+
+1. Fungua **Accounts** kwenye pochi kisha ubofye **Send** chini kushoto mwa kadi ya mtumaji.
+
+</Steps>
+
+![Bofya Send chini kushoto mwa kadi ya mtumaji](../../../../assets/screenshots/wallet-send-open.png)
+
+Kisha jaza anwani ya mpokeaji, kiasi na nenosiri lako kisha utume.
+
+<Steps>
+
+1. Katika **Address**, chagua au ubandike anwani ya `nu…` ya mpokeaji au anwani yake ya EVM `0x` kwenye Numen. Ukiweka anwani ya `0x`, utaona `Numen account nu…` inayolingana nayo hapo chini. Linganisha akaunti hiyo na iliyo kwenye ombi la kusaini au kivinjari cha vitalu.
+2. Weka kiasi cha kutuma katika **Amount**. Ukichagua **MAX**, pochi hutenga ada kiotomatiki. Ukitia alama kwenye **Send the full balance, closing this account**, utatuma salio lote na kufunga akaunti.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Sign and send**. Dirisha likifungwa, taarifa kwenye kona ya skrini itakuonyesha muamala unapoingizwa kwenye kitalu. GRANDPA ikitoa uthibitisho wa mwisho, utaona **Transfer confirmed** na uhamisho utakuwa na alama ya **FINAL** katika kidirisha cha pembeni cha **Activity**.
+
+</Steps>
+
+![Jaza Address, Amount na Account password kisha ubofye Sign and send](../../../../assets/screenshots/wallet-send-numn.png)
+
+### Kutuma NUMN kwa anwani kadhaa kwa pamoja
+
+Unaweza kuwalipa wapokeaji kadhaa kwa sahihi moja. Malipo yote hufanyika pamoja. Ikiwa hata moja linashindwa, hakuna hata moja linalotekelezwa.
+
+Kwanza, katika **Accounts**, bofya **Send** kwenye kadi ya akaunti inayotuma fedha.
+
+<Steps>
+
+1. Fungua **Accounts** kwenye pochi kisha ubofye **Send** chini kushoto mwa kadi ya mtumaji.
+
+</Steps>
+
+![Bofya Send chini kushoto mwa kadi ya mtumaji](../../../../assets/screenshots/wallet-send-open.png)
+
+Kisha fungua **Batch**, jaza mstari wa kila mpokeaji na utume.
+
+<Steps>
+
+1. Bofya kichupo cha **Batch** juu kulia mwa dirisha.
+2. Jaza **Address** na **Amount** katika kila mstari. Bofya **Add** kwa kila mpokeaji wa ziada na uhakiki jumla chini kulia mwa orodha.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Sign and send**.
+
+</Steps>
+
+![Fungua Batch, jaza mistari ya wapokeaji kisha utume](../../../../assets/screenshots/wallet-send-batch.png)
+
+### Kutuma NUMN kutoka akaunti ya kiendelezi cha EVM
+
+Kutoka kwenye kadi ya MetaMask au kiendelezi kingine cha EVM kilichounganishwa, unaweza kutuma NUMN moja kwa moja kwa akaunti yoyote ya `nu…` hata kama haijawashwa. Ili kutuma kutoka pochi ya EVM kwenda anwani nyingine ya `0x`, tumia kiendelezi cha pochi yako ya EVM moja kwa moja.
+
+Kwanza, katika **Accounts**, bofya **Send** kwenye kadi ya pochi yako ya EVM iliyounganishwa.
+
+<Steps>
+
+1. Katika **Accounts**, tafuta kadi ya pochi ya EVM yenye alama ya `EXTENSION` na ubofye **Send** chini kushoto.
+
+</Steps>
+
+![Bofya Send chini kushoto mwa kadi ya pochi ya EVM iliyounganishwa](../../../../assets/screenshots/evm-move-open.png)
+
+Kisha chagua akaunti ya `nu…` ya kupokea fedha na uthibitishe kwenye kiendelezi cha pochi.
+
+<Steps>
+
+1. Acha **Token** iwe **NUMN** (`tNUMN` kwenye mtandao wa majaribio).
+2. Katika **Into**, chagua akaunti ya mpokeaji ya `nu…` kwenye orodha yako ya akaunti. Ikiwa anwani haipo kwenye orodha, bofya kwanza **Account** kwenye upau wa vidhibiti na uiongeze chini ya **Watch only**.
+3. Weka kiasi cha kutuma katika **Amount**. Ukichagua **MAX**, pochi hutenga gharama ya gesi kiotomatiki.
+4. Bofya **Ask MetaMask** na uthibitishe sahihi katika dirisha la pochi. Jina la kitufe hutegemea pochi uliyounganisha.
+
+</Steps>
+
+![Acha Token iwe NUMN, chagua mpokeaji katika Into, jaza Amount kisha ubofye Ask MetaMask](../../../../assets/screenshots/evm-move-funds.png)
+
+## Kupokea tokeni za ERC-20
+
+Kupokea tokeni za ERC-20 kutoka pochi nyingine ya wavuti ya Numen, toa anwani yako ya `nu…` kama ilivyoelezwa kwenye [Kupokea NUMN kwenye anwani ya nu…](/sw/wallet/transfer/#kupokea-numn-kwenye-anwani-ya-nu). Ikiwa mtumaji anatumia MetaMask au pochi nyingine ya EVM inayokubali anwani za `0x` tu, fuata hatua zilizo hapa chini ili kumpa anwani yako ya `0x` ya Numen pekee. Kwa kadi ya kiendelezi cha EVM kilichounganishwa, bofya **Receive** na unakili **EVM address** moja kwa moja.
+
+Kwanza, fungua sehemu ya kuonyesha anwani ya `0x` ya Numen pekee na uthibitishe mtandao.
+
+<Steps>
+
+1. Katika **Accounts**, bofya **View Numen-only 0x address** kwenye kadi ya akaunti ya kupokea tokeni.
+2. Katika **Check sender's network**, bofya **Numen network**.
+
+</Steps>
+
+![Chagua Numen network katika Check sender's network](../../../../assets/screenshots/wallet-receive-evm-check.png)
+
+Kisha nakili anwani ya `0x` ya Numen pekee.
+
+<Steps>
+
+1. Bofya **Copy** chini ya **0x address** na umpe mtumaji anwani hiyo ya `0x`. Hata akaunti mpya ya Numen ikionyesha **Not activated**, tokeni zinazoingia huandikwa salama kwenye daftari la mkataba. Ukitaka kuzituma baadaye, tuma kwanza NUMN chache kwenye anwani ya `nu…` ya akaunti hiyo.
+2. Bofya **Done** kufunga dirisha.
+
+</Steps>
+
+![Bofya Copy chini ya 0x address kisha ubofye Done](../../../../assets/screenshots/wallet-receive-evm.png)
+
+## Kutuma tokeni za ERC-20
+
+Ada ya kutuma tokeni hulipwa kwa NUMN. Hakikisha akaunti ya mtumaji ina NUMN za kutosha.
+
+### Kutuma tokeni za ERC-20 kutoka akaunti ya Numen
+
+Kwanza, katika **Accounts**, bofya **Tokens** kwenye kadi ya akaunti yako ya Numen.
+
+<Steps>
+
+1. Katika **Accounts**, bofya **Tokens** chini kulia mwa kadi ya akaunti yako ya Numen.
+
+</Steps>
+
+![Bofya Tokens chini kulia mwa kadi ya akaunti yako ya Numen](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Kisha bofya aikoni ya kutuma kwenye mstari wa tokeni.
+
+<Steps>
+
+1. Tafuta tokeni katika **Token balances** na ubofye aikoni ya ndege ya karatasi upande wa kulia.
+
+</Steps>
+
+![Bofya aikoni ya kutuma kwenye mstari wa tokeni katika Token balances](../../../../assets/screenshots/wallet-token-row-send.png)
+
+<Aside type="note">Ikiwa tokeni haionekani bado, fuata [maelekezo haya](/sw/wallet/tokens/#kuongeza-na-kuonyesha-tokeni-za-erc-20) ili kuionyesha.</Aside>
+
+Mwishowe, jaza anwani ya mpokeaji, kiasi na nenosiri kisha utume.
+
+<Steps>
+
+1. Katika **To**, chagua au ubandike anwani ya Numen `nu…` ya mpokeaji au anwani yake ya EVM `0x` kwenye Numen. Akaunti asilia kwenye orodha yako huonyeshwa kwa anwani zake za `nu…`. Wakati wa kutuma, pochi hutumia anwani za `0x` zinazotokana na akaunti hizo.
+2. Weka idadi ya tokeni za kutuma katika **Amount**. Ukichagua **MAX**, pochi hujaza salio lote la tokeni hiyo.
+3. Weka nenosiri lako katika **Account password**. Kwa akaunti za viendelezi kisanduku hiki hakionekani kwa sababu utasaini ndani ya kiendelezi.
+4. Bofya **Sign and send**.
+
+</Steps>
+
+![Jaza To, Amount na Account password kisha ubofye Sign and send](../../../../assets/screenshots/wallet-token-send.png)
+
+### Kutuma tokeni za ERC-20 kutoka akaunti ya kiendelezi cha EVM
+
+Kwanza, katika **Accounts**, bofya **Send** kwenye kadi ya pochi yako ya EVM iliyounganishwa.
+
+<Steps>
+
+1. Katika **Accounts**, tafuta kadi ya pochi ya EVM yenye alama ya `EXTENSION` kisha ubofye **Send** chini kushoto. Unaweza pia kubofya **Tokens** chini kulia kisha ubofye aikoni ya kutuma kwenye mstari wa tokeni.
+
+</Steps>
+
+![Bofya Send chini kushoto mwa kadi ya pochi ya EVM iliyounganishwa](../../../../assets/screenshots/evm-move-open.png)
+
+Kisha chagua tokeni, weka anwani ya mpokeaji na uthibitishe katika kiendelezi cha pochi.
+
+<Steps>
+
+1. Bofya **Token** na uchague tokeni ya ERC-20 ya kutuma.
+2. Katika **To**, chagua au ubandike anwani ya Numen `nu…` ya mpokeaji au anwani yake ya EVM `0x` kwenye Numen.
+3. Weka idadi ya tokeni za kutuma katika **Amount**. Ukichagua **MAX**, pochi hujaza salio lote la tokeni hiyo.
+4. Bofya **Ask MetaMask** na uthibitishe sahihi katika dirisha la pochi. Jina la kitufe hutegemea pochi uliyounganisha.
+
+</Steps>
+
+![Chagua tokeni ya ERC-20, jaza To na Amount kisha ubofye Ask MetaMask](../../../../assets/screenshots/wallet-evm-token-send.png)

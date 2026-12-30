@@ -1,0 +1,57 @@
+---
+title: "Aktivita"
+description: "Prohlédněte si poslední transakce a upravte a znovu odešlete neúspěšná volání."
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Všechny transakce odeslané z aktuální karty prohlížeče najdete v postranním panelu **Activity** vpravo nahoře. Zavřením karty se tento seznam vymaže. Úplná historie zůstane v [průzkumníku bloků](https://explorer.numen-network.org).
+
+## Zobrazení historie transakcí
+
+Nejprve klikněte na **Activity** vpravo nahoře.
+
+<Steps>
+
+1. Na horní navigační liště klikněte úplně vpravo na **Activity**.
+
+</Steps>
+
+![V pravém horním rohu peněženky klikněte na Activity](../../../../assets/screenshots/wallet-activity-open.png)
+
+Potom v části **History** zkontrolujte potvrzený převod.
+
+<Steps>
+
+1. V části **History** najděte kartu **Transfer**. Ověřte stav, příjemce, částku a hash transakce. Hash můžete zkopírovat nebo na něj kliknout a otevřít transakci v průzkumníku.
+
+</Steps>
+
+![Záznam o definitivně potvrzeném převodu v části History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Úprava a opětovné odeslání neúspěšné transakce
+
+Pokud transakce selže kvůli chybnému heslu nebo nedostatečnému zůstatku, u **Activity** vpravo nahoře se objeví červený odznak s počtem chyb.
+
+Nejprve klikněte na **Activity** vpravo nahoře.
+
+<Steps>
+
+1. Vpravo nahoře klikněte na **Activity** s červeným odznakem.
+
+</Steps>
+
+![Vpravo nahoře klikněte na Activity s červeným odznakem](../../../../assets/screenshots/wallet-activity-open.png)
+
+Zjistěte příčinu chyby a znovu otevřete formulář s původními údaji.
+
+<Steps>
+
+1. V části **Needs attention** si přečtěte červenou chybovou zprávu.
+2. Klikněte na **Edit and retry**. Formulář se otevře s původním příjemcem a částkou. Opravte chybu a transakci znovu odešlete. Pokud chcete jen odstranit upozornění, klikněte na **Dismiss**.
+
+</Steps>
+
+![Přečtěte si červenou zprávu v části Needs attention a klikněte na Edit and retry](../../../../assets/screenshots/wallet-activity.png)

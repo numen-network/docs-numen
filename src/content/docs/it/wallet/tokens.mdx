@@ -1,0 +1,46 @@
+---
+title: "Token"
+description: "Gestisci i token nel wallet web."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Su Numen i token ERC-20 sono associati a indirizzi EVM `0x`. Sia le schede degli account nativi Numen `nu…` sia quelle dei wallet EVM collegati hanno un indirizzo `0x`. Puoi quindi usare entrambe per ricevere e inviare token direttamente dal wallet web.
+
+## Aggiungere e visualizzare token ERC-20
+
+Per prima cosa, nella pagina **Accounts** fai clic su **Tokens** in fondo alla scheda di un account qualsiasi.
+
+<Steps>
+
+1. Apri **Accounts** nel wallet e fai clic su **Tokens** in basso a destra nella scheda di un account.
+
+</Steps>
+
+![Fai clic su Tokens in basso a destra nella scheda dell’account](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Poi fai clic su **Manage tokens** in alto a destra nella finestra.
+
+<Steps>
+
+1. Nella finestra **Token balances** fai clic su **Manage tokens** in alto a destra.
+
+</Steps>
+
+![Fai clic su Manage tokens in alto a destra in Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Infine incolla l’indirizzo del contratto e aggiungi il token.
+
+<Steps>
+
+1. Incolla l’indirizzo `0x` del contratto nel campo **Contract address**. Verifica il simbolo, il nome e il numero di decimali che il wallet legge dalla blockchain.
+2. Fai clic su **Add**. Il token passa nell’elenco **Added tokens** più in basso, da cui potrai rimuoverlo in seguito.
+3. Fai clic su **Done**. I token aggiunti compaiono nelle schede di tutti gli account della rete corrente.
+
+</Steps>
+
+![Incolla l’indirizzo del contratto, fai clic su Add e poi su Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Chiunque può pubblicare il contratto di un token con lo stesso nome e simbolo. Verifica prima l’indirizzo del contratto nell’[explorer](https://explorer.numen-network.org) e aggiungi solo contratti di cui ti fidi.</Aside>

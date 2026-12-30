@@ -1,0 +1,733 @@
+---
+title: "முனையை இயக்குதல்"
+description: "தயாராகக் கிடைக்கும் நிரலைக் கொண்டு Numen சங்கிலியை ஒத்திசைக்கவும். eth-rpc ஐ இணைத்து இரண்டையும் பின்னணிச் சேவைகளாக இயக்கவும்."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Numen முனை சங்கிலியை ஒத்திசைக்கிறது, உள்ளூர் RPC கோரிக்கைகளுக்குப் பதிலளிக்கிறது, மற்ற முனைகளுக்கு பிளாக்குகளை அனுப்புகிறது. இதற்குக் கணக்குத் தொடங்கவோ பதிவு செய்யவோ டோக்கன்களைப் பிணையாக வைக்கவோ தேவையில்லை.
+
+## தேவைகள்
+
+| கட்டமைப்பு | CPU | RAM | வட்டு இடம் |
+| --- | --- | --- | --- |
+| குறைந்தபட்சம் | 1 கோர் | 1 GB | 5 GB |
+| பரிந்துரை | 4 கோர்கள் | 4 GB | 20 GB |
+
+பிற முனைகள் இணைவதற்கு ஃபயர்வாலில் TCP போர்ட் 30333 ஐத் திறக்கவும். NTP வழியாகக் கணினியின் நேரத்தைச் சரியாக வைத்திருக்க UDP போர்ட் 123 இல் இரு திசைகளிலும் போக்குவரத்தை அனுமதிக்கவும். கணினிக் கடிகாரம் சரியான நேரத்தைவிட 2 வினாடிகளுக்கு மேல் குறைவாகக் காட்டினால், உங்கள் முனை மற்ற முனைகளின் பிளாக்குகளை நிராகரிக்கலாம். கடிகாரம் சரியான நேரத்தைவிட 2 வினாடிகளுக்கு மேல் அதிகமாகக் காட்டினால், மற்ற முனைகள் நீங்கள் உருவாக்கும் பிளாக்குகளை நிராகரிக்கலாம். இரு சூழல்களிலும் உங்கள் முனை சங்கிலியின் தனிக் கிளையில் தனிமைப்படலாம்.
+
+## பதிவிறக்கம்
+
+[வெளியீடுகள் பக்கத்திலிருந்து](https://github.com/numen-network/numen/releases) Linux `x86_64`, macOS `arm64` அல்லது Windows `x86_64` க்கான தொகுப்பைப் பதிவிறக்கவும். மற்ற தளங்களில் [மூல நிரலிலிருந்து தொகுக்கவும்](/ta/node/build-from-source/). ஒவ்வொரு தொகுப்பிலும் முனையின் இயக்கக் கோப்பு, `eth-rpc` மற்றும் `mainnet-raw.json` உள்ளன.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+தொகுப்பிலிருந்து கோப்புகளைப் பிரித்தெடுத்து, உலாவி சேர்த்த தனிமைப்படுத்தல் பண்பை நீக்கவும். இதனால் டிஜிட்டல் கையொப்பமில்லாத நிரல்களை இயக்க Gatekeeper அனுமதிக்கும்.
+
+</TabItem>
+<TabItem label="Windows">
+
+முதலில் [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) ஐ நிறுவவும். பின்னர் தொகுப்பிலிருந்து கோப்புகளைப் பிரித்தெடுக்கவும்.
+
+</TabItem>
+</Tabs>
+
+## முனையைத் தொடங்குதல்
+
+இயல்பாக RPC சேவையகம் `ws://127.0.0.1:9944` முகவரியில் கோரிக்கைகளை ஏற்கும். தரவுக்கு வேறு கோப்புறையைத் தேர்ந்தெடுக்க `--base-path <dir>` பயன்படுத்தவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+இயல்புநிலை அமைப்புகளுடன் முதன்மை வலையமைப்பை ஒத்திசைக்கத் தொடங்கவும். முனை சங்கிலியின் தரவை `~/.local/share/numen/` கோப்புறையில் சேமிக்கும்.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[பிளாக் எக்ஸ்ப்ளோரருக்கு](https://github.com/numen-network/explorer) அல்லது பழைய பிளாக்குகள் குறித்த EVM வினவல்களுக்கு நிலை வரலாறு முழுவதையும் சேமிக்க `--state-pruning archive` சேர்க்கவும்.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+சோதனை வலையமைப்பை ஒத்திசைக்க அதே கோப்புறையில் [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ஐப் பதிவிறக்கி அந்தக் கோப்பின் பாதையை `--chain` க்குக் கொடுக்கவும்.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+இயல்புநிலை அமைப்புகளுடன் முதன்மை வலையமைப்பை ஒத்திசைக்கத் தொடங்கவும். முனை சங்கிலியின் தரவை `~/Library/Application Support/numen/` கோப்புறையில் சேமிக்கும்.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+[பிளாக் எக்ஸ்ப்ளோரருக்கு](https://github.com/numen-network/explorer) அல்லது பழைய பிளாக்குகள் குறித்த EVM வினவல்களுக்கு நிலை வரலாறு முழுவதையும் சேமிக்க `--state-pruning archive` சேர்க்கவும்.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+சோதனை வலையமைப்பை ஒத்திசைக்க அதே கோப்புறையில் [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ஐப் பதிவிறக்கி அந்தக் கோப்பின் பாதையை `--chain` க்குக் கொடுக்கவும்.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+இயல்புநிலை அமைப்புகளுடன் முதன்மை வலையமைப்பை ஒத்திசைக்கத் தொடங்கவும். முனை சங்கிலியின் தரவை `%LOCALAPPDATA%\numen.exe\data\` கோப்புறையில் சேமிக்கும்.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+[பிளாக் எக்ஸ்ப்ளோரருக்கு](https://github.com/numen-network/explorer) அல்லது பழைய பிளாக்குகள் குறித்த EVM வினவல்களுக்கு நிலை வரலாறு முழுவதையும் சேமிக்க `--state-pruning archive` சேர்க்கவும்.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+சோதனை வலையமைப்பை ஒத்திசைக்க அதே கோப்புறையில் [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) ஐப் பதிவிறக்கி அந்தக் கோப்பின் பாதையை `--chain` க்குக் கொடுக்கவும்.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ethereum JSON-RPC சேவையை இயக்குதல்
+
+`eth_*`, `net_*`, `web3_*` ஆகிய முறைகளைப் பயன்படுத்த முனையுடன் அதே தொகுப்பிலுள்ள `eth-rpc` ஐ இணைக்கவும். ஒரு முனையச் சாளரத்தில் `--state-pruning archive` மற்றும் `--eth-rpc` உடன் முனையைத் தொடங்கவும். இரண்டாவது சாளரத்தில் `eth-rpc` ஐ இயக்கி முனையின் WebSocket போர்ட்டுடன் இணைக்கவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+எல்லா பிளாக்குகளின் வரலாற்றையும் பெற Ethereum கருவிகளில் `http://127.0.0.1:9944` முகவரியைப் பயன்படுத்தவும். நேரடியாக `eth-rpc` ஐ அணுக `http://127.0.0.1:8545` முகவரியைப் பயன்படுத்தவும். முனையையும் `eth-rpc` ஐயும் எப்போதும் ஒரே வெளியீட்டிலிருந்து ஒரே நேரத்தில் புதுப்பிக்கவும்.
+
+## பின்னணிச் சேவையாக இயக்குதல்
+
+முனையையும் `eth-rpc` ஐயும் சேவைகளாகப் பதிவு செய்யவும். இதனால் கணினி தொடங்கும்போது இரண்டும் இயங்கும். எதிர்பாராமல் நின்றால் தானாகவே மறுதொடக்கம் செய்யப்படும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+`numen`, `eth-rpc` மற்றும் `mainnet-raw.json` ஆகியவற்றை `/numen` கோப்புறையில் வைக்கவும். கீழுள்ள அமைப்புகளை `/etc/systemd/system/numen.service` கோப்பில் சேமிக்கவும். Ethereum RPC தேவையில்லை என்றால் `--state-pruning archive` மற்றும் `--eth-rpc` ஆகியவற்றைத் தவிர்க்கவும்.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Ethereum RPC சேவையை வழங்கினால் `/etc/systemd/system/numen-eth-rpc.service` கோப்பையும் சேமிக்கவும்.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+சேவைகளை இயக்கிப் பதிவுகளைச் சரிபார்க்கவும்.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+`numen`, `eth-rpc` மற்றும் `mainnet-raw.json` ஆகியவற்றை `/usr/local/numen` கோப்புறைக்கு நகலெடுக்கவும்.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+`/Library/LaunchDaemons/org.numen.node.plist` கோப்பைச் சேமிக்கவும். Ethereum RPC தேவையில்லை என்றால் `--state-pruning`, `archive`, `--eth-rpc` மற்றும் `http://127.0.0.1:8545` உள்ள வரிகளைத் தவிர்க்கவும்.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Ethereum RPC சேவையை வழங்கினால் `/Library/LaunchDaemons/org.numen.eth-rpc.plist` கோப்பையும் சேமிக்கவும்.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+plist கோப்புகளுக்கு அணுகல் அனுமதிகளை அமைத்துச் சேவைகளை ஏற்றவும். பதிவுகளைத் தொடர்ந்து கவனிக்கவும்.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+நிர்வாகியாக PowerShell ஐத் திறக்கவும். `numen.exe`, `eth-rpc.exe` மற்றும் `mainnet-raw.json` ஆகியவற்றை `C:\numen` கோப்புறைக்கு நகலெடுக்கவும். `winget` மூலம் [NSSM](https://nssm.cc/) ஐ நிறுவவும்.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+நிர்வாகியாகப் புதிய PowerShell சாளரத்தைத் திறக்கவும். இப்போது `nssm` கட்டளையை `PATH` வழியாகக் கண்டறிய முடியும். `numen` சேவையைப் பதிவு செய்யவும். Ethereum RPC தேவையில்லை என்றால் `--state-pruning archive` மற்றும் `--eth-rpc` உள்ள வரிகளைத் தவிர்க்கவும்.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Ethereum RPC சேவையை வழங்கினால் `numen-eth-rpc` சேவையையும் பதிவு செய்யவும்.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+சேவைகளைத் தொடங்கி முனையின் பதிவுகளைக் கவனிக்கவும். `eth-rpc` பதிவுகளைப் பார்க்கப் பாதையை `C:\numen\eth-rpc.log` என மாற்றவும்.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+பதிவுகளில் இந்த நான்கு விஷயங்களைச் சரிபார்க்கவும்.
+
+<Steps>
+
+1. `numen` தனது JSON-RPC சேவையகத்தை `127.0.0.1:9944` முகவரியில் தொடங்கியுள்ளதா எனப் பார்க்கவும்.
+2. பிளாக்குகள் இறக்குமதியாகும்போது `Syncing` வரிகளில் `best` மதிப்பு `target` மதிப்பை நெருங்குகிறதா எனப் பார்க்கவும்.
+3. வலையமைப்பின் அண்மை பிளாக் உயரத்தில் `Idle` தெரியும் வரை காத்திருக்கவும். இப்போது முனை முழுமையாக ஒத்திசைந்துள்ளது.
+4. `eth-rpc` இயக்கினால் அதன் பதிவுகளில் `eth-rpc` சேவையின் JSON-RPC சேவையகம் `127.0.0.1:8545` முகவரியில் தொடங்கியுள்ளதா எனச் சரிபார்க்கவும்.
+
+</Steps>
+
+![முனையின் போர்ட் 9944, Syncing முன்னேற்றம், ஒத்திசைவு முடிந்ததும் Idle நிலை மற்றும் eth-rpc போர்ட் 8545 ஆகியவற்றைக் காட்டும் பதிவுகள்](../../../../assets/screenshots/node-sync-logs.png)
+
+## இயக்கக் கோப்புகளைப் புதுப்பித்தல்
+
+சேவைகளை நிறுத்தி, பழைய இயக்கக் கோப்புகளுக்குப் பதிலாகப் புதிய வெளியீட்டிலுள்ள கோப்புகளை வைக்கவும். சேவைகளை மீண்டும் தொடங்கவும். சங்கிலியின் தற்போதைய தரவு அப்படியே இருக்கும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## பொது RPC அணுகலைப் பாதுகாப்பாக வழங்குதல்
+
+localhost இன் இயல்புநிலை RPC போர்ட்டை நேரடியாக இணையத்துக்குத் திறக்கவே வேண்டாம். கட்டுப்பாடுகள் இல்லாவிட்டால் அதே போர்ட் வழியாக நிர்வாகக் கட்டளைகளையும் இயக்கலாம். வெளிப்புறக் கிளையன்ட்களுக்கு `--rpc-external --rpc-methods safe --rpc-cors all` பயன்படுத்தவும். அழைப்புகளையும் இணைப்புகளையும் கட்டுப்படுத்த `--rpc-rate-limit <calls-per-min>` மற்றும் `--rpc-max-connections <n>` சேர்க்கவும். முனைக்கு முன்னால் Caddy அல்லது Nginx அமைத்து TLS இணைப்பை (`wss://`) அங்கேயே முடிக்கவும்.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## கட்டளை வரி விருப்பங்கள்
+
+`numen` நிரலின் தொடக்க விருப்பங்களும் துணைக் கட்டளைகளும் கீழே 11 பிரிவுகளாக உள்ளன. ஒன்றாகப் பயன்படுத்த வேண்டிய அல்லது ஒன்றாகப் பயன்படுத்த முடியாத விருப்பங்களுக்கான வழக்கமான சேர்க்கைகள் அந்தந்தப் பிரிவின் தொடக்கத்தில் உள்ளன.
+
+### சங்கிலி விவரக்குறிப்பு, முனையின் பங்கு மற்றும் தரவுப் பாதைகள்
+
+பொது வலையமைப்புகளுடன் இணைய JSON கோப்பின் (`mainnet-raw.json` அல்லது `testnet-raw.json`) பாதையை `--chain` க்குக் கொடுக்கவும். உள்ளமைந்த `mainnet` அல்லது `testnet` பெயரைப் பயன்படுத்தினால் நிரல் புதிதாகத் தொடக்க பிளாக்கை உருவாக்கும். வேறு முனைகள் இல்லாத வெற்றுத் தனிச் சங்கிலியில் உங்கள் முனை தனித்துவிடும்.
+
+`--dev` மூலம் உள்ளூரில் ஒரே முனையுடன் வலையமைப்பைத் தொடங்கலாம். இது `--chain dev`, `--alice` (விசைக் களஞ்சியத்தில் Alice இன் அமர்வு விசைகளுடன் `--name Alice --validator`), `--rpc-cors all`, `--tmp` (நீங்கள் `--base-path` கொடுக்காவிட்டால்), `--no-mdns`, `--discover-local` மற்றும் `--allow-private-ip` ஆகியவற்றை இயக்கும்.
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--chain <SPEC>` | `--dev` தவிர மற்ற நேரங்களில் கட்டாயம் | சங்கிலியின் JSON கோப்புப் பாதை அல்லது உருவாக்கப் பணிக்கான முன் அமைப்பு (`dev`, `local`, `integration`). பொது வலையமைப்புகளுக்கு எப்போதும் `mainnet-raw.json` அல்லது `testnet-raw.json` கொடுக்கவும். உள்ளமைந்த `mainnet` அல்லது `testnet` பெயர்களைப் பயன்படுத்த வேண்டாம் |
+| `--dev` | முடக்கம் | உள்ளூரில் உருவாக்கப் பணிக்காக ஒரே முனையுடன் சங்கிலியைத் தொடங்கும் |
+| `-d, --base-path <PATH>` | இயங்குதளத்தின் தரவுக் கோப்புறை | சங்கிலியின் தரவுத்தளம், வலையமைப்பு விசை மற்றும் விசைக் களஞ்சியத்துக்கான முதன்மைக் கோப்புறையைத் தேர்ந்தெடுக்கும் |
+| `--tmp` | முடக்கம் (`--dev` உடன் `--base-path` கொடுக்காவிட்டால் தானாக இயங்கும்) | சீரற்ற பெயருடன் தற்காலிகக் கோப்புறையை உருவாக்கும். வெளியேறும்போது தரவுத்தளம், வலையமைப்பு விசை மற்றும் விசைக் களஞ்சியத்தை நீக்கும் |
+| `--name <NAME>` | தானாகத் தேர்ந்தெடுத்த பெயர் | பிற முனைகளுக்கும் தொலைக்கண்காணிப்பிலும் தெரியும் முனையின் பெயர், அதிகபட்சம் 64 எழுத்துகள் |
+| `--validator` | முடக்கம் | GRANDPA வாக்குகளை அளிக்கவும் நிலைச் சான்றுகளைச் சமர்ப்பிக்கவும் முனையை `AUTHORITY` ஆகத் தொடங்கும். இயல்பாக P2P க்கு நேரடி TCP ஐப் பயன்படுத்தி சங்கிலிக்கு வெளியே இயங்கும் பணிகளைத் தொடங்கும் |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | முடக்கம் | சோதனைச் சரிபார்ப்பாளர்களை இயக்கும் குறுக்குவழிகள். சோதனைக் கணக்கின் அமர்வு விசைகளை முன்பே களஞ்சியத்தில் ஏற்றி `--name <Role> --validator` இயக்குவதற்குச் சமம் |
+| `-h, --help` | ஏதுமில்லை | சுருக்கமான (`-h`) அல்லது முழுமையான (`--help`) உதவியைக் காட்டி வெளியேறும் |
+| `-V, --version` | ஏதுமில்லை | நிரலின் பதிப்பைக் காட்டி வெளியேறும் |
+
+### கட்டளை வரியில் வாலெட் உருவாக்கமும் விசை நிர்வாகமும்
+
+`numen key` மூலம் முனையைத் தொடங்காமல் இணைய இணைப்பின்றிக் கணக்குகளை உருவாக்கலாம், முகவரிகளைச் சரிபார்க்கலாம், அமர்வு விசைகளைக் களஞ்சியத்தில் சேமிக்கலாம், P2P அடையாள விசைகளை நிர்வகிக்கலாம். இயல்புநிலை SS58 முன்னொட்டு `14240` என்பதால் `generate` நேரடியாகப் பயன்படுத்தக்கூடிய `nu…` முகவரியைத் தரும். வரைகலை இடைமுகம் இல்லாத சேவையகத்திலும் `--miner` க்கான வெகுமதி முகவரியை இப்படி உருவாக்கலாம். பிறகு பணம் அனுப்பும்போது [கணக்கு உருவாக்கும் வழிகாட்டியின்படி](/ta/wallet/create-an-account/) அந்த 12 சொற்களையும் இணைய வாலெட்டில் இறக்குமதி செய்யவும்.
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` மற்றும் `key inspect` இரண்டும் ரகசியத் தகவல்களை முனையச் சாளரத்தில் காட்டும். `--keystore-path` கொடுத்தாலும் வட்டில் எதையும் சேமிக்காது. சாளரத்தை மூடுமுன் மீட்புச் சொற்றொடரின் நகலை இணைய இணைப்பின்றிப் பாதுகாக்கவும். இரு கட்டளைகளிலும் `--password` கொடுத்தால் BIP39 விசை உருவாக்கத்தில் கூடுதல் கடவுச்சொல் (`seed///password`) சேரும். இதனால் கிடைக்கும் `nu…` முகவரி மாறும். கடவுச்சொல் அமைத்திருந்தால் இணைய வாலெட்டில் **From seed** வழியாக இறக்குமதி செய்யும்போது 12 சொற்களுக்கு அடுத்தே `///password` சேர்க்கவும். இது இல்லாவிட்டால் இருப்பு இல்லாத வேறு முகவரி திறக்கும்.</Aside>
+
+| துணைக் கட்டளை | பயன் |
+| --- | --- |
+| `key generate` | இணைய இணைப்பின்றிச் சீரற்ற முறையில் புதிய கணக்கை உருவாக்கி மீட்புச் சொற்றொடர், பதினறும வடிவ விதை, பொது விசை மற்றும் `nu…` முகவரியைக் காட்டும் |
+| `key inspect [URI]` | மீட்புச் சொற்றொடர் (விரும்பினால் `//hard`, `/soft` அல்லது `///password` உடன்), பதினறும விதை, `nu…` முகவரி, பொது விசை அல்லது கோப்புப் பாதையிலிருந்து பொது விசையையும் `nu…` முகவரியையும் பெறும். `[URI]` கொடுக்காவிட்டால் உள்ளீட்டைக் கேட்கும் |
+| `key insert` | அமர்வு விசையின் வகைக்கேற்ப முனையின் வட்டிலுள்ள விசைக் களஞ்சியத்தில் தனி விசையைச் சேமிக்கும். `key` இல் களஞ்சியத்தில் எழுதும் ஒரே துணைக் கட்டளை இதுதான் |
+| `key generate-node-key` | முனையின் `PeerId` ஐ நிர்ணயிக்கும் `ed25519` வகை P2P வலையமைப்பு விசையை உருவாக்கும். இது வாலெட் கணக்கு அல்ல. இதில் பணம் இருக்காது |
+| `key inspect-node-key` | P2P வலையமைப்பு விசையைப் படித்து அதன் `PeerId` ஐக் காட்டும் |
+
+`numen key` துணைக் கட்டளைகளுக்கான விருப்பங்கள் கீழே உள்ளன. சங்கிலிக் கோப்புறையைக் கண்டறிய `key insert` உடன் `--chain`, `--dev` மற்றும் `--base-path` ஆகியவற்றையும் தரலாம். பதிவுகளுக்கான விருப்பங்களும் கிடைக்கும்.
+
+| விருப்பம் | துணைக் கட்டளைகள் | இயல்புநிலை | பயன் |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | மீட்புச் சொற்றொடரிலுள்ள சொற்களின் எண்ணிக்கை (12, 15, 18, 21 அல்லது 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | கையொப்ப முறை, `insert` க்குக் கட்டாயம். `sr25519`, `ed25519` அல்லது `ecdsa` தேர்ந்தெடுக்கவும் |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | வெளியீட்டு வடிவம் (`text` அல்லது `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | முகவரியின் SS58 முன்னொட்டை மாற்றும். `inspect-node-key` இல் இந்தப் பழைய விருப்பம் எந்த விளைவையும் ஏற்படுத்தாது |
+| `--public` | `inspect` | முடக்கம் | `[URI]` ஐ மீட்புச் சொற்றொடராகவோ விதையாகவோ கருதாமல் `0x…` வடிவிலுள்ள பதினறுமப் பொது விசையாகப் படிக்கும் |
+| `--expect-public <KEY>` | `inspect` | முடக்கம் | விசை உருவாக்கப் பாதை எதையும் சேர்க்காமல் மீட்புச் சொற்றொடர் மட்டும் குறிப்பிட்ட பொது விசை அல்லது முகவரியுடன் பொருந்துகிறதா எனப் பார்க்கும். `--public` உடன் பயன்படுத்த முடியாது |
+| `--key-type <TYPE>` | `insert` | கட்டாயம் | விசைக் களஞ்சியத்தில் நான்கு எழுத்துக் குறியீடு. இயக்கச்சூழல் 10400 இல் GRANDPA அமர்வு விசைக்கு `gran` பயன்படுத்தவும் |
+| `--suri <SURI>` | `insert` | முனையத்தில் கேட்கும் | இறக்குமதிக்கான மீட்புச் சொற்றொடர், பதினறும விதை அல்லது கோப்புப் பாதை |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | ஏதுமில்லை | கட்டளை வரி, கோப்பு அல்லது உள்ளீட்டுக் கோரிக்கை வழியாகக் கடவுச்சொல்லைப் பெறும். இதை விசை உருவாக்கத்தில் பயன்படுத்துவதால் விசையும் முகவரியும் மாறும் |
+| `--keystore-path <PATH>` | `insert` | சங்கிலியின் விசைக் களஞ்சியம் | `insert` க்கான விசைக் களஞ்சியக் கோப்புறை. இயல்புநிலைப் பாதை `<chain-dir>/keystore`. `generate` மற்றும் `inspect` இதைப் புறக்கணிக்கும் |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | நிலையான உள்ளீடும் வெளியீடும் | P2P விசைக் கோப்பின் பாதை. கோப்போ முதன்மைப் பாதையோ தராவிட்டால் உருவாக்கக் கட்டளை தனி விசையை stdout இலும் `PeerId` ஐ stderr இலும் எழுதும். சரிபார்ப்புக் கட்டளை stdin இலிருந்து படிக்கும் |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | முடக்கம் | P2P விசையை நேரடியாக 32 பைட்டுகளாகப் படிக்கும் அல்லது எழுதும். இயல்புநிலைப் பதிவு பதினறும உரை |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | முடக்கம் | `--chain <SPEC>` உடன் கொடுத்தால் தரவுக் கோப்புறையின் `network` துணைக் கோப்புறையில் முனையின் விசையை எழுதும். முன்பே உள்ள விசையை மாற்றாது |
+
+### மைனிங் விருப்பங்களின் சேர்க்கைகள்
+
+`--miner` மற்றும் `--node-miner` மூலம் பிளாக் வார்ப்புரு உருவாக்கம், வெளிப்புற மைனிங் RPC மற்றும் முனைக்குள் CPU ஸ்கேன் செய்யும் திரெட்களைக் கட்டுப்படுத்தலாம். `--node-miner` கொடுத்துவிட்டு `--miner` கொடுக்காவிட்டால் பிழையுடன் தொடக்கம் நின்றுவிடும்.
+
+| முறை | சேர்க்கை | முனையின் செயல்பாடு |
+| --- | --- | --- |
+| வழக்கமான ஒத்திசைவு | இரண்டுமே இல்லை | பிளாக்குகளை ஒத்திசைத்து மற்ற முனைகளுக்கு அனுப்பும். பிளாக் வார்ப்புருக்களை உருவாக்காது. `mining_*` RPC கிடைக்காது |
+| வெளிப்புற மைனர் அல்லது மைனிங் குழு | `--miner <SS58>` | வெகுமதியை `nu…` முகவரிக்கு அனுப்பும். `numen-miner` க்கு `mining_getTask`, `mining_subscribeTask` மற்றும் `mining_submitSeal` கிடைக்கும். உள்ளூர் ஸ்கேன் திரெட்களின் எண்ணிக்கை `0` |
+| முனைக்குள் முழு CPU மைனிங் | `--miner <SS58> --node-miner` | CPU இன் எல்லா லாஜிக்கல் கோர்களிலும் ஸ்கேன் செய்யும் (`--node-miner 0` க்குச் சமம்). `mining_*` தொடர்ந்து கிடைக்கும் |
+| முனைக்குள் வரையறுக்கப்பட்ட CPU மைனிங் | `--miner <SS58> --node-miner <N>` | உள்ளூரில் `<N>` ஸ்கேன் திரெட்களை இயக்கும். `mining_*` தொடர்ந்து கிடைக்கும் |
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--miner <SS58>` | முடக்கம் | பிளாக் வெகுமதிக்கான `nu…` வகை SS58 முகவரியை அமைத்து வெளிப்புற மைனிங்குக்கு JSON-RPC ஐத் திறக்கும் |
+| `--node-miner [<THREADS>]` | முடக்கம் | `--miner` தேவை. முனையின் செயல்முறையில் எல்லா கோர்களிலும் (மதிப்பின்றி அல்லது `0` கொடுத்தால்) அல்லது `<THREADS>` கோர்களில் PoScan இயக்கும் |
+
+### Ethereum RPC அழைப்புகளை அனுப்புதல்
+
+`--eth-rpc` மூலம் முனையின் JSON-RPC போர்ட்டிலேயே (இயல்பாக `9944`) `eth_*`, `net_*`, `web3_*` மற்றும் `eth_subscribe` கிடைக்கும். காப்பக முறையில் அதே போர்ட் வழியாகத் தொடக்ககால பிளாக்குகளையும் வினவலாம்.
+
+| முறை | சேர்க்கை | வினவக்கூடிய பிளாக்குகள் |
+| --- | --- | --- |
+| அண்மைய பிளாக்குகளும் புதிய இயக்கச்சூழலின் பிளாக்குகளும் | `--eth-rpc http://127.0.0.1:8545` | அனைத்து Ethereum அழைப்புகளையும் `eth-rpc` க்கு அனுப்பும். `pallet-revive` க்கு மாறுவதற்கு முந்தைய பிளாக்குகள் கிடைக்காது |
+| தொடக்கத்திலிருந்து அண்மை பிளாக் வரை | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | மாற்றத்துக்கு முந்தைய Frontier பிளாக்குகளுக்கு முனையே குறியீடு உருவாக்கி வினவல்களுக்குப் பதிலளிக்கும். பிந்தைய பிளாக்குகளின் வினவல்களையும் சந்தாக்களையும் `eth-rpc` க்கு அனுப்பும். பல காலகட்டங்களை வினவும்போது இயக்கச்சூழலை அடிக்கடி ஏற்றுவதைத் தவிர்க்க `--runtime-cache-size` மதிப்பை உயர்த்தவும் |
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | முடக்கம் | அழைப்புகளைப் பெறும் `eth-rpc` சேவையகத்தின் URL (`http://`, `https://`, `ws://` அல்லது `wss://`) |
+
+### பழைய தரவை நீக்குதல், தரவுத்தளம் மற்றும் ஒத்திசைவு
+
+முதல் முறை இயக்கும்போதே நிலையைச் சேமிக்கும் முறை தரவுத்தளத்தில் நிர்ணயிக்கப்படுகிறது. மறுதொடக்கம் செய்து பழைய தரவை நீக்கும் முறைக்கும் காப்பக முறைக்கும் இடையில் மாற முடியாது. எத்தனை பிளாக்குகளின் நிலையை வைத்திருப்பது என்ற எண்ணை மட்டுமே மாற்றலாம். எண்ணை உயர்த்தினால் நீக்கிய தரவு மீளாது. முறையை மாற்றுமுன் `purge-chain` மூலம் சங்கிலியின் தரவுத்தளத்தை நீக்கவும்.
+
+| கட்டமைப்பு | சேர்க்கை | ஒத்திசைவும் வட்டுப் பயன்பாடும் |
+| --- | --- | --- |
+| பழைய தரவை நீக்கும் இயல்புநிலை முழு முனை | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | ஒவ்வொரு பிளாக்கையும் மீண்டும் இயக்கும். இறுதியான கடைசி 256 பிளாக்குகளின் நிலையையும் முதன்மைச் சங்கிலி பிளாக்குகளின் உள்ளடக்கத்தையும் சேமிக்கும். குறைந்தபட்ச வட்டு இடம் தேவை |
+| விரைவாக ஒத்திசையும் முழு முனை | `--state-pruning 256`<br />`--sync fast` | பழைய பிளாக்குகளை இயக்காமல் அண்மைய நிலையை மெர்க்கிள் சான்றுகளுடன் பதிவிறக்கி விரைவாக ஒத்திசையும் |
+| முழுக் காப்பக முனை | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | எக்ஸ்ப்ளோரர், பழைய EVM அழைப்புகள் மற்றும் மெஷ் ஏற்றுமதிக்காகத் தொடக்கத்திலிருந்து எல்லா நிலைகளையும் பிளாக் உள்ளடக்கங்களையும் சேமிக்கும். `fast` மற்றும் `fast-unsafe` ஒத்திசைவு முறைகளை அனுமதிக்காது |
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | எல்லா பிளாக்குகளின் நிலை (`archive`), முதன்மைச் சங்கிலியில் இறுதியான பிளாக்குகளின் நிலை (`archive-canonical`) அல்லது இறுதியான கடைசி `<N>` பிளாக்குகளின் நிலையைச் சேமிக்கும் |
+| `--blocks-pruning <MODE>` | `archive-canonical` | பிளாக் உள்ளடக்கம் மற்றும் இறுதிச் சான்றுகளைச் சேமிக்கும் முறை (`archive`, `archive-canonical` அல்லது `<N>`) |
+| `--sync <MODE>` | `full` | `full` பிளாக்குகளை இயக்கும். `fast` பழைய தரவை நீக்கும் முனைகளில் நிலையைச் சான்றுகளுடன் பதிவிறக்கும். `fast-unsafe` சான்றுகள் இல்லாமல் பதிவிறக்கும். Numen இல் வார்ப் சேவை அமைக்கப்படாததால் `warp` கொடுத்தால் தொடக்கத்தில் பிழை ஏற்படும் |
+| `--database <DB>` | `rocksdb` | தரவுத்தள இயந்திரம் (`rocksdb`, `paritydb` அல்லது `auto`). கடைசி விருப்பம் தற்போதைய தரவுத்தளத்தை வைத்துக்கொண்டு புதியவற்றுக்கு ParityDB ஐப் பயன்படுத்தும். `paritydb-experimental` என்பது `paritydb` இன் பழைய பெயர் |
+| `--db-cache <MiB>` | `1024` | RocksDB தற்காலிக நினைவகத்தின் உச்சவரம்பு MiB இல் |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | நிலை ட்ரையின் தற்காலிக நினைவக அளவு பைட்டுகளில். முடக்க `0` கொடுக்கவும் |
+| `--warm-up-trie-cache [<MODE>]` | முடக்கம் | தொடங்கியதும் ட்ரையின் தற்காலிக நினைவகத்தை முன்கூட்டியே நிரப்பும். மதிப்பு தராவிட்டால் `non-blocking` பயன்படுத்தும். `non-blocking` அல்லது `blocking` கொடுக்கலாம். இயங்கிவரும் சேவையில் `blocking` தவிர்க்கவும் |
+
+### JSON-RPC, பொது அணுகல் மற்றும் அழைப்பு வரம்புகள்
+
+இயல்பாக முனை localhost இன் `9944` போர்ட்டில் மட்டும் கோரிக்கைகளை ஏற்கும். நிர்வாக அழைப்புகளும் அங்கு கிடைக்கும். பொது அணுகலுக்கும், ரிவர்ஸ் ப்ராக்ஸிக்கும், நிர்வாகத்துக்கும் பொதுப் பயன்பாட்டுக்கும் தனித்தனி போர்ட்களை அமைக்கவும் பின்வரும் சேர்க்கைகளைப் பயன்படுத்தவும்.
+
+| அமைப்பு | சேர்க்கை | விளைவு |
+| --- | --- | --- |
+| பாதுகாப்பான பொது RPC | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | எல்லா வலையமைப்பு இடைமுகங்களிலும் கோரிக்கைகளை ஏற்கும். பாதுகாப்பற்ற விசை மேலாண்மை மற்றும் நிர்வாக முறைகளைத் தடுக்கும். எந்தத் தளத்திலிருந்தும் உலாவிக் கோரிக்கைகளை ஏற்கும் |
+| ப்ராக்ஸிக்குப் பின்னால் IP அடிப்படையில் வரம்பு | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Caddy அல்லது Nginx அனுப்பும் தலைப்புகளிலுள்ள IP முகவரியைப் பயன்படுத்தி நிமிடத்துக்கு அழைப்புகளின் எண்ணிக்கையைக் கட்டுப்படுத்தும். உள்ளகக் குறியீட்டுச் சேவைகளின் துணை வலையமைப்புகளுக்கு விலக்கு அளிக்கும் |
+| தனித்தனி போர்ட்கள் | `--experimental-rpc-endpoint <KV>` ஐப் பலமுறை கொடுக்கவும் | ஒரே செயல்முறையில் ஒரு போர்ட்டில் கட்டுப்பாடற்ற உள்ளூர் RPC கிடைக்கும். மற்றொன்றில் அழைப்பு வரம்புடன் பாதுகாப்பான முறைகள் கிடைக்கும் |
+
+இந்த எடுத்துக்காட்டில் ஒரே செயல்முறை உள்ளூர் நிர்வாக போர்ட்டையும் அழைப்பு வரம்புள்ள பொது போர்ட்டையும் திறக்கும். ஒவ்வொரு போர்ட்டுக்கான அமைப்புகளையும் காற்புள்ளியால் பிரிக்கவும். `listen-addr=<ip:port>` கட்டாயம். தேவைக்கேற்பப் பின்வருவனவற்றையும் சேர்க்கலாம். `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">`--rpc-rate-limit-trust-proxy-headers` ஐ இயக்குமுன் உள்ளூர் ரிவர்ஸ் ப்ராக்ஸி மட்டுமே முனையின் RPC போர்ட்டை அணுகும்படி ஃபயர்வாலை அமைக்கவும். இல்லாவிட்டால் நேரடியாக இணையும் கிளையன்ட்கள் `X-Forwarded-For` அல்லது `X-Real-IP` இல் போலித் தகவலை அனுப்பி அழைப்பு வரம்பையும் அனுமதிக்கப்பட்ட IP பட்டியல் சரிபார்ப்பையும் தவிர்க்கலாம்.</Aside>
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | HTTP மற்றும் WebSocket வழியாக JSON-RPC க்கான TCP போர்ட் |
+| `--rpc-external` | முடக்கம் | எல்லா இடைமுகங்களிலும் கோரிக்கைகளை ஏற்றுப் பாதுகாப்பு எச்சரிக்கையைப் பதிவில் எழுதும் |
+| `--unsafe-rpc-external` | முடக்கம் | `--rpc-external` போலவே செயல்படும், எச்சரிக்கை மட்டும் இல்லை |
+| `--rpc-methods <SET>` | `auto` | `auto` முறையில் localhost இல் எல்லா முறைகளும் வெளியிலிருந்து `safe` தொகுப்பிலுள்ளவை மட்டுமே கிடைக்கும். நேரடியாக `safe` அல்லது `unsafe` தேர்ந்தெடுக்கலாம் |
+| `--rpc-cors <ORIGINS>` | Localhost | அனுமதிக்கப்பட்ட `Origin` மதிப்புகள். இயல்பாக localhost மற்றும் `https://polkadot.js.org`, அல்லது `--dev` உடன் `all`. சரிபார்ப்பைத் தவிர்க்க `all` கொடுக்கவும் |
+| `--rpc-max-connections <N>` | `100` | ஒரே நேரத்தில் இருக்கக்கூடிய RPC இணைப்புகளின் உச்சவரம்பு |
+| `--rpc-max-request-size <MB>` | `15` | HTTP மற்றும் WS கோரிக்கையின் அதிகபட்ச அளவு MB இல் |
+| `--rpc-max-response-size <MB>` | `15` | HTTP மற்றும் WS பதிலின் அதிகபட்ச அளவு MB இல் (`--eth-rpc` க்கும் பொருந்தும்) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | ஓர் இணைப்பில் செயலில் இருக்கக்கூடிய சந்தாக்களின் உச்சவரம்பு |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | ஓர் இணைப்பின் வரிசையில் எத்தனை செய்திகள் சேர்ந்ததும் வாசிப்பைத் தற்காலிகமாக நிறுத்த வேண்டும் |
+| `--rpc-disable-batch-requests` | முடக்கம் | அணியாக அனுப்பப்படும் தொகுதி JSON-RPC கோரிக்கைகளை நிராகரிக்கும் |
+| `--rpc-max-batch-request-len <N>` | வரம்பில்லை | ஒரு JSON-RPC தொகுதியில் அழைப்புகளின் உச்சவரம்பு |
+| `--rpc-rate-limit <N>` | முடக்கம் | ஓர் இணைப்பில் ஒரு நிமிடத்துக்கான அழைப்பு வரம்பு |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | வெற்றுப் பட்டியல் | அழைப்பு வரம்பிலிருந்து விலக்கப்பட்ட CIDR முகவரி வரம்புகள் |
+| `--rpc-rate-limit-trust-proxy-headers` | முடக்கம் | கிளையன்ட்டின் IP ஐக் கண்டறியவும் அனுமதிப் பட்டியலைச் சரிபார்க்கவும் ப்ராக்ஸி அனுப்பிய தலைப்புகளை நம்பும் |
+| `--experimental-rpc-endpoint <KV>...` | முடக்கம் | ஒற்றை போர்ட் விருப்பங்களுக்குப் பதிலாகப் பல அணுகல் முகவரிகளை அமைக்கும். மேலுள்ள அமைப்புகளுடன் ஒவ்வொரு முகவரிக்கும் மீண்டும் கொடுக்கவும் |
+
+### P2P வலையமைப்பும் பிற முனைகளுடனான இணைப்பும்
+
+இயல்பாக P2P வலையமைப்பு `litep2p` மற்றும் போர்ட் `30333` ஐப் பயன்படுத்தும். காவல் முனைகளுடன் இணையவும், NAT வழியாகத் தொடர்புகொள்ளவும், Bitswap மூலம் தரவை வழங்கவும் கீழுள்ள விருப்பங்களைச் சேர்த்துப் பயன்படுத்தவும்.
+
+| அமைப்பு | சேர்க்கை | விளைவு |
+| --- | --- | --- |
+| காவல் முனைகள் அல்லது தனிப்பட்ட இணைப்புகள் | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | DHT வழியான முனைத் தேடலை நிறுத்தி ஒதுக்கப்பட்ட முனைகளுடன் மட்டும் பிளாக்குகளை ஒத்திசைக்கும். சரிபார்ப்பாளர்கள் பிற சரிபார்ப்பாளர்களுடன் தொடர்ந்து இணையலாம் |
+| NAT க்குப் பின்னால் பொது முகவரியை அறிவித்தல் | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | உள்ளூர் முகவரியில் இணைப்புகளை ஏற்று மற்ற முனைகள் தொடர்புகொள்ள வேண்டிய வெளிப்புற Multiaddr முகவரியை அறிவிக்கும் |
+| IPFS Bitswap வழியாகப் பரிவர்த்தனைகள் | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | குறியிடப்பட்ட பரிவர்த்தனைகளை Bitswap வழியாக வழங்கும். இயல்புநிலை அமைப்பான `--network-backend litep2p` தேவை. `libp2p` கொடுத்தால் தொடக்கத்தில் பிழை ஏற்படும் |
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | P2P இணைப்புகளை ஏற்கும் TCP போர்ட் |
+| `--listen-addr <ADDR>...` | சரிபார்ப்பாளர்களுக்கு நேரடி TCP, மற்றவர்களுக்கு WS மற்றும் WebRTC | இணைப்புகளை ஏற்கும் Multiaddr முகவரிகள். பலமுறை கொடுக்கலாம். `/p2p/<PeerId>` அல்லது `/certhash/<Hash>` பின்னொட்டை உள்ளூர் முனையின் விசையுடன் ஒப்பிட்டுச் சரிபார்க்கும் |
+| `--public-addr <ADDR>...` | வெற்றுப் பட்டியல் | மற்ற முனைகளுக்கு அறிவிக்கப்படும் வெளிப்புற Multiaddr முகவரிகள். பலமுறை கொடுக்கலாம் |
+| `--bootnodes <ADDR>...` | சங்கிலி விவரக்குறிப்பிலுள்ள பட்டியல் | தொடக்க இணைப்புக்கான கூடுதல் முனைகளின் Multiaddr முகவரிகள் |
+| `--reserved-nodes <ADDR>...` | வெற்றுப் பட்டியல் | நிரந்தர இணைப்புக்கு முன்னுரிமை தர வேண்டிய முனைகள் |
+| `--reserved-only` | முடக்கம் | `--reserved-nodes` இல் உள்ள முனைகளுடன் மட்டும் ஒத்திசைத்துத் தானியங்கு முனைத் தேடலை நிறுத்தும் |
+| `--out-peers <N>` | `8` | வெளியே செல்லும் எத்தனை இணைப்புகளைப் பராமரிக்க வேண்டும் |
+| `--in-peers <N>` | `32` | முழு முனைகளிலிருந்து வரும் இணைப்புகளின் உச்சவரம்பு |
+| `--in-peers-light <N>` | `500` | இலகு கிளையன்ட்களிலிருந்து வரும் இணைப்புகளின் உச்சவரம்பு |
+| `--no-private-ip` | முதன்மை மற்றும் சோதனை வலையமைப்புகளில் இயக்கம் | RFC1918 தனிப்பட்ட IP முகவரிகளுடனான இணைப்புகளைத் தடுக்கும். `--bootnodes` மற்றும் `--reserved-nodes` ஆகியவற்றைப் பாதிக்காது |
+| `--allow-private-ip` | `local` சங்கிலிகளிலும் `--dev` உடனும் இயக்கம் | தனிப்பட்ட IPv4 மற்றும் IPv6 முகவரிகளுடனான இணைப்புகளை அனுமதிக்கும் |
+| `--no-mdns` | முடக்கம் (`--dev` உடன் தானாக இயங்கும்) | LAN இல் mDNS வழியாக முனைகளைத் தேடுவதை நிறுத்தும் |
+| `--discover-local` | பொது வலையமைப்புகளில் முடக்கம், `local` மற்றும் `--dev` உடன் இயக்கம் | LAN இல் தனிப்பட்ட முகவரியுள்ள முனைகளை DHT வழியாகத் தேடும் |
+| `--force-enable-webrtc` | முடக்கம் | `--validator` உடனும் WebRTC க்கான UDP போர்ட்களைத் திறந்து வைத்திருக்கும். `litep2p` தேவை. தனியாக `--listen-addr` கொடுக்கக் கூடாது |
+| `--network-backend <BACKEND>` | `litep2p` | P2P மென்பொருள். `litep2p` குறைவான CPU வளங்களைப் பயன்படுத்தி WebRTC மற்றும் IPFS ஐ ஆதரிக்கும். பழைய `libp2p` ஐயும் தேர்ந்தெடுக்கலாம் |
+| `--max-parallel-downloads <N>` | `5` | அறிவிக்கப்பட்ட அதே பிளாக்குகளுக்காக ஒரே நேரத்தில் எத்தனை முனைகளிடம் கேட்கலாம் |
+| `--max-blocks-per-request <N>` | `64` | ஓர் ஒத்திசைவுக் கோரிக்கைக்கான பிளாக்குகளின் உச்சவரம்பு. மெதுவான இணைப்பில் நேரம் கடந்தால் இதைக் குறைக்கவும் |
+| `--kademlia-disjoint-query-paths` | முடக்கம் | வழித்தடத் திரிபுகளின் தாக்கத்தைக் குறைக்க ஒன்றையொன்று சந்திக்காத S/Kademlia தேடல் பாதைகளைப் பயன்படுத்தும் |
+| `--kademlia-replication-factor <N>` | `20` | அருகிலுள்ள எத்தனை முனைகளில் DHT பதிவின் நகலைச் சேமிக்க வேண்டும் |
+| `--ipfs-server` | முடக்கம் | IPFS இல் இணைந்து குறியிடப்பட்ட பரிவர்த்தனைகளை Bitswap மூலம் வழங்கும் (`litep2p` மட்டும்) |
+| `--ipfs-bootnodes <ADDR>...` | வெற்றுப் பட்டியல் | IPFS தொடக்க இணைப்புக்கான Multiaddr முகவரிகள் |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | இலகு கிளையன்ட்டின் ஒவ்வொரு இயக்கச்சூழல் அழைப்புக்குமான நேர வரம்பு மில்லிவினாடிகளில். `0` வரம்பை நீக்கும். நேரம் கடந்தால் வெற்றுச் சான்று கிடைக்கும் |
+| `--light-request-call-workers <N>` | CPU கோர்களில் பாதி, அதிகபட்சம் `4` | இலகு கிளையன்ட்களின் அழைப்புகளை ஒரே நேரத்தில் கையாளும் பணிகளின் எண்ணிக்கை. ஒவ்வொன்றுக்கும் சுமார் 128 MiB RAM தேவை |
+
+### முனையின் வலையமைப்பு விசையும் விசைக் களஞ்சியமும்
+
+தொடக்கத்தில் முனை இரு தனித்தனி உள்ளூர் விசைத் தொகுப்புகளைப் பயன்படுத்தும். `--node-key*` விருப்பங்கள் P2P வலையமைப்பின் `PeerId` ஐ நிர்ணயிக்கும். முன்னுரிமை வரிசையில் முதலில் `--node-key`, அடுத்து `--node-key-file`, கடைசியாக `<chain-dir>/network/secret_ed25519` வரும். வட்டிலுள்ள சரிபார்ப்பாளரின் `grandpa` அமர்வு விசையைத் திறக்க `--keystore-path` மற்றும் மூன்று கடவுச்சொல் விருப்பங்களில் ஒன்றைக் கொடுக்கவும். செயல்பாட்டிலுள்ள சரிபார்ப்பாளரில் `--unsafe-force-node-key-generation` ஐ இயக்கி வைக்க வேண்டாம். வட்டு இணைக்கப்படாமல் போனால் எச்சரிக்கையின்றி `PeerId` மாறக்கூடும்.
+
+சரிபார்ப்பாளரை இயக்கினால் [சரிபார்ப்பாளரை நிர்வகித்தல்](/ta/validators/validator/) வழிகாட்டியின்படி அமர்வு விசையைப் பதிவு செய்யவும். **Seat** இல் **GRANDPA vote** மற்றும் **state proofs** பகுதியிலுள்ள இரு சான்றுகளையும் சரிபார்க்கவும்.
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | P2P அடையாள விசைக்கான வழிமுறை (`ed25519`) |
+| `--node-key <HEX>` | முடக்கம் | முனையின் தனி Ed25519 விசையை 64 பதினறும எழுத்துகளாக நேரடியாகக் கட்டளை வரியில் கொடுக்கும். செயல்முறைப் பட்டியலில் விசை தெரியும். உருவாக்கம் மற்றும் சோதனைக்கு மட்டும் பயன்படுத்தவும். `--node-key-file` ஐ விட இதற்கு முன்னுரிமை உண்டு |
+| `--node-key-file <FILE>` | சங்கிலியின் வலையமைப்புக் கோப்புறை | P2P தனி விசையை 32 பைட் இருமக் கோப்பிலிருந்தோ பதினறும உரைக் கோப்பிலிருந்தோ படிக்கும். இயல்புநிலைப் பாதை `<chain-dir>/network/secret_ed25519`. கோப்பு இல்லாவிட்டால் சரிபார்ப்பாளர்கள் தவிர மற்ற முனைகள் தானாக விசையை உருவாக்கும் |
+| `--unsafe-force-node-key-generation` | முடக்கம் | சரிபார்ப்பாளரில் `--node-key-file` கோப்பு இல்லாவிட்டால் தொடக்கத்தை நிறுத்தாமல் புதிய விசையை உருவாக்கும். அடுத்த மறுதொடக்கத்துக்கு முன் இந்த விருப்பத்தை அகற்றவும் |
+| `--keystore-path <PATH>` | சங்கிலியின் விசைக் களஞ்சியம் | சரிபார்ப்பாளரின் அமர்வு விசைக் கோப்புறை (இயல்பாக `<chain-dir>/keystore`) |
+| `--password <PWD>` | ஏதுமில்லை | களஞ்சியத்தில் விசையை உருவாக்குவதற்கான கடவுச்சொல்லை நேரடியாகக் கட்டளை வரியில் கொடுக்கும் |
+| `--password-filename <PATH>` | ஏதுமில்லை | களஞ்சியத்தில் விசையை உருவாக்குவதற்கான கடவுச்சொல்லைக் கோப்பிலிருந்து படிக்கும் |
+| `--password-interactive` | முடக்கம் | தொடக்கத்தில் விசைக் களஞ்சியத்தின் கடவுச்சொல்லைக் கேட்கும் |
+
+### பரிவர்த்தனைக் காத்திருப்பு வரிசை, WASM இயக்கம் மற்றும் சங்கிலிக்கு வெளியே இயங்கும் பணிகள்
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | வரிசையிலுள்ள பரிவர்த்தனைகளின் உச்சவரம்பு |
+| `--pool-kbytes <KB>` | `20480` | வரிசையிலுள்ள எல்லாப் பரிவர்த்தனைகளுக்குமான மொத்த நினைவக வரம்பு KB இல் |
+| `--tx-ban-seconds <SEC>` | `1800` | செல்லாத பரிவர்த்தனைகளைத் தடுக்கும் காலம் வினாடிகளில் |
+| `--pool-type <TYPE>` | `fork-aware` | வரிசையின் செயலாக்க முறை (`fork-aware` அல்லது பழைய `single-state`) |
+| `--pool-best-blocks-only` | முடக்கம் | சிறந்த பிளாக்குகளுக்கு மட்டும் `fork-aware` வரிசையைப் புதுப்பித்து மற்ற கிளைகளைப் புறக்கணிக்கும். சிக்கல் வந்தால் மட்டும் பயன்படுத்தவும். கிளைகள் உருவாகும்போது வேகம் குறையும். `single-state` இல் விளைவில்லை |
+| `--wasm-execution <METHOD>` | `compiled` | WASM இயக்க முறை. `compiled` Wasmtime ஐப் பயன்படுத்தும். மற்ற விருப்பமான `interpreted-i-know-what-i-do` பழையது, மெதுவாக இயங்கும் |
+| `--wasmtime-instantiation-strategy <STRAT>` | எழுதும்போது நகலெடுக்கும் தொகுதி | Wasmtime இன் இயல்புநிலை முறை `pooling-copy-on-write` மிக வேகமானது. Linux இல் எழுதும்போது நகலெடுக்கும். மற்ற முறைகள் `recreate-instance-copy-on-write`, `pooling` மற்றும் `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | தற்காலிக நினைவகத்திலுள்ள ஒவ்வொரு இயக்கச்சூழலுக்கும் தயாராக வைக்கும் WASM நிகழ்வுகளின் எண்ணிக்கை, அதிகபட்சம் `32` |
+| `--runtime-cache-size <N>` | `2` | நினைவகத்தில் வைத்திருக்கும் இயக்கச்சூழல் பதிப்புகளின் எண்ணிக்கை. பல மேம்படுத்தல்களைக் கடந்த வரலாற்றைக் கொண்ட காப்பக RPC முனைகளில் `4` கொடுக்கவும் |
+| `--wasm-runtime-overrides <PATH>` | முடக்கம் | சங்கிலியிலுள்ள அதே `spec_version` கொண்ட இயக்கச்சூழலுக்குப் பதிலாகப் பயன்படுத்தும் உள்ளூர் WASM தொகுதிகளின் கோப்புறை. உள்ளூரில் பிழையறிய மட்டும் பயன்படுத்தவும். பொது வலையமைப்பின் ஒருமித்த முடிவில் பங்கேற்கும் முனைகளில் ஒருபோதும் பயன்படுத்த வேண்டாம் |
+| `--offchain-worker <MODE>` | `when-authority` | சங்கிலிக்கு வெளியே பணிகளை எப்போது இயக்குவது. `when-authority` முறையில் `--validator` கொடுத்தால் இயங்கும். மற்ற விருப்பங்கள் `always` மற்றும் `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | பிளாக்குகளை இறக்குமதி செய்யும்போது சங்கிலிக்கு வெளியேயுள்ள உள்ளூர் சேமிப்பகத்தில் எழுத இயக்கச்சூழலை அனுமதிக்கும் (`true` அல்லது `false`) |
+
+### பதிவுகள், செயல்பாட்டுத் தடமறிதல், Prometheus மற்றும் தொலைக்கண்காணிப்பு
+
+| விருப்பம் | இயல்புநிலை | பயன் |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | முனை முழுவதற்கும் அல்லது தனிக் கூறுக்கும் பதிவு வடிகட்டி, எடுத்துக்காட்டாக `-l error,pow=debug`. நிலைகள் `error`, `warn`, `info`, `debug` மற்றும் `trace` |
+| `--detailed-log-output` | முடக்கம் | ஒவ்வொரு வரியிலும் மூலம், நிலை, திரெட்டின் பெயர் ஆகியவற்றைச் சேர்க்கும். `info` ஐ விட விரிவான நிலைகளில் தானாக இயங்கும் |
+| `--disable-log-color` | முடக்கம் | பதிவுகளிலிருந்து ANSI வண்ணக் குறியீடுகளை நீக்கும் |
+| `--enable-log-reloading` | முடக்கம் | `system_addLogFilter` மற்றும் `system_resetLogFilter` RPC மூலம் இயங்கும்போதே வடிகட்டிகளை மாற்ற அனுமதிக்கும். செயலாக்க வேகம் கணிசமாகக் குறையும் |
+| `--tracing-targets <TARGETS>` | முடக்கம் | செயல்திறன் ஆய்வுக்கு `<target>=<level>` வடிவில் வடிகட்டி |
+| `--tracing-receiver <RECEIVER>` | `log` | செயல்திறன் ஆய்வு முடிவுகள் செல்லும் இடம் (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Prometheus அளவீடுகளை ஏற்றுமதி செய்வதற்கான TCP போர்ட் |
+| `--prometheus-external` | முடக்கம் | எல்லா வலையமைப்பு இடைமுகங்களிலும் Prometheus அளவீடுகளை வழங்கும் (இயல்பாக localhost மட்டும்) |
+| `--no-prometheus` | முடக்கம் | Prometheus அளவீடுகளுக்கான இயல்புநிலை அணுகலை முடக்கும் |
+| `--no-telemetry` | முடக்கம் | சங்கிலி விவரக்குறிப்பில் உள்ள தொலைக்கண்காணிப்பு முகவரிகளுக்குத் தகவல் அனுப்புவதை நிறுத்தும் |
+| `--telemetry-url <SPEC>` | சங்கிலி விவரக்குறிப்பிலுள்ள பட்டியல் | தொலைக்கண்காணிப்பு முகவரியும் `0` முதல் `9` வரையிலான விவர அளவும், எடுத்துக்காட்டாக `'wss://example.com/submit 0'`. பலமுறை கொடுக்கலாம் |
+
+### SDK இலிருந்து வந்த செயலற்ற விருப்பங்களும் பராமரிப்புக் கட்டளைகளும்
+
+பின்வரும் 8 விருப்பங்கள் Polkadot SDK இன் பொதுக் கட்டளை வரி இடைமுகத்தைச் சேர்ந்தவை. Numen இல் இவை எந்த விளைவையும் ஏற்படுத்தாது.
+
+| விருப்பம் | Numen இல் விளைவு |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | SDK இல் நேரடியாக இயந்திரக் குறியீட்டை இயக்கும் முறை நீக்கப்பட்டது. ஒவ்வொரு பிளாக்கும் WASM இல் இயங்கும். இந்த 6 விருப்பங்களும் காலாவதியானவை என்ற எச்சரிக்கையை மட்டும் காட்டும் |
+| `--no-grandpa` | Numen இதைப் புறக்கணிக்கும். முனை எப்போதும் GRANDPA வாக்காளராகவோ பார்வையாளராகவோ செயல்படத் தொடங்கும் |
+| `--force-authoring` | நேரப் பகுதிகளின் அடிப்படையில் ஒருமித்த முடிவெடுக்கும் முறைக்காக வடிவமைக்கப்பட்டது. Numen PoW மைனிங் பெரிய அளவில் ஒத்திசைக்கும்போது மட்டுமே இடைநிற்கும். இந்த விருப்பமின்றியும் இணைய இணைப்பில்லாமல் பிளாக்குகளை உருவாக்கலாம் |
+
+`key` தவிர `numen` இல் தரவுத்தளப் பராமரிப்பு, பிளாக் இறக்குமதி மற்றும் ஏற்றுமதி, வன்பொருள் சோதனை ஆகியவற்றுக்கு 9 துணைக் கட்டளைகள் உள்ளன. `export-chain-spec` தவிர மற்ற அனைத்திலும் தரவுத்தளத்தைத் தேர்ந்தெடுத்து அமைக்க `--chain`, `--dev`, `--base-path`, `--database`, `--db-cache` மற்றும் பதிவுகளுக்கான விருப்பங்களைக் கொடுக்கலாம். ஒவ்வொன்றுக்கும் உரிய விருப்பங்களும் வரிசைப்படி தரவேண்டிய மதிப்புகளும் கீழே உள்ளன.
+
+| துணைக் கட்டளை | தனி மதிப்புகளும் விருப்பங்களும் | பயன் |
+| --- | --- | --- |
+| `purge-chain` | `-y` | சங்கிலியின் பிளாக் தரவுத்தளத்தை நீக்கும். விசைக் களஞ்சியமும் வலையமைப்பு விசையும் அப்படியே இருக்கும். உறுதிப்படுத்தலைத் தவிர்க்க `-y` சேர்க்கவும். `--state-pruning` மாற்றுமுன் உதவும் |
+| `revert [NUM]` | `[NUM]` (இயல்பாக `256`) | தரவுத்தளத்தின் கடைசி பிளாக்கிலிருந்து தொடங்கி இன்னும் இறுதியாகாத பிளாக்குகளைத் திரும்பப் பெறும் |
+| `chain-info` | கூடுதல் விருப்பமில்லை | சங்கிலித் தரவுத்தளத்தின் நெடுவரிசை மேதரவு பற்றிய புள்ளிவிவரங்களைக் காட்டும் |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | ஹாஷ் அல்லது உயரத்தைக் கொண்டு உள்ளூர் தரவுத்தளத்திலுள்ள ஒரு பிளாக்கை மீண்டும் இயக்கிச் சரிபார்க்கும் |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (இயல்பாக stdout)<br />`--from <BLOCK>` (இயல்பாக `1`)<br />`--to <BLOCK>` (இயல்பாகச் சிறந்த பிளாக்)<br />`--binary` | குறிப்பிட்ட வரம்பிலுள்ள பிளாக்குகளை JSON அல்லது இரும வடிவில் (`--binary`) ஏற்றுமதி செய்யும் |
+| `import-blocks [INPUT]` | `[INPUT]` (இயல்பாக stdin)<br />`--binary`<br />`--default-heap-pages <N>` | JSON அல்லது இரும வடிவிலிருந்து (`--binary`) பிளாக்குகளை இறக்குமதி செய்து சரிபார்க்கும் |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (இயல்பாகச் சிறந்த பிளாக்) | ஒரு குறிப்பிட்ட பிளாக்கின் நிலையைச் சங்கிலி விவரக்குறிப்பாக JSON கோப்பில் ஏற்றுமதி செய்யும் |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | சங்கிலி விவரக்குறிப்பை JSON வடிவில் ஏற்றுமதி செய்யும். `--raw` கொடுத்தால் தொடக்க நிலையின் மூலச் சேமிப்பக விசைகளை வழங்கும். `--output` இல்லாவிட்டால் stdout இல் எழுதும் |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | செயல்திறன் சோதனைகள். வெளியீட்டில் உள்ள நிரலில் `numen benchmark machine --chain mainnet-raw.json` இயக்கி CPU, RAM மற்றும் வட்டின் செயல்திறனைக் குறிப்பு இயந்திரத்துடன் ஒப்பிடலாம் (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). `pallet` மற்றும் `storage` க்கு `--features runtime-benchmarks` உடன் மூல நிரலிலிருந்து தொகுக்கவும் |

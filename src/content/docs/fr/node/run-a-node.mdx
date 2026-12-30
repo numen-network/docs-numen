@@ -16,7 +16,7 @@ Un nœud Numen synchronise la chaîne, sert le RPC local et relaie les blocs aux
 | Minimum | 1 cœur | 1 Go | 5 Go |
 | Recommandé | 4 cœurs | 4 Go | 20 Go |
 
-Ouvrez le port TCP 30333 sur votre pare-feu pour que les pairs puissent vous joindre. Autorisez le trafic UDP 123 entrant et sortant afin que NTP maintienne votre horloge système à l'heure. Le runtime rejette les blocs dont l'horodatage dérive de plus de 2 secondes par rapport à votre horloge, et une horloge décalée isole votre nœud sur son propre fork.
+Ouvrez le port TCP 30333 sur votre pare-feu pour que les pairs puissent vous joindre. Autorisez le trafic UDP 123 entrant et sortant afin que NTP maintienne votre horloge système à l'heure. Si l’horloge retarde de plus de 2 secondes, votre nœud risque de rejeter les blocs des autres nœuds. Si elle avance de plus de 2 secondes, les autres nœuds risquent de rejeter les blocs que vous produisez. Dans les deux cas, votre nœud peut se retrouver isolé sur une branche distincte de la chaîne.
 
 ## Téléchargement
 

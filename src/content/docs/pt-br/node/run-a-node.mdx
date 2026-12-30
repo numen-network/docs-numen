@@ -1,0 +1,733 @@
+---
+title: "Executar um nó"
+description: "Sincronize a blockchain da Numen com o binário pronto, conecte o eth-rpc e configure os dois programas como serviços em segundo plano."
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Um nó da Numen sincroniza a blockchain, atende a chamadas RPC locais e repassa blocos a outros nós. Você não precisa criar conta, fazer cadastro nem colocar tokens em stake.
+
+## Requisitos
+
+| Configuração | CPU | RAM | Disco |
+| --- | --- | --- | --- |
+| Mínima | 1 núcleo | 1 GB | 5 GB |
+| Recomendada | 4 núcleos | 4 GB | 20 GB |
+
+Libere a porta TCP 30333 no firewall para receber conexões de outros nós. Permita tráfego UDP de entrada e saída na porta 123 para que o NTP mantenha o relógio do sistema em dia. Se o relógio do sistema estiver mais de 2 segundos atrasado, seu nó poderá rejeitar blocos de outros nós. Se estiver mais de 2 segundos adiantado, os outros nós poderão rejeitar os blocos que você produzir. Nos dois casos, seu nó pode ficar isolado em uma ramificação da cadeia.
+
+## Download
+
+Na [página de versões](https://github.com/numen-network/numen/releases), baixe o pacote para Linux `x86_64`, macOS `arm64` ou Windows `x86_64`. Em outras plataformas, [compile a partir do código-fonte](/pt-br/node/build-from-source/). Cada pacote contém o executável do nó, `eth-rpc` e `mainnet-raw.json`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+tar -xzf numen-linux-x86_64.tar.gz
+cd numen-linux-x86_64
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Extraia os arquivos e remova o atributo de quarentena aplicado pelo navegador. Assim, o Gatekeeper permite executar os binários sem assinatura.
+
+</TabItem>
+<TabItem label="Windows">
+
+Instale primeiro o [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) e depois extraia os arquivos.
+
+</TabItem>
+</Tabs>
+
+## Inicialização
+
+Por padrão, o RPC atende em `ws://127.0.0.1:9944`. Use `--base-path <dir>` para escolher outra pasta de dados.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Inicie a sincronização com a rede principal usando as configurações padrão. O nó grava os dados da rede em `~/.local/share/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Para manter todo o histórico de estado para o [explorador de blocos](https://github.com/numen-network/explorer) ou para consultas da EVM a blocos antigos, adicione `--state-pruning archive`.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Para sincronizar com a rede de testes, baixe [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) na mesma pasta e passe o arquivo para `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Inicie a sincronização com a rede principal usando as configurações padrão. O nó grava os dados da rede em `~/Library/Application Support/numen/`.
+
+```bash
+./numen --chain mainnet-raw.json
+```
+
+Para manter todo o histórico de estado para o [explorador de blocos](https://github.com/numen-network/explorer) ou para consultas da EVM a blocos antigos, adicione `--state-pruning archive`.
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive
+```
+
+Para sincronizar com a rede de testes, baixe [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) na mesma pasta e passe o arquivo para `--chain`.
+
+```bash
+./numen --chain testnet-raw.json
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Inicie a sincronização com a rede principal usando as configurações padrão. O nó grava os dados da rede em `%LOCALAPPDATA%\numen.exe\data\`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json
+```
+
+Para manter todo o histórico de estado para o [explorador de blocos](https://github.com/numen-network/explorer) ou para consultas da EVM a blocos antigos, adicione `--state-pruning archive`.
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive
+```
+
+Para sincronizar com a rede de testes, baixe [testnet-raw.json](https://github.com/numen-network/numen/raw/refs/heads/master/testnet-raw.json) na mesma pasta e passe o arquivo para `--chain`.
+
+```powershell
+.\numen.exe --chain testnet-raw.json
+```
+
+</TabItem>
+</Tabs>
+
+## Ativar o JSON-RPC da Ethereum
+
+Para disponibilizar os métodos `eth_*`, `net_*` e `web3_*`, use o `eth-rpc` do mesmo pacote do nó. Em um terminal, inicie o nó com `--state-pruning archive` e `--eth-rpc`. Abra outro terminal e inicie o `eth-rpc` apontando para a porta WebSocket do nó.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```bash
+./eth-rpc --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --state-pruning archive --eth-rpc http://127.0.0.1:8545
+```
+
+```powershell
+.\eth-rpc.exe --node-rpc-url ws://127.0.0.1:9944 --rpc-port 8545 --eth-pruning archive
+```
+
+</TabItem>
+</Tabs>
+
+Configure as ferramentas da Ethereum para usar `http://127.0.0.1:9944` se precisar de todo o histórico de blocos. Use `http://127.0.0.1:8545` para acessar o `eth-rpc` diretamente. Atualize sempre o nó e o `eth-rpc` juntos, com os binários da mesma versão.
+
+## Execução em segundo plano
+
+Registre o nó e o `eth-rpc` como serviços para que iniciem com o sistema e reiniciem automaticamente em caso de falha.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+Coloque `numen`, `eth-rpc` e `mainnet-raw.json` em `/numen`. Salve a configuração a seguir em `/etc/systemd/system/numen.service`. Se não precisar do RPC da Ethereum, omita `--state-pruning archive` e `--eth-rpc`.
+
+```ini
+[Unit]
+Description=Numen node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/numen \
+    --chain /numen/mainnet-raw.json \
+    --state-pruning archive \
+    --eth-rpc http://127.0.0.1:8545 \
+    --in-peers 100 \
+    --out-peers 25 \
+    --in-peers-light 50
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Se for oferecer RPC da Ethereum, salve também o arquivo `/etc/systemd/system/numen-eth-rpc.service`.
+
+```ini
+[Unit]
+Description=Numen eth-rpc
+After=network-online.target numen.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/numen/eth-rpc \
+    --node-rpc-url ws://127.0.0.1:9944 \
+    --rpc-port 8545 \
+    --eth-pruning archive \
+    --rpc-max-connections 500 \
+    --rpc-max-subscriptions-per-connection 65536
+Restart=always
+RestartSec=5s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Habilite os serviços e confira os logs.
+
+```bash
+systemctl daemon-reload && systemctl enable --now numen numen-eth-rpc
+journalctl -u numen -u numen-eth-rpc -f
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+Copie `numen`, `eth-rpc` e `mainnet-raw.json` para `/usr/local/numen`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen eth-rpc /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+Salve o arquivo `/Library/LaunchDaemons/org.numen.node.plist`. Se não precisar do RPC da Ethereum, omita as linhas com `--state-pruning`, `archive`, `--eth-rpc` e `http://127.0.0.1:8545`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.node</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/numen</string>
+        <string>--chain</string>
+        <string>/usr/local/numen/mainnet-raw.json</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/data</string>
+        <string>--state-pruning</string>
+        <string>archive</string>
+        <string>--eth-rpc</string>
+        <string>http://127.0.0.1:8545</string>
+        <string>--in-peers</string>
+        <string>100</string>
+        <string>--out-peers</string>
+        <string>25</string>
+        <string>--in-peers-light</string>
+        <string>50</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/numen.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/numen.log</string>
+</dict>
+</plist>
+```
+
+Se for oferecer RPC da Ethereum, salve também o arquivo `/Library/LaunchDaemons/org.numen.eth-rpc.plist`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.numen.eth-rpc</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/numen/eth-rpc</string>
+        <string>--node-rpc-url</string>
+        <string>ws://127.0.0.1:9944</string>
+        <string>--base-path</string>
+        <string>/usr/local/numen/eth-rpc-data</string>
+        <string>--rpc-port</string>
+        <string>8545</string>
+        <string>--eth-pruning</string>
+        <string>archive</string>
+        <string>--rpc-max-connections</string>
+        <string>500</string>
+        <string>--rpc-max-subscriptions-per-connection</string>
+        <string>65536</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>5</integer>
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>65536</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+    <key>StandardErrorPath</key>
+    <string>/usr/local/numen/eth-rpc.log</string>
+</dict>
+</plist>
+```
+
+Defina as permissões dos arquivos plist, carregue os serviços e acompanhe os logs.
+
+```bash
+sudo chown root:wheel /Library/LaunchDaemons/org.numen.*.plist
+sudo chmod 644 /Library/LaunchDaemons/org.numen.*.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+tail -F /usr/local/numen/numen.log /usr/local/numen/eth-rpc.log
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+Abra o PowerShell como administrador, copie `numen.exe`, `eth-rpc.exe` e `mainnet-raw.json` para `C:\numen` e instale o [NSSM](https://nssm.cc/) com `winget`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, eth-rpc.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+Abra uma nova janela do PowerShell como administrador para que o `nssm` esteja no `PATH`. Registre o serviço `numen`. Se não precisar do RPC da Ethereum, omita as linhas com `--state-pruning archive` e `--eth-rpc`.
+
+```powershell
+nssm install numen C:\numen\numen.exe `
+    --chain C:\numen\mainnet-raw.json `
+    --base-path C:\numen\data `
+    --state-pruning archive `
+    --eth-rpc http://127.0.0.1:8545 `
+    --in-peers 100 `
+    --out-peers 25 `
+    --in-peers-light 50
+nssm set numen AppStdout C:\numen\numen.log
+nssm set numen AppStderr C:\numen\numen.log
+nssm set numen AppRestartDelay 5000
+```
+
+Se for oferecer RPC da Ethereum, registre também o serviço `numen-eth-rpc`.
+
+```powershell
+nssm install numen-eth-rpc C:\numen\eth-rpc.exe `
+    --node-rpc-url ws://127.0.0.1:9944 `
+    --base-path C:\numen\eth-rpc-data `
+    --rpc-port 8545 `
+    --eth-pruning archive `
+    --rpc-max-connections 500 `
+    --rpc-max-subscriptions-per-connection 65536
+nssm set numen-eth-rpc DependOnService numen
+nssm set numen-eth-rpc AppStdout C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppStderr C:\numen\eth-rpc.log
+nssm set numen-eth-rpc AppRestartDelay 5000
+```
+
+Inicie os serviços e acompanhe o log do nó. Para consultar o log do `eth-rpc`, use o caminho `C:\numen\eth-rpc.log`.
+
+```powershell
+Start-Service numen, numen-eth-rpc
+Get-Content C:\numen\numen.log -Wait -Tail 50
+```
+
+</TabItem>
+</Tabs>
+
+Confira estes quatro pontos nos logs.
+
+<Steps>
+
+1. Confirme que o `numen` iniciou o servidor JSON-RPC em `127.0.0.1:9944`.
+2. Nas linhas com `Syncing`, acompanhe o valor de `best` se aproximar de `target` conforme o nó importa os blocos.
+3. Aguarde até que apareça `Idle` na altura mais recente da rede. O nó terminou de sincronizar.
+4. Se você usa o `eth-rpc`, confira no log do `eth-rpc` se o servidor JSON-RPC iniciou em `127.0.0.1:8545`.
+
+</Steps>
+
+![Log com a porta 9944 do nó, o progresso em Syncing, o estado Idle após a sincronização e a porta 8545 do eth-rpc](../../../../assets/screenshots/node-sync-logs.png)
+
+## Atualizar os binários
+
+Pare os serviços, substitua os binários pelos do novo pacote e inicie os serviços novamente. O nó reaproveita os dados já sincronizados.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl stop numen-eth-rpc numen
+tar -xzf numen-linux-x86_64.tar.gz
+install -m 755 numen-linux-x86_64/numen /numen/numen
+install -m 755 numen-linux-x86_64/eth-rpc /numen/eth-rpc
+systemctl start numen numen-eth-rpc
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.eth-rpc
+sudo launchctl bootout system/org.numen.node
+tar -xzf numen-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine numen-macos-arm64
+sudo install -m 755 numen-macos-arm64/numen /usr/local/numen/numen
+sudo install -m 755 numen-macos-arm64/eth-rpc /usr/local/numen/eth-rpc
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.eth-rpc.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen-eth-rpc
+Stop-Service numen
+Expand-Archive numen-windows-x86_64.zip -DestinationPath . -Force
+Copy-Item numen-windows-x86_64\numen.exe, numen-windows-x86_64\eth-rpc.exe C:\numen\ -Force
+Start-Service numen, numen-eth-rpc
+```
+
+</TabItem>
+</Tabs>
+
+## Disponibilizar o RPC público com segurança
+
+Nunca exponha a porta RPC local padrão diretamente à internet. Sem restrições, ela também dá acesso aos métodos administrativos. Para atender a clientes externos, use `--rpc-external --rpc-methods safe --rpc-cors all`. Adicione `--rpc-rate-limit <calls-per-min>` e `--rpc-max-connections <n>` para limitar chamadas e conexões. Configure o Caddy ou o Nginx na frente do nó para encerrar a conexão TLS (`wss://`).
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./numen --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+.\numen.exe --chain mainnet-raw.json --rpc-external --rpc-methods safe --rpc-cors all
+```
+
+</TabItem>
+</Tabs>
+
+## Opções de linha de comando
+
+As opções de inicialização e os subcomandos de `numen` estão organizados em 11 grupos. Quando há opções complementares ou incompatíveis, veja primeiro as combinações mais comuns.
+
+### Especificação da rede, função e caminhos dos dados
+
+Para entrar em uma rede pública, passe o caminho do arquivo JSON (`mainnet-raw.json` ou `testnet-raw.json`) para `--chain`. Com os nomes internos `mainnet` e `testnet`, o binário gera um novo bloco gênese. O nó fica isolado em uma rede privada vazia, sem pares.
+
+`--dev` inicia uma rede local com um só nó. Ativa `--chain dev`, `--alice` (equivalente a `--name Alice --validator` com as chaves de sessão de Alice no repositório), `--rpc-cors all`, `--tmp` (se você não definir `--base-path`), `--no-mdns`, `--discover-local` e `--allow-private-ip`.
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--chain <SPEC>` | Obrigatório, exceto com `--dev` | Caminho do JSON da rede ou configuração interna de desenvolvimento (`dev`, `local`, `integration`). Nas redes públicas, use sempre `mainnet-raw.json` ou `testnet-raw.json`. Evite os nomes internos `mainnet` e `testnet` |
+| `--dev` | Desativada | Inicia uma rede local de desenvolvimento com um único nó |
+| `-d, --base-path <PATH>` | Pasta de dados do sistema operacional | Define a pasta raiz do banco de dados, da chave de rede e do repositório de chaves |
+| `--tmp` | Desativada (automática com `--dev` sem `--base-path`) | Usa uma pasta temporária de nome aleatório e apaga o banco de dados, a chave de rede e o repositório de chaves ao sair |
+| `--name <NAME>` | Nome aleatório | Nome do nó exibido aos pares e na telemetria, com até 64 caracteres |
+| `--validator` | Desativada | Inicia o nó como `AUTHORITY` para votar no GRANDPA e enviar provas de estado. Usa TCP direto por padrão no P2P e ativa os processos offchain |
+| `--alice`<br />`--bob`<br />`--charlie`<br />`--dave`<br />`--eve`<br />`--ferdie`<br />`--one`<br />`--two` | Desativada | Atalhos para validadores de desenvolvimento. Equivalem a `--name <Role> --validator` com as chaves de sessão da conta de teste já carregadas no repositório |
+| `-h, --help` | Nenhum | Exibe a ajuda resumida (`-h`) ou completa (`--help`) e encerra |
+| `-V, --version` | Nenhum | Exibe a versão do binário e encerra |
+
+### Criar uma carteira e gerenciar chaves pelo terminal
+
+Com `numen key`, você pode criar contas offline, conferir endereços, salvar chaves de sessão e gerenciar chaves de identidade P2P sem iniciar o nó. Como o prefixo SS58 padrão é `14240`, o comando `generate` já fornece um endereço `nu…` pronto para uso. Em um servidor sem interface gráfica, use esse comando para gerar o endereço de recompensas de `--miner`. Quando quiser enviar fundos, importe as 12 palavras na carteira web seguindo o guia [Criar uma conta](/pt-br/wallet/create-an-account/).
+
+```bash
+./numen key generate
+```
+
+<Aside type="caution">`key generate` e `key inspect` exibem dados secretos no terminal e não gravam nada no disco, mesmo com `--keystore-path`. Antes de fechar a janela, faça uma cópia offline da frase de recuperação. Nos dois comandos, `--password` acrescenta uma senha à derivação BIP39 (`seed///password`) e muda o endereço `nu…` resultante. Se definiu uma senha, acrescente `///password` logo após as 12 palavras ao importar a conta por **From seed** na carteira web. Sem a senha, você abrirá outro endereço, sem saldo.</Aside>
+
+| Subcomando | Função |
+| --- | --- |
+| `key generate` | Cria uma conta aleatória offline e exibe a frase de recuperação, a semente em hexadecimal, a chave pública e o endereço `nu…` |
+| `key inspect [URI]` | Deriva a chave pública e o endereço `nu…` de uma frase de recuperação (com `//hard`, `/soft` ou `///password` opcionais), semente hexadecimal, endereço `nu…`, chave pública ou caminho de arquivo. Se omitir `[URI]`, o terminal solicitará a entrada |
+| `key insert` | Salva uma chave privada no repositório em disco do nó, associada a um tipo de chave de sessão. É o único subcomando de `key` que grava nesse repositório |
+| `key generate-node-key` | Gera uma chave P2P `ed25519` que determina o `PeerId` do nó. Essa chave não é uma conta da carteira nem guarda fundos |
+| `key inspect-node-key` | Lê uma chave P2P e exibe o `PeerId` correspondente |
+
+Veja as opções dos subcomandos de `numen key`. Para localizar a pasta da rede, `key insert` também aceita `--chain`, `--dev` e `--base-path`. As opções de log também estão disponíveis.
+
+| Opção | Subcomandos | Padrão | Função |
+| --- | --- | --- | --- |
+| `-w, --words <N>` | `generate` | `12` | Número de palavras da frase de recuperação (12, 15, 18, 21 ou 24) |
+| `--scheme <SCHEME>` | `generate`<br />`inspect`<br />`insert` | `sr25519` | Esquema de assinatura, obrigatório em `insert`. Escolha `sr25519`, `ed25519` ou `ecdsa` |
+| `--output-type <FMT>` | `generate`<br />`inspect` | `text` | Formato de saída (`text` ou `json`) |
+| `-n, --network <NET>` | `generate`<br />`inspect` | `14240` | Altera o prefixo SS58 do endereço. Em `inspect-node-key`, a opção está obsoleta e não tem efeito |
+| `--public` | `inspect` | Desativada | Interpreta `[URI]` como chave pública hexadecimal `0x…` em vez de frase de recuperação ou semente |
+| `--expect-public <KEY>` | `inspect` | Desativada | Confere se a frase sem caminhos de derivação corresponde à chave pública ou ao endereço informado. Incompatível com `--public` |
+| `--key-type <TYPE>` | `insert` | Obrigatório | Identificador de quatro caracteres no repositório. No runtime 10400, use `gran` para a chave de sessão GRANDPA |
+| `--suri <SURI>` | `insert` | Solicitado no terminal | Frase de recuperação, semente hexadecimal ou caminho do arquivo para importação |
+| `--password <PWD>`<br />`--password-filename <FILE>`<br />`--password-interactive` | `generate`<br />`inspect`<br />`insert` | Nenhum | Recebe a senha por argumento, arquivo ou prompt. A senha entra na derivação e muda a chave e o endereço resultantes |
+| `--keystore-path <PATH>` | `insert` | Repositório de chaves da rede | Pasta do repositório para `insert`. O padrão é `<chain-dir>/keystore`. Os comandos `generate` e `inspect` ignoram esta opção |
+| `--file <FILE>` | `generate-node-key`<br />`inspect-node-key` | Entrada e saída padrão | Arquivo da chave P2P. Sem arquivo nem caminho base, a geração envia a chave privada para stdout e o `PeerId` para stderr. A inspeção lê de stdin |
+| `--bin` | `generate-node-key`<br />`inspect-node-key` | Desativada | Lê ou grava a chave P2P como 32 bytes em formato binário. O padrão é texto hexadecimal |
+| `--base-path <PATH>`<br />`--default-base-path` | `generate-node-key` | Desativada | Com `--chain <SPEC>`, grava a chave na subpasta `network` da pasta de dados. Não sobrescreve uma chave existente |
+
+### Combinações para mineração
+
+`--miner` e `--node-miner` controlam a montagem dos modelos de bloco, o RPC de mineração externa e as threads de varredura na CPU do próprio nó. Se você passar `--node-miner` sem `--miner`, o nó não inicia e exibe um erro.
+
+| Modo | Combinação | Comportamento do nó |
+| --- | --- | --- |
+| Sincronização normal | Nenhuma das opções | Só sincroniza e repassa blocos. Não monta modelos de bloco nem expõe os métodos RPC `mining_*` |
+| Minerador externo ou pool | `--miner <SS58>` | Envia recompensas ao endereço `nu…` e disponibiliza `mining_getTask`, `mining_subscribeTask` e `mining_submitSeal` para `numen-miner`. Usa `0` threads de varredura locais |
+| Mineração integrada com toda a CPU | `--miner <SS58> --node-miner` | Usa todos os núcleos lógicos da CPU (equivale a `--node-miner 0`) e mantém `mining_*` disponível |
+| Mineração integrada com limite de CPU | `--miner <SS58> --node-miner <N>` | Executa `<N>` threads locais de varredura e mantém `mining_*` disponível |
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--miner <SS58>` | Desativada | Define o endereço SS58 `nu…` para receber as recompensas e habilita o JSON-RPC para mineração externa |
+| `--node-miner [<THREADS>]` | Desativada | Exige `--miner`. Executa o PoScan no próprio nó em todos os núcleos (sem valor ou com `0`) ou em `<THREADS>` núcleos |
+
+### Encaminhamento de chamadas RPC da Ethereum
+
+`--eth-rpc` habilita `eth_*`, `net_*`, `web3_*` e `eth_subscribe` diretamente na porta JSON-RPC do nó (`9944` por padrão). Com o modo de arquivo, você também consulta os primeiros blocos por essa porta.
+
+| Modo | Combinação | Alcance das consultas |
+| --- | --- | --- |
+| Blocos recentes e do novo runtime | `--eth-rpc http://127.0.0.1:8545` | Encaminha todas as chamadas da Ethereum ao `eth-rpc`. Blocos anteriores à migração para `pallet-revive` ficam indisponíveis |
+| Do bloco gênese ao mais recente | `--eth-rpc http://127.0.0.1:8545`<br />`--state-pruning archive`<br />`--runtime-cache-size 4` | O nó indexa os blocos Frontier anteriores à migração e responde às consultas sobre eles. Envia as consultas aos blocos posteriores e as assinaturas para o `eth-rpc`. Aumente `--runtime-cache-size` para evitar recargas frequentes do runtime ao consultar períodos diferentes |
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--eth-rpc <URL>` | Desativada | URL do servidor `eth-rpc` de destino (`http://`, `https://`, `ws://` ou `wss://`) |
+
+### Poda, banco de dados e sincronização
+
+O banco de dados registra o modo de retenção de estado na primeira execução. Reiniciar o nó não permite alternar entre poda e arquivo. Você só pode mudar o número de blocos a manter. Aumentar esse valor não recupera os dados já removidos. Antes de mudar de modo, apague o banco da rede com `purge-chain`.
+
+| Perfil | Combinação | Sincronização e uso de disco |
+| --- | --- | --- |
+| Nó completo com poda padrão | `--state-pruning 256`<br />`--blocks-pruning archive-canonical`<br />`--sync full` | Reexecuta cada bloco e guarda o estado dos últimos 256 blocos finalizados e os corpos dos blocos da cadeia canônica. É a opção que ocupa menos espaço |
+| Nó completo com sincronização rápida | `--state-pruning 256`<br />`--sync fast` | Pula a execução do histórico e baixa um estado recente com provas de Merkle para alcançar a rede mais rápido |
+| Nó de arquivo completo | `--state-pruning archive`<br />`--blocks-pruning archive`<br />`--sync full` | Guarda todos os estados e corpos de blocos desde a gênese para exploradores, consultas históricas da EVM e exportação de malhas. Não aceita sincronização `fast` nem `fast-unsafe` |
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--state-pruning <MODE>` | `256` | Mantém o estado de todos os blocos (`archive`), dos blocos canônicos finalizados (`archive-canonical`) ou dos últimos `<N>` blocos finalizados |
+| `--blocks-pruning <MODE>` | `archive-canonical` | Retenção de corpos de blocos e justificativas de finalização (`archive`, `archive-canonical` ou `<N>`) |
+| `--sync <MODE>` | `full` | `full` executa os blocos, `fast` baixa o estado com provas em nós com poda e `fast-unsafe` dispensa as provas. A Numen não configura um provedor warp, por isso `warp` causa erro na inicialização |
+| `--database <DB>` | `rocksdb` | Mecanismo de armazenamento (`rocksdb`, `paritydb` ou `auto`). O último mantém o banco existente e usa ParityDB para novos bancos. `paritydb-experimental` é um nome obsoleto para `paritydb` |
+| `--db-cache <MiB>` | `1024` | Limite de memória do cache do RocksDB em MiB |
+| `--trie-cache-size <BYTES>` | `1073741824` (1 GiB) | Tamanho do cache da árvore de estado em bytes. Use `0` para desativar |
+| `--warm-up-trie-cache [<MODE>]` | Desativada | Preenche o cache da árvore após a inicialização. Sem valor, usa `non-blocking`. Aceita `non-blocking` ou `blocking`. Evite `blocking` em produção |
+
+### JSON-RPC, acesso público e limites de chamadas
+
+Por padrão, o nó escuta apenas na porta `9944` de localhost, com métodos administrativos habilitados. Use as combinações a seguir para oferecer acesso público, usar um proxy reverso ou separar as portas de administração e de acesso público.
+
+| Configuração | Combinação | Efeito |
+| --- | --- | --- |
+| RPC público com métodos seguros | `--rpc-external`<br />`--rpc-methods safe`<br />`--rpc-cors all` | Escuta em todas as interfaces, bloqueia métodos inseguros de administração e de gestão de chaves e aceita solicitações do navegador de qualquer origem |
+| Limite por IP atrás de um proxy | `--rpc-rate-limit <N>`<br />`--rpc-rate-limit-trust-proxy-headers`<br />`--rpc-rate-limit-whitelisted-ips <CIDR>` | Usa os cabeçalhos de IP do Caddy ou Nginx para limitar chamadas por minuto. Isenta as sub-redes internas dos indexadores |
+| Portas separadas | Repita `--experimental-rpc-endpoint <KV>` | Um único processo oferece RPC local sem restrições em uma porta e métodos seguros com limite de chamadas em outra |
+
+O exemplo abre uma porta administrativa local e uma porta pública com limite de chamadas no mesmo processo. Em cada porta, separe os parâmetros por vírgulas. Inclua obrigatoriamente `listen-addr=<ip:port>`. As chaves opcionais são `methods`, `cors`, `max-connections`, `max-request-size`, `max-response-size`, `max-subscriptions-per-connection`, `max-buffer-capacity-per-connection`, `disable-batch-requests`, `max-batch-request-len`, `rate-limit`, `rate-limit-trust-proxy-headers`, `rate-limit-whitelisted-ips`, `optional`, `retry-random-port`.
+
+```bash
+./numen --chain mainnet-raw.json \
+  --experimental-rpc-endpoint "listen-addr=127.0.0.1:9944,methods=unsafe" \
+  --experimental-rpc-endpoint "listen-addr=0.0.0.0:9945,methods=safe,cors=all,rate-limit=600"
+```
+
+<Aside type="caution">Antes de habilitar `--rpc-rate-limit-trust-proxy-headers`, configure o firewall para que apenas o proxy reverso local acesse a porta RPC do nó. Do contrário, clientes conectados diretamente podem falsificar `X-Forwarded-For` ou `X-Real-IP` e burlar os limites de chamadas e a lista de IPs permitidos.</Aside>
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--rpc-port <PORT>` | `9944` | Porta TCP do JSON-RPC sobre HTTP e WebSocket |
+| `--rpc-external` | Desativada | Escuta em todas as interfaces e registra um aviso de segurança |
+| `--unsafe-rpc-external` | Desativada | Equivale a `--rpc-external`, sem o aviso |
+| `--rpc-methods <SET>` | `auto` | No modo `auto`, habilita todos os métodos em localhost e o conjunto `safe` para acesso externo. Também aceita `safe` ou `unsafe` |
+| `--rpc-cors <ORIGINS>` | Localhost | Valores permitidos para `Origin`. Por padrão, aceita localhost e `https://polkadot.js.org`, ou `all` com `--dev`. Use `all` para pular a verificação |
+| `--rpc-max-connections <N>` | `100` | Limite de conexões RPC simultâneas |
+| `--rpc-max-request-size <MB>` | `15` | Tamanho máximo da solicitação HTTP ou WS em MB |
+| `--rpc-max-response-size <MB>` | `15` | Tamanho máximo da resposta HTTP ou WS em MB (também vale para `--eth-rpc`) |
+| `--rpc-max-subscriptions-per-connection <N>` | `1024` | Limite de assinaturas ativas por conexão |
+| `--rpc-message-buffer-capacity-per-connection <N>` | `64` | Limite de mensagens na fila por conexão antes de pausar a leitura |
+| `--rpc-disable-batch-requests` | Desativada | Rejeita arrays de solicitações JSON-RPC em lote |
+| `--rpc-max-batch-request-len <N>` | Sem limite | Limite de chamadas por lote JSON-RPC |
+| `--rpc-rate-limit <N>` | Desativada | Limite de chamadas por minuto por conexão |
+| `--rpc-rate-limit-whitelisted-ips <CIDR>...` | Lista vazia | Faixas CIDR isentas do limite de chamadas |
+| `--rpc-rate-limit-trust-proxy-headers` | Desativada | Confia nos cabeçalhos do proxy para identificar o IP do cliente e consultar a lista de IPs permitidos |
+| `--experimental-rpc-endpoint <KV>...` | Desativada | Substitui as opções de porta única. Repita a opção com as chaves acima para configurar vários endpoints |
+
+### Rede P2P e conexões entre pares
+
+Por padrão, a rede P2P usa `litep2p` na porta `30333`. Combine as opções abaixo para conectar nós sentinela, atravessar NAT ou disponibilizar dados pelo Bitswap.
+
+| Configuração | Combinação | Efeito |
+| --- | --- | --- |
+| Nós sentinela ou pares privados | `--reserved-nodes <ADDR>...`<br />`--reserved-only` | Desativa a descoberta de pares pela DHT e sincroniza blocos apenas com os pares reservados. Validadores ainda podem se conectar a outros validadores |
+| Divulgação do endereço público atrás de NAT | `--listen-addr <ADDR>`<br />`--public-addr <ADDR>` | Escuta no endereço local e anuncia aos pares o Multiaddr externo para conexão |
+| Transações por IPFS Bitswap | `--ipfs-server`<br />`--ipfs-bootnodes <ADDR>...` | Disponibiliza transações indexadas pelo Bitswap. Exige a configuração padrão `--network-backend litep2p`. Com `libp2p`, a inicialização falha |
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--port <PORT>` | `30333` | Porta TCP de escuta P2P |
+| `--listen-addr <ADDR>...` | TCP direto para validadores, WS e WebRTC para os demais | Multiaddrs de escuta. Você pode repetir a opção. O nó confere os sufixos `/p2p/<PeerId>` e `/certhash/<Hash>` com a chave local |
+| `--public-addr <ADDR>...` | Lista vazia | Multiaddrs externos anunciados aos pares. Aceita várias ocorrências |
+| `--bootnodes <ADDR>...` | Lista da especificação da rede | Multiaddrs adicionais de nós para a conexão inicial |
+| `--reserved-nodes <ADDR>...` | Lista vazia | Pares prioritários com os quais manter conexões persistentes |
+| `--reserved-only` | Desativada | Sincroniza apenas com os pares de `--reserved-nodes` e desativa a descoberta automática |
+| `--out-peers <N>` | `8` | Número de conexões de saída a manter |
+| `--in-peers <N>` | `32` | Limite de conexões de entrada de nós completos |
+| `--in-peers-light <N>` | `500` | Limite de conexões de entrada de clientes leves |
+| `--no-private-ip` | Ativada nas redes principal e de testes | Bloqueia conexões com IPs privados da RFC1918. Não afeta `--bootnodes` nem `--reserved-nodes` |
+| `--allow-private-ip` | Ativada em redes `local` e com `--dev` | Permite conexões com endereços privados IPv4 e IPv6 |
+| `--no-mdns` | Desativada (automática com `--dev`) | Desliga a descoberta de pares via mDNS na rede local |
+| `--discover-local` | Desativada em redes públicas, ativada com `local` e `--dev` | Descobre pares privados na rede local pela DHT |
+| `--force-enable-webrtc` | Desativada | Mantém o WebRTC ativo em UDP mesmo com `--validator`. Requer `litep2p` e não permite personalizar `--listen-addr` |
+| `--network-backend <BACKEND>` | `litep2p` | Implementação P2P. `litep2p` reduz o uso de CPU e oferece suporte a WebRTC e IPFS. A alternativa é a implementação antiga `libp2p` |
+| `--max-parallel-downloads <N>` | `5` | Número máximo de pares consultados em paralelo pelos mesmos blocos anunciados |
+| `--max-blocks-per-request <N>` | `64` | Limite de blocos por solicitação de sincronização. Reduza o valor se a conexão for lenta e o tempo se esgotar |
+| `--kademlia-disjoint-query-paths` | Desativada | Usa caminhos de busca independentes no S/Kademlia para dificultar a manipulação de rotas |
+| `--kademlia-replication-factor <N>` | `20` | Número de pares mais próximos que devem receber uma cópia de cada registro da DHT |
+| `--ipfs-server` | Desativada | Conecta o nó ao IPFS e disponibiliza transações indexadas pelo Bitswap (apenas com `litep2p`) |
+| `--ipfs-bootnodes <ADDR>...` | Lista vazia | Multiaddrs para a conexão inicial ao IPFS |
+| `--light-request-execution-timeout-ms <MS>` | `3000` | Tempo máximo em ms por chamada de um cliente leve ao runtime. `0` desativa o limite. Ao esgotar o tempo, retorna uma prova vazia |
+| `--light-request-call-workers <N>` | Metade dos núcleos da CPU, até `4` | Número de processos de trabalho paralelos para chamadas de clientes leves. Cada um usa cerca de 128 MiB de RAM |
+
+### Chave de rede do nó e repositório de chaves
+
+Na inicialização, o nó usa dois conjuntos independentes de chaves locais. As opções `--node-key*` definem o `PeerId` da rede P2P. `--node-key` tem prioridade sobre `--node-key-file`, que por sua vez tem prioridade sobre `<chain-dir>/network/secret_ed25519`. Use `--keystore-path` e uma das três opções de senha para desbloquear a chave de sessão `grandpa` do validador em disco. Não deixe `--unsafe-force-node-key-generation` habilitada em um validador de produção. Se um volume não for montado, o `PeerId` poderá mudar sem aviso.
+
+Se você opera um validador, siga [Gerenciar um validador](/pt-br/validators/validator/) para registrar a chave de sessão. Em **Seat**, confira **GRANDPA vote** e as duas provas em **state proofs**.
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--node-key-type <TYPE>` | `ed25519` | Algoritmo da chave de identidade P2P (`ed25519`) |
+| `--node-key <HEX>` | Desativada | Passa a chave privada Ed25519 do nó na linha de comando em 64 caracteres hexadecimais. Ela fica visível na lista de processos. Use apenas em desenvolvimento e testes. Tem prioridade sobre `--node-key-file` |
+| `--node-key-file <FILE>` | Pasta de rede da blockchain | Lê a chave privada P2P de um arquivo binário de 32 bytes ou de texto hexadecimal (por padrão, `<chain-dir>/network/secret_ed25519`). Se o arquivo faltar, nós que não são validadores geram a chave automaticamente |
+| `--unsafe-force-node-key-generation` | Desativada | Se o arquivo `--node-key-file` não existir no validador, gera uma chave em vez de interromper a inicialização. Remova a opção antes da próxima reinicialização |
+| `--keystore-path <PATH>` | Repositório de chaves da rede | Pasta das chaves de sessão do validador (por padrão, `<chain-dir>/keystore`) |
+| `--password <PWD>` | Nenhum | Passa a senha de derivação do repositório de chaves pela linha de comando |
+| `--password-filename <PATH>` | Nenhum | Lê a senha de derivação do repositório de chaves de um arquivo |
+| `--password-interactive` | Desativada | Solicita a senha do repositório de chaves na inicialização |
+
+### Pool de transações, execução WASM e processos offchain
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `--pool-limit <N>` | `8192` | Limite de transações no pool |
+| `--pool-kbytes <KB>` | `20480` | Limite total de memória das transações do pool em KB |
+| `--tx-ban-seconds <SEC>` | `1800` | Tempo de bloqueio de transações inválidas em segundos |
+| `--pool-type <TYPE>` | `fork-aware` | Implementação do pool (`fork-aware` ou a antiga `single-state`) |
+| `--pool-best-blocks-only` | Desativada | Atualiza o pool `fork-aware` apenas para os melhores blocos e ignora bifurcações laterais. Use só em caso de problemas. É mais lenta quando há bifurcações e não afeta `single-state` |
+| `--wasm-execution <METHOD>` | `compiled` | Modo de execução WASM. `compiled` usa Wasmtime. A alternativa `interpreted-i-know-what-i-do` é lenta e obsoleta |
+| `--wasmtime-instantiation-strategy <STRAT>` | Pool com cópia na gravação | A estratégia padrão do Wasmtime, `pooling-copy-on-write`, é a mais rápida e usa cópia na gravação no Linux. As demais são `recreate-instance-copy-on-write`, `pooling` e `recreate-instance` |
+| `--max-runtime-instances <N>` | `8` | Número de instâncias WASM no pool por runtime em cache, até `32` |
+| `--runtime-cache-size <N>` | `2` | Versões distintas do runtime em memória. Use `4` em nós RPC de arquivo com histórico de várias versões |
+| `--wasm-runtime-overrides <PATH>` | Desativada | Pasta de módulos WASM locais que substituem runtimes da rede com o mesmo `spec_version`. Use apenas para depuração local, nunca em nós que participam do consenso em redes públicas |
+| `--offchain-worker <MODE>` | `when-authority` | Quando executar processos offchain. `when-authority` os ativa com `--validator`. As outras opções são `always` e `never` |
+| `--enable-offchain-indexing <BOOL>` | `false` | Permite que o runtime grave no armazenamento offchain local durante a importação de blocos (`true` ou `false`) |
+
+### Logs, rastreamento, Prometheus e telemetria
+
+| Opção | Padrão | Função |
+| --- | --- | --- |
+| `-l, --log <PATTERN>...` | `info` | Filtro de logs global ou por componente, como `-l error,pow=debug`. Os níveis são `error`, `warn`, `info`, `debug` e `trace` |
+| `--detailed-log-output` | Desativada | Inclui componente, nível e nome da thread em cada linha. Ativação automática para níveis mais detalhados que `info` |
+| `--disable-log-color` | Desativada | Remove os códigos de cor ANSI dos logs |
+| `--enable-log-reloading` | Desativada | Permite alterar filtros em tempo real pelas chamadas RPC `system_addLogFilter` e `system_resetLogFilter`. Reduz bastante a capacidade de processamento |
+| `--tracing-targets <TARGETS>` | Desativada | Filtro de análise de desempenho no formato `<target>=<level>` |
+| `--tracing-receiver <RECEIVER>` | `log` | Destino dos dados de análise de desempenho (`log`) |
+| `--prometheus-port <PORT>` | `9615` | Porta TCP do exportador de métricas do Prometheus |
+| `--prometheus-external` | Desativada | Expõe as métricas do Prometheus em todas as interfaces (por padrão, só em localhost) |
+| `--no-prometheus` | Desativada | Desativa o endpoint padrão de métricas do Prometheus |
+| `--no-telemetry` | Desativada | Desativa o envio de telemetria aos destinos listados na especificação da rede |
+| `--telemetry-url <SPEC>` | Lista da especificação da rede | Destino de telemetria e nível de detalhe de `0` a `9`, por exemplo `'wss://example.com/submit 0'`. Aceita várias ocorrências |
+
+### Opções herdadas sem efeito e subcomandos de manutenção
+
+As 8 opções a seguir vêm da interface de linha de comando compartilhada do Polkadot SDK e não têm efeito na Numen.
+
+| Opção | Comportamento na Numen |
+| --- | --- |
+| `--execution <STRAT>`<br />`--execution-syncing <STRAT>`<br />`--execution-import-block <STRAT>`<br />`--execution-block-construction <STRAT>`<br />`--execution-offchain-worker <STRAT>`<br />`--execution-other <STRAT>` | O SDK removeu a execução nativa do runtime e todos os blocos são executados em WASM. As 6 opções apenas emitem um aviso de descontinuação |
+| `--no-grandpa` | A Numen ignora a opção. O nó sempre inicia a tarefa do GRANDPA como votante ou observador |
+| `--force-authoring` | Criada para consenso por intervalos de tempo. A mineração PoW da Numen só pausa durante grandes sincronizações. O nó já produz blocos offline sem essa opção |
+
+Além de `key`, o `numen` oferece 9 subcomandos para manutenção do banco, importação e exportação de blocos e testes de hardware. Todos, exceto `export-chain-spec`, aceitam `--chain`, `--dev`, `--base-path`, `--database` e `--db-cache` para selecionar e configurar o banco, além das opções de log. A tabela mostra os argumentos posicionais e as opções de cada um.
+
+| Subcomando | Argumentos e opções específicos | Função |
+| --- | --- | --- |
+| `purge-chain` | `-y` | Apaga o banco de blocos da rede e preserva o repositório de chaves e a chave de rede. Use `-y` para pular a confirmação. Útil antes de mudar `--state-pruning` |
+| `revert [NUM]` | `[NUM]` (padrão `256`) | Desfaz blocos ainda não finalizados, começando pelo mais recente do banco |
+| `chain-info` | Sem opções adicionais | Exibe estatísticas dos metadados das colunas do banco da rede |
+| `check-block <HASH_OR_NUM>` | `<HASH_OR_NUM>`<br />`--default-heap-pages <N>` | Reexecuta e verifica um bloco do banco local pelo hash ou pela altura |
+| `export-blocks [OUTPUT]` | `[OUTPUT]` (padrão stdout)<br />`--from <BLOCK>` (padrão `1`)<br />`--to <BLOCK>` (padrão melhor bloco)<br />`--binary` | Exporta um intervalo de blocos em JSON ou em formato binário (`--binary`) |
+| `import-blocks [INPUT]` | `[INPUT]` (padrão stdin)<br />`--binary`<br />`--default-heap-pages <N>` | Importa e verifica blocos em JSON ou em formato binário (`--binary`) |
+| `export-state [HASH_OR_NUM]` | `[HASH_OR_NUM]` (padrão melhor bloco) | Exporta o estado em determinado bloco como uma especificação de rede em JSON |
+| `export-chain-spec` | `--chain <SPEC>`<br />`--raw`<br />`--output <FILE>` | Exporta a especificação da rede em JSON. Com `--raw`, inclui as chaves brutas do armazenamento da gênese. Sem `--output`, escreve em stdout |
+| `benchmark <SUBCOMMAND>` | `machine`<br />`block`<br />`extrinsic`<br />`overhead`<br />`pallet`<br />`storage` | Testes de desempenho. Nos binários distribuídos, execute `numen benchmark machine --chain mainnet-raw.json` para comparar CPU, RAM e disco com a máquina de referência (`--tolerance`, `--verify-duration`, `--hash-duration`, `--memory-duration`, `--disk-duration`, `--allow-fail`). Para `pallet` e `storage`, compile a partir do código-fonte com `--features runtime-benchmarks` |

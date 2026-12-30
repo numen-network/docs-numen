@@ -67,5 +67,5 @@ Second, pair the main account address with your local hot key.
 | Scope | Allowed calls |
 | --- | --- |
 | **Any, the whole account** | Every call, including transfers and smart contract calls |
-| **Everything but moving funds** | On-chain identity, validator seat, governance and unlocking matured vesting shares (blocks transfers, contract calls and new vesting grants) |
+| **Everything but moving funds** | On-chain identity, validator seat management, governance and unlocking vested funds. The proxy can’t lock validator stake, transfer funds, call contracts or create vesting grants. |
 | **Governance only** | Voting, delegating votes, referenda, treasury spends and bounties |

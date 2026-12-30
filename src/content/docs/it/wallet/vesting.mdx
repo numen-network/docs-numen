@@ -1,0 +1,71 @@
+---
+title: "Vesting lineare"
+description: "Imposta un piano di vesting lineare nel wallet web e sblocca le quote maturate per te o per un beneficiario che non ha fondi per le commissioni."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Con il vesting lineare, a ogni blocco matura una quota dei NUMN vincolati. Non puoi spendere le monete in anticipo. Anche le quote maturate restano bloccate sulla blockchain finché qualcuno non invia una transazione di sblocco.
+
+## Assegnare un piano di vesting lineare
+
+Puoi inviare monete a un’altra persona con un piano che le rende disponibili gradualmente. Per vincolare nel tempo il tuo saldo, scegli il tuo indirizzo come destinatario.
+
+<Aside type="caution">Una volta registrata sulla blockchain, l’assegnazione non può essere annullata né puoi riprenderti le monete. Controlla con cura ogni campo prima di inviare.</Aside>
+
+Per prima cosa, apri **Vesting** nella scheda dell’account mittente.
+
+<Steps>
+
+1. In **Accounts** trova la scheda dell’account da cui inviare i fondi e fai clic sul menu `⋮` in alto a destra.
+2. Nel menu fai clic su **Vesting**.
+
+</Steps>
+
+![Apri il menu della scheda del mittente e scegli Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Poi passa a **Grant** e inserisci il destinatario e la durata del piano in giorni.
+
+<Steps>
+
+1. Fai clic sulla scheda **Grant** in alto a destra nella finestra.
+2. In **To** seleziona o incolla l’indirizzo Numen `nu…` o EVM `0x` del destinatario. Se scegli il tuo indirizzo, vincoli il tuo saldo.
+3. In **Amount** inserisci l’importo complessivo, almeno 1 NUMN. Ogni destinatario può avere fino a 28 piani attivi contemporaneamente.
+4. In **Unlocks over** indica in quanti giorni deve maturare l’intero importo.
+5. In **Starts at block** inserisci il numero del blocco iniziale, passato o futuro. Lascia il campo vuoto per iniziare appena la transazione entra in un blocco.
+6. Controlla nel riepilogo quanto matura ogni giorno e il numero del blocco finale.
+7. Inserisci la password in **Account password** e fai clic su **Sign and send**.
+
+</Steps>
+
+![Passa a Grant, inserisci destinatario, importo e durata in giorni, poi invia](../../../../assets/screenshots/wallet-vesting-grant.png)
+
+## Sbloccare le quote maturate
+
+Puoi sbloccare le quote maturate per te o per un’altra persona. Lo sblocco richiede una transazione on-chain e comporta una commissione. Se il beneficiario non ha NUMN trasferibili, inviagli una piccola somma in NUMN per il gas oppure sblocca le quote per suo conto da una scheda con fondi sufficienti.
+
+Per prima cosa, apri **Vesting** nella scheda dell’account che paga la commissione. Se sblocchi le tue quote, usa la tua scheda.
+
+<Steps>
+
+1. Nel wallet apri **Accounts** e fai clic sul menu `⋮` in alto a destra nella scheda dell’account che paga la commissione. Per le tue quote usa la tua scheda.
+2. Nel menu fai clic su **Vesting**.
+
+</Steps>
+
+![Apri il menu della scheda di chi paga la commissione o del beneficiario e scegli Vesting](../../../../assets/screenshots/wallet-vesting-open.png)
+
+Poi controlla l’importo sbloccabile e invia la transazione.
+
+<Steps>
+
+1. Lascia il selettore in alto a destra su **Unlock**. Fai clic su **For** e seleziona o incolla l’indirizzo `nu…` del beneficiario. Per impostazione predefinita è selezionato l’account della scheda corrente.
+2. Controlla che la cifra indicata in **Unlockable** sia maggiore di zero.
+3. Per un account locale del browser inserisci la password in **Account password**. Per gli account delle estensioni il campo non compare.
+4. Fai clic su **Sign and send**. Quando la transazione entra in un blocco, l’importo indicato in **Unlockable** passa subito al saldo trasferibile del beneficiario.
+
+</Steps>
+
+![Scegli il beneficiario in For, controlla Unlockable e firma](../../../../assets/screenshots/wallet-vesting-other.png)

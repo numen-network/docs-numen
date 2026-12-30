@@ -35,7 +35,7 @@ Wählen Sie als Nächstes Ihr Abstimmungskonto, die Stimmrichtung, den Überzeug
 3. Wählen Sie unter **Conviction** einen Sperrmultiplikator (wird ausgeblendet, wenn **Abstain** gewählt ist).
 4. Geben Sie in **Amount** ein, wie viele NUMN Sie für die Stimme einsetzen möchten (**MAX** trägt Ihr gesamtes abstimmungsfähiges Guthaben ein).
 5. Geben Sie in **Account password** Ihr Passwort ein (Erweiterungskonten signieren in der Erweiterung, sodass dieses Feld entfällt).
-6. Klicken Sie auf **Sign and send**. Um eine abgegebene Stimme später zurückzuziehen, klicken Sie auf der betreffenden Referendumskarte auf **Take back** und signieren Sie.
+6. Klicken Sie auf **Sign and send**. Um Ihre Stimme vor Ende der Abstimmung zurückzuziehen, klicken Sie auf der Karte des Referendums auf **Take back** und signieren Sie. Geben Sie nach der Bestätigung das verfügbare Guthaben über [Release vote locks](/de/wallet/governance/#abgelaufene-abstimmungssperren-freigeben) frei.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Angenommene Treasury-Ausgaben werden nicht automatisch ausgezahlt. Jedes Konto k
 
 ### Abgelaufene Abstimmungssperren freigeben
 
-Sobald ein Referendum abgeschlossen oder eine Delegation beendet ist und die Sperrtage des Überzeugungsmultiplikators abgelaufen sind, geben Sie den gesperrten Betrag wieder für Ihr frei übertragbares Guthaben frei.
+Nach dem Zurückziehen einer Stimme, dem Ende eines Referendums oder dem Ende einer Delegation können Sie Beträge ohne Wartezeit oder mit abgelaufener Sperrfrist wie folgt freigeben.
 
 Öffnen Sie zunächst über das Menü Ihrer Kontokarte den Bereich **Release vote locks**.
 
@@ -539,9 +539,9 @@ Jedes Referendum muss während seiner gesamten Bestätigungsphase sowohl die Sch
 
 ### Was bedeutet Conviction
 
-**Conviction** tauscht eine Sperrfrist nach Ende des Referendums gegen ein höheres Stimmgewicht. Längere Sperrfristen verleihen demselben NUMN-Guthaben mehr Gewicht bei **Approval**.
+Je höher die **Conviction**, desto stärker zählt derselbe NUMN-Betrag für **Approval**. Gewinnt Ihre Seite, verlängert sich damit auch die Sperrfrist nach dem Referendum.
 
-| Einstellung | Stimmgewicht | Sperrfrist nach Ende des Referendums |
+| Einstellung | Stimmgewicht | Sperrfrist bei einem Sieg Ihrer Seite |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Keine Sperre |
 | `1x` | 1x | 7 Tage |
@@ -554,8 +554,8 @@ Jedes Referendum muss während seiner gesamten Bestätigungsphase sowohl die Sch
 - Multiplikatoren skalieren das Gewicht von **Aye** und **Nay** ausschließlich bei **Approval**. **Support** zählt immer den reinen NUMN-Grundbetrag, und bei **Abstain** gibt es keine Auswahl für Conviction.
 - Für Abstimmungen eingesetzte NUMN verbleiben auf Ihrem eigenen Konto, und bereits gesperrte Guthaben (wie etwa Vesting-Guthaben) können ebenfalls mitabstimmen.
 - Wenn Sie mit einem Konto über mehrere Referenden abstimmen, wird nicht die Summe aller Einsätze gesperrt, sondern nur der höchste einzelne Abstimmungsbetrag.
-- Die Sperrtage zählen ab dem Tag, an dem ein Referendum endet (oder ab dem Zeitpunkt, an dem Sie eine Stimme mit `1x` oder höher über **Take back** zurückziehen). Führen Sie nach Ablauf der Frist einmal [Abgelaufene Abstimmungssperren freigeben](/de/wallet/governance/#abgelaufene-abstimmungssperren-freigeben) aus, um das gesperrte Guthaben wieder in Ihr frei übertragbares Guthaben zu verschieben.
+- Gewinnt Ihre Seite mit einem Multiplikator von `1x` oder höher, beginnt die Sperrfrist mit dem Ende des Referendums. Ziehen Sie Ihre Stimme während der Abstimmung mit **Take back** zurück, beginnt keine neue Sperrfrist. Geben Sie das verfügbare Guthaben nach dem Zurückziehen oder nach Ablauf der Frist über [Release vote locks](/de/wallet/governance/#abgelaufene-abstimmungssperren-freigeben) frei.
 
 ### Wie lange sind meine Coins gesperrt
 
-Ihre Coins bleiben für die gesamte Laufzeit des Referendums gesperrt. Sobald das Referendum endet oder Sie Ihre Stimme zurückziehen, bleiben sie für die Dauer gesperrt, die durch den von Ihnen gewählten Conviction-Multiplikator festgelegt ist.
+Der Betrag ist gesperrt, solange Ihre Stimme zählt. Verliert Ihre Seite, enthalten Sie sich oder wählen Sie `0.1x`, fällt nach dem Referendum keine zusätzliche Sperrfrist an. Andere Stimmen oder Delegationen können das Guthaben ganz oder teilweise gebunden halten.

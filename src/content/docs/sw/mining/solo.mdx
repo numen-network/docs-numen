@@ -1,0 +1,50 @@
+---
+title: "Uchimbaji binafsi"
+description: "Chimba NUMN mwenyewe kwa kifaa chako na uthibitishe ulandanishi na zawadi za vitalu kwenye kumbukumbu za nodi."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Andaa anwani ya kupokea zawadi
+
+[Fungua akaunti ya Numen kwenye pochi ya wavuti](/sw/wallet/create-an-account/) kisha ubofye **Copy** kwenye kadi ili kunakili anwani yake ya `nu…`. Unaweza pia [kuunda akaunti bila mtandao kwa mstari wa amri wa nodi](/sw/node/run-a-node/#kuunda-pochi-na-kusimamia-funguo-kwa-mstari-wa-amri). Hifadhi maneno yako 12 ya kurejesha akaunti kwenye kifaa binafsi kisichounganishwa na intaneti. Weka anwani ya umma ya `nu…` pekee katika `--miner`.
+
+## Anzisha nodi
+
+Nodi husambaza kazi za uchimbaji, huunda vitalu na kuweka zawadi kwenye akaunti. Ukichimba kupitia kikundi, kikundi huendesha nodi na unaweza kuruka sehemu hii.
+
+[Pakua na ufungue kifurushi cha toleo lililotolewa](/sw/node/run-a-node/#kupakua) au [jenga nodi kutoka kwenye msimbo wa chanzo](/sw/node/build-from-source/), kisha uanzishe `numen` kwa chaguo la `--miner`. Ili kuchimba unahitaji tu anwani ya umma ya `nu…` ya kupokea zawadi. Usiweke kamwe ufunguo wako wa siri wala maneno ya kurejesha akaunti kwenye kifaa cha uchimbaji.
+
+```bash
+./numen --chain mainnet-raw.json --miner <YOUR_NU_ADDRESS>
+```
+
+<Aside type="caution">Zawadi za vitalu huenda kwa anwani iliyowekwa kwenye nodi kwa `--miner`. Programu ya uchimbaji haiwezi kubadili anwani ya malipo. Usiunganishe kifaa chako na nodi usiyoiamini, la sivyo utakuwa unamchimbia mtu mwingine.</Aside>
+
+| Chaguo | Kazi yake |
+| --- | --- |
+| `--miner <SS58>` | Huweka anwani ya zawadi na kuwasha [RPC ya uchimbaji](/sw/developers/mining-rpc/) kwenye kompyuta hiyo |
+| `--node-miner` | Huendesha uchanganuzi endelevu wa nodi kwenye viini vyote vya CPU |
+| `--node-miner <threads>` | Huweka kikomo cha idadi ya nyuzi za uchimbaji wa CPU ndani ya nodi |
+
+Tumia `--node-miner` kwa majaribio pekee. Kasi yake ya kukokotoa hashi ni ndogo mno kwa uchimbaji halisi.
+
+## Anzisha programu ya uchimbaji
+
+Angalia chaguo za kuanzisha programu katika mwongozo wake au [tazama programu za uchimbaji zinazotumia Numen](/sw/start/resources/#baadhi-ya-programu-za-uchimbaji).
+
+## Kagua kumbukumbu
+
+Baada ya kuanzisha programu, hakiki mambo haya matatu katika matokeo ya terminali.
+
+<Steps>
+
+1. Wakati nodi inaanza, hakikisha mstari wa `Miner` unaonyesha anwani yako ya `nu…` ya kupokea zawadi.
+2. Subiri nodi imalize kusawazisha vitalu. Ikifikia kitalu cha karibuni zaidi, mistari ya `Syncing` itakoma na ya `Idle` itaanza kuonekana. Vitalu utakavyochimba kabla ya hapo havitaunganishwa na mnyororo na hutapata zawadi.
+3. Kila kifaa chako kinapopata kitalu halali, kumbukumbu huonyesha `Successfully mined block` ikifuatiwa na `Imported #<height>`. Zawadi huingia moja kwa moja kwenye anwani yako ya malipo.
+
+</Steps>
+
+![Anwani ya malipo, hali ya Idle baada ya ulandanishi na mistari ya kumbukumbu ya kitalu kilichochimbwa](../../../../assets/screenshots/mining-node-logs.png)

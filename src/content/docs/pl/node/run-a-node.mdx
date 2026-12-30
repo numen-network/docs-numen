@@ -16,7 +16,7 @@ Węzeł Numen synchronizuje łańcuch, udostępnia lokalny interfejs RPC i przek
 | Minimalne | 1 rdzeń | 1 GB | 5 GB |
 | Zalecane | 4 rdzenie | 4 GB | 20 GB |
 
-Otwórz port TCP 30333 na zaporze sieciowej, aby inne węzły mogły nawiązać połączenie. Zezwól na przychodzący i wychodzący ruch UDP 123, dzięki czemu usługa NTP utrzyma dokładny czas systemowy. Środowisko wykonawcze odrzuca bloki ze znacznikiem czasu odchylonym o więcej niż 2 sekundy od zegara lokalnego, a rozsynchronizowany zegar pozostawi węzeł na odizolowanym forku.
+Otwórz port TCP 30333 na zaporze sieciowej, aby inne węzły mogły nawiązać połączenie. Zezwól na przychodzący i wychodzący ruch UDP 123, dzięki czemu usługa NTP utrzyma dokładny czas systemowy. Jeśli zegar systemowy spóźnia się o ponad 2 sekundy, Twój węzeł może odrzucać bloki innych węzłów. Jeśli spieszy się o ponad 2 sekundy, inne węzły mogą odrzucać bloki, które tworzysz. W obu przypadkach Twój węzeł może pozostać sam na osobnej gałęzi łańcucha.
 
 ## Pobieranie
 

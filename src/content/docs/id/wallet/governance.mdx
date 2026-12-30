@@ -35,7 +35,7 @@ Kedua, pilih akun voting Anda, arah vote, pengali conviction, dan jumlah.
 3. Pilih pengali lockup di **Conviction** (tersembunyi saat **Abstain** dipilih).
 4. Masukkan berapa banyak NUMN yang akan Anda dukung untuk vote di **Amount** (**MAX** mengisi seluruh saldo votable Anda).
 5. Masukkan kata sandi Anda di **Account password** (akun ekstensi menandatangani di ekstensi dan melewatkan kotak ini).
-6. Klik **Sign and send**. Untuk menarik kembali vote yang sudah ada nanti, klik **Take back** pada kartu referendum tersebut dan tandatangani.
+6. Klik **Sign and send**. Untuk menarik suara sebelum pemungutan suara berakhir, klik **Take back** pada kartu referendum dan tanda tangani transaksi. Setelah penarikan dikonfirmasi, gunakan [Release vote locks](/id/wallet/governance/#buka-kunci-vote-yang-kedaluwarsa) untuk membuka kunci dana yang sudah bisa dilepas.
 
 </Steps>
 
@@ -484,7 +484,7 @@ Belanja treasury yang lolos tidak terbayar dengan sendirinya. Siapa pun dapat me
 
 ### Buka kunci vote yang kedaluwarsa
 
-Setelah referendum selesai atau delegasi berakhir dan hari lockup conviction-nya habis, lepaskan jumlah yang terkunci kembali ke saldo transferable Anda.
+Setelah Anda menarik suara, referendum selesai, atau delegasi berakhir, ikuti langkah berikut untuk membebaskan dana yang tidak memiliki masa tunggu atau yang masa kuncinya sudah berakhir.
 
 Pertama, buka **Release vote locks** dari menu kartu akun Anda.
 
@@ -539,9 +539,9 @@ Setiap referendum harus melewati ambang **Approval** dan **Support** sepanjang p
 
 ### Apa arti Conviction
 
-**Conviction** menukar waktu lockup pasca-referendum dengan bobot voting yang lebih berat. Lockup yang lebih lama memberi saldo NUMN yang sama bobot lebih besar terhadap **Approval**.
+Semakin tinggi pengali **Conviction**, semakin besar bobot jumlah NUMN yang sama dalam perhitungan **Approval**. Jika pilihan Anda menang, dana juga terkunci lebih lama setelah referendum berakhir.
 
-| Opsi | Bobot vote | Kunci setelah referendum berakhir |
+| Opsi | Bobot vote | Masa kunci jika pilihan Anda menang |
 | --- | --- | --- |
 | `0.1x` | 0.1x | Tanpa kunci |
 | `1x` | 1x | 7 hari |
@@ -554,8 +554,8 @@ Setiap referendum harus melewati ambang **Approval** dan **Support** sepanjang p
 - Pengali hanya menskalakan bobot **Aye** dan **Nay** dalam **Approval**. **Support** selalu menghitung pokok NUMN mentah, dan **Abstain** tidak memiliki pemilih conviction.
 - NUMN yang di-vote tetap berada di dalam akun Anda sendiri, dan saldo yang sudah terkunci (seperti saldo vesting) juga dapat ikut voting.
 - Voting di beberapa referendum dari satu akun hanya mengunci vote tunggal terbesar, bukan menjumlahkannya.
-- Hari lockup dihitung sejak hari referendum berakhir (atau sejak Anda menarik vote `1x` atau lebih tinggi melalui **Take back**). Setelah kedaluwarsa, jalankan [Buka kunci vote yang kedaluwarsa](/id/wallet/governance/#buka-kunci-vote-yang-kedaluwarsa) sekali untuk memindahkan saldo yang terkunci kembali ke transferable.
+- Jika pilihan Anda menang dengan pengali `1x` atau lebih, masa kunci dihitung sejak referendum berakhir. Menarik suara lewat **Take back** saat pemungutan suara masih berlangsung tidak menambah masa kunci. Setelah menarik suara atau setelah masa kunci berakhir, gunakan [Release vote locks](/id/wallet/governance/#buka-kunci-vote-yang-kedaluwarsa) untuk membebaskan saldo yang sudah bisa dibuka.
 
 ### Berapa lama koin saya terkunci
 
-Koin Anda tetap terkunci selama referendum masih berjalan. Setelah referendum berakhir atau Anda menarik kembali vote Anda, koin tetap terkunci selama durasi yang ditetapkan oleh pengali Conviction yang Anda pilih.
+Dana terkunci selama suara Anda masih dihitung. Jika pilihan Anda kalah, Anda abstain, atau Anda memilih `0.1x`, tidak ada masa kunci tambahan setelah referendum. Suara atau delegasi lain mungkin masih mengunci sebagian atau seluruh saldo.

@@ -1,0 +1,599 @@
+---
+title: "వాలిడేటర్ నిర్వహణ"
+description: "Numen వాలిడేటర్‌ను నడపండి. GRANDPA కీని నమోదు చేయడం, స్టేక్ మార్చడం, ప్రతి సెషన్‌లో పనులు పూర్తయ్యాయో లేదో చూడడం, డబ్బు తిరిగి ఎప్పుడు వస్తుందో తెలుసుకోవడం నేర్చుకోండి."
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## ప్రారంభించే ముందు
+
+| అంశం | అవసరాలు |
+| --- | --- |
+| సర్వర్ | 2 CPU కోర్లు, 4 GB RAM, SSD లో 10 GB స్థలం, స్థిరమైన పబ్లిక్ ఇంటర్నెట్ కనెక్షన్. TCP పోర్ట్ 30333 తెరవండి. NTP ద్వారా సమయం సరిచేయడానికి UDP పోర్ట్ 123 పై రెండు దిశల్లోనూ ట్రాఫిక్‌ను అనుమతించండి. |
+| స్థానం | ఫ్రాంక్‌ఫర్ట్, ఆమ్‌స్టర్‌డామ్, లండన్, యాష్‌బర్న్, న్యూయార్క్, లాస్ ఏంజెలెస్, టోక్యో, సింగపూర్ లేదా హాంకాంగ్ వంటి పెద్ద నెట్‌వర్క్‌లు కలిసే నగరంలో డేటా సెంటర్ ఎంచుకోండి. ఇంటి బ్రాడ్‌బ్యాండ్ లేదా నెట్‌వర్క్ అంచున ఉన్న చిన్న కేంద్రం వాడవద్దు. క్రియాశీల వాలిడేటర్లు తక్కువగా ఉన్న క్లౌడ్ సేవల సంస్థకు, ఖండానికి ప్రాధాన్యం ఇవ్వండి. |
+| ఖాతా | [ఆన్‌చైన్ గుర్తింపు ధృవీకరణ](/te/wallet/on-chain-identity/) తర్వాత `Reasonable` లేదా `KnownGood` రేటింగ్ పొందిన Numen ఖాతా |
+
+## ఖాతా కీని సెషన్ కీకి వేరుగా ఉంచండి
+
+- **ఖాతా కీ** మీ సొంత కంప్యూటర్‌లో లావాదేవీలపై సంతకం చేయడానికి వాడండి. దీన్ని వాలిడేటర్ సర్వర్‌లో ఉంచవద్దు.
+- **సెషన్ కీ** నోడ్ వాడే GRANDPA కీ. నోడ్ ఈ కీతోనే ఓటు వేస్తుంది, చైన్ స్థితికి సంబంధించిన రుజువులు పంపుతుంది. ప్రతి సర్వర్‌లో కొత్త కీని సృష్టించండి. రెండు నోడ్‌లలో ఒకే కీ వాడితే పరస్పర విరుద్ధమైన రెండు ఓట్లపై సంతకం చేసే ప్రమాదం ఉంది.
+
+## వాలిడేటర్ నోడ్‌ను ఏర్పాటు చేసి సింక్ చేయడం
+
+[నోడ్ నడిపే మార్గదర్శిని](/te/node/run-a-node/) నుంచి మీ ఆపరేటింగ్ సిస్టమ్‌కు సరిపోయే విడుదల ప్యాకేజీని డౌన్‌లోడ్ చేసుకోండి. ఫైర్‌వాల్‌లో TCP పోర్ట్ 30333 ను ఇంటర్నెట్ నుంచి వచ్చే కనెక్షన్లకు తెరవండి. బయటి వ్యక్తులు కీలను సృష్టించే ఆదేశాలు పంపకుండా JSON-RPC కేవలం `127.0.0.1` లోనే అభ్యర్థనలు తీసుకునేలా ఉంచండి.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+సర్వర్‌లో `numen`, `mainnet-raw.json` ఫైళ్లను `/numen` ఫోల్డర్‌లో ఉంచండి. కింది సూచనల ప్రకారం `systemd` సేవను ఏర్పాటు చేసి ప్రారంభించండి. `<path>` స్థానంలో డేటా ఫోల్డర్ పూర్తి పాత్ ఇవ్వండి. ఉదాహరణకు `/numen/data`.
+
+<Steps>
+
+1. **మొదటిసారి ఏర్పాటు చేసేటప్పుడు నోడ్‌కు శాశ్వత నెట్‌వర్క్ కీని సృష్టించండి.**
+
+   ```bash
+   cd /numen
+   ./numen key generate-node-key --chain mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/etc/systemd/system/numen.service` ఫైల్ సృష్టించి అందులో `--validator` ఆప్షన్ ఆన్ చేయండి.**
+
+   ```ini
+   [Unit]
+   Description=Numen validator
+   After=network-online.target
+   Wants=network-online.target
+
+   [Service]
+   Type=exec
+   ExecStart=/numen/numen \
+       --chain /numen/mainnet-raw.json \
+       --base-path <path> \
+       --validator \
+       --in-peers 100 \
+       --out-peers 25 \
+       --in-peers-light 50
+   Restart=always
+   RestartSec=5s
+   LimitNOFILE=65536
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+3. **సేవను ప్రారంభించి లాగ్‌లో వచ్చే సందేశాలు గమనించండి.**
+
+   ```bash
+   systemctl daemon-reload && systemctl enable --now numen
+   journalctl -u numen -f
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+ప్యాకేజీ నుంచి `numen` ప్రోగ్రామ్‌ను బయటకు తీసి దాని క్వారంటైన్ గుర్తు తొలగించండి. ఆ ప్రోగ్రామ్‌ను, `mainnet-raw.json` ఫైల్‌ను `/usr/local/numen` ఫోల్డర్‌లో ఉంచండి. కింది సూచనల ప్రకారం `launchd` ద్వారా బ్యాక్‌గ్రౌండ్ సేవను ఏర్పాటు చేసి లోడ్ చేయండి. `<path>` స్థానంలో డేటా ఫోల్డర్ పూర్తి పాత్ ఇవ్వండి. ఉదాహరణకు `/usr/local/numen/data`.
+
+```bash
+sudo mkdir -p /usr/local/numen
+sudo install -m 755 numen /usr/local/numen/
+sudo cp mainnet-raw.json /usr/local/numen/
+```
+
+<Steps>
+
+1. **మొదటిసారి ఏర్పాటు చేసేటప్పుడు నోడ్‌కు శాశ్వత నెట్‌వర్క్ కీని సృష్టించండి.**
+
+   ```bash
+   sudo /usr/local/numen/numen key generate-node-key --chain /usr/local/numen/mainnet-raw.json --base-path <path>
+   ```
+
+2. **`/Library/LaunchDaemons/org.numen.node.plist` ఫైల్ సృష్టించి అందులో `--validator` ఆప్షన్ ఆన్ చేయండి.**
+
+   ```xml
+   <?xml version="1.0" encoding="UTF-8"?>
+   <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+   <plist version="1.0">
+   <dict>
+       <key>Label</key>
+       <string>org.numen.node</string>
+       <key>ProgramArguments</key>
+       <array>
+           <string>/usr/local/numen/numen</string>
+           <string>--chain</string>
+           <string>/usr/local/numen/mainnet-raw.json</string>
+           <string>--base-path</string>
+           <string><path></string>
+           <string>--validator</string>
+           <string>--in-peers</string>
+           <string>100</string>
+           <string>--out-peers</string>
+           <string>25</string>
+           <string>--in-peers-light</string>
+           <string>50</string>
+       </array>
+       <key>RunAtLoad</key>
+       <true/>
+       <key>KeepAlive</key>
+       <true/>
+       <key>ThrottleInterval</key>
+       <integer>5</integer>
+       <key>SoftResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>StandardOutPath</key>
+       <string>/usr/local/numen/numen.log</string>
+       <key>StandardErrorPath</key>
+       <string>/usr/local/numen/numen.log</string>
+   </dict>
+   </plist>
+   ```
+
+3. **ఫైల్ అనుమతులు సెట్ చేసి, సేవ లోడ్ చేసి, లాగ్ గమనించండి.**
+
+   ```bash
+   sudo chown root:wheel /Library/LaunchDaemons/org.numen.node.plist
+   sudo chmod 644 /Library/LaunchDaemons/org.numen.node.plist
+   sudo launchctl bootstrap system /Library/LaunchDaemons/org.numen.node.plist
+   tail -F /usr/local/numen/numen.log
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Windows">
+
+అడ్మినిస్ట్రేటర్‌గా PowerShell తెరవండి. `numen.exe`, `mainnet-raw.json` ఫైళ్లను `C:\numen` ఫోల్డర్‌లో ఉంచి `winget` తో [NSSM](https://nssm.cc/) ఇన్‌స్టాల్ చేయండి. `nssm` కమాండ్ `PATH` ద్వారా అందుబాటులోకి రావడానికి అడ్మినిస్ట్రేటర్‌గా కొత్త PowerShell విండో తెరవండి. కింది సూచనల ప్రకారం సేవను నమోదు చేసి ప్రారంభించండి. `<path>` స్థానంలో డేటా ఫోల్డర్ పూర్తి పాత్ ఇవ్వండి. ఉదాహరణకు `C:\numen\data`.
+
+```powershell
+New-Item -ItemType Directory -Force -Path C:\numen
+Copy-Item numen.exe, mainnet-raw.json C:\numen\
+winget install -e --id NSSM.NSSM
+```
+
+<Steps>
+
+1. **మొదటిసారి ఏర్పాటు చేసేటప్పుడు నోడ్‌కు శాశ్వత నెట్‌వర్క్ కీని సృష్టించండి.**
+
+   ```powershell
+   C:\numen\numen.exe key generate-node-key --chain C:\numen\mainnet-raw.json --base-path <path>
+   ```
+
+2. **`numen` సేవను నమోదు చేసేటప్పుడు `--validator` ఆప్షన్ ఆన్ చేయండి.**
+
+   ```powershell
+   nssm install numen C:\numen\numen.exe `
+       --chain C:\numen\mainnet-raw.json `
+       --base-path <path> `
+       --validator `
+       --in-peers 100 `
+       --out-peers 25 `
+       --in-peers-light 50
+   nssm set numen AppStdout C:\numen\numen.log
+   nssm set numen AppStderr C:\numen\numen.log
+   nssm set numen AppRestartDelay 5000
+   ```
+
+3. **సేవను ప్రారంభించి లాగ్‌లో వచ్చే సందేశాలు గమనించండి.**
+
+   ```powershell
+   Start-Service numen
+   Get-Content C:\numen\numen.log -Wait -Tail 50
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+చైన్‌లో కీలు నమోదు చేసే ముందు నోడ్ లాగ్‌లో ఈ మూడు వరుసలు సరిచూడండి.
+
+<Steps>
+
+1. `Role` లో `AUTHORITY` అని ఉండాలి. అంటే `--validator` ఆన్‌లో ఉంది.
+2. `Running JSON-RPC server` వరుసలో `127.0.0.1:9944`, `[::1]:9944` అనే రెండు స్థానిక చిరునామాలు మాత్రమే ఉన్నాయో చూడండి.
+3. నోడ్ నెట్‌వర్క్‌లోని తాజా బ్లాక్‌ను చేరేవరకు వేచి ఉండండి. ఆ బ్లాక్ ఎత్తు వద్ద స్థితి `Syncing` నుంచి `Idle` కు మారుతుంది.
+
+</Steps>
+
+![లాగ్‌లో AUTHORITY పాత్ర, స్థానిక RPC చిరునామాలు, Idle స్థితిలో బ్లాక్ ఎత్తు చూడండి](../../../../assets/screenshots/validator-node-logs.png)
+
+## చేరడానికి ఆరు షరతులు
+
+మీరు దరఖాస్తు చేయగానే నెట్‌వర్క్ ఆరు షరతులనూ ఒకేసారి తనిఖీ చేస్తుంది.
+
+1. ఖాతాకు ఇప్పటికే స్థానం లేదు. దరఖాస్తు ఏదీ పెండింగ్‌లో లేదు. పాత బాధ్యతలన్నీ పూర్తయ్యాయి.
+2. ఎంపికైన వాలిడేటర్లు, వరుసలో వేచి ఉన్నవారు కలిపి నెట్‌వర్క్ పరిమితి కంటే తక్కువ మంది ఉన్నారు.
+3. ఖాతాలో నమోదు చేసిన GRANDPA కీని చైన్ ఇప్పటికీ అంగీకరిస్తోంది.
+4. ఈ ఖాతాకు లేదా దాని ప్రధాన ఖాతాకు `Reasonable` లేదా `KnownGood` రేటింగ్ ఉంది. X, Telegram లేదా Discord లో సంప్రదించడానికి వివరాలు నమోదు చేసి ఉన్నాయి.
+5. గతంలో నిష్క్రమించిన లేదా తొలగించిన తర్వాత వేచి ఉండాల్సిన గడువు ముగిసింది.
+6. బదిలీ చేయగల బ్యాలెన్స్ స్టేక్ మొత్తాన్ని ఎస్క్రో ఖాతాలో జమ చేయడానికి సరిపోతుంది. రుసుములకు, ఖాతా కనీస బ్యాలెన్స్‌కు సరిపడా మొత్తం మిగిలేలా చూసుకోండి.
+
+## సెషన్ కీలు నమోదు చేసి వాలిడేటర్ సమూహంలో చేరడం
+
+కింద **Wallet** లేదా **Node.js** ఎంచుకుని అన్ని దశలూ వరుసగా పూర్తి చేయండి.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+ముందుగా **Accounts** పేజీలో వాలిడేటర్ ఖాతా కార్డు నుంచి **Seat and session keys** తెరవండి.
+
+<Steps>
+
+1. వాలెట్‌లో **Accounts** తెరిచి వాలిడేటర్ ఖాతా కార్డుపై కుడివైపు పైన `⋮` మెనూ క్లిక్ చేయండి.
+2. **Validator** కింద **Seat and session keys** క్లిక్ చేయండి.
+
+</Steps>
+
+![వాలిడేటర్ ఖాతా కార్డు మెనూ తెరిచి Seat and session keys ఎంచుకోండి](../../../../assets/screenshots/validator-open-menu.png)
+
+తర్వాత **Session keys** తెరిచి సర్వర్‌లో కీలు సృష్టించండి. వాటిని చైన్‌లో నమోదు చేయండి.
+
+<Steps>
+
+1. విండోలో కుడివైపు పైన **Session keys** ట్యాబ్ క్లిక్ చేయండి.
+2. వాలిడేటర్ సర్వర్‌లో దాని ఆపరేటింగ్ సిస్టమ్‌కు ఇచ్చిన సూచనల ప్రకారం సెషన్ కీలు సృష్టించండి. కింద నమూనా ఫలితం చూడండి.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   **Run on the validator node** కింద ముందే నింపిన `curl` కమాండ్ కాపీ చేయండి. SSH ద్వారా వాలిడేటర్ సర్వర్‌కు కనెక్ట్ అయి అక్కడే కమాండ్ నడపండి.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   **Run on the validator node** కింద ముందే నింపిన `curl` కమాండ్ కాపీ చేసి వాలిడేటర్ సర్వర్‌లో Terminal ద్వారా నడపండి.
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   **Run on the validator node** కింద కనిపించే `0x…` పబ్లిక్ కీని కాపీ చేసి కింది కమాండ్‌లో అతికించండి. వాలిడేటర్ సర్వర్‌లో PowerShell తెరిచి ఆ కమాండ్ నడపండి.
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<public key from dialog>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![వాలిడేటర్ సర్వర్‌లో సెషన్ కీలు సృష్టించి keys, proof కాపీ చేయండి](../../../../assets/screenshots/validator-cli-rotate-wallet.png)
+
+3. సర్వర్ ఇచ్చిన సమాధానంలో `"keys"` కు సంబంధించిన హెక్సాడెసిమల్ స్ట్రింగ్‌ను **Keys** లో అతికించండి.
+4. సర్వర్ ఇచ్చిన సమాధానంలో `"proof"` కు సంబంధించిన హెక్సాడెసిమల్ స్ట్రింగ్‌ను **Proof** లో అతికించండి.
+5. **Pasted** కింద ఉన్న `grandpa` విలువ నోడ్ పంపిన 32 బైట్ల `keys` విలువతో సరిపోతుందో చూడండి.
+6. **Account password** లో మీ పాస్‌వర్డ్ నమోదు చేయండి. ఎక్స్‌టెన్షన్ ఖాతాలకు ఈ ఫీల్డ్ ఉండదు. ఎక్స్‌టెన్షన్‌లోనే సంతకం చేయండి.
+7. **Sign and send** క్లిక్ చేయండి. విండో మూసుకున్నాక **Session keys registered** సందేశం కోసం వేచి ఉండండి. మళ్లీ **Session keys** తెరిచి **Registered now** లోని వివరాలు సరిచూడండి.
+
+</Steps>
+
+![Session keys తెరిచి సర్వర్‌లో కీలు సృష్టించండి. Keys, Proof అతికించి పాస్‌వర్డ్ నమోదు చేసి Sign and send క్లిక్ చేయండి](../../../../assets/screenshots/validator-modal.png)
+
+మళ్లీ **Seat and session keys** తెరిచి **Seat** ఎంచుకోండి.
+
+<Steps>
+
+1. **Stake amount** లో కనీసం **minimum stake** లో చూపినంత మొత్తం నమోదు చేయండి.
+2. `membership` నుంచి `balance` వరకు ఆరు వరుసలూ సరిచూడండి. సంతకం చేసే ముందు లోపాలన్నీ సరిచేయండి.
+3. **Account password** లో మీ పాస్‌వర్డ్ నమోదు చేయండి. ఎక్స్‌టెన్షన్ ఖాతాలకు ఈ ఫీల్డ్ ఉండదు. ఎక్స్‌టెన్షన్‌లోనే సంతకం చేయండి.
+4. **Join the set** క్లిక్ చేయండి. విండో మూసుకున్నాక **Queued for the validator set** సందేశం కోసం వేచి ఉండండి. మళ్లీ **Seat** తెరిచి స్థితి `queued` గా ఉందో చూడండి. **in escrow** లో జమ అయిన మొత్తం సరిచూడండి.
+5. నోడ్‌ను ఆన్‌లైన్‌లో ఉంచండి. సాధారణంగా రెండుసార్లు సెషన్ మారాక స్థితి `serving` అవుతుంది. సెషన్‌లో **GRANDPA vote**, **state proofs** వివరాలు సరిచూడండి.
+
+</Steps>
+
+![తొలి స్టేక్ మొత్తం, చేరడానికి ఆరు తనిఖీలు](../../../../assets/screenshots/validator-seat.png)
+
+![ప్రస్తుత సెషన్ ఓటు, స్థితి రుజువులు, ఓటు, రివార్డు బరువులు, బాధ్యతలు నిర్వర్తించని సెషన్‌ల సంఖ్య](../../../../assets/screenshots/validator-seat-active.png)
+
+**స్టేక్ పెంచడం**
+
+<Steps>
+
+1. మీరు వరుసలో ఉన్నా, ఎంపికైనా, ఇప్పటికే విధులు నిర్వహిస్తున్నా **Seat** ట్యాబ్‌లో **Add stake** ఎంచుకోండి.
+2. **Target stake** లో పెంచిన తర్వాత ఉండాల్సిన మొత్తం లేదా **Amount to add** లో అదనంగా చేర్చే మొత్తం నమోదు చేయండి. రెండో ఫీల్డ్ దానంతట అదే నిండుతుంది. ఉదాహరణకు `200000 + 5000 = 205000 NUMN`. అదనపు మొత్తం మాత్రమే ఎస్క్రో ఖాతాకు వెళ్తుంది. **minimum addition**, **available** సరిచూడండి. స్టేక్‌లో కొంత భాగాన్ని విడిగా తీసుకోలేరు. కనీసం ఒక యూనిట్ బరువుకు సరిపడా స్టేక్ చేర్చాలి. కొత్త మొత్తం కనీస స్టేక్‌ను చేరాలి.
+3. **Account password** లో మీ పాస్‌వర్డ్ నమోదు చేయండి. ఎక్స్‌టెన్షన్ ఖాతాలకు ఈ ఫీల్డ్ ఉండదు. ఎక్స్‌టెన్షన్‌లోనే సంతకం చేయండి.
+4. **Add stake** క్లిక్ చేయండి. విండో మూసుకున్నాక **Validator bond increased** సందేశం కోసం వేచి ఉండండి. మళ్లీ **Seat** తెరిచి **in escrow** లో కొత్త మొత్తం సరిచూడండి.
+
+</Steps>
+
+![స్టేక్ లక్ష్యం, అదనంగా చేర్చాల్సిన మొత్తం](../../../../assets/screenshots/validator-add-stake.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+ముందుగా ఖాతా పబ్లిక్ కీని హెక్సాడెసిమల్ రూపంలో గుర్తించి వాలిడేటర్ సర్వర్‌లో సెషన్ కీలు సృష్టించండి.
+
+<Steps>
+
+1. మీ సొంత కంప్యూటర్‌లో `key inspect` నడిపి `Public key (hex)` వరుసలోని `0x…` విలువను కాపీ చేయండి.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   ./numen key inspect <address>
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   .\numen.exe key inspect <address>
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![numen key inspect నడిపి Public key హెక్సాడెసిమల్ విలువను కాపీ చేయండి](../../../../assets/screenshots/validator-cli-inspect.png)
+
+2. ఆ `0x…` పబ్లిక్ కీని `author_rotateKeysWithOwner` లోని `params` లో ఉంచండి. వాలిడేటర్ సర్వర్ నుంచి `http://localhost:9944` కు అభ్యర్థన పంపండి.
+
+   <Tabs syncKey="os">
+   <TabItem label="Linux">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```bash
+   curl -H "Content-Type: application/json" \
+     -d '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' \
+     http://localhost:9944
+   ```
+
+   </TabItem>
+   <TabItem label="Windows">
+
+   ```powershell
+   Invoke-RestMethod -Method Post -Uri http://localhost:9944 `
+     -ContentType "application/json" `
+     -Body '{"id":1,"jsonrpc":"2.0","method":"author_rotateKeysWithOwner","params":["0x<account public key>"]}' |
+     ConvertTo-Json -Compress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   ![వాలిడేటర్ సర్వర్‌లో సెషన్ కీలు సృష్టించి keys, proof కాపీ చేయండి](../../../../assets/screenshots/validator-cli-rotate-node.png)
+
+3. కింది స్క్రిప్ట్ కోసం ఒకే JSON సమాధానం నుంచి `"keys"`, `"proof"` హెక్సాడెసిమల్ స్ట్రింగ్‌లు కాపీ చేయండి.
+
+</Steps>
+
+**మీ సొంత కంప్యూటర్‌లో** [Polkadot-API](/te/developers/polkadot-api/) ఏర్పాటు చేయండి. వాలిడేటర్ నడిచే నెట్‌వర్క్‌కు చెందిన రన్‌టైమ్ మెటాడేటానే వాడండి.
+
+```bash
+mkdir numen-validator
+cd numen-validator
+npm init -y
+npm pkg set type=module
+npm install polkadot-api@3.3.0 @polkadot-labs/hdkd @polkadot-labs/hdkd-helpers @inquirer/password
+npx papi add numen -w wss://rpc.numen-network.org
+```
+
+స్క్రిప్ట్‌ను `validator.js` పేరుతో సేవ్ చేయండి. `address` లో వాలిడేటర్ చిరునామా ఇచ్చి ఒకే సమాధానం నుంచి `KEYS`, `PROOF` కాపీ చేయండి. నెట్‌వర్క్ నిర్ణయించిన కనీస స్టేక్‌ను మొదటిసారి జమ చేయడానికి `node validator.js join` నడపండి. డెరివేషన్ పాత్ లేని sr25519 ఖాతా వాడండి. ఖాతా రికవరీ పదబంధాన్ని మీ సొంత కంప్యూటర్‌లో స్క్రిప్ట్ అడిగినప్పుడు మాత్రమే నమోదు చేయండి.
+
+```js
+import password from "@inquirer/password"
+import { createClient } from "polkadot-api"
+import { getWsProvider } from "polkadot-api/ws"
+import { getTxCreator } from "polkadot-api/tx-creator"
+import { fromHex } from "polkadot-api/utils"
+import { numen } from "@polkadot-api/descriptors"
+import { sr25519CreateDerive } from "@polkadot-labs/hdkd"
+import { entropyToMiniSecret, mnemonicToEntropy, ss58Address } from "@polkadot-labs/hdkd-helpers"
+
+const address = "nu…"
+const KEYS = "0x…"
+const PROOF = "0x…"
+const [action, extra] = process.argv.slice(2)
+const client = createClient(getWsProvider("wss://rpc.numen-network.org"))
+const api = client.getTypedApi(numen)
+const { Validator, Session, Grandpa } = api.query
+
+async function status(at, bond) {
+  const session = await Session.CurrentIndex.getValue(at)
+  const serving = await Session.Validators.getValue(at)
+  const queued = await Session.QueuedKeys.getValue(at)
+  const id = await Grandpa.CurrentSetId.getValue(at)
+  const pending = await Grandpa.PendingChange.getValue(at)
+  const ids = pending && id > 0n ? [id, id - 1n] : [id]
+  const sets = await Promise.all(ids.map(i => Validator.GrandpaAuthoritySets.getValue(i, at)))
+  const duties = serving.includes(address) || queued.some(([who]) => who === address)
+    || sets.some(set => set?.members.some(m => m.owner === address))
+  console.log({ session, bond, duties })
+  if (!serving.includes(address)) return
+  const voted = await Validator.VotedThisSession.getValue(address, at) !== undefined
+  const proofs = await Promise.all([0, 1].map(slot =>
+    Validator.StateProofs.getValue(session, [slot, address], at)
+  ))
+  console.log({ voted, validProofs: proofs.filter(p => p && !p.challenged).length })
+}
+
+async function sign(calls) {
+  const words = await password({ message: "Account mnemonic" })
+  const pair = sr25519CreateDerive(entropyToMiniSecret(mnemonicToEntropy(words.trim())))("")
+  if (ss58Address(pair.publicKey, 14240) !== address) throw Error("Wrong account")
+  const signer = getTxCreator(pair.publicKey, "Sr25519", pair.sign)
+  for (const call of calls) {
+    const result = await call.createAndSubmit(signer)
+    if (!result.ok) throw result.dispatchError
+    console.log("Finalized", result.txHash)
+  }
+}
+
+async function run() {
+  const at = { at: (await client.getFinalizedBlock()).hash }
+  const bond = await Validator.ValidatorBonds.getValue(address, at)
+  if (action === "status") return status(at, bond)
+  const rules = api.constants.Validator
+  const minimum = await rules.MinBond()
+  if (action === "join") {
+    if (bond) throw Error("Existing bond. Check Seat in the wallet.")
+    if (!/^0x[0-9a-f]{64}$/i.test(KEYS) || !/^0x[0-9a-f]{128}$/i.test(PROOF)) {
+      throw Error("Check keys and proof")
+    }
+    console.log("Stake in base units", minimum)
+    return sign([
+      api.tx.Session.set_keys({ keys: KEYS, proof: fromHex(PROOF) }),
+      api.tx.Validator.lock({ amount: minimum }),
+    ])
+  }
+  if (bond?.status.type !== "Active") throw Error("No active bond")
+  if (action === "exit") return sign([api.tx.Validator.request_exit()])
+  if (action !== "add" || !/^[1-9][0-9]*$/.test(extra)) throw Error("Expected add <whole NUMN>")
+  const amount = BigInt(extra) * 10n ** 18n
+  if (amount < await rules.WeightUnit() || bond.amount + amount < minimum) {
+    throw Error("Increase below minimum")
+  }
+  console.log("Adding", extra, "NUMN")
+  return sign([api.tx.Validator.lock({ amount })])
+}
+
+try {
+  await run()
+} finally {
+  client.destroy()
+}
+```
+
+నెట్‌వర్క్ ఖరారు చేసిన స్థితి చూడడానికి `node validator.js status` నడపండి. స్టేక్ అమల్లో ఉంటే `node validator.js add 5000` నడిపినప్పుడు 5,000 NUMN చేరతాయి. `5000` స్థానంలో అదనంగా ఎన్ని NUMN చేర్చాలో పూర్ణసంఖ్యలో ఇవ్వండి. స్క్రిప్ట్ దాన్ని ప్రాథమిక యూనిట్లలోకి మారుస్తుంది.
+
+</TabItem>
+
+</Tabs>
+
+## యాక్టివేషన్ సమయం మరియు ఆఫ్‌లైన్‌లో ఉంటే విధించే జరిమానాలు
+
+- [బ్లాక్ ఎక్స్‌ప్లోరర్‌లో](https://explorer.numen-network.org) `ValidatorBonded` ఈవెంట్ వెతకండి. వరుసలో ఉన్న వాలిడేటర్ సాధారణంగా రెండుసార్లు సెషన్ మారాక విధులు ప్రారంభిస్తుంది. ఓటు బరువు (**voting weight**), రివార్డు లెక్కించే బరువు (**reward weight**) ఆ సెషన్ అంతా మారవు.
+- సెషన్ ముగిసేలోపు GRANDPA ఓటు కోరితే అది నమోదైందో చూడండి. స్థితి రుజువులు రెండూ సమర్పించారనీ, దేనిపైనా అభ్యంతరం రాలేదనీ నిర్ధారించుకోండి. సెషన్ మధ్యలో `1 of 2` కనిపించడం సహజమే. **missed sessions** పెరిగితే సింక్ పురోగతి, లాగ్‌లు తనిఖీ చేయండి. పదేపదే విధులు తప్పితే సమూహంలో మీ స్థానం పోవచ్చు. పరస్పర విరుద్ధమైన ఓట్లపై సంతకం చేసినా, సమర్పించిన రుజువు నకిలీ అని తేలినా స్టేక్ మొత్తం కోల్పోవచ్చు.
+
+## వాలిడేటర్‌ను మరో సర్వర్‌కు మార్చడం
+
+ప్రస్తుత ఖాతా, స్టేక్ అలాగే ఉంచండి. పాత నోడ్‌ను నడుస్తూనే ఉంచండి. **Leave the set** నొక్కవద్దు. పాత కీస్టోర్‌ను కాపీ చేయవద్దు.
+
+కొత్త సర్వర్‌లో [వాలిడేటర్ నోడ్‌ను ఏర్పాటు చేసి సింక్ చేయడం](#వాలిడేటర్-నోడ్ను-ఏర్పాటు-చేసి-సింక్-చేయడం) సూచనలు పాటించండి. [సెషన్ కీలు నమోదు చేసి వాలిడేటర్ సమూహంలో చేరడం](#సెషన్-కీలు-నమోదు-చేసి-వాలిడేటర్-సమూహంలో-చేరడం) లో **Wallet** ట్యాబ్‌లోని మొదటి రెండు దశలను మాత్రమే అనుసరించండి. కొత్త సర్వర్‌లో మాత్రమే కీలను సృష్టించండి. సంతకం చేసే ముందు కొత్త పబ్లిక్ కీ పాతదానికి భిన్నంగా ఉందో చూడండి. **మళ్లీ స్టేక్ చేయాల్సిన అవసరం లేదు.**
+
+<Steps>
+
+1. **Registered now** లో కొత్త నోడ్ పబ్లిక్ కీ కనిపిస్తోందో చూడండి.
+2. ఎరుపు రంగు సందేశంలోని బ్లాక్ సంఖ్యను రాసుకోండి. బాధ్యత మారే వరకు రెండు నోడ్‌లనూ ఆన్‌లైన్‌లో ఉంచండి.
+
+</Steps>
+
+![Registered now లో కొత్త నోడ్ పబ్లిక్ కీ కనిపిస్తోందో చూడండి.](../../../../assets/screenshots/validator-move-registered.png)
+
+<Steps>
+
+1. [Sessions](https://explorer.numen-network.org/validators?tab=sessions) లో ప్రస్తుత సెషన్ సంఖ్యను రాసుకోండి.
+2. మొదటి వరుసలో సెషన్ 15,520 కనిపిస్తుంది. సెషన్ 15,522లో బ్లాక్ 931,320 వద్ద కొత్త నోడ్ బాధ్యత తీసుకుంటుంది.
+
+</Steps>
+
+![మొదటి వరుసలో సెషన్ 15,520 కనిపిస్తుంది. సెషన్ 15,522లో బ్లాక్ 931,320 వద్ద కొత్త నోడ్ బాధ్యత తీసుకుంటుంది.](../../../../assets/screenshots/validator-move-sessions.png)
+
+ఆ బ్లాక్‌కు చేరుకున్నాక [కొత్త నోడ్ ఓటును తనిఖీ చేయండి](#యాక్టివేషన్-సమయం-మరియు-ఆఫ్లైన్లో-ఉంటే-విధించే-జరిమానాలు). **Seat** లో **GRANDPA vote** → `recorded this session` కనిపిస్తుందో చూడండి. `none recorded yet` కనిపిస్తే పాత నోడ్‌ను ఆపకుండా కొత్త నోడ్ సింక్, లాగ్‌లు, నమోదు చేసిన కీని తనిఖీ చేయండి. కొత్త నోడ్ ఓటు వేశాక పాత సర్వర్‌లో మాత్రమే [బ్యాక్‌గ్రౌండ్ సేవను ఆపడం](#బ్యాక్గ్రౌండ్-సేవను-ఆపడం) సూచనలు పాటించండి.
+
+## వాలిడేటర్ సమూహం నుంచి నిష్క్రమించడం
+
+నిష్క్రమణ కోరినప్పటి నుంచి మళ్లీ చేరడానికి వేచి ఉండాల్సిన గడువు మొదలవుతుంది. స్టేక్ విడుదలకు గడువు మీ బాధ్యతలు ముగిశాక మొదలవుతుంది. ఆ గడువు ముగిసే సమయానికి లేదా ఆ తర్వాత మొదటిసారి సెషన్ మారినప్పుడు డబ్బు తిరిగి అందవచ్చు. బ్లాక్‌లు ఖరారు కావడానికి పట్టే సమయం, చెల్లింపుల వరుస కారణంగా మరింత ఆలస్యం కావచ్చు. `BondRefunded` ఈవెంట్, ఖాతా బ్యాలెన్స్ సరిచూడండి. స్టేక్ సున్నా అయితే తిరిగి రావాల్సిన మొత్తమేమీ ఉండదు.
+
+మళ్లీ చేరడానికి వేచి ఉండాల్సిన గడువు ముగిశాక ఇంకా తిరిగి అందని స్టేక్‌ను వాడవచ్చు. ఆ మొత్తం కనీస స్టేక్‌కు సరిపోతే **Amount to add** లో `0` ఇవ్వండి. మళ్లీ చేరితే డబ్బు తిరిగి ఇచ్చే ప్రక్రియ రద్దవుతుంది.
+
+<Tabs syncKey="tool">
+
+<TabItem label="Wallet">
+
+ముందుగా **Accounts** పేజీలో వాలిడేటర్ ఖాతా కార్డు నుంచి **Seat and session keys** తెరవండి.
+
+<Steps>
+
+1. వాలెట్‌లో **Accounts** తెరిచి వాలిడేటర్ ఖాతా కార్డుపై కుడివైపు పైన `⋮` మెనూ క్లిక్ చేయండి.
+2. **Validator** కింద **Seat and session keys** క్లిక్ చేయండి.
+
+</Steps>
+
+![వాలిడేటర్ ఖాతా కార్డు మెనూ తెరిచి Seat and session keys ఎంచుకోండి](../../../../assets/screenshots/validator-open-menu.png)
+
+<Steps>
+
+1. **Seat** లో **Exit** ఎంచుకోండి. విధులు ఎప్పుడు ముగియవచ్చో (**estimated end**), మళ్లీ చేరడానికి ఎంతకాలం ఆగాలో (**rejoin cooldown**), డబ్బు తిరిగి వచ్చే తొలి అవకాశం ఎప్పుడో (**earliest refund**) చూడండి.
+2. **Account password** లో మీ పాస్‌వర్డ్ నమోదు చేయండి. ఎక్స్‌టెన్షన్ ఖాతాలకు ఈ ఫీల్డ్ ఉండదు. ఎక్స్‌టెన్షన్‌లోనే సంతకం చేయండి.
+3. **Leave the set** క్లిక్ చేయండి. విండో మూసుకున్నాక **Leaving the validator set** సందేశం కోసం వేచి ఉండండి.
+4. మళ్లీ **Seat** తెరవండి. `exit requested` స్థితిలో ఇంకా విధులు మిగిలి ఉన్నా, `waiting for duties to end` కనిపించినా నోడ్ ఆన్‌లైన్‌లో ఉంచండి. **refund** లో `eligible from block` ఏ బ్లాక్ నుంచి డబ్బు తిరిగి రావచ్చో చూపిస్తుంది. `awaiting automatic payout` అంటే చెల్లింపు ఇంకా పెండింగ్‌లో ఉంది.
+
+</Steps>
+
+![నిష్క్రమణ సమయం, డబ్బు తిరిగి వచ్చే తొలి అవకాశం](../../../../assets/screenshots/validator-leave.png)
+
+**నిష్క్రమణ కోరిన తర్వాత కూడా మిగిలి ఉన్న విధులు**
+
+![నిష్క్రమణ కోరిన తర్వాత కూడా మిగిలి ఉన్న విధులు](../../../../assets/screenshots/validator-leave-pending.png)
+
+**వరుస నుంచి తప్పుకున్నాక డబ్బు తిరిగి పొందే అర్హత**
+
+![వరుస నుంచి తప్పుకున్నాక డబ్బు తిరిగి పొందే అర్హత](../../../../assets/screenshots/validator-leave-done.png)
+
+</TabItem>
+
+<TabItem label="Node.js">
+
+`numen-validator` ఫోల్డర్‌లో `node validator.js exit` నడపండి. `duties` విలువ `false` అయ్యే వరకు `node validator.js status` నడిపి సరిచూస్తూ ఉండండి. స్టేక్ సున్నా కంటే ఎక్కువ ఉంటే `unlock_block` ఏ బ్లాక్ నుంచి డబ్బు తిరిగి రావచ్చో చూపిస్తుంది.
+
+</TabItem>
+
+</Tabs>
+
+## బ్యాక్‌గ్రౌండ్ సేవను ఆపడం
+
+మార్చేటప్పుడు కొత్త నోడ్ ఓటు వేశాక పాత సర్వర్‌లో మాత్రమే ఈ కమాండ్లు నడపండి. వాలిడేటర్ సమూహం నుంచి నిష్క్రమిస్తే బాధ్యతలు ముగిసే వరకు వేచి ఉండండి.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+systemctl disable --now numen
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+sudo launchctl bootout system/org.numen.node
+sudo rm /Library/LaunchDaemons/org.numen.node.plist
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+Stop-Service numen
+nssm remove numen confirm
+```
+
+</TabItem>
+</Tabs>

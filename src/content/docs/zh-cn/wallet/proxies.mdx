@@ -67,5 +67,5 @@ import { Steps } from '@astrojs/starlight/components';
 | 权限范围 | 允许代签的操作 |
 | --- | --- |
 | **Any, the whole account** | 全部调用，包含转账与智能合约调用 |
-| **Everything but moving funds** | 链上身份、验证者席位、治理及解锁到期线性锁仓（禁止转账、合约调用与发放新锁仓） |
+| **Everything but moving funds** | 管理链上身份和验证者席位、参与治理、解锁已到期的线性锁仓。不能锁定验证者质押、转账、调用合约或发放新的线性锁仓。 |
 | **Governance only** | 投票、委托票权、公投、国库支出与赏金操作 |

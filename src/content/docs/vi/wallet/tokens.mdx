@@ -1,0 +1,46 @@
+---
+title: "Token"
+description: "Quản lý token trong ví web."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Trên Numen, token ERC-20 gắn với địa chỉ EVM `0x`. Cả thẻ tài khoản `nu…` gốc của Numen và thẻ ví EVM đã kết nối đều có địa chỉ `0x`. Vì vậy bạn có thể gửi và nhận token bằng cả hai loại thẻ ngay trong ví web.
+
+## Thêm và hiển thị token ERC-20
+
+Trước tiên, trong **Accounts**, nhấn **Tokens** ở cuối thẻ tài khoản bất kỳ.
+
+<Steps>
+
+1. Mở **Accounts** trong ví rồi nhấn **Tokens** ở góc dưới bên phải thẻ tài khoản.
+
+</Steps>
+
+![Nhấn Tokens ở góc dưới bên phải thẻ tài khoản](../../../../assets/screenshots/wallet-tokens-open.png)
+
+Tiếp theo, nhấn **Manage tokens** ở góc trên bên phải hộp thoại.
+
+<Steps>
+
+1. Trong **Token balances**, nhấn **Manage tokens** ở góc trên bên phải.
+
+</Steps>
+
+![Nhấn Manage tokens ở góc trên bên phải Token balances](../../../../assets/screenshots/wallet-tokens-balances-manage.png)
+
+Cuối cùng, dán địa chỉ hợp đồng và thêm token.
+
+<Steps>
+
+1. Dán địa chỉ `0x` của hợp đồng vào **Contract address**. Kiểm tra ký hiệu, tên và số chữ số thập phân mà ví đọc được từ chuỗi.
+2. Nhấn **Add**. Token chuyển vào danh sách **Added tokens** bên dưới. Sau này bạn có thể xóa token khỏi danh sách tại đây.
+3. Nhấn **Done**. Các token đã thêm sẽ hiện trên mọi thẻ tài khoản của mạng hiện tại.
+
+</Steps>
+
+![Dán địa chỉ hợp đồng, nhấn Add rồi nhấn Done](../../../../assets/screenshots/wallet-tokens-manage.png)
+
+<Aside type="caution">Ai cũng có thể triển khai hợp đồng token trùng tên và ký hiệu. Hãy kiểm tra địa chỉ hợp đồng trên [trình khám phá khối](https://explorer.numen-network.org) trước và chỉ thêm hợp đồng bạn tin cậy.</Aside>

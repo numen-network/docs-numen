@@ -1,0 +1,253 @@
+---
+title: "Sestavení ze zdrojového kódu"
+description: "Zkompilujte program numen pomocí Rustu v Linuxu, macOS nebo Windows."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Sestavení trvá 20 až 60 minut. Potřebujete 6 GB operační paměti a 12 GB místa na disku.
+
+## Instalace závislostí pro sestavení
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Na Macu s čipem Apple potřebuje nástroj `protoc` prostředí Rosetta 2. Nainstalujte ho příkazem `softwareupdate --install-rosetta`. Samotné sestavení proběhne nativně.
+
+</TabItem>
+<TabItem label="Windows">
+
+Nainstalujte [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) a vyberte sadu nástrojů Desktop development with C++. V PowerShellu pak nainstalujte Git, LLVM, `protoc` a Strawberry Perl pomocí `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Otevřete nové okno PowerShellu, aby byly příkazy `git` a `protoc` dostupné přes `PATH`. Před klonováním vypněte v Gitu převod konců řádků CRLF a kontrolu cest NTFS.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+Můžete také použít WSL2 a postup pro Ubuntu nebo Debian.
+
+</TabItem>
+</Tabs>
+
+## Instalace Rustu
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Otevřete nové okno PowerShellu, aby byly příkazy `rustup` a `cargo` dostupné přes `PATH`. Pak přidejte sadu nástrojů a cílovou platformu `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+Ve výstupu `rustup show` by mezi nainstalovanými cílovými platformami měla být `wasm32v1-none`. Verzi nightly nepotřebujete.
+
+## Sestavení
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Spustitelný soubor najdete v `target/release/numen`. Spusťte ho stejně jako [staženou verzi](/cs/node/run-a-node/#spuštění).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Spustitelný soubor najdete v `target/release/numen`. Spusťte ho stejně jako [staženou verzi](/cs/node/run-a-node/#spuštění).
+
+</TabItem>
+<TabItem label="Windows">
+
+Nastavte proměnné prostředí pro sestavení a naklonujte repozitář. Součástí `polkadot-sdk` je složka `aux`, jejíž název je ve Windows vyhrazený. Při prvním načítání zdrojů proto před sestavením tuto cestu s testy vynechte.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Spustitelný soubor najdete v `target\release\numen.exe`. Spusťte ho stejně jako [staženou verzi](/cs/node/run-a-node/#spuštění).
+
+</TabItem>
+</Tabs>
+
+## Sestavení programu podle vydané verze
+
+Vydané binární soubory používají profil `production` s plnou optimalizací při linkování (fat LTO) a jedinou jednotkou generování kódu. Funkce `metadata-hash` vloží do WASM hash metadat runtime, aby ho mohla ověřit hardwarová peněženka. S prázdnou mezipamětí počítejte s dobou výrazně delší než hodina.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Spustitelný soubor najdete v `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Spustitelný soubor najdete v `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Tento příkaz spusťte ve stejném okně PowerShellu, ve kterém jste nastavili proměnné prostředí a stáhli závislosti.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Spustitelný soubor najdete v `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Sestavení eth-rpc
+
+Pokud má uzel poskytovat Ethereum JSON-RPC, sestavte `eth-rpc` přesně z té revize Polkadot SDK, kterou určuje soubor `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Spustitelný soubor najdete v `target/eth-rpc/bin/eth-rpc`. Spusťte ho spolu s `numen` podle návodu [Spuštění uzlu](/cs/node/run-a-node/#zpřístupnění-rozhraní-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Spustitelný soubor najdete v `target/eth-rpc/bin/eth-rpc`. Spusťte ho spolu s `numen` podle návodu [Spuštění uzlu](/cs/node/run-a-node/#zpřístupnění-rozhraní-ethereum-json-rpc).
+
+</TabItem>
+<TabItem label="Windows">
+
+Ve stejném okně PowerShellu spusťte skript přes Git Bash.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Spustitelný soubor najdete v `target\eth-rpc\bin\eth-rpc.exe`. Spusťte ho spolu s `numen` podle návodu [Spuštění uzlu](/cs/node/run-a-node/#zpřístupnění-rozhraní-ethereum-json-rpc).
+
+</TabItem>
+</Tabs>

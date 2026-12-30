@@ -67,5 +67,5 @@ import { Steps } from '@astrojs/starlight/components';
 | 權限範圍 | 允許代簽的操作 |
 | --- | --- |
 | **Any, the whole account** | 全部呼叫，包含轉帳與智慧合約呼叫 |
-| **Everything but moving funds** | 鏈上身份、驗證者席位、治理及解鎖到期線性鎖倉（禁止轉帳、合約呼叫與發放新鎖倉） |
+| **Everything but moving funds** | 管理鏈上身分和驗證者席位、參與治理、解鎖已到期的線性鎖倉。不能鎖定驗證者質押、轉帳、呼叫合約或發放新的線性鎖倉。 |
 | **Governance only** | 投票、委託票權、公投、國庫支出與賞金操作 |

@@ -1,0 +1,65 @@
+---
+title: "Assinatura e verificação"
+description: "Assine mensagens com sua conta e verifique as assinaturas que receber."
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A assinatura e a verificação de mensagens ocorrem fora da blockchain, sem transações nem taxas. Você pode usar contas Numen `nu…` e carteiras EVM `0x` do navegador (`EIP-191`) sem precisar importar a extensão em **Accounts** antes.
+
+## Assinar uma mensagem com sua conta
+
+Primeiro, abra a janela de assinatura e verificação em **Accounts**.
+
+<Steps>
+
+1. Em **Accounts**, clique em **Sign/Verify** na barra de ferramentas superior ou escolha **Sign a message** no menu `⋮` do cartão de uma conta.
+
+</Steps>
+
+![Clique em Sign/Verify na barra de ferramentas](../../../../assets/screenshots/wallet-sign-open.png)
+
+Depois, digite a mensagem, assine e copie a assinatura para enviar ao destinatário.
+
+<Steps>
+
+1. Na aba **Sign**, escolha em **Signed by** a conta que vai assinar. Se ainda não importou a extensão do navegador, selecione-a em **Signed by** ou na seção **Browser extensions** da lista. Clique em **Connect** e autorize o acesso na janela da extensão. Ela ficará disponível nesta aba do navegador sem adicionar um cartão em **Accounts**.
+2. Digite em **Message** o texto exato da mensagem.
+3. Digite a senha em **Account password**. Para contas de extensão, esse campo não aparece e você assina na própria extensão.
+4. Clique em **Sign it** para gerar a assinatura.
+5. Clique em **Copy the signature** no canto superior direito de **Signature** para copiar a assinatura hexadecimal `0x…`. Envie a assinatura junto com o endereço da sua conta e o texto exato da mensagem.
+
+</Steps>
+
+![Escolha a conta em Signed by, preencha Message e Account password e clique em Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Clique em Copy the signature para copiar a assinatura hexadecimal](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Verificar a assinatura de uma mensagem recebida
+
+Primeiro, abra a janela de assinatura e verificação em **Accounts**.
+
+<Steps>
+
+1. Em **Accounts**, clique em **Sign/Verify** na barra de ferramentas superior.
+
+</Steps>
+
+![Clique em Sign/Verify na barra de ferramentas](../../../../assets/screenshots/wallet-sign-open.png)
+
+Depois, abra **Verify** e cole o endereço, a mensagem e a assinatura.
+
+<Steps>
+
+1. Clique na aba **Verify** no canto superior direito da janela.
+2. Em **Signed by**, selecione ou cole o endereço `nu…` ou `0x` de quem afirma ter assinado a mensagem.
+3. Cole o texto exato em **Message**. Cada caractere conta. Um espaço ou uma quebra de linha a mais faz a verificação falhar.
+4. Cole a assinatura hexadecimal `0x…` em **Signature**.
+5. Clique em **Check it** para verificar.
+6. Leia o resultado na parte inferior. A mensagem verde `That address signed that message` indica uma assinatura válida. Se a mensagem aparecer em vermelho, a assinatura não confere.
+
+</Steps>
+
+![Abra Verify, preencha o endereço, a mensagem e a assinatura e confira o resultado](../../../../assets/screenshots/wallet-verify-message.png)

@@ -1,0 +1,65 @@
+---
+title: "Firma e verifica"
+description: "Firma messaggi con il tuo account e verifica le firme che ricevi."
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+La firma e la verifica dei messaggi avvengono fuori dalla blockchain, senza transazioni né commissioni. Puoi usare sia gli account Numen `nu…` sia i wallet EVM `0x` del browser (`EIP-191`). Non serve importare prima l’account dell’estensione in **Accounts**.
+
+## Firmare un messaggio con il proprio account
+
+Per prima cosa, apri la finestra di firma e verifica da **Accounts**.
+
+<Steps>
+
+1. In **Accounts** fai clic su **Sign/Verify** nella barra degli strumenti in alto. In alternativa, scegli **Sign a message** dal menu `⋮` nella scheda di un account.
+
+</Steps>
+
+![Fai clic su Sign/Verify nella barra degli strumenti](../../../../assets/screenshots/wallet-sign-open.png)
+
+Poi inserisci il messaggio, firmalo e copia la firma da inviare al destinatario.
+
+<Steps>
+
+1. Rimani nella scheda **Sign** e scegli l’account di firma in **Signed by**. Se non hai ancora importato l’estensione, selezionala in **Signed by** o nella sezione **Browser extensions** del menu a discesa. Fai clic su **Connect** e autorizza l’accesso nella finestra dell’estensione. Potrai usarla in questa scheda del browser senza aggiungere una scheda account in **Accounts**.
+2. In **Message** inserisci il testo esatto del messaggio.
+3. Inserisci la password in **Account password**. Per gli account delle estensioni questo campo non compare perché firmi direttamente nell’estensione.
+4. Fai clic su **Sign it** per generare la firma.
+5. Fai clic su **Copy the signature** in alto a destra in **Signature** per copiare la firma esadecimale `0x…`. Inviala insieme all’indirizzo del tuo account e al testo esatto del messaggio.
+
+</Steps>
+
+![Scegli l’account in Signed by, compila Message e Account password e fai clic su Sign it](../../../../assets/screenshots/wallet-sign-message.png)
+
+![Fai clic su Copy the signature per copiare la firma esadecimale](../../../../assets/screenshots/wallet-sign-copy.png)
+
+## Verificare la firma di un messaggio ricevuto
+
+Per prima cosa, apri la finestra di firma e verifica da **Accounts**.
+
+<Steps>
+
+1. In **Accounts** fai clic su **Sign/Verify** nella barra degli strumenti in alto.
+
+</Steps>
+
+![Fai clic su Sign/Verify nella barra degli strumenti](../../../../assets/screenshots/wallet-sign-open.png)
+
+Poi passa a **Verify** e incolla indirizzo, messaggio e firma.
+
+<Steps>
+
+1. Fai clic sulla scheda **Verify** in alto a destra nella finestra.
+2. In **Signed by** seleziona o incolla l’indirizzo `nu…` o `0x` di chi dichiara di aver firmato il messaggio.
+3. Incolla il testo esatto in **Message**. Ogni carattere conta. Basta uno spazio o un ritorno a capo in più per far fallire la verifica.
+4. Incolla la firma esadecimale `0x…` in **Signature**.
+5. Fai clic su **Check it** per avviare la verifica.
+6. Leggi il risultato in basso. La scritta verde `That address signed that message` conferma che la firma è valida. Un messaggio rosso indica che la firma non corrisponde.
+
+</Steps>
+
+![Passa a Verify, inserisci indirizzo, messaggio e firma e controlla il risultato](../../../../assets/screenshots/wallet-verify-message.png)

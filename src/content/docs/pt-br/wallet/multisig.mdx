@@ -1,0 +1,96 @@
+---
+title: "Conta multisig"
+description: "Crie uma conta com múltiplas assinaturas, inicie uma chamada e copie os dados na carteira web. Como coassinante, verifique e execute a chamada."
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+O controle de uma conta multisig é dividido entre várias chaves. Cada chamada precisa da aprovação de pelo menos M dos N signatários para ser executada.
+
+## Criar um cartão de conta multisig
+
+Primeiro, em **Accounts**, clique em **Multisig** na barra de ferramentas.
+
+<Steps>
+
+1. Abra **Accounts** na carteira e clique em **Multisig** na barra de ferramentas superior.
+
+</Steps>
+
+![Clique em Multisig na barra de ferramentas](../../../../assets/screenshots/wallet-multisig-open.png)
+
+Em seguida, informe os endereços dos signatários e o número mínimo de aprovações.
+
+<Steps>
+
+1. Em **Name**, dê um nome ao cartão, como `Example Multisig`.
+2. Em **Signatories**, selecione ou cole o endereço Numen de cada signatário, um por linha. Clique em **Add signatory** para adicionar linhas. Use de 2 a 100 endereços distintos.
+3. Em **Threshold**, informe o número mínimo de aprovações necessárias.
+4. Confira o endereço multisig `nu…` gerado na parte inferior e clique em **Add** para incluir o cartão no painel.
+
+</Steps>
+
+![Preencha Name, Signatories e Threshold e clique em Add](../../../../assets/screenshots/wallet-multisig.png)
+
+Adicionar o cartão não envia nenhuma transação à blockchain. Para ver a mesma conta multisig, cada signatário deve informar na própria carteira exatamente os mesmos signatários e o mesmo número mínimo de aprovações. Envie NUMN para o endereço multisig antes de iniciar chamadas.
+
+## Iniciar uma chamada multisig e copiar os dados para os outros signatários
+
+Siga estas instruções se você for o primeiro signatário a iniciar uma operação pelo cartão multisig.
+
+Inicie a operação no cartão multisig como faria em um cartão comum, por exemplo, **Send**, **Vote** ou **Tokens**. Se a carteira tiver chaves de vários signatários, escolha em **Sign with** qual vai assinar primeiro. A conta de quem inicia a chamada bloqueia um depósito reembolsável de 5 NUMN mais 0,32 NUMN por aprovação exigida pelo limite mínimo.
+
+Depois, abra a janela de aprovações do cartão multisig para copiar os dados da chamada.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão multisig.
+2. Clique em **Multisig approvals** na seção **Account**.
+
+    ![Abra o menu do cartão multisig e selecione Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+3. No cartão da chamada pendente, clique em **Copy the call data** e envie a sequência hexadecimal `0x…` aos demais signatários. Se preferir cancelar a chamada e recuperar o depósito, clique em **Call it off** à esquerda.
+
+    ![Clique em Copy the call data em Multisig approvals](../../../../assets/screenshots/wallet-multisig-copy-data.png)
+
+</Steps>
+
+## Verificar os dados e executar a chamada como coassinante
+
+Siga estas instruções se outro membro iniciou uma chamada multisig e enviou os dados `0x…` para sua aprovação.
+
+Primeiro, abra **Multisig approvals** no cartão multisig da sua carteira.
+
+<Steps>
+
+1. Em **Accounts**, clique no menu `⋮` no canto superior direito do cartão multisig.
+2. Clique em **Multisig approvals** na seção **Account**.
+
+</Steps>
+
+![Abra o menu do cartão multisig e selecione Multisig approvals](../../../../assets/screenshots/wallet-multisig-approvals-open.png)
+
+Em seguida, cole a sequência `0x…` e decodifique os argumentos.
+
+<Steps>
+
+1. Cole a sequência `0x…` recebida de quem iniciou a chamada em **Call data**.
+2. Clique em **Read it**. A carteira verifica se os bytes correspondem ao hash da chamada na blockchain e mostra o tipo completo da chamada e os argumentos do destinatário. Confira tudo antes de assinar.
+
+</Steps>
+
+![Cole os dados hexadecimais da chamada e clique em Read it para decodificar e verificar](../../../../assets/screenshots/wallet-multisig-approve.png)
+
+Por fim, escolha sua conta de signatário, digite a senha e assine para executar a chamada.
+
+<Steps>
+
+1. Confira se sua conta de signatário está selecionada em **Signing as** perto do fim da janela.
+2. Para contas locais do navegador, digite a senha em **Account password** logo abaixo.
+3. Clique em **Sign and run it** no cartão acima para dar a última aprovação e executar a chamada na hora. Se ainda forem necessárias outras aprovações, o botão exibirá **Add my signature**. Após a execução com o saldo da conta multisig, o depósito volta automaticamente para quem iniciou a chamada.
+
+</Steps>
+
+![Escolha a conta em Signing as, preencha Account password abaixo e clique em Sign and run it no cartão acima](../../../../assets/screenshots/wallet-multisig-run.png)

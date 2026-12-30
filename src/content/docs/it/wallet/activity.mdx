@@ -1,0 +1,57 @@
+---
+title: "Attività"
+description: "Consulta le ultime transazioni, correggi le chiamate non riuscite e riprova."
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Ogni transazione inviata dalla scheda corrente del browser compare nel pannello laterale **Activity** in alto a destra. Quando chiudi la scheda, l’elenco si svuota. Lo storico completo rimane disponibile nell’[explorer](https://explorer.numen-network.org).
+
+## Consultare lo storico delle transazioni
+
+Per prima cosa, fai clic su **Activity** in alto a destra.
+
+<Steps>
+
+1. Nella barra di navigazione in alto, fai clic su **Activity** all’estrema destra.
+
+</Steps>
+
+![Fai clic su Activity in alto a destra nel wallet](../../../../assets/screenshots/wallet-activity-open.png)
+
+Poi controlla il trasferimento confermato nella sezione **History**.
+
+<Steps>
+
+1. In **History** trova la scheda **Transfer** e verifica lo stato, il destinatario, l’importo e l’hash della transazione. Puoi copiare l’hash o farci clic per aprire l’explorer.
+
+</Steps>
+
+![Trasferimento finalizzato nella sezione History](../../../../assets/screenshots/wallet-activity-history.png)
+
+## Correggere e riprovare una transazione non riuscita
+
+Se una transazione non riesce per una password errata o un saldo insufficiente, su **Activity** in alto a destra compare un indicatore rosso con il numero di errori.
+
+Per prima cosa, fai clic su **Activity** in alto a destra.
+
+<Steps>
+
+1. In alto a destra fai clic su **Activity** con l’indicatore rosso.
+
+</Steps>
+
+![Fai clic su Activity con l’indicatore rosso in alto a destra](../../../../assets/screenshots/wallet-activity-open.png)
+
+Poi controlla il motivo dell’errore e riapri il modulo con i dati già inseriti.
+
+<Steps>
+
+1. Leggi il messaggio di errore in rosso sotto **Needs attention**.
+2. Fai clic su **Edit and retry** per riaprire il modulo con il destinatario e l’importo già compilati. Correggi il problema e invia di nuovo la transazione. Se vuoi solo rimuovere l’avviso, fai clic su **Dismiss**.
+
+</Steps>
+
+![Leggi il messaggio rosso sotto Needs attention e fai clic su Edit and retry](../../../../assets/screenshots/wallet-activity.png)

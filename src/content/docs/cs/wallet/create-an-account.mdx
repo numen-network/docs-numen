@@ -1,0 +1,179 @@
+---
+title: "Vytvoření, import a zálohování účtů"
+description: "Jak ve webové peněžence Numen vytvořit místní účet, připojit rozšíření, importovat účet z obnovovací fráze nebo zálohy JSON, exportovat zálohy a odvodit podúčty."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+## Vytvoření nebo import účtu
+
+### Vytvoření místního účtu
+
+Na stránce **Accounts** otevřete okno pro přidání účtu.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na horní liště na **Account**.
+
+</Steps>
+
+![Tlačítko Account na horní liště](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Vyberte **New account** a zadejte název a heslo.
+
+<Steps>
+
+1. V části **Source** vyberte **New account**.
+2. Do pole **Name** napište název účtu.
+3. Do pole **Password** zadejte heslo pro šifrování a v poli **Repeat password** ho zopakujte.
+4. Kliknutím na **Create** přejdete k zálohování obnovovací fráze.
+
+</Steps>
+
+![Vyberte New account, vyplňte Name a Password a klikněte na Create](../../../../assets/screenshots/wallet-add-account.png)
+
+Zapište si obnovovací frázi offline a uložte účet.
+
+<Steps>
+
+1. Opište všech 12 anglických slov z pole **Mnemonic seed** na papír nebo je uložte na offline médium. Postupujte po řádcích zleva doprava a shora dolů.
+2. Zaškrtněte **I have written the seed down somewhere safe**.
+3. Klikněte na **Done**. Na stránce **Accounts** se zobrazí karta zašifrovaného účtu.
+
+</Steps>
+
+![Uložte si frázi offline, zaškrtněte políčko a klikněte na Done](../../../../assets/screenshots/wallet-seed-backup.png)
+
+<Aside type="danger">Pokud ztratíte heslo i obnovovací frázi, přijdete o své prostředky natrvalo.</Aside>
+
+### Import účtu z rozšíření peněženky v prohlížeči
+
+Webová peněženka umí importovat účty z rozšíření `substrate` a `EIP-6963`. Pokud chcete jen podepsat zprávu, hlasovat o návrhu nebo použít most, připojte rozšíření přímo v příslušném okně. Na stránku **Accounts** nemusíte přidávat kartu.
+
+Na stránce **Accounts** otevřete okno pro přidání účtu.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na horní liště na **Account**.
+
+</Steps>
+
+![Tlačítko Account na horní liště](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Vyberte rozšíření peněženky a povolte přístup.
+
+<Steps>
+
+1. V části **Source** ponechte vybranou možnost **Browser extension**.
+2. Máte-li nainstalováno několik rozšíření peněženek, vyberte požadované rozšíření v poli **Extension**.
+3. Klikněte na **Connect** a v okně rozšíření povolte přístup.
+
+</Steps>
+
+![Ponechte Browser extension, vyberte rozšíření a klikněte na Connect](../../../../assets/screenshots/wallet-connect-extension.png)
+
+### Přidání sítě Numen do MetaMask nebo jiné EVM peněženky
+
+Po připojení rozšíření EVM peněženky můžete přidat síť Numen dvěma kliknutími nebo její parametry zadat ručně v nastavení peněženky.
+
+<Steps>
+
+1. Na stránce **Accounts** otevřete nabídku `⋮` vpravo nahoře na kartě připojené EVM peněženky.
+2. Klikněte na **Add Numen to MetaMask** a v okně potvrďte přidání sítě. Název peněženky na tlačítku se řídí tím, kterou jste připojili.
+
+</Steps>
+
+![Otevřete nabídku karty EVM peněženky a klikněte na Add Numen to MetaMask](../../../../assets/screenshots/evm-connect-wallet.png)
+
+Při ručním přidání sítě zadejte do nastavení EVM peněženky tyto hodnoty.
+
+| Pole | Hlavní síť | Testovací síť |
+| --- | --- | --- |
+| Název sítě | `Numen` | `Numen Testnet` |
+| RPC URL | `https://rpc.numen-network.org` | `https://testnet.rpc.numen-network.org` |
+| Chain ID | `32026` | `320261` |
+| Symbol měny | `NUMN` | `tNUMN` |
+| Průzkumník bloků | `https://explorer.numen-network.org` | `https://testnet.explorer.numen-network.org` |
+
+### Import účtu pomocí obnovovací fráze
+
+<Aside type="caution">Tímto způsobem lze importovat jen účty Numen (`nu…`). Frází z MetaMask ani jiné EVM peněženky tu účet `0x` neotevřete. [Importujte ho z rozšíření peněženky v prohlížeči](/cs/wallet/create-an-account/#import-účtu-z-rozšíření-peněženky-v-prohlížeči).</Aside>
+
+Na stránce **Accounts** otevřete okno pro přidání účtu.
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na horní liště na **Account**.
+
+</Steps>
+
+![Tlačítko Account na horní liště](../../../../assets/screenshots/wallet-toolbar-account.png)
+
+Vložte obnovovací frázi a nastavte heslo pro místní šifrování.
+
+<Steps>
+
+1. V části **Source** vyberte **From seed**.
+2. Do pole **Seed** vložte obnovovací frázi nebo tajný seed. Volitelně můžete připojit cestu `//path`.
+3. Do pole **Name** napište název účtu.
+4. V poli **Password** nastavte heslo pro místní šifrování a v poli **Repeat password** ho zopakujte.
+5. Kliknutím na **Add** přidáte kartu na stránku **Accounts**.
+
+</Steps>
+
+![Vyberte From seed, vložte frázi, nastavte heslo a klikněte na Add](../../../../assets/screenshots/wallet-import-seed.png)
+
+## Zálohování a obnova účtů
+
+### Export šifrované zálohy místního účtu
+
+Účty z rozšíření zde nelze zálohovat. Zálohu vytvořte přímo v rozšíření.
+
+<Steps>
+
+1. Na stránce **Accounts** otevřete nabídku `⋮` vpravo nahoře na kartě účtu uloženého v prohlížeči (`LOCAL`).
+2. Klikněte na **Create a backup file** a zadejte heslo účtu. Stažený soubor `.json` uchovávejte odděleně od obnovovací fráze.
+
+</Steps>
+
+![Otevřete nabídku místního účtu a klikněte na Create a backup file](../../../../assets/screenshots/wallet-backup-open.png)
+
+### Obnova účtu ze souboru se zálohou
+
+<Steps>
+
+1. Na stránce **Accounts** klikněte na liště na **From JSON**. Vyberte soubor `.json` se zálohou z této peněženky nebo z polkadot-js a obnovte účet zadáním hesla k souboru.
+
+</Steps>
+
+![Tlačítko From JSON pro obnovu účtu ze zálohy](../../../../assets/screenshots/wallet-from-json-open.png)
+
+## Odvození podúčtu z místního hlavního účtu
+
+Z nabídky hlavního účtu otevřete okno pro odvození podúčtu.
+
+<Steps>
+
+1. Na stránce **Accounts** otevřete nabídku `⋮` vpravo nahoře na kartě místního hlavního účtu.
+2. Klikněte na **Derive an account**.
+
+</Steps>
+
+![Otevřete nabídku hlavního účtu a klikněte na Derive an account](../../../../assets/screenshots/wallet-derive-open.png)
+
+Vyplňte cestu pro odvození a hesla.
+
+<Steps>
+
+1. Do pole **Derivation path** zadejte cestu, například `//0`.
+2. Do pole **Name** zadejte název podúčtu.
+3. V poli **Password for** zadejte heslo hlavního účtu. Heslo podúčtu vyplňte dvakrát, do polí **New account password** a **Repeat**.
+4. Klikněte na **Derive**.
+
+</Steps>
+
+![Vyplňte Derivation path, Name a hesla a klikněte na Derive](../../../../assets/screenshots/wallet-derive-modal.png)
+
+<Aside type="danger">Uschovejte si cestu pro odvození. Bez ní později podúčet neobnovíte.</Aside>

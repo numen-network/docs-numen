@@ -1,0 +1,253 @@
+---
+title: "Kujenga nodi kutoka kwenye msimbo wa chanzo"
+description: "Tumia Rust kutengeneza programu ya numen kwenye Linux, macOS au Windows."
+sidebar:
+  order: 2
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Ujenzi huchukua dakika 20 hadi 60 na unahitaji GB 6 za RAM na nafasi ya GB 12 kwenye diski.
+
+## Sakinisha zana na vifurushi vya kujenga nodi
+
+<Tabs syncKey="os">
+<TabItem label="Ubuntu / Debian">
+
+```bash
+sudo apt update
+sudo apt install -y git clang curl libssl-dev llvm libclang-dev libudev-dev make pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="Arch">
+
+```bash
+pacman -Syu --needed --noconfirm git curl clang llvm openssl pkgconf protobuf make
+```
+
+</TabItem>
+<TabItem label="Fedora">
+
+```bash
+sudo dnf update
+sudo dnf install git curl clang llvm-devel openssl-devel systemd-devel make pkgconf-pkg-config protobuf-compiler
+```
+
+</TabItem>
+<TabItem label="openSUSE">
+
+```bash
+sudo zypper install git curl clang llvm-devel openssl-devel libudev-devel make pkg-config protobuf
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+brew update
+brew install openssl pkg-config protobuf
+```
+
+Kwenye Mac yenye chipu ya Apple, zana ya `protoc` inahitaji Rosetta 2. Isakinishe kwa `softwareupdate --install-rosetta`. Ujenzi wenyewe hufanyika moja kwa moja kwenye usanifu wa chipu ya Apple.
+
+</TabItem>
+<TabItem label="Windows">
+
+Sakinisha [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) na uchague kifurushi cha Desktop development with C++. Kwenye PowerShell, sakinisha Git, LLVM, `protoc` na Strawberry Perl kwa kutumia `winget`.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id LLVM.LLVM
+winget install -e --id Google.Protobuf
+winget install -e --id StrawberryPerl.StrawberryPerl
+```
+
+Fungua dirisha jipya la PowerShell ili `git` na `protoc` zipatikane kupitia `PATH`. Kabla ya kunakili hazina, zima ubadilishaji wa miisho ya mistari ya CRLF na ukaguzi wa njia za NTFS katika Git.
+
+```powershell
+git config --global core.autocrlf false
+git config --global core.protectNTFS false
+```
+
+Unaweza pia kutumia WSL2 na kufuata hatua za Ubuntu au Debian.
+
+</TabItem>
+</Tabs>
+
+## Sakinisha Rust
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source ~/.cargo/env
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+<TabItem label="Windows">
+
+```powershell
+winget install -e --id Rustlang.Rustup
+```
+
+Fungua dirisha jipya la PowerShell ili `rustup` na `cargo` zipatikane kupitia `PATH`. Kisha ongeza zana za Rust na jukwaa lengwa la `wasm32v1-none`.
+
+```powershell
+rustup default stable
+rustup update
+rustup target add wasm32v1-none
+rustup component add rust-src
+```
+
+</TabItem>
+</Tabs>
+
+Matokeo ya `rustup show` yanapaswa kuonyesha `wasm32v1-none` miongoni mwa majukwaa lengwa yaliyosakinishwa. Huhitaji toleo la nightly la zana za Rust.
+
+## Jenga nodi
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target/release/numen`. Ianzishe kama [toleo lililopakuliwa](/sw/node/run-a-node/#kuanzisha-nodi).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+git clone https://github.com/numen-network/numen.git
+cd numen
+cargo build --release
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target/release/numen`. Ianzishe kama [toleo lililopakuliwa](/sw/node/run-a-node/#kuanzisha-nodi).
+
+</TabItem>
+<TabItem label="Windows">
+
+Weka vigezo vya mazingira ya ujenzi na unakili hazina. Ndani ya `polkadot-sdk` kuna folda ya `aux`. Windows imehifadhi jina hilo kwa matumizi yake, hivyo ruka njia hiyo ya majaribio unapopakua faili kwa mara ya kwanza kabla ya kujenga nodi.
+
+```powershell
+$env:LIBCLANG_PATH = "C:\Program Files\LLVM\bin"
+$env:OPENSSL_SRC_PERL = "C:\Strawberry\perl\bin\perl.exe"
+$env:CL = "-utf-8"
+$env:CARGO_NET_GIT_FETCH_WITH_CLI = "true"
+
+git clone https://github.com/numen-network/numen.git
+cd numen
+
+cargo fetch --locked
+if ($LASTEXITCODE -ne 0) {
+    $rev = (Select-String 'git\+https://github\.com/paritytech/polkadot-sdk\?[^#]*#([0-9a-f]{40})' Cargo.lock | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -Unique)
+    $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { "$env:USERPROFILE\.cargo" }
+    Get-ChildItem "$cargoHome\git\checkouts\polkadot-sdk-*\*" -Directory | Where-Object { (Test-Path -LiteralPath "$($_.FullName)\.git") -and !(Test-Path -LiteralPath "$($_.FullName)\.cargo-ok") } | ForEach-Object {
+        git -C $_.FullName sparse-checkout set --no-cone '/*' '!/polkadot/node/test-sim/src/aux/'
+        git -C $_.FullName checkout -f $rev
+        New-Item "$($_.FullName)\.cargo-ok" -ItemType File | Out-Null
+    }
+    cargo fetch --locked
+}
+
+cargo build --release
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target\release\numen.exe`. Ianzishe kama [toleo lililopakuliwa](/sw/node/run-a-node/#kuanzisha-nodi).
+
+</TabItem>
+</Tabs>
+
+## Kujenga programu kwa mipangilio ya toleo lililochapishwa
+
+Matoleo yaliyochapishwa hutumia wasifu wa `production` wenye fat LTO na kitengo kimoja cha kuzalisha msimbo. Pia hutumia kipengele cha `metadata-hash` kinachoweka hashi ya metadata ya runtime ndani ya WASM ili pochi ya maunzi iweze kuithibitisha. Ikiwa hifadhi ya muda ni tupu, ujenzi utachukua muda mrefu zaidi ya saa moja.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target/production/numen`.
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target/production/numen`.
+
+</TabItem>
+<TabItem label="Windows">
+
+Endesha amri hii katika dirisha lilelile la PowerShell uliloweka vigezo vya mazingira na kupakua vifurushi vinavyohitajika.
+
+```powershell
+cargo build --profile production --locked -p numen --features metadata-hash
+```
+
+Programu inayoweza kuendeshwa itakuwa katika `target\production\numen.exe`.
+
+</TabItem>
+</Tabs>
+
+## Kujenga eth-rpc
+
+Ikiwa nodi yako itatoa huduma ya Ethereum JSON-RPC, jenga `eth-rpc` kutoka kwenye commit ileile ya Polkadot SDK iliyoainishwa katika `Cargo.lock`.
+
+<Tabs syncKey="os">
+<TabItem label="Linux">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Programu itakuwa katika `target/eth-rpc/bin/eth-rpc`. Iendeshe pamoja na `numen` kama inavyoonyeshwa katika [Kuendesha nodi](/sw/node/run-a-node/#kutoa-huduma-ya-json-rpc-ya-ethereum).
+
+</TabItem>
+<TabItem label="macOS">
+
+```bash
+./.maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Programu itakuwa katika `target/eth-rpc/bin/eth-rpc`. Iendeshe pamoja na `numen` kama inavyoonyeshwa katika [Kuendesha nodi](/sw/node/run-a-node/#kutoa-huduma-ya-json-rpc-ya-ethereum).
+
+</TabItem>
+<TabItem label="Windows">
+
+Endesha hati kwa kutumia Git Bash kutoka kwenye dirisha lilelile la PowerShell.
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" .maintain/build-eth-rpc.sh target/eth-rpc
+```
+
+Programu itakuwa katika `target\eth-rpc\bin\eth-rpc.exe`. Iendeshe pamoja na `numen` kama inavyoonyeshwa katika [Kuendesha nodi](/sw/node/run-a-node/#kutoa-huduma-ya-json-rpc-ya-ethereum).
+
+</TabItem>
+</Tabs>
