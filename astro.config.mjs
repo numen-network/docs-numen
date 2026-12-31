@@ -43,6 +43,7 @@ export default defineConfig({
 			routeMiddleware: ['./src/routeData.ts'],
 			components: {
 				LanguageSelect: './src/components/LanguageSelect.astro',
+				MobileMenuFooter: './src/components/MobileMenuFooter.astro',
 			},
 			defaultLocale: 'en',
 			locales: {

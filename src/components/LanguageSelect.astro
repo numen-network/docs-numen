@@ -1,38 +1,97 @@
 ---
 import config from 'virtual:starlight/user-config';
-import Select from '@astrojs/starlight/components/Select.astro';
+import Check from '@lucide/astro/icons/check';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import Globe from '@lucide/astro/icons/globe';
+import Search from '@lucide/astro/icons/search';
+import X from '@lucide/astro/icons/x';
 import { languageOrder } from '../utils/languageOrder';
 import { getDocIds, hasLocalizedRoute } from '../utils/localeRoutes';
+import '../styles/language-select.css';
 
-const docIds = await getDocIds();
-const { id, locale } = Astro.locals.starlightRoute;
+const { t, starlightRoute } = Astro.locals;
+const { id, locale, lang } = starlightRoute;
+const active = locale ?? config.defaultLocale.locale!;
+const locales = config.locales!;
+const heading = t('languageSelect.accessibleLabel');
 const subpath = locale && id.startsWith(`${locale}/`) ? id.slice(locale.length + 1) : '';
-const locales = config.locales ?? {};
+const docIds = await getDocIds();
+const names = new Intl.DisplayNames(lang, { type: 'language' });
+const english = new Intl.DisplayNames('en', { type: 'language' });
+const scripts: Record<string, string> = { 'zh-cn': 'zh-Hans', 'zh-tw': 'zh-Hant' };
 
-const activeLocale = locale ?? config.defaultLocale.locale;
-const options = languageOrder[activeLocale].map((code) => {
-	const path =
+const options = languageOrder[active].map((code) => {
+	const { label, lang = code } = locales[code]!;
+	const nameTag = scripts[code] ?? lang;
+	const name = names.of(nameTag);
+	const selected = code === active;
+	const href =
 		subpath && hasLocalizedRoute(docIds, code, subpath) ? `/${code}/${subpath}/` : `/${code}/`;
 	return {
-		value: path,
-		selected: code === activeLocale,
-		label: locales[code]!.label,
+		label,
+		lang,
+		href,
+		selected,
+		subtitle: selected ? t('languageSelect.current') : name,
+		aliases: [...new Set([lang, nameTag, label, name, english.of(nameTag)])].join(' '),
 	};
 });
 ---
 
-{
-	config.isMultilingual && (
-		<starlight-lang-select>
-			<Select
-				icon="translate"
-				label={Astro.locals.t('languageSelect.accessibleLabel')}
-				options={options}
-				width="7em"
+<button
+	type="button"
+	class="language-trigger"
+	popovertarget="language-menu"
+	aria-haspopup="dialog"
+	aria-label={`${heading} · ${locales[active]!.label}`}
+>
+	<Globe size={17} />
+	<bdi translate="no">{locales[active]!.label}</bdi>
+	<ChevronDown size={15} />
+</button>
+
+<section id="language-menu" popover="auto" role="dialog" aria-labelledby="lang-title">
+	<div class="lang-tools">
+		<h2 id="lang-title">{heading}</h2>
+		<label class="lang-search">
+			<Search size={17} />
+			<input
+				type="search"
+				spellcheck="false"
+				autocomplete="off"
+				aria-label={t('languageSelect.search')}
+				placeholder={t('languageSelect.search')}
 			/>
-		</starlight-lang-select>
-	)
-}
+		</label>
+		<button
+			type="button"
+			class="lang-close"
+			popovertarget="language-menu"
+			popovertargetaction="hide"
+			aria-label={t('languageSelect.close')}
+		>
+			<X size={18} />
+		</button>
+	</div>
+	<div class="lang-list">
+		{options.map(({ label, lang, href, subtitle, selected, aliases }) => (
+			<a
+				class="lang-item"
+				href={href}
+				hreflang={lang}
+				data-aliases={aliases}
+				aria-current={selected ? 'page' : undefined}
+			>
+				<span>
+					<bdi lang={lang} translate="no">{label}</bdi>
+					<small>{subtitle}</small>
+				</span>
+				{selected && <Check size={17} />}
+			</a>
+		))}
+	</div>
+	<p class="lang-empty" role="status" hidden>{t('languageSelect.empty')}</p>
+</section>
 
 <script>
 	function siteLocale(tag: string) {
@@ -42,29 +101,115 @@ const options = languageOrder[activeLocale].map((code) => {
 		return locale.language;
 	}
 
-	class StarlightLanguageSelect extends HTMLElement {
-		constructor() {
-			super();
-			const select = this.querySelector('select');
-			if (!select) return;
-
-			const current = select.value;
-			const options = new Map(Array.from(select.options, (option) => [option.value.split('/')[1], option]));
-			const preferred = new Set<HTMLOptionElement>();
-			for (const language of navigator.languages) {
-				const match = options.get(siteLocale(language));
-				if (match) preferred.add(match);
-			}
-			select.prepend(...preferred);
-			select.value = current;
-
-			select.addEventListener('change', () => {
-				window.location.pathname = select.value;
-			});
-			window.addEventListener('pageshow', (event) => {
-				if (event.persisted) select.value = current;
-			});
-		}
+	function normalize(value: string) {
+		return value
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '')
+			.replaceAll('_', '-')
+			.trim();
 	}
-	customElements.define('starlight-lang-select', StarlightLanguageSelect);
+
+	const menu = document.querySelector<HTMLElement>('#language-menu')!;
+	const input = menu.querySelector('input')!;
+	const list = menu.querySelector<HTMLElement>('.lang-list')!;
+	const empty = menu.querySelector<HTMLElement>('.lang-empty')!;
+	const byLocale = new Map(
+		Array.from(list.querySelectorAll('a'), (link) => [link.hreflang.toLowerCase(), link]),
+	);
+	const preferred = new Set<HTMLAnchorElement>();
+	for (const language of navigator.languages) {
+		const link = byLocale.get(siteLocale(language));
+		if (link) preferred.add(link);
+	}
+	list.prepend(...preferred);
+
+	const items = Array.from(byLocale.values(), (link) => ({
+		link,
+		terms: normalize(link.dataset.aliases!),
+	}));
+
+	function filter() {
+		const query = normalize(input.value);
+		const exact = byLocale.get(query);
+		for (const { link, terms } of items) link.hidden = exact ? link !== exact : !terms.includes(query);
+		empty.hidden = items.some(({ link }) => !link.hidden);
+		list.scrollTop = 0;
+	}
+
+	input.addEventListener('input', filter);
+	menu.addEventListener('beforetoggle', ({ newState }) => {
+		if (newState !== 'open') return;
+		input.value = '';
+		filter();
+		for (const { link } of items) link.href = link.pathname + location.search + location.hash;
+	});
+
+	menu.addEventListener('toggle', ({ newState }) => {
+		if (newState !== 'open') return;
+		if (matchMedia('(pointer: coarse)').matches) {
+			list.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+		} else {
+			input.focus({ preventScroll: true });
+		}
+	});
+
+	list.addEventListener('click', (event) => {
+		if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		const link = event.target instanceof Element && event.target.closest('a');
+		if (!link) return;
+		if (link.hasAttribute('aria-current')) event.preventDefault();
+		menu.hidePopover();
+	});
+
+	menu.addEventListener('keydown', (event) => {
+		const { key, target } = event;
+		if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (key === 'Escape' && input.value) {
+			event.preventDefault();
+			input.value = '';
+			filter();
+			input.focus();
+			return;
+		}
+
+		const visible = Array.from(list.querySelectorAll<HTMLAnchorElement>('a:not([hidden])'));
+		if (target === input) {
+			if (key === 'Enter') visible[0]?.click();
+			if (key === 'ArrowDown' || key === 'ArrowUp') {
+				event.preventDefault();
+				visible.at(key === 'ArrowDown' ? 0 : -1)?.focus();
+			}
+			return;
+		}
+
+		if (key.length === 1 && key !== ' ') {
+			event.preventDefault();
+			input.focus();
+			input.value = key;
+			filter();
+			return;
+		}
+		if (!(target instanceof HTMLAnchorElement)) return;
+		const next = nextLink(visible, target, key);
+		if (!next) return;
+		event.preventDefault();
+		next.focus();
+	});
+
+	function nextLink(visible: HTMLAnchorElement[], target: HTMLAnchorElement, key: string) {
+		const index = visible.indexOf(target);
+		const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+		const step = document.dir === 'rtl' ? -1 : 1;
+		const next: Record<string, number> = {
+			ArrowRight: index + step,
+			ArrowLeft: index - step,
+			ArrowDown: index + columns,
+			ArrowUp: index - columns,
+			Home: 0,
+			End: visible.length - 1,
+		};
+		if (!Object.hasOwn(next, key)) return;
+		return next[key] < 0 ? input : visible[Math.min(next[key], visible.length - 1)];
+	}
 </script>
